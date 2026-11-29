@@ -6441,6 +6441,53 @@ html.dvx .dv-body.with-list > .divider::before { content: ''; position: absolute
 html.dvx .dv-body.with-list > .divider::after { display: none; }
 html.dvx .dv-body.with-list > .dv-ans { border-left: 0; }
 html.dvx.dv2 .dv-body.with-list > .dv-ans { border-right: 0; }
+/* Jump to list: menu-sized names, red flag; the answers header stays put while the answers scroll */
+html.dvx .rv-jl .rv-jo b { font-size: 13.4px; font-weight: 400; color: var(--text); }
+html.dvx .rv-jl .rv-jo { min-height: 32px; padding: 5px 10px; gap: 10px; }
+html.dvx .rv-jl .rv-jo .ico { width: 14px; height: 14px; }
+html.dvx .rv-jl .cd-on-f, html.dvx .rv-jl .cd-on-f .ico { color: #A3321F !important; fill: #A3321F; }
+html.dvx .dv-ans > .dv-ans-h { position: sticky; top: 0; z-index: 4; background: var(--bg); }
+/* documents list names one step lighter: 400, the open one 500 */
+html.dvx .rv-list .rv-i .rv-n { font-weight: 400; }
+html.dvx .rv-list .rv-i.on .rv-n { font-weight: 500; }
+/* the review list body shares a class name with a rail button that rests at 70%: keep the list at full strength */
+.rv-list .dvl-b.rv-b { opacity: 1; width: auto; height: auto; border-radius: 0; background: none; color: inherit; font-size: inherit; font-weight: inherit; }
+/* answers: fixed header, body scrolls below it (same as the other two panes) */
+html.dvx .dv-body.with-list > .dv-ans { overflow: hidden; display: flex; flex-direction: column; min-height: 0; }
+html.dvx .dv-ans > .dv-ans-h { position: static; flex: none; }
+html.dvx .dv-ans > .dva-scroll { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; }
+html.dvx .dv-ans > .dva-scroll > * { flex: none; }
+/* every document name the same dark text; verified ones are shown by the green tick only */
+html.dvx .rv-list .rv-i .rv-n, html.dvx .rv-list .rv-i.rv-done .rv-n { color: var(--text); }
+html.dvx .rv-list .rv-i.rv-done { opacity: 1; }
+/* answers header: "Answers 7 ▾" | grow | Assign | Verify all */
+html.dvx .dv-ans-h.one { padding: 0 14px 0 10px; }
+html.dvx .dv-ans-h.one .dva-bar { display: flex; align-items: center; gap: 8px; width: 100%; }
+html.dvx .dv-ans-h.one .dva-bar .grow { display: block; flex: 1; }
+html.dvx .dv-ans-h.one > b { display: none; }
+html.dvx .dva-title { appearance: none; display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 8px; border: 0; border-radius: 7px; background: none; font: inherit; font-size: 14px; font-weight: 500; color: var(--text); cursor: pointer; white-space: nowrap; }
+html.dvx .dva-title:hover, html.dvx .dva-title[aria-expanded="true"] { background: var(--hover); }
+html.dvx .dva-title .dva-n { font-weight: 400; color: var(--faint); }
+html.dvx .dva-title .ico { color: var(--soft); }
+html.dvx .dv-ans-h .dva-bar .rv-jw { margin-right: 0; }
+html.dvx .dv-ans-h .dva-bar .rv-jw .rv-jl { left: 0; right: auto; }
+/* one header system for the three panes: everything centred on the 58px row; bordered controls 30px / 7px radius / same border; plain icons 28px */
+html.dvx .dv-ans-h.one, html.dvx .rv-list .rv-lh, html.dvx .dv-bar { align-items: center; }
+html.dvx .dv-ans-h.one .dva-bar { height: 100%; align-items: center; margin: 0; padding: 0; }
+html.dvx .dv-ans-h.one .dva-bar > *, html.dvx .dv-ans-h.one .dva-bar .rv-jw { margin-top: 0 !important; margin-bottom: 0 !important; align-self: center; }
+html.dvx .dva-title { height: 30px; margin-left: -8px; }
+html.dvx .dv-bar #pgsel, html.dvx .dv-bar [data-act=download], html.dvx .dv-bar [data-act=docFull], html.dvx .dv-bar .chat-show, html.dvx .dv-ans-h [data-act=verifyRow] { height: 30px; box-sizing: border-box; border: 1px solid var(--line-strong); border-radius: 7px; background-color: var(--bg); box-shadow: none; }
+html.dvx .dv-bar [data-act=download], html.dvx .dv-bar [data-act=docFull], html.dvx .dv-bar .chat-show { width: 30px; display: inline-grid; place-items: center; padding: 0; }
+html.dvx .dv-ans-h [data-act=verifyRow] { padding: 0 12px 0 10px; font-size: 13px; font-weight: 500; display: inline-flex; align-items: center; gap: 6px; }
+html.dvx .rv-list .rv-lh .dvl-s, html.dvx .dv-bar .dv-back, html.dvx .dv-ans-h [data-act=assignMenu] { height: 28px; min-width: 28px; border: 0; border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; padding: 0 4px; }
+html.dvx .dv-ans-h [data-act=assignMenu] { padding: 0 6px; gap: 2px; }
+html.dvx .rv-list .rv-lh .dvl-s .ico, html.dvx .dv-bar .ico, html.dvx .dv-ans-h .dva-bar > button .ico { width: 16px; height: 16px; }
+html.dvx .dv-ans-h [data-act=verifyRow] .ico { width: 14px; height: 14px; }
+html.dvx .dv-ver { height: 22px; display: inline-flex; align-items: center; }
+html.dvx .dv-ans-h.one { padding: 0 14px 0 16px; }
+/* same kind of text, same size: header counts 14px; header controls 13px regular */
+html.dvx .dva-title .dva-n { font-size: 14px; }
+html.dvx .dv-ans-h [data-act=verifyRow], html.dvx .dv-ans-h [data-act=verifyRow] span { font-weight: 400; font-size: 13px; }
 
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-plus" viewBox="0 0 16 16" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3V13M3 8H13" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -15838,6 +15885,24 @@ renderDoc = function (T) {
     if (jw && bar) { if (!jw.classList.contains('rv-jw')) jw.classList.add('rv-jw'); if (vb) bar.insertBefore(jw, vb); else bar.appendChild(jw); }
     if (ah) ah.remove(); h = dd.innerHTML;
   }
+  /* the header: "Answers 7 ▾" (opens the jump list) on the left; Assign and Verify all on the right */
+  if (h.indexOf('dva-title') < 0) {
+    var d3 = document.createElement('div'); d3.innerHTML = h; var bar = d3.querySelector('.dv-ans-h .dva-bar'), jb = bar && bar.querySelector('[data-act=rvJumpOpen]');
+    if (bar && jb) {
+      var n = visibleCols(T).filter(function (c) { return c !== 'pb'; }).length, jwrap = jb.closest('.rv-jw') || jb;
+      jb.className = 'dva-title'; jb.setAttribute('aria-haspopup', 'menu'); jb.setAttribute('data-tip', 'Jump to an answer');
+      jb.innerHTML = 'Answers <span class="dva-n">' + n + '</span>' + I('chevD', 'ico-12');
+      var g = bar.querySelector('.grow'); bar.insertBefore(jwrap, bar.firstChild); if (!g) { g = document.createElement('span'); g.className = 'grow'; } bar.insertBefore(g, jwrap.nextSibling);
+      h = d3.innerHTML;
+    }
+  }
+  /* the answers scroll in their own body under a fixed header, like the documents list and the document */
+  if (h.indexOf('dva-scroll') < 0) {
+    var d2 = document.createElement('div'); d2.innerHTML = h; var an = d2.querySelector('.dv-ans'), hd = an && an.querySelector(':scope > .dv-ans-h');
+    if (an && hd) { var sc = document.createElement('div'); sc.className = 'dva-scroll'; sc.setAttribute('data-keep', 'dva' + S.doc.r); while (hd.nextSibling) sc.appendChild(hd.nextSibling); an.appendChild(sc); h = d2.innerHTML; }
+  }
+  /* no page picker: the document scrolls, and each page is numbered at its foot */
+  h = h.replace(/<label class="sr" for="pgsel">Page<\/label><select id="pgsel"[\s\S]*?<\/select>/, '');
   return h.replace(/<span class="zoom">[\s\S]*?<\/button><\/span>/, '').replace(/<button class="ib" data-act="zoom"[^>]*>[\s\S]*?<\/button>/g, '');
 };
 /* the list header: "Documents" and "0 of 59 verified", with a search button that opens a search row */
