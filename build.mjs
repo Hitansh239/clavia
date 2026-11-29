@@ -178,6 +178,16 @@ if (existsSync(demoSrc)) {
   console.log(`dist/demo.html      ${(Buffer.byteLength(demo) / 1024).toFixed(1)} KB`);
 }
 
+/* ---- Review Tables ------------------------------------------------
+   The Review Tables design, shown in a frame by review-tables.js. It is
+   one self-contained page already, so it is copied as it is. */
+const rtbSrc = join(src, 'review-tables.html');
+if (existsSync(rtbSrc)) {
+  const rtb = readFileSync(rtbSrc, 'utf8');
+  writeFileSync(join(dist, 'review-tables.html'), rtb);
+  console.log(`dist/review-tables.html ${(Buffer.byteLength(rtb) / 1024).toFixed(1)} KB`);
+}
+
 const kb = s => (Buffer.byteLength(s) / 1024).toFixed(1) + ' KB';
 console.log(`dist/app.html       ${kb(html)}   (also index, welcome, access-email, request-access, not-found)`);
 console.log(`dist/artifact.html  ${kb(named + body)}`);
