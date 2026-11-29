@@ -6489,6 +6489,63 @@ html.dvx .dv-ans-h.one { padding: 0 14px 0 16px; }
 html.dvx .dva-title .dva-n { font-size: 14px; }
 html.dvx .dv-ans-h [data-act=verifyRow], html.dvx .dv-ans-h [data-act=verifyRow] span { font-weight: 400; font-size: 13px; }
 
+/* ---------- two-pane document view uses Review mode's header (html.dvh, board 4 + shareable) ---------- */
+html.dvh .dv-ans .rv-ah { height: 45px; box-sizing: border-box; }
+html.dvh .dv-ans-h .dva-bar .rv-jw { margin-right: 8px; }
+html.dvh .dv-ans-h .dva-bar .rv-jw { position: relative; }
+html.dvh .dv-ans-h .dva-bar .rv-jw .rv-jl { right: 0; left: auto; top: calc(100% + 6px); }
+html.dvh .dv-ans-h .dva-bar .rv-jw .rv-jl { left: -48px; right: auto; width: 236px; box-sizing: border-box; }
+html.dvh .rv-jl .rv-jo b { font-size: 13.4px; font-weight: 400; color: var(--text); }
+html.dvh .rv-jl .rv-jo { min-height: 32px; padding: 5px 10px; gap: 10px; }
+html.dvh .rv-jl .rv-jo .ico { width: 14px; height: 14px; }
+html.dvh .rv-jl .cd-on-f, html.dvh .rv-jl .cd-on-f .ico { color: #A3321F !important; fill: #A3321F; }
+html.dvh .dv-ans > .dv-ans-h { position: sticky; top: 0; z-index: 4; background: var(--bg); }
+html.dvh .dv-ans > .dv-ans-h { position: static; flex: none; }
+html.dvh .dv-ans > .dva-scroll { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; }
+html.dvh .dv-ans > .dva-scroll > * { flex: none; }
+html.dvh .dv-ans-h.one { padding: 0 14px 0 10px; }
+html.dvh .dv-ans-h.one .dva-bar { display: flex; align-items: center; gap: 8px; width: 100%; }
+html.dvh .dv-ans-h.one .dva-bar .grow { display: block; flex: 1; }
+html.dvh .dv-ans-h.one > b { display: none; }
+html.dvh .dva-title { appearance: none; display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 8px; border: 0; border-radius: 7px; background: none; font: inherit; font-size: 14px; font-weight: 500; color: var(--text); cursor: pointer; white-space: nowrap; }
+html.dvh .dva-title:hover, html.dvh .dva-title[aria-expanded="true"] { background: var(--hover); }
+html.dvh .dva-title .dva-n { font-weight: 400; color: var(--faint); }
+html.dvh .dva-title .ico { color: var(--soft); }
+html.dvh .dv-ans-h .dva-bar .rv-jw { margin-right: 0; }
+html.dvh .dv-ans-h .dva-bar .rv-jw .rv-jl { left: 0; right: auto; }
+html.dvh .dv-ans-h.one, html.dvh .dv-bar { align-items: center; }
+html.dvh .dv-ans-h.one .dva-bar { height: 100%; align-items: center; margin: 0; padding: 0; }
+html.dvh .dv-ans-h.one .dva-bar > *, html.dvh .dv-ans-h.one .dva-bar .rv-jw { margin-top: 0 !important; margin-bottom: 0 !important; align-self: center; }
+html.dvh .dva-title { height: 30px; margin-left: -8px; }
+html.dvh .dv-bar #pgsel, html.dvh .dv-bar [data-act=download], html.dvh .dv-bar [data-act=docFull], html.dvh .dv-bar .chat-show, html.dvh .dv-ans-h [data-act=verifyRow] { height: 30px; box-sizing: border-box; border: 1px solid var(--line-strong); border-radius: 7px; background-color: var(--bg); box-shadow: none; }
+html.dvh .dv-bar [data-act=download], html.dvh .dv-bar [data-act=docFull], html.dvh .dv-bar .chat-show { width: 30px; display: inline-grid; place-items: center; padding: 0; }
+html.dvh .dv-ans-h [data-act=verifyRow] { padding: 0 12px 0 10px; font-size: 13px; font-weight: 500; display: inline-flex; align-items: center; gap: 6px; }
+html.dvh .dv-bar .dv-back, html.dvh .dv-ans-h [data-act=assignMenu] { height: 28px; min-width: 28px; border: 0; border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; padding: 0 4px; }
+html.dvh .dv-ans-h [data-act=assignMenu] { padding: 0 6px; gap: 2px; }
+html.dvh .dv-bar .ico, html.dvh .dv-ans-h .dva-bar > button .ico { width: 16px; height: 16px; }
+html.dvh .dv-ans-h [data-act=verifyRow] .ico { width: 14px; height: 14px; }
+html.dvh .dv-ver { height: 22px; display: inline-flex; align-items: center; }
+html.dvh .dv-ans-h.one { padding: 0 14px 0 16px; }
+html.dvh .dva-title .dva-n { font-size: 14px; }
+html.dvh .dv-ans-h [data-act=verifyRow], html.dvh .dv-ans-h [data-act=verifyRow] span { font-weight: 400; font-size: 13px; }
+/* 2 · closed answers in full */
+html.dfx .dv-ans .cd-fans { white-space: normal; overflow: visible; text-overflow: clip; display: block; -webkit-line-clamp: unset; }
+/* 3 · verify and flag on a closed answer, on hover */
+html.dfx .cd-ai.cd-folded .dfx-q { display: none; align-items: center; gap: 2px; }
+html.dfx .cd-ai.cd-folded:hover .dfx-q, html.dfx .cd-ai.cd-folded:has(:focus-visible) .dfx-q { display: inline-flex; }
+html.dfx .cd-ai.cd-folded:hover .cd-st, html.dfx .cd-ai.cd-folded:has(:focus-visible) .cd-st { display: none; }
+/* 5 · Previous / Next / Done in the answers header */
+html.dfx .dfx-sep { width: 1px; height: 18px; background: var(--line); margin: 0 2px 0 6px; flex: none; }
+html.dfx .dfx-nav { width: 28px; height: 28px; flex: none; }
+html.dfx .dfx-nav:disabled { opacity: .35; cursor: default; }
+html.dfx .dfx-done { margin-left: 4px; flex: none; }
+/* 6 · grey space around the page as in Clavia Intake */
+html.dfx .dv-doc.flow, html.dvx .dv-body.with-list .dv-doc { padding: 20px 18px 40px; }
+html.dfx .dv.dv-rev.dfx-nobar { top: 0; }
+html.dfx .dfx-rv { display: inline-flex; align-items: center; gap: 2px; flex: none; }
+html.dfx .dv-bar .dfx-sep { margin: 0 6px; }
+.rv-i:focus-visible, .dvl-r:focus-visible, .rv-list button:focus-visible { outline-offset: -2px; }
+
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-plus" viewBox="0 0 16 16" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3V13M3 8H13" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-search" viewBox="0 0 16 16" fill="none" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(0.75 0.75)"><path d="M14.125 14.125L10.8625 10.8625M12.625 6.625C12.625 9.93871 9.93871 12.625 6.625 12.625C3.31129 12.625 0.625 9.93871 0.625 6.625C0.625 3.31129 3.31129 0.625 6.625 0.625C9.93871 0.625 12.625 3.31129 12.625 6.625Z" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></g></symbol>
@@ -15861,15 +15918,16 @@ cdWhy = function (T, id, key, cell) {
   if (!RT4() || !cell || !cell.rrTwisted || !cell.why || cell.newer) return RR_WHY(T, id, key, cell);
   return '<div class="cd-lr"><span class="cellc-l">Reasoning</span></div><p class="cellc-why cx-why">' + esc(String(cell.why).replace(/\s*\[1\]/g, '')) + '</p>';
 };
-function DVX() { return RT4() && !!window.DV_V; }
-function dvMode(v) { window.DV_V = v || 0; var c = document.documentElement.classList; c.toggle('dvx', !!v); c.toggle('dv2', +v === 2); }
-if (window.DV_V) dvMode(window.DV_V);
+/* the three-pane view is for review mode only; opening a document any other way keeps the two-pane view */
+function DVX() { return RT4() && !!(S.doc && S.doc.review); } /* every table's review mode; Review Tables 2 puts the document on the right */
+function dvMode(v) { window.DV_V = v || 0; dvSync(); }
+function dvSync() { var on = DVX(), c = document.documentElement.classList; c.toggle('dvx', on); c.toggle('dv2', on && +(window.DV_V || 0) === 2); if (on && S.doc.list !== true) { S.doc.list = true; S.doc.rvf = 'all'; } }
+var DVS_R = render; render = function () { if (typeof S !== 'undefined') dvSync(); return DVS_R.apply(this, arguments); };
 /* ---------- Review Tables 1 and 2 only (window.DV_V = 1 or 2): the document view keeps the documents list open on the left;
    the three panes share one header height and one second row; no zoom; the page fills its pane ---------- */
 var DVL_OPEN = openDocAt;
 openDocAt = function (id, key, pid) {
   DVL_OPEN(id, key, pid); if (!DVX() || !S.doc) return;
-  if (S.doc.list == null) { S.doc.list = true; render(); }
   /* open on the clause behind the answer, not at the top of the document */
   setTimeout(function () { var dv = $('.dv-doc'), hl = dv && dv.querySelector('.cx-on, .hl'); if (dv && hl) dv.scrollTop += hl.getBoundingClientRect().top - dv.getBoundingClientRect().top - 120; }, 60);
 };
@@ -15943,7 +16001,7 @@ var DV_ROWS = [
   { id: 'dv1', n: 'Review Tables 1', st: 'active', docs: 59, own: 'matt', when: '2026-11-29T09:30', dv: 1 },
   { id: 'dv2', n: 'Review Tables 2', st: 'active', docs: 59, own: 'matt', when: '2026-11-29T09:20', dv: 2 }
 ];
-function dvAddRows(rows) { if (!rows || rows.some(function (r) { return r.dv; })) return rows; var i = rows.findIndex(function (r) { return r.ours; }); rows.splice(i + 1, 0, DV_ROWS[0], DV_ROWS[1]); return rows; }
+function dvAddRows(rows) { return rows; /* Review Tables 1 and 2 rows retired 30 Nov: the three-pane review is now every table's Review mode */ if (!rows || rows.some(function (r) { return r.dv; })) return rows; var i = rows.findIndex(function (r) { return r.ours; }); rows.splice(i + 1, 0, DV_ROWS[0], DV_ROWS[1]); return rows; }
 var DV_INIT = vlInit;
 vlInit = function () { var had = !!VL.rows; DV_INIT(); if (RT4() && VL.rows && (!had || !VL.rows.some(function (r) { return r.dv; }))) dvAddRows(VL.rows); };
 var DV_BOOT = VL_BOOT_ROWS;
@@ -15976,6 +16034,113 @@ vlOpenRow = function (id, withChat) {
 /* back to the list leaves the document views */
 var DV_NAV = ACT.vlNav;
 ACTS({ vlNav: function (el) { if (RT4()) { dvMode(0); dvUnseed(VL.home && getT(VL.home.table)); } DV_NAV(el); } });
+/* ---------- Board 4 + shareable: document view fixes (30 Nov) ----------
+   1 · Verified answers keep the flag button (card and document view).
+   2 · Closed answers in the document view show the whole answer.
+   3 · Hovering a closed answer shows verify and flag.
+   4 · Opening a document from its row (name click, Open, Open document) or starting Review mode: every answer closed, document at the top.
+   5 · Review mode has no yellow bar; Previous / Next / Done sit in the answers header.
+   6 · Grey space around the page as in Clavia Intake (20px, 18px at the sides).
+   7 · The two-pane document view uses the same top rows as Review mode. */
+function dfxOn() { return RT4() && !!S.doc; }
+function dfxTwo() { return dfxOn() && !(typeof DVX === 'function' && DVX()); }
+function dfxFlagBtn(c) { return '<button class="ib cd-ic" data-act="flagSet"' + (c ? ' data-arg="' + c + '"' : '') + ' aria-label="Flag" data-tip="Flag">' + I('flag', 'ico-16') + '</button>'; }
+
+/* 1 · the card */
+var DFX_POP = renderPop;
+renderPop = function () {
+  var h = DFX_POP(); if (!RT4() || !h || !S.sel) return h;
+  var T = curT(), x = T && T.cells[S.sel.r] && T.cells[S.sel.r][S.sel.c];
+  if (x && x.state === 'v' && !x.flag && h.indexOf('data-act="flagSet"') < 0) h = h.replace(/(<button class="ib cd-ic cd-on-v" data-act="unverify"[\s\S]*?<\/button>)/, '$1' + dfxFlagBtn());
+  return h;
+};
+
+/* 1, 2, 3, 5, 7 · the document view */
+var DFX_DOC = renderDoc;
+renderDoc = function (T) {
+  var h = DFX_DOC(T); if (!dfxOn() || !T) return h;
+  var r = S.doc.r, d = document.createElement('div'); d.innerHTML = h;
+  /* 1 · open answers: a verified one keeps its flag button */
+  [].forEach.call(d.querySelectorAll('[data-act=cdDocUnv]'), function (b) { var c = b.dataset.arg, x = T.cells[r] && T.cells[r][c]; if (x && !x.flag && !b.parentElement.querySelector('[data-act=flagSet]')) b.insertAdjacentHTML('afterend', dfxFlagBtn(c)); });
+  /* 3 · closed answers: verify and flag on hover */
+  if (modeOf(T) !== 'view') [].forEach.call(d.querySelectorAll('.cd-ai.cd-folded'), function (ai) {
+    var c = ai.dataset.arg, x = T.cells[r] && T.cells[r][c], ht = ai.querySelector('.cd-ht'); if (!c || !x || !ht || x.state === 'ur' || x.manual || x.rec) return;
+    var v = x.state === 'v' ? '<button class="ib cd-ic cd-on-v" data-act="cdDocUnv" data-arg="' + c + '" aria-label="Verified. Unverify" data-tip="Verified · click to unverify">' + CD_TICKON + '</button>'
+      : '<button class="ib cd-ic" data-act="quickVerify" data-arg="' + c + '" aria-label="Verify" data-tip="Verify">' + CD_TICK + '</button>';
+    var f = x.flag ? '<button class="ib cd-ic cd-on-f" data-act="flagOff" data-arg="' + c + '" aria-label="Flagged. Remove flag" data-tip="Flagged · click to remove the flag">' + I('flag', 'ico-16') + '</button>' : dfxFlagBtn(c);
+    ht.insertAdjacentHTML('afterbegin', '<span class="dfx-q" data-stop>' + v + f + '</span>');
+  });
+  /* 5 · no review bar: Previous / Next / Done join the answers header */
+  var bar = d.querySelector('.rvb');
+  if (bar) {
+    var prev = bar.querySelector('[data-act=rvStep][data-arg="-1"]'), next = bar.querySelector('[data-act=rvStep][data-arg="1"]'), done = bar.querySelector('[data-act=closeDoc]');
+    var ab = d.querySelector('.dv-bar [data-act=download]');
+    if (ab) ab.insertAdjacentHTML('beforebegin', '<span class="dfx-rv">'
+      + '<button class="ib dfx-nav" data-act="rvStep" data-arg="-1" aria-label="Previous answer to review" data-tip="Previous"' + (prev && prev.disabled ? ' disabled' : '') + '>' + I('chevL', 'ico-16') + '</button>'
+      + '<button class="ib dfx-nav" data-act="rvStep" data-arg="1" aria-label="Next answer to review" data-tip="Next"' + (next && next.disabled ? ' disabled' : '') + '>' + I('chevR', 'ico-16') + '</button>'
+      + '<button class="btn btn-sm btn-p dfx-done" data-act="closeDoc">Done</button></span><span class="dfx-sep" aria-hidden="true"></span>');
+    var sec = d.querySelector('section.dv'); if (sec) sec.classList.add('dfx-nobar');
+    bar.remove();
+  }
+  /* 7 · two-pane: the same header as Review mode */
+  if (dfxTwo()) {
+    var ah = d.querySelector('.rv-ah'), jb = ah && ah.querySelector('[data-act=rvJumpOpen]'), jw = jb && (jb.closest('.rv-jw') || (jb.parentElement !== ah ? jb.parentElement : jb));
+    var ab2 = d.querySelector('.dv-ans-h .dva-bar'), vb = ab2 && ab2.querySelector('[data-act=verifyRow], .qa, .dva-done');
+    if (jw && ab2) { jw.classList.add('rv-jw'); if (vb) ab2.insertBefore(jw, vb); else ab2.appendChild(jw); }
+    if (ah) ah.remove();
+    var jb2 = ab2 && ab2.querySelector('[data-act=rvJumpOpen]');
+    if (ab2 && jb2 && !d.querySelector('.dva-title')) {
+      var n = visibleCols(T).filter(function (c) { return c !== 'pb'; }).length, jwrap = jb2.closest('.rv-jw') || jb2;
+      jb2.className = 'dva-title'; jb2.setAttribute('aria-haspopup', 'menu'); jb2.setAttribute('data-tip', 'Jump to an answer');
+      jb2.innerHTML = 'Answers <span class="dva-n">' + n + '</span>' + I('chevD', 'ico-12');
+      var g = ab2.querySelector('.grow'); ab2.insertBefore(jwrap, ab2.firstChild); if (!g) { g = document.createElement('span'); g.className = 'grow'; } ab2.insertBefore(g, jwrap.nextSibling);
+    }
+    var hd0 = d.querySelector('.dv-ans-h'); if (hd0) { hd0.classList.add('one'); [].forEach.call(hd0.querySelectorAll(':scope > b'), function (b) { b.remove(); }); }
+    var an = d.querySelector('.dv-ans'), hd = an && an.querySelector(':scope > .dv-ans-h');
+    if (an && hd && !an.querySelector('.dva-scroll')) { var sc = document.createElement('div'); sc.className = 'dva-scroll'; sc.setAttribute('data-keep', 'dva' + r); while (hd.nextSibling) sc.appendChild(hd.nextSibling); an.appendChild(sc); }
+    var pg = d.querySelector('#pgsel'); if (pg) { var lb = d.querySelector('label[for=pgsel]'); if (lb) lb.remove(); pg.remove(); }
+    [].forEach.call(d.querySelectorAll('.dv-bar .zoom, .dv-bar [data-act=zoom]'), function (z) { z.remove(); });
+  }
+  return d.innerHTML;
+};
+/* the two-pane header styles are Review mode's, switched on with html.dvh */
+var DFX_R = render;
+render = function () { var o = DFX_R.apply(this, arguments); var c = document.documentElement.classList; c.toggle('dvh', dfxTwo() && S.page !== 'tables'); c.toggle('dfx', RT4()); return o; };
+
+/* 4 · open a document closed and at the top */
+function dfxTop() {
+  var go = function () { var s = document.querySelector('.dv-doc'); if (s) s.scrollTop = 0; var a = document.querySelector('.dva-scroll') || document.querySelector('.dv-ans'); if (a) a.scrollTop = 0; };
+  go(); setTimeout(go, 60); setTimeout(go, 260);
+}
+function dfxClosed() {
+  if (!S.doc) return; var T = curT(), m = S.doc.more = {};
+  T.cols.forEach(function (k) { m[k] = false; }); S.doc.atTop = true; S.doc.pid = null; S.doc.jump = false; S.doc.page = 1; render(); dfxTop(); setTimeout(dfxTop, 600);
+}
+function dfxOpenRow(id) { openDocAt(id, curT().cols[0]); dfxClosed(); }
+var DFX_ROWDOC = ACT.rowDoc, DFX_OPENSEL = ACT.openSel, DFX_SELROW = ACT.selRow, DFX_REVGO = ACT.revGo;
+ACTS({
+  rowDoc: function (el) { if (!RT4()) return DFX_ROWDOC(el); S.menu = null; dfxOpenRow(+el.dataset.arg); },
+  openSel: function () { if (!RT4()) return DFX_OPENSEL(); var T = curT(), v = V(T), id = rowOrder(T).filter(function (x) { return v.rowsSel[x]; })[0]; if (id != null) dfxOpenRow(id); },
+  selRow: function (el, e) {
+    var t = e && e.target;
+    if (RT4() && t && t.closest && !t.closest('.chk') && t.closest('.nm, .fico2')) { dfxOpenRow(+el.dataset.arg); return; }
+    return DFX_SELROW(el, e);
+  },
+  revGo: function (el) { DFX_REVGO(el); if (RT4() && S.doc) dfxClosed(); }
+});
+/* the document keeps to the top until the person picks an answer or a clause */
+var DFX_DM = ACT.docMore;
+ACTS({ docMore: function (el, e) { if (S.doc) S.doc.atTop = false; return DFX_DM(el, e); } });
+/* opening at the top: the usual glide to the source clause is skipped */
+var DFX_GLIDE = glideTo;
+glideTo = function (a, b) { if (RT4() && window.__dfxTop) return; return DFX_GLIDE(a, b); };
+var DFX_OPEN_ROW0 = dfxOpenRow;
+dfxOpenRow = function (id) { window.__dfxTop = true; try { DFX_OPEN_ROW0(id); } finally { window.__dfxTop = false; } };
+var DFX_CLOSED0 = dfxClosed;
+dfxClosed = function () { window.__dfxTop = true; try { DFX_CLOSED0(); } finally { window.__dfxTop = false; } };
+/* the document leaves the top as soon as the person opens an answer or picks a clause */
+var DFX_OPENAT = openDocAt;
+openDocAt = function (id, key, pid) { if (S.doc && !window.__dfxTop) S.doc.atTop = false; return DFX_OPENAT(id, key, pid); };
 
 </script>
 
