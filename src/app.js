@@ -12906,7 +12906,7 @@ register('skills', () => { if (!SHOW_SKILLS) { setTimeout(() => go('home'), 0); 
 register('requests', requestsView);
 register('intake', intakeView);
 register('agents', () => agentsView());
-register('settings', settingsView);
+register('settings', typeof settingsProtoView === 'function' ? settingsProtoView : settingsView);   // settings-proto.js (5 Dec)
 register('horizon', horizonView);
 register('projects', projectsView);
 
