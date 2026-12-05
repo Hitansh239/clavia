@@ -188,6 +188,16 @@ if (existsSync(rtbSrc)) {
   console.log(`dist/review-tables.html ${(Buffer.byteLength(rtb) / 1024).toFixed(1)} KB`);
 }
 
+/* ---- Settings ------------------------------------------------------
+   The Settings design (Clavia Fields prototype), shown in a frame by
+   settings-proto.js. One self-contained page, copied as it is. */
+const spxSrc = join(src, 'settings-proto.html');
+if (existsSync(spxSrc)) {
+  const spx = readFileSync(spxSrc, 'utf8');
+  writeFileSync(join(dist, 'settings-proto.html'), spx);
+  console.log(`dist/settings-proto.html ${(Buffer.byteLength(spx) / 1024).toFixed(1)} KB`);
+}
+
 const kb = s => (Buffer.byteLength(s) / 1024).toFixed(1) + ' KB';
 console.log(`dist/app.html       ${kb(html)}   (also index, welcome, access-email, request-access, not-found)`);
 console.log(`dist/artifact.html  ${kb(named + body)}`);
