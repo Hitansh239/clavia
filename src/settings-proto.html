@@ -5809,6 +5809,58 @@ button.cf-pv:hover{background:#e9e9e8}
 .cf-pvdp{flex:none;color:var(--ink-3);display:grid}
 .cf-pvd.on .cf-pvdp{color:#3e9a62}
 
+/* v97: documents decide the type: template list, picked documents */
+.cf-pvdocs{position:relative}
+.cf-pvd.open{border-style:solid;border-color:#d6d5d1;background:#f8f8f7}
+.cf-pvtm{position:relative;margin-top:8px;width:calc(50% - 5px);max-height:none;overflow:visible;padding:5px;background:#fff;border-radius:14px;box-shadow:0 0 0 .5px rgba(0,0,0,.1),0 12px 30px -10px rgba(20,22,26,.25)}
+.cf-pvtr{display:flex;align-items:center;gap:10px;width:100%;padding:7px 9px;border:0;border-radius:8px;background:none;text-align:left;cursor:pointer;font:inherit;color:inherit}
+.cf-pvtr:hover{background:#f3f3f2}
+.cf-pvti{flex:none;color:var(--ink-3);display:grid}
+.cf-pvtt{flex:1;min-width:0;display:flex;flex-direction:column}
+.cf-pvtt b{font-weight:400;font-size:13.5px;line-height:18px;color:var(--ink)}
+.cf-pvtt em{font-style:normal;font-size:12px;line-height:16px;color:var(--ink-3)}
+.cf-pvtk{flex:none;width:14px;color:var(--ink);display:grid}
+.cf-pvlist{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.cf-pvrow{display:flex;align-items:center;gap:12px;padding:8px 8px 8px 14px;border-radius:12px;box-shadow:inset 0 0 0 .5px #e1e0dc;background:#fff}
+.cf-pvrow .cf-pvdi{width:30px;height:30px}
+.cf-pvrow .icb{flex:none;color:var(--ink-3)}
+.cf-pvbad .cf-pvd{border-color:#d2503c}
+.cf-pverr{margin-top:6px;font-size:12.5px;color:#d2503c}
+
+/* v99: request form like live intake (template list, document box, + Add) */
+.cf-rflist{border-radius:12px;box-shadow:inset 0 0 0 .5px #e1e0dc;background:#fff;overflow:hidden}
+.cf-rfrow{display:flex;align-items:center;gap:12px;padding:9px 8px 9px 14px}
+.cf-rfrow+.cf-rfrow{box-shadow:inset 0 .5px 0 #ebeae7}
+.cf-rfri{width:28px;height:28px;flex:none;display:grid;place-items:center;border-radius:7px;background:#f1f1ef;color:var(--ink-2)}
+.cf-rfrow .icb{flex:none;color:var(--ink-3)}
+.cf-rfadd{align-self:flex-start;width:max-content;display:inline-flex;align-items:center;gap:6px;margin-top:8px;height:28px;padding:0 9px 0 7px;border:0;border-radius:8px;background:none;font:inherit;font-size:13px;color:var(--ink-2);cursor:pointer}
+.cf-rfadd:hover{background:#f3f3f2;color:var(--ink)}
+.cf-rftm,.cf-rfam{position:fixed;z-index:80;background:#fff;border-radius:14px;box-shadow:0 0 0 .5px rgba(0,0,0,.1),0 12px 30px -10px rgba(20,22,26,.25);animation:fadein .14s var(--e-out)}
+.cf-rftm{display:flex;flex-direction:column;max-height:min(420px,calc(100vh - 24px));overflow:hidden}
+.cf-rfs{display:flex;align-items:center;gap:8px;padding:0 14px;height:42px;color:var(--ink-3);box-shadow:inset 0 -.5px 0 #ebeae7;flex:none}
+.cf-rfs input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:13.5px;color:var(--ink)}
+.cf-rfs input::placeholder{color:#b9b8b4}
+.cf-rftl{flex:1;min-height:0;overflow:auto;padding:5px}
+.cf-rftr{display:flex;align-items:center;gap:11px;padding:7px 9px;border-radius:8px;cursor:pointer}
+.cf-rftr:hover{background:#f3f3f2}
+.cf-rftr input{width:15px;height:15px;margin:0;flex:none;accent-color:#16231c;cursor:pointer}
+.cf-rftr .cf-pvdt b{font-weight:400;font-size:13.5px}
+.cf-rfnone{padding:14px;font-size:13px;color:var(--ink-3)}
+.cf-rff{display:flex;align-items:center;gap:8px;padding:10px 12px 10px 16px;background:#f8f8f7;box-shadow:inset 0 .5px 0 #e1e0dc;flex:none}
+.cf-rfcnt{flex:1;font-size:12.5px;color:var(--ink-3)}
+.cf-rff .cf-btn{height:30px}
+.cf-rfam{padding:5px}
+.cf-rfam button{display:flex;align-items:center;gap:10px;width:100%;height:34px;padding:0 10px;border:0;border-radius:8px;background:none;font:inherit;font-size:13.5px;color:var(--ink);cursor:pointer;text-align:left}
+.cf-rfam button:hover{background:#f3f3f2}
+.cf-rfam button svg{color:var(--ink-3)}
+/* New Request menu in the app's Intake */
+.ik-nm{position:fixed;z-index:62;width:340px;padding:5px;background:#fff;border-radius:14px;box-shadow:0 0 0 .5px rgba(0,0,0,.1),0 12px 30px -10px rgba(20,22,26,.25);animation:fadein .14s var(--e-out)}
+.ik-nm button{display:flex;align-items:flex-start;gap:12px;width:100%;padding:10px;border:0;border-radius:8px;background:none;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.ik-nm button:hover{background:#f3f3f2}
+.ik-nm .nmi{width:32px;height:32px;flex:none;display:grid;place-items:center;border-radius:8px;background:#f1f1ef;color:var(--ink-2)}
+.ik-nm b{display:block;font-weight:500;font-size:13.5px;line-height:18px;color:var(--ink)}
+.ik-nm em{display:block;font-style:normal;font-size:12.5px;line-height:17px;color:var(--ink-3);margin-top:2px}
+
 /* ---------- Settings › Intake › SLA ---------- */
 .sl-main{}
 .sl-sub{margin-top:4px;font-size:13px;color:var(--ink-3)}
@@ -12161,13 +12213,26 @@ ik.addEventListener('click',e=>{
  const m=ik.querySelector('.ik-m');const o=e.target.closest('[data-o]');if(o){ikF[m.dataset.k]=o.dataset.o;ikRender();return}
  const b=e.target.closest('[data-ik]');
  if(b&&b.dataset.ik==='f'){e.stopPropagation();const k=b.dataset.k;if(!m.hidden&&m.dataset.k===k){m.hidden=true;return}m.dataset.k=k;m.style.left=b.offsetLeft+'px';m.innerHTML=ikOpts[k].map(x=>`<button class="row${ikF[k]===x[0]?' cur':''}" data-o="${esc(x[0])}">${k==='st'?`<span class="mi">${ST[x[0]]?ST[x[0]][1]:OM.ALL}</span>`:k==='src'&&SRC[x[0]]?`<span class="mi">${SRC[x[0]]}</span>`:''}<span class="t">${esc(x[1])}</span><span class="tick">${I.check}</span></button>`).join('');m.hidden=false;return}
- if(b&&b.dataset.ik==='new'){openNew();return}
+ if(b&&b.dataset.ik==='new'){e.stopPropagation();ikNewMenu(b);return}
  if(e.target.closest('.kb'))return;
  const r=e.target.closest('[data-rq]');if(r){location.hash='intake/'+r.dataset.rq;return}
  m.hidden=true;
 });
 ik.addEventListener('input',e=>{if(e.target.dataset.ik==='q'){ikQ=e.target.value.toLowerCase();const pos=e.target.selectionStart;ikRender();const i=ik.querySelector('[data-ik="q"]');i.focus();i.setSelectionRange(pos,pos)}});
 document.addEventListener('click',e=>{if(!ik.contains(e.target)){const m=ik.querySelector('.ik-m');m&&(m.hidden=true)}});
+/* v99: New Request menu, and the form's submit makes a request */
+let IKNM=null;const ikNmClose=()=>{IKNM&&IKNM.remove();IKNM=null};
+document.addEventListener('mousedown',e=>{if(IKNM&&!IKNM.contains(e.target)&&!e.target.closest('[data-ik="new"]'))ikNmClose()},true);
+function ikNewMenu(b){if(IKNM){ikNmClose();return}const m=document.createElement('div');m.className='ik-nm';IKNM=m;
+ m.innerHTML=`<button data-nm="ai"><span class="nmi">${qsvg}</span><span><b>Submit with AI</b><em>Say what you need in your own words, and Clavia fills in the request.</em></span></button><button data-nm="form"><span class="nmi"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4"/></svg></span><span><b>Fill in a form</b><em>Answer a few short questions about the work and the deal.</em></span></button>`;
+ document.body.appendChild(m);const r=b.getBoundingClientRect();m.style.top=(r.bottom+8)+'px';m.style.left=Math.max(12,r.right-m.offsetWidth)+'px';
+ m.addEventListener('click',e=>{const x=e.target.closest('[data-nm]');if(!x)return;ikNmClose();if(x.dataset.nm==='ai'){openNew();return}
+  window.CF_REQFORM&&window.CF_REQFORM({app:true,onSubmit:ikFromForm})})}
+function ikFromForm(d){const id='RQ-'+(1052+RQ.filter(r=>+r.id.slice(3)>1051).length);const due=new Date(TODAY.getTime()+7*864e5).toISOString().slice(0,10);
+ const kind=d.types.length?d.types.join(', '):(d.docs.length?'Review of their paper':'General request');const cp=d.cp||'—';const t0=d.types[0]||'';
+ const body=/NDA/.test(t0)?TPL.nda(esc(cp),'discuss a possible partnership'):/services/i.test(t0)?TPL.msa(esc(cp),'Master Services Agreement','Fees are invoiced annually in advance.'):/Order/.test(t0)?TPL.order(esc(cp),'50'):/processing/i.test(t0)?TPL.dpa(esc(cp)):TPL.memo(esc(d.title),'<span class="rph">[Answer]</span>');
+ const docNames=d.docs.map(x=>x.n);PROF[id]={kind,cp,bu:'Legal',rg:'—',sum:`Roger Bennett needs ${d.docs.length>1?docNames.slice(0,-1).join(', ')+' and '+docNames.slice(-1):docNames[0]} for ${cp}.`,last:['Roger Bennett','Sent through the request form.'],doc:[`${cp} — ${docNames[0]}`,'v1',body]};
+ RQ.unshift({id,t:d.title,st:'new',to:'Unassigned',by:'Roger Bennett',c:TODAY.toISOString().slice(0,10),due,src:'Manual',body:''});ikRender();const row=ik.querySelector(`[data-rq="${id}"]`);row&&typeof flash==='function'&&flash(row);return id}
 /* new request composer */
 const nr=document.createElement('div');nr.className='ik-new';nr.hidden=true;document.body.appendChild(nr);
 function openNew(){nr.innerHTML=`<div class="ik-card" role="dialog" aria-label="New request"><input class="t" placeholder="What do you need from legal?" aria-label="Title"><div class="d" contenteditable="true" data-ph="Add the context: who it’s with, the deal, any documents or deadlines."></div>
@@ -13720,19 +13785,21 @@ function listH2(){const ex=window.EX;
   if(n.k==='c')return n.items.length?blk(n,lv+1,DTF):'';
   const fd=L(n.f);return `<div class="cf-g cf-gf" style="--lv:${lv}"><span class="cf-gn">${ic(fd.t)}<button class="cf-gname" data-x="open" data-id="${n.id}">${E(fd.n)}</button></span><span class="cf-gt">${TN[fd.t]}</span><span class="cf-gu">${used(fd.id)}</span><span class="cf-gr">${req(RQ(n),0,'n:'+n.id)}</span>${acts(n.id,0,fd.t==='one'?`data-x="branch" data-id="${n.id}"`:'')}</div>`
    +n.ifs.map(b=>blk(b,lv+1,fd)).join('')+(MODE==='form'&&fd.t==='one'&&n.ifs.some(b=>!b.draft)?addcH(n.id,lv+1,cwFree(n).length):'')}).join('');
- const top=(key,icon,name,type,u,r,kids)=>{const on=kids&&ex.has(key);const mt=fMeta(key);return `<div class="cf-g cf-g6 cf-gl${on?' cf_open':''}"${kids?` data-ex="${key}"`:''} data-key="${key}" style="--lv:0">${key==='DT'?'':`<button class="cf-drag" data-drag="${key}" aria-label="Drag to reorder" data-tip="Drag to reorder">${ic('grip',14,1.6)}</button>`}<span class="cf-gn">${ic(icon)}${key==='DT'?`<button class="cf-gname" data-x="opendt">${name}</button>`:`<button class="cf-gname" data-x="openlib" data-f="${key}">${name}</button>`}</span><span class="cf-gt">${type}</span><span class="cf-gu">${u}</span><span class="cf-gby"><span class="cf-ini">${E(mt.by.split(' ').map(w=>w[0]).join('').slice(0,2))}</span><span>${E(mt.by)}</span></span><span class="cf-gwhen">${fmtD(mt.d)}</span><span class="cf-ga cf-gk">${false&&type.includes('Single select')?`<button class="icb cf-gac" ${key==='DT'?'data-x="adddt" data-c="root"':nodeOf(key)?`data-x="branch" data-id="${nodeOf(key).id}"`:`data-x="branchf" data-f="${key}"`} data-tip="Add condition" aria-label="Add condition">${ic('plus',15,1.6)}</button>`:''}<button class="icb cf-gmore" data-x="rowmore" data-f="${key}" aria-label="More">${ic('dots',16)}</button>${kids?chev(on):'<span class="cf-gchev"></span>'}</span></div>`+(on?`<div class="cf-gx">${kids()}</div>`:'')};
+ const top=(key,icon,name,type,u,r,kids)=>{const on=kids&&ex.has(key);const mt=fMeta(key);return `<div class="cf-g cf-g6 cf-gl${on?' cf_open':''}"${kids?` data-ex="${key}"`:''} data-key="${key}" style="--lv:0"><button class="cf-drag" data-drag="${key}" aria-label="Drag to reorder" data-tip="Drag to reorder">${ic('grip',14,1.6)}</button><span class="cf-gn">${ic(icon)}${key==='DT'?`<button class="cf-gname" data-x="opendt">${name}</button>`:`<button class="cf-gname" data-x="openlib" data-f="${key}">${name}</button>`}</span><span class="cf-gt">${type}</span><span class="cf-gu">${u}</span><span class="cf-gby"><span class="cf-ini">${E(mt.by.split(' ').map(w=>w[0]).join('').slice(0,2))}</span><span>${E(mt.by)}</span></span><span class="cf-gwhen">${fmtD(mt.d)}</span><span class="cf-ga cf-gk">${false&&type.includes('Single select')?`<button class="icb cf-gac" ${key==='DT'?'data-x="adddt" data-c="root"':nodeOf(key)?`data-x="branch" data-id="${nodeOf(key).id}"`:`data-x="branchf" data-f="${key}"`} data-tip="Add condition" aria-label="Add condition">${ic('plus',15,1.6)}</button>`:''}<button class="icb cf-gmore" data-x="rowmore" data-f="${key}" aria-label="More">${ic('dots',16)}</button>${kids?chev(on):'<span class="cf-gchev"></span>'}</span></div>`+(on?`<div class="cf-gx">${kids()}</div>`:'')};
  const dts=dtsAll();
  if(MODE==='form')return formRowsH({head,req,chev,blk,ex,dts});
  const dtHide=S.dtRemoved||((window.MQ||'').trim()&&!'document type'.includes((window.MQ||'').trim().toLowerCase()))||((window.CF_FT||[]).length&&!(window.CF_FT||[]).includes('one'))||((window.CF_FU||[]).length&&!(window.CF_FU||[]).some(k=>(S.dtUse||ASSETS.map(a=>a[0])).includes(k)));
- let h=dtHide?'':top('DT','one',E(DTN()),'Single select',usedFmt(S.dtUse||ASSETS.map(a=>a[0])),req(S.dtReq!==0,0,'dt'),null);
+ const dtRow=dtHide?'':top('DT','one',E(DTN()),'Single select',usedFmt(S.dtUse||ASSETS.map(a=>a[0])),req(S.dtReq!==0,0,'dt'),null);let h='';
  const mq=(window.MQ||'').trim().toLowerCase();
  const FU=window.CF_FU||[],FT=window.CF_FT||[];
  let L3=S.lib.filter(fd=>(!mq||fd.n.toLowerCase().includes(mq))&&(!FU.length||usedIn(fd.id).some(k=>FU.includes(k)))&&(!FT.length||FT.includes(fd.t)));
  if(SO.k==='by'||SO.k==='d'){const key=fd=>SO.k==='by'?fMeta(fd.id).by+fd.n.toLowerCase():fMeta(fd.id).d;L3=[...L3].sort((a,b)=>key(a)<key(b)?-SO.d:key(a)>key(b)?SO.d:0)}
  else if(SO.k){const key=fd=>SO.k==='n'?fd.n.toLowerCase():SO.k==='t'?TN[fd.t]+fd.n.toLowerCase():(usedIn(fd.id).map(k=>SHORT[k]).join(', ')||'~')+fd.n.toLowerCase();L3=[...L3].sort((a,b)=>key(a)<key(b)?-SO.d:key(a)>key(b)?SO.d:0)}
- if(!L3.length&&!h)h=`<div class="cf-gempty">No fields match. <button data-x="clearf">Clear filters</button></div>`;
- L3.forEach(fd=>{const bs=brsOf(fd.id);
-  h+=top(fd.id,fd.t,E(fd.n),`${TN[fd.t]}`,used(fd.id),req(reqOf(fd.id),0,fd.id),null)});
+ if(!L3.length&&!dtRow)h=`<div class="cf-gempty">No fields match. <button data-x="clearf">Clear filters</button></div>`;
+ const parts=L3.map(fd=>top(fd.id,fd.t,E(fd.n),`${TN[fd.t]}`,used(fd.id),req(reqOf(fd.id),0,fd.id),null));
+ /* 6 Dec: Document type can be reordered; it sits before S.dtBefore (undefined = first, null = last); a sort puts it first, as before */
+ let dtAt=0;if(!SO.k&&S.dtBefore!==undefined){if(S.dtBefore===null)dtAt=L3.length;else{const li=S.lib.findIndex(f=>f.id===S.dtBefore);dtAt=li<0?L3.length:L3.findIndex(f=>S.lib.indexOf(f)>=li);if(dtAt<0)dtAt=L3.length}}
+ parts.splice(dtAt,0,dtRow);h+=parts.join('');
  return head+h}
 function aH(){const F=form().filter(hit);return F.map(n=>{if(n.k==='s')return `<section class="cf-sec-b" data-sec="${n.id}"><div class="cf-sh"><button class="cf-sn" data-ren="${n.id}" data-x="ren" data-id="${n.id}">${E(n.n)}</button><em>${countF(n.items)}</em><span class="sp"></span><button class="icb cf_hov" data-x="more" data-id="${n.id}" aria-label="Section menu">${ic('dots',16)}</button></div><div class="cf-card">${aRows(n.items,0)}<button class="cf-addrow" data-x="add" data-c="${n.id}" data-id="${n.id}a">${ic('plus',15,1.6)}Add field</button></div></section>`;
   return `<section class="cf-sec-b" data-sec="${n.id}"><div class="cf-card">${aRows([n],0)}</div></section>`}).join('')+`<div class="cf-addbar"><button class="cf-addsec" data-x="addsec">${ic('plus',15,1.6)}Add section</button><button class="cf-addsec" data-x="adddt" data-c="root">${ic('doc',15,1.5)}Add condition on Document type</button></div>`}
@@ -13808,23 +13875,60 @@ function visibleReq(V){const miss=V.dt||S.dtReq===0?[]:['dt'];const seen=new Set
 
 const UPI='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4"/><path d="M7.5 8.5 12 4l4.5 4.5"/><path d="M4.5 15v4.5h15V15"/></svg>';
 let PRV={};
-function openPrev(){closePanel();PV='ik';PRV={};tShown=null;tNeed=null;SCRIM=document.createElement('div');SCRIM.className='cf-scrim cf-pvs';document.body.appendChild(SCRIM);SCRIM.onclick=closePanel;
- PANEL=document.createElement('div');PANEL.className='cf-pvm';PANEL.setAttribute('role','dialog');PANEL.setAttribute('aria-label','Preview of the request form');
- PANEL.innerHTML=`<div class="cf-pvh"><h3>Submit New Request</h3><span class="cf-pvtag">Preview</span><button class="icb" data-p="close" aria-label="Close">${ic('x',16,1.6)}</button></div><div class="cf-pvb"><div class="cf-form" id="cf-pform"></div></div><div class="cf-pvf"><span class="cf_st" id="cf-tst"></span><span class="sp"></span><button class="cf-btn cf_ghost" data-p="close">Cancel</button><button class="cf-btn dark" data-p="psub">Submit request</button></div>`;
- document.body.appendChild(PANEL);const host=PANEL.querySelector('#cf-pform');const V=PRV;
+const RF_TPLS=[['Mutual NDA','Mutual NDA'],['Mutual NDA — short form','Mutual NDA'],['One-way NDA','One-way NDA'],['Master Services Agreement','Master services agreement'],['Master Services Agreement — short form','Master services agreement'],['Order Form','Order form'],['Data Processing Addendum','Data processing addendum'],['Vendor Agreement','Vendor agreement']];
+const rfTpls=()=>{const out=RF_TPLS.filter(x=>DT.includes(x[1])).map(x=>({n:x[0],t:x[1]}));DT.forEach(t=>{if(!out.some(x=>x.t===t))out.push({n:t,t})});return out.sort((x,y)=>x.n.localeCompare(y.n))};
+let RFM=null;const rfCloseMenu=()=>{RFM&&RFM.remove();RFM=null};
+/* opts: {app:true, onSubmit(data)} for the app; nothing for the Settings preview */
+function openReqForm(opts){opts=opts||{};closePanel();rfCloseMenu();PV='ik';PRV={};tShown=null;tNeed=null;SCRIM=document.createElement('div');SCRIM.className='cf-scrim cf-pvs';document.body.appendChild(SCRIM);
+ const close=()=>{rfCloseMenu();closePanel()};SCRIM.onclick=close;
+ PANEL=document.createElement('div');PANEL.className='cf-pvm'+(opts.app?' cf-rfapp':'');PANEL.setAttribute('role','dialog');PANEL.setAttribute('aria-label',opts.app?'Submit new request':'Preview of the request form');
+ PANEL.innerHTML=`<div class="cf-pvh"><h3>Submit New Request</h3>${opts.app?'':'<span class="cf-pvtag">Preview</span>'}<button class="icb" data-p="close" aria-label="Close">${ic('x',16,1.6)}</button></div><div class="cf-pvb"><div class="cf-form" id="cf-pform"></div></div><div class="cf-pvf"><span class="cf_st" id="cf-tst"></span><span class="sp"></span><button class="cf-btn cf_ghost" data-p="close">Cancel</button><button class="cf-btn dark" data-p="psub">Submit request</button></div><input type="file" id="cf-pvup" accept=".doc,.docx,.pdf" multiple hidden>`;
+ document.body.appendChild(PANEL);const host=PANEL.querySelector('#cf-pform');const V=PRV;V.__docs=[];
  const LK=window.CF_LOCKF||[];
- const draw=()=>{const seen=new Set();const all=S.forms.ik||form();const top=all.filter(n=>n.k==='f'&&LK.includes(n.f));const rest=all.filter(n=>!(n.k==='f'&&LK.includes(n.f)));
+ const types=()=>[...new Set(V.__docs.filter(d=>d.k==='tp').map(d=>d.t))];
+ const sync=()=>{const t=types();V.dt=t.length?t:undefined};
+ const draw=()=>{sync();const seen=new Set();const all=S.forms.ik||form();const top=all.filter(n=>n.k==='f'&&LK.includes(n.f));const rest=all.filter(n=>!(n.k==='f'&&LK.includes(n.f)));
   const one=f=>tItems(top.filter(n=>n.f===f),V,0,seen,tShown,tNeed);
-  const pick=V.__doc;const card=(k,ico,t,d)=>`<button class="cf-pvd${pick===k?' on':''}" data-p="doc" data-v="${k}"><span class="cf-pvdi">${ico}</span><span class="cf-pvdt"><b>${t}</b><em>${pick===k?(k==='ours'?'Mutual NDA template':'Their_draft.docx'):d}</em></span><span class="cf-pvdp">${pick===k?ic('check',14,1.8):ic('plus',14,1.6)}</span></button>`;
-  const docs=`<div class="cf-fi cf-pvdocs"><label>Documents</label><div class="cf-pvdg">${card('ours',ic('doc',15,1.5),'Our templates','Start from one of ours')}${card('theirs',UPI,'Their paper','Upload a Word .docx')}</div></div>`;
-  const dt=`<div class="cf-fi${V.dt?'':''}"><label for="cft-dt">${E(DTN())}</label>${ctrl({id:'dt',f:'dt',ifs:[]},DTF,V,'t',false,tNeed&&tNeed.has('dt'))}</div>`;
-  host.innerHTML=one('rtl')+docs+one('cp')+one('cad')+dt+(V.dt?tItems(rest,V,0,seen,tShown,tNeed):'');tShown=seen;
-  const n=seen.size+2;const tst=PANEL.querySelector('#cf-tst');if(tst)tst.textContent=V.dt?`${n} fields for ${V.dt}`:'Pick a document type to see its questions'};
+  const bad=tNeed&&tNeed.has('dt');
+  const card=(k,ico,t,d)=>`<button class="cf-pvd" data-p="${k}"><span class="cf-pvdi">${ico}</span><span class="cf-pvdt"><b>${t}</b><em>${d}</em></span><span class="cf-pvdp">${ic('plus',14,1.6)}</span></button>`;
+  const rows=V.__docs.map((d,i)=>`<div class="cf-rfrow"><span class="cf-rfri">${d.k==='tp'?ic('doc',14,1.5):UPI}</span><span class="cf-pvdt"><b>${E(d.n)}</b><em>${d.k==='tp'?'Our paper · '+E(d.t):'Their paper'}</em></span><button class="icb" data-p="rm" data-i="${i}" aria-label="Remove ${E(d.n)}">${ic('x',14,1.6)}</button></div>`).join('');
+  const docs=`<div class="cf-fi cf-pvdocs${bad?' cf-pvbad':''}"><label>Documents</label>${V.__docs.length?`<div class="cf-rflist">${rows}</div><button class="cf-rfadd" data-p="add">${ic('plus',14,1.6)}Add</button>`:`<div class="cf-pvdg">${card('ours',ic('doc',15,1.5),'Our templates',`${rfTpls().length} approved, ready to fill`)}${card('theirs',UPI,'Their paper','Upload a Word .docx')}</div>`}${bad?'<div class="cf-pverr">Add at least one document</div>':''}</div>`;
+  host.innerHTML=one('rtl')+docs+one('cp')+one('cad')+(V.dt?tItems(rest,V,0,seen,tShown,tNeed):'');tShown=seen;
+  const t=types();const n=seen.size+1;const tst=PANEL.querySelector('#cf-tst');
+  if(tst)tst.textContent=!V.__docs.length?'Add a document to see its questions':!t.length?'Add one of our templates to see its questions':`${n} fields for ${t.length===1?t[0]:t.length+' document types'}`};
  draw();host._draw=draw;
  bindInputs(host,V,()=>{const fid=document.activeElement&&document.activeElement.id;draw();if(fid){const el=document.getElementById(fid);el&&el.focus()}},'t',()=>{tNeed=null});
- PANEL.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const p=b.dataset.p;if(p==='close'){closePanel();return}
-  if(p==='doc'){V.__doc=V.__doc===b.dataset.v?null:b.dataset.v;draw();return}
-  if(p==='psub'){const m=visibleReq(V).filter(f=>V.dt||f==='dt'||LK.includes(f));tNeed=new Set(m);draw();tNeed=null;say(m.length?`${m.length} required field${m.length>1?'s':''} missing`:'Looks good — this is only a preview')}})}
+ const up=PANEL.querySelector('#cf-pvup');
+ up.addEventListener('change',()=>{[...up.files].forEach(f=>{if(!V.__docs.some(d=>d.k==='up'&&d.n===f.name))V.__docs.push({k:'up',n:f.name})});up.value='';draw()});
+ const place=(m,anchor,w)=>{const r=anchor.getBoundingClientRect();m.style.width=(w||r.width)+'px';m.style.left=r.left+'px';document.body.appendChild(m);const h=m.offsetHeight;const below=r.bottom+6;m.style.top=(below+h>innerHeight-12?Math.max(12,r.top-6-h):below)+'px'};
+ /* template list: search, tick several, Done adds them */
+ const openTpl=anchor=>{rfCloseMenu();const pick=new Set(V.__docs.filter(d=>d.k==='tp').map(d=>d.n));let q='';
+  const m=document.createElement('div');m.className='cf-rftm';m.setAttribute('role','dialog');m.setAttribute('aria-label','Our templates');RFM=m;
+  const list=()=>rfTpls().filter(x=>!q||x.n.toLowerCase().includes(q)||x.t.toLowerCase().includes(q));
+  const paint=()=>{const L2=list();m.querySelector('.cf-rftl').innerHTML=L2.length?L2.map(x=>`<label class="cf-rftr"><input type="checkbox" data-n="${E(x.n)}"${pick.has(x.n)?' checked':''}><span class="cf-rfri">${ic('doc',14,1.5)}</span><span class="cf-pvdt"><b>${E(x.n)}</b><em>${E(x.t)}</em></span></label>`).join(''):'<div class="cf-rfnone">No templates match</div>';m.querySelector('.cf-rfcnt').textContent=pick.size?`${pick.size} template${pick.size>1?'s':''} chosen`:'Choose one or more'};
+  m.innerHTML=`<div class="cf-rfs">${ic('search',14,1.6)}<input placeholder="Find a template…" aria-label="Find a template"></div><div class="cf-rftl"></div><div class="cf-rff"><span class="cf-rfcnt"></span><button class="cf-btn dark" data-rf="done">Done</button></div>`;
+  paint();place(m,anchor,Math.max(anchor.getBoundingClientRect().width,host.getBoundingClientRect().width));m.querySelector('input').focus();
+  m.addEventListener('input',e=>{if(e.target.matches('.cf-rfs input')){q=e.target.value.trim().toLowerCase();paint()}});
+  m.addEventListener('change',e=>{const c=e.target.closest('[data-n]');if(!c)return;c.checked?pick.add(c.dataset.n):pick.delete(c.dataset.n);paint()});
+  m.addEventListener('click',e=>{if(e.target.closest('[data-rf="done"]')){const T=rfTpls();V.__docs=V.__docs.filter(d=>d.k!=='tp'||pick.has(d.n));pick.forEach(n=>{if(!V.__docs.some(d=>d.k==='tp'&&d.n===n)){const x=T.find(y=>y.n===n);x&&V.__docs.push({k:'tp',n,t:x.t})}});rfCloseMenu();draw()}});
+  m.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();rfCloseMenu()}})};
+ const openAdd=anchor=>{rfCloseMenu();const m=document.createElement('div');m.className='cf-rfam';RFM=m;
+  m.innerHTML=`<button data-rf="tpl">${ic('doc',14,1.5)}A template</button><button data-rf="up">${UPI}Their paper</button>`;place(m,anchor,200);
+  m.addEventListener('click',e=>{const b=e.target.closest('[data-rf]');if(!b)return;if(b.dataset.rf==='up'){rfCloseMenu();up.click();return}openTpl(PANEL.querySelector('.cf-rfadd'))})};
+ const outside=e=>{if(!PANEL){document.removeEventListener('mousedown',outside,true);return}if(RFM&&!RFM.contains(e.target)&&!e.target.closest('[data-p="ours"],[data-p="add"]'))rfCloseMenu()};
+ document.addEventListener('mousedown',outside,true);
+ PANEL.addEventListener('click',e=>{
+  const b=e.target.closest('[data-p]');if(!b)return;const p=b.dataset.p;if(p==='close'){close();return}
+  if(p==='ours'){RFM?rfCloseMenu():openTpl(b);return}
+  if(p==='theirs'){rfCloseMenu();up.click();return}
+  if(p==='add'){RFM?rfCloseMenu():openAdd(b);return}
+  if(p==='rm'){V.__docs.splice(+b.dataset.i,1);draw();return}
+  if(p==='psub'){sync();let m=visibleReq(V);if(!V.dt)m=m.filter(f=>f==='dt'||LK.includes(f));m=m.filter(f=>f!=='dt');if(!V.__docs.length)m.push('dt');
+   if(m.length){tNeed=new Set(m);draw();tNeed=null;say(`${m.length} required field${m.length>1?'s':''} missing`);return}
+   if(!opts.app){say('Looks good — this is only a preview');return}
+   const data={title:String(V.rtl||'').trim(),cp:String(V.cp||'').trim(),cad:String(V.cad||'').trim(),docs:V.__docs.slice(),types:types(),values:Object.assign({},V)};close();const nid=opts.onSubmit&&opts.onSubmit(data);say(nid?`${nid} created`:'Request created')}})}
+function openPrev(){openReqForm()}
+window.CF_REQFORM=openReqForm;
 function openTry(){closePanel();SCRIM=document.createElement('div');SCRIM.className='cf-scrim';document.body.appendChild(SCRIM);SCRIM.onclick=closePanel;
  PANEL=document.createElement('aside');PANEL.className='cf-sp cf_trysp';PANEL.setAttribute('role','dialog');PANEL.setAttribute('aria-label','Try the form');
  PANEL.innerHTML=`<div class="cf-sph"><h4>Try the form</h4><button class="rv-btn" data-p="treset">Clear</button><button class="icb" data-p="close" aria-label="Close">${ic('x',16,1.6)}</button></div><div class="cf-tpv">${pvH()}</div><div class="cf-spb"><div class="cf-form" id="cf-tform"></div></div><div class="cf-spf"><span class="cf_st" id="cf-tst"></span><span class="sp"></span><button class="cf-btn dark" data-p="tcheck">Submit</button></div>`;
@@ -13963,7 +14067,8 @@ function formRowsH({req,chev,blk,ex,dts}){
  const LK=CURF==='ik'?(window.CF_LOCKF||[]):[];const LKH=`<span class="cf-glk" data-tip="Always on the form. Can’t be removed or moved.">${ic('lock',13,1.7)}</span>`;const isL=n=>LK.includes(n.f);const dtH=h;h='';let dtDone=!LK.length;
  const rowH=n=>{const fd=L(n.f);if(!fd)return '';const lk=isL(n);const has=n.ifs.filter(b=>!b.draft).length>0;const on=has&&ex.has(fd.id);
   return `<div class="cf-g cf-gl${on?' cf_open':''}${lk?' cf-glock':''}"${has?` data-ex="${fd.id}"`:''} data-key="${fd.id}" style="--lv:0">${lk?'':`<button class="cf-drag" data-drag="${fd.id}" aria-label="Drag to reorder" data-tip="Drag to reorder">${ic('grip',14,1.6)}</button>`}<span class="cf-gn">${ic(fd.t)}<button class="cf-gname" data-x="openlib" data-f="${fd.id}">${E(fd.n)}</button>${lk?LKH:''}</span><span class="cf-gt">${TN[fd.t]}</span><span class="cf-gu"></span><span class="cf-gr">${req(RQ(n),0,'n:'+n.id)}</span><span class="cf-ga cf-gk">${fd.t==='one'?`<button class="icb cf-gac" data-x="branch" data-id="${n.id}" data-tip="Add condition" aria-label="Add condition">${ic('plus',15,1.6)}</button>`:''}${lk?'<span class="cf-gmore0"></span>':`<button class="icb cf-gmore" data-x="qmore" data-id="${n.id}" aria-label="More">${ic('dots',16)}</button>`}${has?chev(on):'<span class="cf-gchev"></span>'}</span></div>`+(on?`<div class="cf-gx">${n.ifs.map(b=>blk(b,1)).join('')}${addcH(n.id,1,cwFree(n).length)}</div>`:'')};
- tops.filter(isL).forEach(n=>{h+=rowH(n)});h+=dtH;tops.filter(n=>!isL(n)).forEach(n=>{h+=rowH(n)});
+ /* 6 Dec: locked order is Request title, Document type, Counterparty name, Counterparty address */
+ const lkR=tops.filter(isL);lkR.slice(0,1).forEach(n=>{h+=rowH(n)});h+=dtH;lkR.slice(1).forEach(n=>{h+=rowH(n)});tops.filter(n=>!isL(n)).forEach(n=>{h+=rowH(n)});
  if(!tops.filter(n=>!isL(n)).length&&!LK.length)h+=`<div class="cf-fempty"><span class="cf-fei">${ic('doc',20)}</span><b>No fields yet</b><span>Add the questions requesters answer. Then add conditions to show some only when they apply.</span><button class="cf-btn cf_ghost" data-x="addq" data-c="root">${ic('plus',14,1.6)}Add field</button></div>`;
  return head+h}
 function renderForms(){const nsc=st.querySelector('.cf-nl')?.scrollTop||0;
@@ -13976,7 +14081,7 @@ function renderForm(){const sY=main.scrollTop;const nsc=st.querySelector('.cf-nl
  const chips=(()=>{const ks=chOf(m);const a=ks.length===CH.length&&m.def?['<span class="cf-chp">All channels</span>']:ks.map(k=>`<span class="cf-chp">${E(CHN[k])}</span>`);if(m.link)a.push('<span class="cf-chp">Shareable link</span>');return a.length?a.join(''):'<span class="cf-uno">Not used yet</span>'})();
  st.innerHTML=`<div class="cf-wrap">${navH('forms')}<div class="cf-main cf-fp">
  <div class="pb-top"><h2 class="cf-fh"><button class="cf-fren" data-x="fren" data-tip="Rename">${E(m.n)}</button></h2><div class="cf-act"><button class="cf-btn cf-prvb" data-x="fprev">${ic('eye',15,1.5)}Preview</button><button class="cf-btn dark cf-hadd" data-x="addq" data-c="root">${ic('plus',14,1.6)}Add field</button></div></div>
- <div class="cf-body solo"><div class="cf-ed">${listH2()}</div></div></div></div>`;
+ <div class="enc-sub">The fields people fill in when they send a request, in the order they see them.</div><div class="cf-body solo"><div class="cf-ed">${listH2()}</div></div></div></div>`;
  const nl_=st.querySelector('.cf-nl');nl_&&(nl_.scrollTop=nsc);main.scrollTop=sY;
  if(flash){let el=st.querySelector(`[data-id="${flash}"],[data-key="${flash}"]`);if(el){el.classList.add('cf-flash')}flash=null}}
 function usedPop(anchor){const m=fmOf(CURF);let sel=new Set(m.used);let link=!!m.link;
@@ -14232,7 +14337,7 @@ document.addEventListener('click',e=>{const r=e.target.closest('[data-ex]');if(!
   const row=st.querySelector(`.cf-gl[data-key="${key}"]`);if(!row)return;
   const tops=[...row.parentElement.children].filter(x=>x.matches('.cf-gl[data-key]'));
   flip(tops,()=>{st.querySelectorAll('.cf-gx').forEach(x=>x.style.display='none');st.querySelectorAll('.cf-gl .cf-gchev.on').forEach(c=>c.classList.add('cf-chevoff'))});
-  const rows=tops.filter(x=>x.dataset.key!=='DT'&&!x.classList.contains('cf-glock'));
+  const rows=tops.filter(x=>(x.dataset.key!=='DT'||!st.querySelector('.cf-fp'))&&!x.classList.contains('cf-glock'));
   const r=row.getBoundingClientRect();const ghost=row.cloneNode(true);ghost.classList.add('cf-ghost');ghost.style.cssText=`position:fixed;left:${r.left}px;top:${e.clientY-r.height/2}px;width:${r.width}px;z-index:90;pointer-events:none`;(row.closest('.cf-fp')||document.body).appendChild(ghost);
   const slot=document.createElement('div');slot.className='cf-slot';slot.style.height=r.height+'px';row.after(slot);row.style.display='none';
   D={key,ghost,slot,row,dy:r.height/2,rows:rows.filter(x=>x!==row),at:null};document.body.classList.add('cf-dragging')});
@@ -14240,11 +14345,11 @@ document.addEventListener('click',e=>{const r=e.target.closest('[data-ex]');if(!
   let tgt=null;for(const rw of D.rows){const b=rw.getBoundingClientRect();if(e.clientY<b.top+b.height/2){tgt=rw;break}}
   if(tgt===D.at)return;D.at=tgt;flip(D.rows,()=>{tgt?tgt.before(D.slot):D.rows.length&&D.rows[D.rows.length-1].after(D.slot)})});
  addEventListener('pointerup',()=>{if(!D)return;const d=D;D=null;
-  const order=[];[...d.slot.parentElement.children].forEach(x=>{if(x===d.slot)order.push(d.key);else if(x.matches('.cf-gl[data-key]:not([data-key="DT"])')&&x!==d.row)order.push(x.dataset.key)});
+  const order=[];[...d.slot.parentElement.children].forEach(x=>{if(x===d.slot)order.push(d.key);else if(x.matches('.cf-gl[data-key]')&&x!==d.row)order.push(x.dataset.key)});
   const sr=d.slot.getBoundingClientRect();const a=d.ghost.animate([{top:d.ghost.style.top},{top:sr.top+'px'}],{duration:140,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'});
   let done=false;const fin=()=>{if(done)return;done=true;d.ghost.remove();document.body.classList.remove('cf-dragging');
-   if(st.querySelector('.cf-fp')){CF.reorderForm(order);CF.set('a');const nr0=st.querySelector(`.cf-gl[data-key="${d.key}"]`);nr0&&nr0.classList.add('cf-flash');return}
-   const S=CF.S();const vis=order;const byId=Object.fromEntries(S.lib.map(f=>[f.id,f]));
+   if(st.querySelector('.cf-fp')){CF.reorderForm(order.filter(k=>k!=='DT'));CF.set('a');const nr0=st.querySelector(`.cf-gl[data-key="${d.key}"]`);nr0&&nr0.classList.add('cf-flash');return}
+   const S=CF.S();const dI=order.indexOf('DT');if(dI>=0)S.dtBefore=dI+1<order.length?order[dI+1]:null;const vis=order.filter(k=>k!=='DT');const byId=Object.fromEntries(S.lib.map(f=>[f.id,f]));
    const out=[];let vi=0;S.lib.forEach(f=>{if(vis.includes(f.id))out.push(byId[vis[vi++]]);else out.push(f)});S.lib.splice(0,S.lib.length,...out);
    CF.save();CF.set('a');const nr=st.querySelector(`.cf-gl[data-key="${d.key}"]`);nr&&nr.classList.add('cf-flash')};a.onfinish=fin;setTimeout(fin,190)})})();
 
@@ -14292,7 +14397,7 @@ function mk(C){
  function listH(){const rows=D.pol.map((p,i)=>`<div class="sl-r ${C.key}${flash===p.id?' cf-flash':''}${p.on?'':' off'}" data-p="${p.id}"><button class="sl-drag" data-sdrag="${p.id}" aria-label="Drag to reorder" data-tip="Drag to reorder">${ic('grip',14,1.6)}</button><span class="sl-on">${tog(`data-s="tog" data-id="${p.id}"`,p.on,'On')}</span><button class="sl-nm" data-s="open" data-id="${p.id}"><span>${E(p.name)}</span>${p.desc?`<small>${E(p.desc)}</small>`:''}</button>${C.cellsH?C.cellsH(p):`<div class="sl-ap">${applies(p)}</div>${C.thenCell?`<div class="sl-ap">${C.thenCell(p)}</div>`:''}`}<span class="sl-ac"><button class="icb" data-s="more" data-id="${p.id}" aria-label="More">${ic('dots',16)}</button></span></div>`).join('');
   const d=D.def;const dr=`<div class="sl-r ${C.key} sl-def${flash==='def'?' cf-flash':''}"><span></span><span class="sl-on" data-tip="Always on"><button class="sl-tog on sl-lock" disabled aria-label="Always on"></button></span><button class="sl-nm" data-s="open" data-id="def"><span>${E(d.name)}</span>${d.desc?`<small>${E(d.desc)}</small>`:''}</button>${C.cellsH?C.cellsH(d):`<div class="sl-ap">${applies(d)}</div>${C.thenCell?`<div class="sl-ap">${C.thenCell(d)}</div>`:''}`}<span class="sl-ac"><button class="icb" data-s="more" data-id="def" aria-label="More">${ic('dots',16)}</button></span></div>`;
   return `<div class="pb-top"><h2>${C.title}</h2><div class="cf-act"><button class="cf-dark" data-s="new">${ic('plus',16,1.8)}${C.newLabel}</button></div></div><div class="sl-sub">${C.sub}</div>${C.subH?C.subH(D):''}
-  <div class="sl-list"><div class="sl-r ${C.key} sl-h"><span></span><span></span>${C.cols.map(c=>`<span>${c}</span>`).join('')}<span></span></div>${rows}${dr}</div>`}
+  <div class="sl-list"><div class="sl-r ${C.key} sl-h"><span></span><span>Active</span>${C.cols.map(c=>`<span>${c}</span>`).join('')}<span></span></div>${rows}${dr}</div>`}
 
  /* condition builder */
  const fieldMenu=(a,cur,onPick)=>{const fs=FL().filter(f=>OK(f.t));menu(a,fs.map(f=>row(`data-f="${f.id}"`,f.t,E(f.n),'',f.id===cur?'on':'')).join(''),(e)=>{const b=e.target.closest('[data-f]');if(!b)return;closeMenu();onPick(b.dataset.f)},{w:250})};
@@ -14407,7 +14512,7 @@ const PZDOT={nw:'#8a8a86',dr:'#3f6fb5',ng:'#7a5bb5',rq:'#d9902a',ot:'#d9902a',wl
 function pauseTxt(P){const on=PZ.filter(o=>P&&P[o[0]]).map(o=>o[1]);return on.length?`Paused while ${on.join(', ')}.`:'The clock never pauses.'}
 const pauseShort=P=>{const n=PZ.filter(o=>P&&P[o[0]]).length;return n?`On ${n} status${n>1?'es':''}`:'Never'};
 function pausePop(anchor,H,getP,setP){const P={...(getP()||{})};
- const row=o=>`<button class="sl-pzr${P[o[0]]?' on':''}" data-z="${o[0]}" role="checkbox" aria-checked="${!!P[o[0]]}"><span class="cf-cb">${ic('check',11,2.2)}</span><span class="sl-pzd" style="background:${PZDOT[o[0]]}"></span><span class="sl-pzt">${E(o[1])}</span></button>`;
+ const row=o=>`<button class="sl-pzr${P[o[0]]?' on':''}" data-z="${o[0]}" role="checkbox" aria-checked="${!!P[o[0]]}"><span class="cf-cb">${ic('check',11,2.2)}</span><span class="sl-pzt">${E(o[1])}</span></button>`;
  const body=()=>PZG.map(g=>`<div class="sl-pzg"><div class="sl-pzgh">${g[0]}</div>${g[1].map(row).join('')}</div>`).join('');
  const foot=()=>`<span class="sl-pzn">${PZ.filter(o=>P[o[0]]).length} of ${PZ.length} paused</span>`;
  return H.menu(anchor,`<div class="sl-pzm"><div class="sl-pzl">${body()}</div><div class="sl-pzcl">${ic('lock',12,2)}<span>Signed and Cancelled always stop the clock.</span></div></div><div class="sl-pzf">${foot()}<button class="cf-btn cf_ghost" data-k="cancel">Cancel</button><button class="cf-btn dark" data-k="save">Save</button></div>`,(ev,m)=>{
@@ -14430,7 +14535,7 @@ function targetsC(p,ED){const t=p.one;
  return `<div class="sla-c sla-tgs"><div class="sla-tcols">${TGS.map(col).join('')}</div></div>`}
 const HRSUB={b:'',c:'Every hour'};
 function clockC(p){const t=p.one;const P=SLA.D().pause||{};const on=PZ.filter(o=>P[o[0]]);
- const chips=on.length?`<span class="sla-chip"><span class="sl-pzd" style="background:${PZDOT[on[0][0]]}"></span>${E(on[0][1])}</span>${on.length>1?`<span class="sla-more">+${on.length-1}</span>`:''}`:'<span class="sl-mu">Never pauses</span>';
+ const chips=on.length?`<span class="sla-chip">${E(on[0][1])}</span>${on.length>1?`<span class="sla-more">+${on.length-1}</span>`:''}`:'<span class="sl-mu">Never pauses</span>';
  return `<div class="sla-c sla-clk"><div class="sla-tf"><div class="sla-fh"><span>Counts time during</span></div><button class="sla-fb" data-e="hrs" data-path="">${svg(I_CLK,15,1.7)}<span class="sla-fv">${HRS[t.hrs][0]}</span><small>${HRSUB[t.hrs]||''}</small>${chv()}</button></div><div class="sla-tf"><div class="sla-fh"><span>Pauses while the request is</span></div><button class="sla-fb" data-e="pause" data-path="" data-tip="${E(pauseTxt(P))}"><span class="sla-chips">${chips}</span>${chv()}</button></div></div>`}
 const card=(e,on,icon,title,sub,body)=>`<div class="sla-card${on?'':' off'}"><div class="sla-chd"><span class="sla-cic">${svg(icon,16,1.8)}</span><span class="sla-ct"><b>${title}</b><span>${sub}</span></span>${tog(`data-e="${e}"`,on,title)}</div>${on?`<div class="sla-cbd">${body}</div>`:''}</div>`;
 const secHead=(e,on,l,note)=>`<div class="sla-sh"><span class="sla-sw">${tog(`data-e="${e}"`,on,l)}<span>${on?'On':'Off'}</span><small>${note}</small></span></div>`;
@@ -15319,7 +15424,7 @@ function listPage({key,title,noun,cta,items,open,view,cols,groups,menu:rowMenu,f
    body.replaceChildren(...[...by.entries()].sort((a,b)=>g.order(a[0])-g.order(b[0])).flatMap(([k,xs])=>[h('div',{class:'rf-gh obx-gh'},h('span',{class:'obx-gh-m'},g.mark(k)),h('span',{class:'obx-gh-t'},k),h('span',{class:'obx-gh-n'},String(xs.length))),...xs.map(rowEl)]))}
   else body.replaceChildren(...rs.map(rowEl))}
  paintBody();
- const table=h('div',{class:'pb-table',role:'table','aria-label':title,style:`--pb-cols:${vis.map(c=>c.track).join(' ')} 28px`},head,body);
+ const table=h('div',{class:'pb-table',role:'table','aria-label':title,style:`--pb-cols:${vis.map(c=>c.track).join(' ')} 28px;--pb-eq:repeat(${vis.length},minmax(0,1fr)) 28px`},head,body);
  return h('div',{class:'pb mx rf-page'},h('header',{class:'lib-head pb-head rf-top'},h('h1',{class:'view-title'},title),cta),h('div',{class:'pb-card rf-list has-filters'},tools,table))}
 let flash=null;
 
@@ -15722,7 +15827,7 @@ function apPage(){if(apEd)return apEdPage();
  </div>`).join('');
  return `<div class="st-pg ap-pg"><div class="st-top"><h2>Approvals</h2><button class="primary" data-ap-new>${SV.plus}New rule</button></div>
  <p class="ap-lead">When a contract matches a rule, Clavia asks the people in its approval chain for an OK before the contract goes to signing.</p>
- <div class="ap-tbl" role="table"><div class="ap-th" role="row"><div></div><div>Rule</div><div>Waiting now</div><div>Created by</div><div>Last updated</div><div></div></div>
+ <div class="ap-tbl" role="table"><div class="ap-th" role="row"><div>Active</div><div>Rule</div><div>Waiting now</div><div>Created by</div><div>Last updated</div><div></div></div>
  ${rows||'<div class="ap-empty">No approval rules yet.</div>'}
  <div class="ap-tr ap-fall${apPeople(AP_FALL).length?' has':''}" role="row" tabindex="0" data-ap-row="fall"><div class="ap-on" data-tip="Always on"><button class="st-sw on ap-lock" disabled aria-label="Always on"><i></i></button></div><div class="ap-nm"><b>Everything else</b></div><div class="ap-wait"><span class="ap-wn0">–</span></div><div class="ap-by">${byH('Clavia')}</div><div class="ap-upd">2 Oct</div><div class="ap-mw"><button class="ap-kb" data-ap-kb="fall" aria-label="More for Everything else" aria-haspopup="menu" aria-expanded="${apMenu==='fall'}">${AP_MORE}</button>${apMenu==='fall'?`<div class="ap-menu" role="menu"><button class="ap-mi" role="menuitem" data-ap-mi="edit" data-i="fall">Edit</button></div>`:''}</div></div>
  </div></div>`;
@@ -15829,6 +15934,215 @@ window.APX={render(h0){APH=h0;if(lastH!==location.hash){apEd=null;apMenu=null;la
 if(APX_on()){const st=document.getElementById('st');st&&window.APX.render(st)}
 })();
 </script>
+<style id="enclosed-tables">
+/* ── 5 Dec: enclosed settings tables (Fields, Request form, Lawyers, Routing rules, Complexity, SLA, Approvals, Obligation rules, Obligation properties) ──
+   One box per table: hairline border, 12px corners, a tinted header row; header and cells share one grid and one 16px inner edge,
+   columns sized to their content by enclose-fit.js (one main column takes the spare); fixed tracks only for the Active toggle, Required and the ⋯ menu.
+   Hairline borders (one colour, one width). Cell styling unchanged. Applies at 901px and up only. */
+:root{--enc-line:#E7E6E3;--enc-head:#FAFAF9;--enc-head-ink:#6F6E6A;--enc-r:12px;--enc-pl:16px;--enc-pr:12px}
+
+/* everything below is for 901px and up: phones stay exactly as the original */
+@media (min-width:901px){
+
+
+/* the box */
+.cf-ed:has(> .cf-gh),
+.sl-list:has(> .sl-h),
+.ap-tbl,
+.wl-t.lw-t,
+.obx .pb-card.rf-list .pb-table{border:.5px solid var(--enc-line)!important;border-radius:var(--enc-r)!important;background:#fff}
+
+/* the header row: tint, one height, readable label ink, top corners */
+.cf-ed > .cf-gh,
+.sl-list > .sl-r.sl-h,
+.apx .ap-tbl > .ap-th,
+.wl-t.lw-t > .wl-th,
+.obx .pb-card.rf-list .pb-table > .pb-thead{background:var(--enc-head)!important;color:var(--enc-head-ink)!important;min-height:36px!important;height:36px!important;
+  border-bottom:.5px solid var(--enc-line)!important;border-radius:calc(var(--enc-r) - .5px) calc(var(--enc-r) - .5px) 0 0}
+.cf-ed > .cf-gh .cf-sort,.wl-t.lw-t > .wl-th button,.obx .pb-card.rf-list .pb-thead .pb-th{color:var(--enc-head-ink)}
+.cf-ed > .cf-gh .cf-sort.on,.wl-t.lw-t > .wl-th button.on,.obx .pb-card.rf-list .pb-thead .pb-th.is-on{color:var(--ink,#191919)}
+
+/* one inner edge for header and rows */
+.cf-ed:has(> .cf-gh) > .cf-g,.cf-ed:has(> .cf-gh) > .cf-gx > .cf-g,
+.sl-list > .sl-r,
+.apx .ap-tbl > .ap-th,.apx .ap-tbl > .ap-tr,
+.wl-t.lw-t > .wl-th,.wl-t.lw-t .lw-rows > .wl-tr,
+.obx .pb-card.rf-list .pb-table .pb-tr{padding-left:var(--enc-pl)!important;padding-right:var(--enc-pr)!important}
+/* the reorder handle sits inside the box (position and spacing set below: 8px from the border, 12px to the first column), so nothing leaves the box */
+@media (min-width:901px){.sl-main .sl-list > .sl-r{position:relative}
+.sl-main .sl-list > .sl-r > :first-child{position:absolute;left:4px;top:50%;transform:translateY(-50%)}}
+/* filters above each table: the first control's hover pill starts on the table's left edge (they hung 8–10px out) */
+.cf-ftools .flt,.obx .rf-left .rf-flt,.lw-tabs2{margin-left:0!important}
+
+/* the last row closes the box */
+.cf-ed:has(> .cf-gh) > :last-child,
+.sl-list:has(> .sl-h) > :last-child,
+.apx .ap-tbl > :last-child,
+.wl-t.lw-t .lw-rows > :last-child,
+.obx .pb-card.rf-list .pb-tbody > :last-child{border-bottom:0!important;border-radius:0 0 calc(var(--enc-r) - 1px) calc(var(--enc-r) - 1px)}
+
+/* row hover stays inside the box (the old highlights hung 10–12px past the row edge) */
+.obx .pb-card.rf-list .pb-table .pb-row::before{inset:0 0 -0.5px!important;border-radius:0!important}
+.obx .pb-card.rf-list .pb-table .pb-tbody > .pb-row:last-child::before{bottom:0!important;border-radius:0 0 calc(var(--enc-r) - 1px) calc(var(--enc-r) - 1px)!important}
+.apx .ap-tbl > .ap-tr:hover,.apx .ap-tbl > .ap-tr:focus-visible{box-shadow:none!important}
+
+/* columns (desktop and tablet): measured by enclose-fit.js into --enc-cols on the table.
+   Column kinds and the share of spare width each gets are listed at the top of enclose-fit.js.
+   The fallbacks below are only used for the instant before the first measure. */
+@media (min-width:901px){
+  .cf-ed > .cf-g.cf-g6{grid-template-columns:var(--enc-cols,minmax(220px,2fr) repeat(4,minmax(0,1fr)) 56px)!important}
+  .cf-fp .cf-ed > .cf-g,.cf-fp .cf-ed > .cf-gx > .cf-g{grid-template-columns:var(--enc-cols,minmax(260px,1fr) minmax(0,140px) 0 72px 64px)!important}
+  .wl-t.lw-t > .wl-th,.wl-t.lw-t .lw-rows > .wl-tr{grid-template-columns:var(--enc-cols,minmax(240px,1.5fr) minmax(180px,1fr) minmax(180px,1fr) 128px)!important}
+  .sl-main .sl-list > .sl-r.rules,.sl-main .sl-list > .sl-r.complexity{grid-template-columns:var(--enc-cols,36px minmax(190px,2fr) repeat(3,minmax(0,1fr)) 40px)!important}
+  .sl-main .sl-list > .sl-r.sla{grid-template-columns:var(--enc-cols,36px minmax(200px,2fr) repeat(5,minmax(0,1fr)) 40px)!important}
+  .apx .ap-tbl > .ap-th,.apx .ap-tbl > .ap-tr{grid-template-columns:var(--enc-cols,36px minmax(190px,2fr) repeat(3,minmax(0,1fr)) 40px)!important}
+  .obx .pb-card.rf-list .pb-table .pb-tr{grid-template-columns:var(--enc-cols,var(--pb-eq))!important}
+
+  /* drag handles: 22px box, 8px from the border, 12px to the first column; header follows */
+  .sl-main .sl-list > .sl-r > :first-child{left:8px!important;width:22px!important}
+  .cf-ed:has(> .cf-gh) > .cf-g .cf-drag,.cf-ed:has(> .cf-gh) > .cf-gx > .cf-g .cf-drag{left:8px!important;width:22px!important}
+  /* dots 1.25x (his note: not visible enough): 14px icon -> 17.5px */
+  .sl-main .sl-list > .sl-r .sl-drag svg,.cf-ed:has(> .cf-gh) .cf-g .cf-drag svg{width:17.5px!important;height:17.5px!important}
+  .sl-list > .sl-r,.cf-ed:has(> .cf-gh) > .cf-g,.cf-ed:has(> .cf-gh) > .cf-gx > .cf-g{padding-left:42px!important}  /* 8px edge + 22px handle box + 12px to the first column (his spec) */
+  /* reorder handles always visible (his note), in the body-text grey #474747; near-black on hover */
+  .sl-main .sl-list > .sl-r .sl-drag,.cf-ed:has(> .cf-gh) .cf-g .cf-drag{opacity:1!important;color:var(--ink-2,#474747)!important}
+  .sl-main .sl-list > .sl-r .sl-drag:hover,.cf-ed:has(> .cf-gh) .cf-g .cf-drag:hover{color:var(--ink,#191919)!important;background:#EFEFED}
+}
+
+/* Add filter: same ink as the other filters (it was the faint placeholder grey); hover = the filters' pill, darker text and icon */
+.obx .rf-flt.rf-add{color:var(--rf-ink2,#474747)!important}
+.obx .rf-flt.rf-add svg{color:var(--rf-ph,#959595)}
+.obx .rf-flt.rf-add:hover,.obx .rf-flt.rf-add.open{background:var(--rf-hover,#F0F0F0);color:var(--rf-ink,#191919)!important}
+.obx .rf-flt:hover svg,.obx .rf-flt.open svg,.cf-ftools .flt:hover svg{color:var(--rf-ink2,#474747)}
+
+/* stuck header keeps the card's rounded top: same 12px corners, a full hairline outline, drawn as a layer over a plain white header square, so rows scrolling under it never show through the corner gaps (no overflow clip, so sticky keeps working) */
+.obx .pb-card.rf-list .pb-table.enc-stuck > .pb-thead{background:#fff!important;border-radius:0!important;box-shadow:none!important}
+.obx .pb-card.rf-list .pb-table.enc-stuck > .pb-thead::before{content:''!important;display:block!important;position:absolute!important;inset:0!important;background:var(--enc-head)!important;border-radius:calc(var(--enc-r) - .5px) calc(var(--enc-r) - .5px) 0 0!important;box-shadow:0 0 0 .5px var(--enc-line)!important;z-index:-1!important;pointer-events:none;opacity:1!important}
+
+/* ── page frame: every settings list page sits on the same grid (Obligation pages are the standard) ──
+   32px top, 44px sides; 36px title row with 32px buttons on the right edge; description 4px under the title;
+   22px from the header block to the filters (or the table when there are none); 14px from the filters to the table. */
+.cf-main:is(:has(> .cf-body > .cf-ed > .cf-gh),:has(> .sl-list),:has(> .wl-t)){padding:32px 44px 96px!important}
+.cf-main:is(:has(> .cf-body > .cf-ed > .cf-gh),:has(> .sl-list),:has(> .wl-t)) > .pb-top{min-height:36px!important;height:36px;align-items:center!important;margin:0!important}
+.cf-main:is(:has(> .cf-body > .cf-ed > .cf-gh),:has(> .sl-list),:has(> .wl-t)) > .pb-top h2{line-height:36px!important;margin:0!important}
+.cf-main:is(:has(> .cf-body > .cf-ed > .cf-gh),:has(> .sl-list),:has(> .wl-t)) > .pb-top .cf-act button,.cf-main:is(:has(> .cf-body > .cf-ed > .cf-gh),:has(> .sl-list),:has(> .wl-t)) > .pb-top .cf-dark{height:32px!important}
+.sl-main > .sl-sub,.ap-pg > .ap-lead,.cf-main > .enc-sub{margin:4px 0 0!important;padding:0!important;font-size:13px;line-height:21px!important}
+.cf-main > .enc-sub{color:var(--ink-3,#6f6e6a)}
+.sl-main > .sl-sub + *,.ap-pg > .ap-lead + .ap-tbl,.cf-main > .enc-sub + .cf-body,.cf-main > .pb-top + .cf-body{margin-top:22px!important}
+.cf-main > .cf-ftools{margin-top:20px!important}  /* its row is 32px around 28px filters: the filters land 22px under the title, like Obligations */
+.cf-main > .cf-ftools + .cf-body{margin-top:12px!important}
+.sl-main > .lw-tools + .wl-t{margin-top:14px!important}
+.cf-main > .cf-body > .cf-ed{margin-top:0!important}
+
+/* column gaps doubled to 32px (his note: ~16 felt tight; Active → Rule is the target). Active narrows to its label so that gap stays ~38px. */
+@media (min-width:901px){
+  .cf-ed > .cf-g.cf-g6,.sl-main .sl-list > .sl-r,.apx .ap-tbl > .ap-th,.apx .ap-tbl > .ap-tr{column-gap:32px!important}
+}
+
+/* Lawyers: "Full" in the same grey as Available / Away (his note); the red dot stays as the signal */
+.lw-rows .lw-st.full{color:rgb(103,103,103)!important}
+.lw-rows .lw-st.full > i{background:rgb(210,80,60)!important}
+
+/* hairline borders, one colour (--enc-line) and one width (0.5px) for the box edge, the header line and every row divider.
+   hairlines everywhere (his note: Lawyers had a 0.5px top + 1px bottom on every row = double lines): one 0.5px line between rows, none on top */
+.cf-ed:has(> .cf-gh) .cf-g:not(.cf-gh),.sl-list > .sl-r:not(.sl-h),.apx .ap-tbl > .ap-tr,.wl-t.lw-t .lw-rows > .wl-tr,.obx .pb-card.rf-list .pb-tbody > .pb-row{border-top:0!important;border-bottom:.5px solid var(--enc-line)!important}
+.wl-t.lw-t .lw-rows > .wl-tr:last-child,.cf-ed:has(> .cf-gh) > :last-child,.sl-list:has(> .sl-h) > :last-child,.apx .ap-tbl > :last-child,.obx .pb-card.rf-list .pb-tbody > :last-child{border-bottom:0!important}
+
+/* SLA header: plain icons in the header grey, no tinted circles (his note: the colours read as AI slop) */
+.sl-h .sla-thi .sl-ic{background:none!important;color:inherit!important;width:14px!important;height:14px!important;border-radius:0!important;box-shadow:none!important}
+.sl-h .sla-thi .sl-ic svg{width:14px!important;height:14px!important}
+
+/* Lawyers: breathing room on the right and 32px gaps like the other tables; Backup arrow follows the name (8px, same as avatar to name) */
+.wl-t.lw-t > .wl-th,.wl-t.lw-t .lw-rows > .wl-tr{padding-right:48px!important;column-gap:32px!important}
+.wl-t.lw-t .wl-cov{width:auto!important;max-width:100%}
+.wl-t.lw-t .wl-cov > span:not(.sl-av):not(.rt-cv){flex:0 1 auto!important;min-width:0}
+/* Request form: 32px gaps like the rest */
+.cf-fp .cf-ed > .cf-g,.cf-fp .cf-ed > .cf-gx > .cf-g{column-gap:32px!important}
+
+/* Obligation tables that scroll sideways: the header's sticky offset (the toolbar height) would be measured from the table itself and push it down; it sits at the table's top instead */
+.obx .pb-card.rf-list .pb-table.enc-scroll > .pb-thead{top:0!important}
+
+/* a table that can't fit all its columns scrolls sideways inside its box (set by enclose-fit.js only when needed) */
+.enc-scroll{overflow-x:auto!important}
+.enc-scroll > *,.enc-scroll .lw-rows,.enc-scroll .pb-tbody{min-width:var(--enc-min)!important}
+
+
+
+}
+</style>
+<script id="enclosed-fit">
+/* 5 Dec: content-fit columns for the enclosed settings tables.
+   Each table lists its columns as one of:
+     'fit'           exactly as wide as its longest value (header included); on a table with a 'main' column the middle
+                     fit columns also get 1 share of the spare and the last one stays at its width, next to the menu
+     'fit+N'         longest value + N px
+     'main:MIN'      longest value + 48px (never below MIN), then 2 shares of the spare
+     'fill:MIN:W'    takes W shares of the spare, never below MIN px (when a table has a fill column, fit columns stay fixed)
+     'grow:W'        never narrower than its longest value, plus W shares
+     '<n>px'         fixed
+   Rows are separate grids, so widths are measured once across header + rows and set as one --enc-cols on the table;
+   every row reads it. If the minimums can't fit, the table gets .enc-scroll and every row the same --enc-min. */
+(function(){
+  var T=[
+    {box:'.cf-ed', rows:':scope > .cf-g.cf-g6', cols:function(){return ['main:220','fit+40','fit','fit','fit','56px']}},  /* 6 Dec: Name no longer takes all the spare; it is shared like Routing/SLA */
+    {box:'.cf-fp .cf-ed', rows:':scope > .cf-g, :scope > .cf-gx > .cf-g', cols:function(){return ['fill:260:1','fit+48','0px','72px','64px']}},
+    {box:'.wl-t.lw-t', rows:':scope > .wl-th, :scope .lw-rows > .wl-tr', cols:function(){return ['fill:240:1.5','fill:180:1','fill:180:1','fit']}},
+    {box:'.sl-main .sl-list', rows:':scope > .sl-r.rules, :scope > .sl-r.complexity', cols:function(){return ['36px','main:190','fit','fit','fit','40px']}},
+    {box:'.sl-main .sl-list', rows:':scope > .sl-r.sla', cols:function(){return ['36px','main:200','fit','fit','fit','fit','fit','40px']}},
+    {box:'.apx .ap-tbl', rows:':scope > .ap-th, :scope > .ap-tr', cols:function(){return ['36px','main:190','fit','fit','fit','40px']}},
+    {box:'.obx .pb-card.rf-list .pb-table', rows:':scope .pb-tr', cols:function(h){return h.map(function(l,i){
+      if(i===h.length-1)return '28px';
+      if(l==='Rule')return 'main:190';
+      if(l==='Property')return 'fill:190:2';
+      if(l==='Options')return 'grow:1';
+      return 'fit'})}}
+  ];
+  var inflow=function(r){return [].filter.call(r.children,function(k){return getComputedStyle(k).position!=='absolute'})};
+  function fitOne(box,t){
+    var rows=[].slice.call(box.querySelectorAll(t.rows)).filter(function(r){return r.offsetParent});
+    if(!rows.length)return;
+    var head=inflow(rows[0]).map(function(k){return k.textContent.trim()});
+    var spec=t.cols(head); if(inflow(rows[0]).length!==spec.length)return;
+    var P=['grid-template-columns','grid-auto-flow','grid-auto-columns','justify-content'];
+    var V=['none','column','max-content','start'];
+    rows.forEach(function(r){P.forEach(function(p,i){r.style.setProperty(p,V[i],'important')})});
+    var w=spec.map(function(){return 0});
+    rows.forEach(function(r){inflow(r).forEach(function(k,i){if(i<w.length)w[i]=Math.max(w[i],Math.ceil(k.getBoundingClientRect().width))})});
+    rows.forEach(function(r){P.forEach(function(p){r.style.removeProperty(p)})});
+    /* 'main' mode applies only when the table has no fill/grow column */
+    var hasMain=spec.some(function(s){return s.indexOf('main:')===0})&&!spec.some(function(s){return s.indexOf('fill:')===0||s.indexOf('grow:')===0});
+    var lastFit=spec.lastIndexOf('fit');
+    var out=spec.map(function(s,i){
+      /* main: at least its content + 48, then 2 shares of the spare; middle fit columns 1 share each; the last fit column (Last updated) stays at its width, next to the menu */
+      if(s.indexOf('main:')===0){var mn=+s.split(':')[1];return hasMain?'minmax('+Math.max(mn,w[i]+48)+'px,2fr)':Math.max(mn,w[i]+48)+'px'}
+      if(s.indexOf('grow:')===0)return 'minmax('+(w[i]+1)+'px,'+s.split(':')[1]+'fr)';  /* never narrower than its content, plus a share of the spare */
+      if(s.indexOf('fit+')===0)return (w[i]+1+(+s.slice(4)))+'px';
+      if(s==='fit')return hasMain&&i!==lastFit?'minmax('+(w[i]+1)+'px,1fr)':(w[i]+1)+'px';
+      if(s.indexOf('fill:')===0){var a=s.split(':');return 'minmax('+a[1]+'px,'+a[2]+'fr)'}
+      return s}).join(' ');
+    if(box.style.getPropertyValue('--enc-cols')!==out)box.style.setProperty('--enc-cols',out);
+    /* too narrow for every column at full width: the table scrolls sideways inside its box instead of cutting names */
+    var cs=getComputedStyle(rows[0]),gap=parseFloat(cs.columnGap)||0,tot=parseFloat(cs.paddingLeft)+parseFloat(cs.paddingRight)+gap*(spec.length-1);
+    spec.forEach(function(s,i){tot+=s==='fit'||s.indexOf('grow:')===0?w[i]+1:s.indexOf('fit+')===0?w[i]+1+(+s.slice(4)):s.indexOf('main:')===0?Math.max(+s.split(':')[1],w[i]+48):s.indexOf('fill:')===0?+s.split(':')[1]:parseFloat(s)||0});
+    var sc=tot>box.clientWidth+1; box.classList.toggle('enc-scroll',sc); box.style.setProperty('--enc-min',Math.ceil(tot)+'px');
+  }
+  var busy=false,q=false;
+  function run(){q=false;if(innerWidth<=900){[].forEach.call(document.querySelectorAll('.enc-scroll'),function(b){b.classList.remove('enc-scroll')});return}busy=true;
+    try{T.forEach(function(t){[].forEach.call(document.querySelectorAll(t.box),function(b){if(b.offsetParent)fitOne(b,t)})})}catch(e){}
+    busy=false;stuck()}
+  function later(){if(q||busy)return;q=true;var go=function(){if(q)run()};requestAnimationFrame(go);setTimeout(go,120)}  /* timer fallback: frames pause in background tabs */
+  new MutationObserver(later).observe(document.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['hidden']});
+  /* sticky header (Obligation pages): marks the table .enc-stuck while its header is stuck; the CSS then keeps the rounded top over a white backing */
+  function stuck(){[].forEach.call(document.querySelectorAll('.obx .pb-card.rf-list .pb-table'),function(t){var h=t.querySelector(':scope > .pb-thead');if(!h)return;
+    var s=h.getBoundingClientRect().top>t.getBoundingClientRect().top+1.5;if(t.classList.contains('enc-stuck')!==s)t.classList.toggle('enc-stuck',s)})}
+  addEventListener('scroll',stuck,true);
+  addEventListener('resize',later);addEventListener('hashchange',function(){later();setTimeout(later,120);setTimeout(later,450)});
+  addEventListener('animationend',later,true);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(later);
+  later();
+})();
+</script>
+
 </body>
 
 </html>
