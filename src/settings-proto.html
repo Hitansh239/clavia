@@ -1,12 +1,10 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<script id="clavia-embed">/* Inside Clavia (account menu > Settings): only the settings pages show.
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><script id="clavia-embed">/* Inside Clavia (account menu > Settings): only the settings pages show.
    Any address outside #settings goes to Fields; Back to app returns to the app around this frame. */
 (function(){var home='#settings/fields/ik';
 function keep(){if(!/^#settings\//.test(location.hash))history.replaceState(null,'',home)}
 keep();addEventListener('hashchange',function(){if(!/^#settings\//.test(location.hash)){location.replace(home)}});
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-back]');if(!b||!b.closest('.cf-nav'))return;
 e.preventDefault();e.stopImmediatePropagation();try{parent.SPX&&parent.SPX.back()}catch(x){}},true);})();</script>
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5861,6 +5859,27 @@ button.cf-pv:hover{background:#e9e9e8}
 .ik-nm b{display:block;font-weight:500;font-size:13.5px;line-height:18px;color:var(--ink)}
 .ik-nm em{display:block;font-style:normal;font-size:12.5px;line-height:17px;color:var(--ink-3);margin-top:2px}
 
+/* 6 Dec: locked fields show the lock where the drag handle sits */
+#st .cf-ed .cf-drag.cf-lkl,#st .cf-ed .cf-drag.cf-lkl:hover{cursor:default;background:none!important;color:#9a9994!important}
+/* 6 Dec: preview footer has only Cancel and Submit (no field count) */
+#cf-tst{visibility:hidden}
+
+/* 6 Dec: Request Form "Add field" menu, laid out like the column picker: fields on the form first, then fields to add */
+.cf-afh{padding:8px 10px 4px;font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:#8a8a86}
+.cf-afr{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;min-height:34px;padding:0 10px;border-radius:8px;font-size:13.5px;color:var(--ink,#191919);cursor:pointer}
+.cf-afr:hover,.cf-afr:focus-visible{background:#f3f3f2}
+.cf-afr.is-on{cursor:default}
+.cf-afr.is-on:hover{background:none}
+.cf-afi{display:grid;place-items:center;width:16px;flex:none;color:#a9a8a3}
+.cf-afi.lk{color:#9a9994}
+.cf-afr:not(.is-on) .cf-afi{color:#5a5a57}
+.cf-aft{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cf-afnew .cf-aft{color:var(--ink,#191919);font-weight:500}
+.cf-afr.cf-afnew .cf-afi{color:var(--ink,#191919)}
+.cf-afe{padding:6px 10px 8px;font-size:13px;color:#8a8a86}
+.cf-menu:has(.cf-afr) .cf-ml{max-height:min(470px,calc(100vh - 150px))!important}
+.cf-afr{min-height:32px}
+
 /* ---------- Settings › Intake › SLA ---------- */
 .sl-main{}
 .sl-sub{margin-top:4px;font-size:13px;color:var(--ink-3)}
@@ -6381,6 +6400,22 @@ table.sl-grid tr:nth-child(2) td{border-top:0}
 /* v50: pause popover without title or help line (4 Dec) */
 .sl-pzm{padding-top:10px}
 .sl-pzm>.sl-pzl:first-child{margin-top:0}
+/* 6 Dec: target names end in "SLA"; give the target box the extra room */
+.sl-main .sla-l .sla-r{grid-template-columns:186px 168px minmax(0,1fr) 28px;gap:6px}
+.sl-main .sla-l .sla-r .sla-i{display:none}
+
+/* 6 Dec: money conditions pick their currency */
+.rt-in .rt-curb{all:unset;display:inline-flex;align-items:center;gap:3px;margin:0 6px 0 -4px;padding:2px 6px;border-radius:6px;font-size:13.5px;color:var(--ink-2,#5a5a57);cursor:pointer;white-space:nowrap}
+.rt-in .rt-curb:hover,.rt-in .rt-curb.open{background:rgba(0,0,0,.05);color:var(--ink,#191919)}
+.rt-in .rt-curb svg{color:#a9a8a3}
+.cf-menu .cf-ml [data-w][hidden],.cf-menu .cf-ml .cf-msep[hidden]{display:none!important}
+
+/* v106: money amount + currency, like number + unit */
+.rt-cond .sl-sp.rt-money{width:auto;min-width:0;height:36px}
+.rt-cond .sl-sp.rt-money input{flex:1;width:auto;min-width:0;text-align:left;padding:0 12px}
+.rt-cond .sl-sp.rt-money .sl-spu{flex:0 0 auto;padding:0 10px}
+.rt-cond .sl-sp.rt-money input{border-right:.5px solid #d9d8d4;font-size:13px}
+.rt-cond .sl-sp.rt-money .sl-spu{font-size:13px}
 /* routing session (3 Dec 2026): Send to / Pick on Routing rules, Complexity, Workload */
 :root{--wl-green:#3e9a62;--wl-amber:#e0a03a;--wl-red:#d2503c}
 /* design skill: weight never above 500 (bare <b> in rule summaries defaulted to 700) */
@@ -6951,6 +6986,63 @@ body.cf-opdragging,body.cf-opdragging *{cursor:grabbing!important;user-select:no
 .sl-main .lw-rows .wl-lim{display:flex;align-items:center;justify-content:flex-end;gap:8px}
 .sl-main .lw-unit{font-size:12.5px;color:var(--ink-ph)}
 .sl-main .lw-t .lw-tr{grid-template-columns:minmax(0,1.3fr) minmax(0,1.5fr) minmax(0,1.3fr) 128px!important}
+
+/* 6 Dec v109: Legal capacity uses the platform filter bar (same rules as Obligation rules) */
+.sl-main .lw-bar{display:flex;align-items:center;height:32px;margin-top:22px;--rf-hover:#F0F0F0;--rf-ink:#191919;--rf-ink2:#474747;--rf-ink3:#676767;--rf-ph:#959595}
+.sl-main .lw-bar + .lw-t{margin-top:10px}
+.sl-main .lw-gh{display:flex;align-items:center;gap:8px;padding:14px 16px 6px;font-size:12px;font-weight:500;color:#676767}
+.sl-main .lw-gh i{font-style:normal;color:#959595;font-weight:400}
+.cf-menu .lw-mn{margin-left:auto;color:#959595;font-size:12.5px;display:inline-flex}
+.sl-main .lw-bar .rf-left{display: flex; align-items: center; min-width: 0; flex-wrap: nowrap;}
+.sl-main .lw-bar .rf-sp{flex: 1;}
+.sl-main .lw-bar .rf-flt{height: 28px; padding: 0 6px 0 8px; border: 0; border-radius: 6px; background: none; display: inline-flex; align-items: center; gap: 4px; flex: none;
+  font-size: 13px; line-height: 18px; font-weight: 400; font-family: inherit; color: var(--rf-ink2, #474747); white-space: nowrap; cursor: pointer;
+  transition: background-color .12s ease, color .12s ease;}
+.sl-main .lw-bar .rf-left > .rf-flt:first-child{margin-left: -8px;}
+.sl-main .lw-bar .rf-flt:hover,.sl-main .lw-bar .rf-flt.open{background: var(--rf-hover, #F0F0F0); color: var(--rf-ink, #191919);}
+.sl-main .lw-bar .rf-flt.set{color: var(--rf-ink, #191919);}
+.sl-main .lw-bar .rf-flt:focus{outline: none;}
+.sl-main .lw-bar .rf-flt:focus-visible{box-shadow: 0 0 0 2px rgba(24,24,24,.16);}
+.sl-main .lw-bar .rf-chev,.sl-main .lw-bar .rf-plus,.sl-main .lw-bar .rf-gb-ic{display: grid; place-items: center;}
+.sl-main .lw-bar .rf-flt svg{width: 14px; height: 14px; color: var(--rf-ph, #959595);}
+.sl-main .lw-bar .rf-gb .rf-gb-ic svg{color: var(--rf-ink3, #676767);}
+.sl-main .lw-bar .rf-gb > span:last-child{margin-left: 2px;}
+.sl-main .lw-bar .rf-afc{gap: 4px; padding: 0 4px 0 8px; margin-right: 4px; background: #F2F2F2; color: var(--rf-ink, #191919);}
+.sl-main .lw-bar .rf-afc:hover,.sl-main .lw-bar .rf-afc.open{background: #EBEBEB;}
+.sl-main .lw-bar .rf-afc-l i{font-style: normal; color: var(--rf-ink3, #676767); margin-left: 4px;}
+.sl-main .lw-bar .rf-afc-l i::before{content: "is ";}
+.sl-main .lw-bar .rf-afc .rf-chev svg{width: 13px; height: 13px;}
+.sl-main .lw-bar .rf-afc .rf-x{display: grid; place-items: center; width: 18px; height: 18px; padding: 0; border: 0; border-radius: 4px; background: none; color: var(--rf-ph, #959595); cursor: pointer;}
+.sl-main .lw-bar .rf-afc .rf-x:hover{background: #E4E4E4; color: var(--rf-ink, #191919);}
+.sl-main .lw-bar .rf-afc .rf-x svg{width: 12px; height: 12px; color: currentColor;}
+.sl-main .lw-bar .rf-sbox{position: relative; display: flex; align-items: center; width: 0; overflow: hidden; transition: width .18s ease;}
+.sl-main .lw-bar .rf-sbox.on{width: 220px;}
+.sl-main .lw-bar .rf-sbox-ic{position: absolute; left: 8px; top: 50%; width: 16px; height: 16px; transform: translateY(-50%); color: var(--rf-ph, #959595); pointer-events: none; display: grid;}
+.sl-main .lw-bar .rf-sbox-ic svg{width: 16px; height: 16px;}
+.sl-main .lw-bar .rf-sbox input{flex: none; width: 220px; height: 28px; border: 0; border-radius: 6px; padding: 0 8px 0 30px; background: var(--rf-hover, #F0F0F0); outline: none;
+  font: 13px/18px "Instrument Sans", ui-sans-serif, system-ui, sans-serif; color: var(--rf-ink, #191919);}
+.sl-main .lw-bar .rf-sbox input::placeholder{color: var(--rf-ph, #959595);}
+.sl-main .lw-bar .rf-icons{display: flex; align-items: center; gap: 8px;}
+.sl-main .lw-bar .rf-sbox.on + .rf-icons{margin-left: 8px;}
+.sl-main .lw-bar .rf-icb{width: 28px; height: 28px; padding: 0; border: 0; border-radius: 6px; background: none; display: grid; place-items: center; color: var(--rf-ink3, #676767); cursor: pointer;
+  transition: background-color .12s ease, color .12s ease;}
+.sl-main .lw-bar .rf-icb:hover,.sl-main .lw-bar .rf-icb[aria-expanded="true"]{background: var(--rf-hover, #F0F0F0); color: var(--rf-ink, #191919);}
+.sl-main .lw-bar .rf-icb svg{width: 16px; height: 16px;}
+.sl-main .lw-bar .rf-icb.open{display: none;}
+
+/* 7 Dec v114: Add member dialog (Legal capacity). Reuses cf-modal; only the field details are new */
+.lw-am .lw-amsel{display:flex;align-items:center;gap:8px;cursor:pointer;text-align:left}
+.lw-am .lw-amsel .sl-av{width:22px;height:22px;font-size:10px;flex:none}
+.lw-am .lw-amsel .cf_t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lw-am .lw-amph{color:var(--ink-ph,#a9a8a3)}
+.lw-am .lw-amcv{display:grid;place-items:center;flex:none;color:#8a8a86}
+.lw-am .lw-amh{margin-top:6px;font-size:12.5px;line-height:1.4;color:#8a8a86}
+.lw-am .lw-amopt{color:#a9a8a3;font-weight:400}
+.lw-am .lw-amcap{display:flex;align-items:center;gap:10px}
+.lw-am .lw-amcap .cf-in{width:72px;text-align:center}
+.lw-am .lw-amcap span{font-size:13.5px;color:#8a8a86}
+.lw-am .cf-in.need{box-shadow:0 0 0 1px #b5644f}
+.lw-am .cf-btn.dark:disabled{opacity:.4;cursor:default;pointer-events:none}
 .obx{--rail-bg:#0D1F16;--rail-bg-active-solid:#16301F;--bg-sunk:#F4F2EF;--line-strong:#D8D3CC;--pb-hover:#FAF9F6;--radius:8px;--rf-hover:#F0F0F0;--rf-ink:#191919;--rf-ink2:#474747;--rf-ink3:#676767;--rf-line:#E9E9E9;--rf-ph:#959595;--rf-s1:68px;--rf-s2:132px;--sand:#E3D8C2;--cream:#E3D8C2;--gold:#847347;--font:"Instrument Sans",ui-sans-serif,-apple-system,"Segoe UI",system-ui,sans-serif;--serif:"Spectral",ui-serif,Georgia,serif;--base:220ms;--ease:cubic-bezier(.2,0,0,1);--ease-out:cubic-bezier(.16,1,.3,1);--fast:120ms;--line:#E8E4DF;--line-soft:#F0EDE7;--o-2:#5a5a57;--o-3:#8a8a86;--o-ink:#191919;--o-line:#e1e0dc;--o-navy:#16231c;--o-navy-h:#1d3628;--o-ph:#b9b8b4;--o-row:#ebeae7;--surface:#FFFFFF;--text:#1A1A18;--text-faint:#9A968E;--text-soft:#6B6862;--tint:#F4F2EF}
 .obx .view-title{font-family: var(--serif); font-weight: 400;
   font-size: 26px; letter-spacing: -0.01em;
@@ -8995,6 +9087,16 @@ body.cf-opdragging,body.cf-opdragging *{cursor:grabbing!important;user-select:no
 .obx .obs-t2-tile svg,.obx .obs-t2-src-ic svg{display:block}
 .obx .pb-new{width:auto}
 .obx .pb{max-width:none}
+/* 7 Dec: the search icon opens the box (JS sets .is-on; clavia-ten's CSS keys on .on) */
+.obx .rf-sbox.is-on{width:220px}
+.obx .rf-sbox.is-on + .rf-icons{margin-left:8px}
+
+/* 7 Dec: reminder time = number + one unit menu, in one box (like SLA) */
+.obx .obs-dd.obs-tsp{padding:0;gap:0;cursor:default;align-items:stretch;width:auto}
+.obx .obs-tsp .obs-tn{width:52px;flex:none;border:0;outline:0;background:none;text-align:center;font:inherit;color:inherit;padding:0;font-variant-numeric:tabular-nums}
+.obx .obs-tsp .obs-tsep{display:block;flex:none;width:1px;background:#dedcd7;margin:9px 0}
+.obx .obs-tsp .obs-tu{appearance:none;border:0;background:none;flex:1;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 10px 0 14px;font:inherit;color:inherit;cursor:pointer;border-radius:0 inherit inherit 0}
+.obx .obs-tsp:focus-within{border-color:#a9a8a3}
 /* Approvals settings — generated by ap-assemble.py */
 .apx{--rail:#16231c;--ink:#191919;--font:"Instrument Sans",ui-sans-serif,-apple-system,"Segoe UI",system-ui,sans-serif;--serif:"Spectral",ui-serif,Georgia,serif;--e-out:cubic-bezier(.22,1,.36,1);font-family:var(--font);color:var(--ink);min-height:100%;display:flex;flex-direction:column}
 .apx button{font:inherit;border:0;background:none;color:inherit;cursor:pointer;padding:0}
@@ -9305,6 +9407,28 @@ body.cf-opdragging,body.cf-opdragging *{cursor:grabbing!important;user-select:no
 .apx .ap-tr,.apx .ap-th{grid-template-columns:48px minmax(0,2fr) minmax(0,.8fr) minmax(0,1.1fr) minmax(0,.8fr) 40px!important}
 .apx .ap-wn{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:6px;background:#fcefd6;color:#8a5a12;font-size:12.5px}
 .apx .ap-wn0{color:#b9b8b4;font-size:13px}
+.apx .ap-mq{display:flex;align-items:center;gap:8px;margin:0 0 4px;padding:6px 10px;border-bottom:.5px solid #ebeae7;color:#8a8a86}
+.apx .ap-mq svg{width:14px;height:14px;flex:none}
+.apx .ap-mq input{border:0;outline:0;background:none;font:inherit;font-size:13.5px;color:var(--ink,#191919);width:100%;padding:4px 0}
+.apx .ap-mq input::placeholder{color:#b9b8b4}
+.apx .ap-mi[hidden],.apx .ap-mh[hidden]{display:none!important}
+.apx .ap-money{display:flex;gap:4px;min-width:0}
+.apx .ap-money .ap-curdd{flex:0 0 74px}
+.apx .ap-money .ap-curdd .ap-ddb{padding-left:10px;padding-right:8px}
+.apx .ap-money .ap-vi{flex:1;min-width:0}
+.apx .ap-ed .ap-cr:has(.ap-money){grid-template-columns:48px minmax(0,1fr) 128px minmax(0,1.2fr) 28px!important}
+.apx .ap-tsp.ap-money{gap:0}
+.apx .ap-tsp.ap-money .ap-mn{flex:1;min-width:0;border:0;outline:0;background:none;padding:0 12px;font:14px var(--font);color:#191919;font-variant-numeric:tabular-nums}
+.apx .ap-tsp.ap-money .ap-curdd{flex:0 0 78px}
+.apx .ap-tsp.ap-money .ap-curdd .ap-ddb{padding-left:12px;padding-right:10px}
+.apx .ap-ed .ap-cr .ap-tsp.ap-money{background:#f3f3f2;box-shadow:none;height:36px}
+.apx .ap-ed .ap-cr .ap-tsp.ap-money:focus-within{box-shadow:inset 0 0 0 .5px #a9a8a3}
+.apx .ap-ed .ap-cr .ap-tsp.ap-money .ap-tsep{background:#d9d8d4}
+.apx .ap-ed .ap-cr .ap-tsp.ap-money .ap-ddb{height:36px!important;background:none!important}
+.apx .ap-ed .ap-cr .ap-tsp.ap-money .ap-ddb:hover{background:#ecebe8!important}
+.apx .ap-ed .ap-cr .ap-tsp.ap-money{height:34px}
+.apx .ap-ed .ap-cr .ap-tsp.ap-money .ap-ddb{height:34px!important}
+.apx .ap-ed .ap-cr .ap-tsp.ap-money .ap-mn{font-size:13.5px}
 </style>
 </head>
 <body>
@@ -13497,7 +13621,7 @@ const IC={copy:'<rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M1
  grip:'<circle cx="9" cy="6" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="6" r="1.2" fill="currentColor" stroke="none"/><circle cx="9" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="9" cy="18" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="18" r="1.2" fill="currentColor" stroke="none"/>'
 };
 const ic=(k,s=16,w=1.5)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
-const TYPES=[['text','Free text'],['num','Number'],['cur','Currency'],['date','Date'],['one','Single select'],['many','Multi select'],['clause','Clause text']];
+const TYPES=[['text','Free text'],['num','Number'],['cur','Currency'],['date','Date'],['one','Single select'],['many','Multi select'],['clause','Clause text'],['person','Person']];IC.person=IC.person||'<circle cx="12" cy="8.5" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/>';
 const TN=Object.fromEntries(TYPES);
 const ASSETS=[['ik','Intake','Request Form','New request'],['tp','Templates','Template details','New template'],['pb','Playbooks','Playbook details','New playbook'],['rp','Repository','Document details','Document details'],['ob','Obligations','Obligation details','New obligation'],['rt','Review tables','Default columns','New review table']];
 const AN=Object.fromEntries(ASSETS.map(a=>[a[0],a[1]]));
@@ -13551,12 +13675,12 @@ let S;try{S=JSON.parse(localStorage.getItem(LS))}catch(e){}
 if(!S||!S.forms||!S.lib)S=seed();
 if(S.dtOpts&&S.dtOpts.length)DT.splice(0,DT.length,...S.dtOpts);
 if(!S.rq2){const mg=items=>items.forEach(n=>{if(n.k==='f'){const x=S.lib.find(y=>y.id===n.f);n.req=(n.req||(x&&x.req))?1:0;n.ifs.forEach(b=>mg(b.items))}else mg(n.items||[])});Object.values(S.forms).forEach(mg);S.rq2=1}
-const LOCKF=['rtl','cp','cad'];window.CF_LOCKF=LOCKF;
+const LOCKF=['rtl','cp','cad'];window.CF_LOCKF=['rtl'];/* 6 Dec: all three always on the form; only Request title is locked */
 {const at=S.lib.findIndex(x=>x.id==='cp');if(!S.lib.some(x=>x.id==='rtl'))S.lib.splice(Math.max(0,at),0,{id:'rtl',n:'Request title',t:'text',d:'A short name for the request.'});
  const cp=S.lib.find(x=>x.id==='cp');if(cp&&cp.n==='Counterparty')cp.n='Counterparty name';
  if(!S.lib.some(x=>x.id==='cad')){const a2=S.lib.findIndex(x=>x.id==='cp');S.lib.splice(a2+1,0,{id:'cad',n:'Counterparty address',t:'text',d:'Where the other party is based.'})}
  LOCKF.forEach(id=>{const x=S.lib.find(y=>y.id===id);if(x&&!(x.use||[]).includes('ik'))x.use=[...(x.use||[]),'ik']});const fx=S.forms&&S.forms.ik;if(fx){const strip=items=>{for(let i=items.length-1;i>=0;i--){const n=items[i];if(n.k==='f'&&LOCKF.includes(n.f)&&items!==fx){items.splice(i,1);continue}if(n.k==='f')n.ifs.forEach(b=>strip(b.items));else strip(n.items||[])}};strip(fx);
-  const top=LOCKF.map(id=>{const i=fx.findIndex(n=>n.k==='f'&&n.f===id);return i>=0?fx.splice(i,1)[0]:{k:'f',id:nid(),f:id,req:id==='cad'?0:1,ifs:[]}});fx.unshift(...top)}}
+  const top=['rtl'].map(id=>{const i=fx.findIndex(n=>n.k==='f'&&n.f===id);return i>=0?fx.splice(i,1)[0]:{k:'f',id:nid(),f:id,req:1,ifs:[]}});fx.unshift(...top);['cp','cad'].forEach((id,k)=>{let i=fx.findIndex(n=>n.k==='f'&&n.f===id);const node=i>=0?(S.cpOrd?null:fx.splice(i,1)[0]):{k:'f',id:nid(),f:id,req:id==='cad'?0:1,ifs:[]};if(node)fx.splice(1+k,0,node)});S.cpOrd=1}}
 if(!S.fm)S.fm=[{id:'ik',n:'Request Form',def:1,used:[],link:0,upd:'2 Dec'}];S.fm.forEach(x=>{if(x.n==='Intake request')x.n='Request Form'});
 if(!S.lib.some(x=>x.id==='rqt')){S.lib.unshift({id:'rqt',n:'Request type',t:'one',d:'What the requester needs Legal to do.',opts:['Draft a contract','Review their paper','Amend or renew','Terminate','Ask a question'],use:['ik'],req:1});const r=S.forms.ik;const sec=r.find(n=>n.k==='s');(sec?sec.items:r).unshift({k:'f',id:'nrqt',f:'rqt',req:1,ifs:[]})}
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
@@ -13567,6 +13691,21 @@ const RQ=n=>n.f==='dt'?S.dtReq!==0:!!n.req;
 const UI=fid=>(L(fid)?.use)||[];
 let CURF='ik',MODE='lib';
 const form=()=>S.forms[CURF]||S.forms.ik;
+/* 7 Dec: Intake + Obligation properties — what shows in each item's Details section. Same editor as the Request Form (order, locks, display rules); no Required column. */
+window.CF_OBPROPS=()=>{const out=[];const w=items=>items.forEach(n=>{if(n.k==='f'){const x=S.lib.find(y=>y.id===n.f);if(x&&!out.some(o=>o.k===x.id))out.push({k:x.id,label:x.n,svg:ic(x.t,16)});(n.ifs||[]).forEach(b=>w(b.items))}else w(n.items||[])});w(S.forms.op||[]);return out.filter(o=>o.k!=='ot')};  /* 7 Dec: obligation rules pick from Obligation properties */
+const PROPS={ip:{title:'Intake properties',asset:'ik',nav:'iprops',lock:['ist','ias','rqt'],dt:1},op:{title:'Obligation properties',asset:'ob',nav:'obprops',lock:['ot','dd','rsp','trg'],dt:0}};
+{const addL=o=>{if(!S.lib.some(x=>x.id===o.id))S.lib.push(o)};
+ addL({id:'ist',n:'Status',t:'one',d:'Where the request is now.',opts:['New','In review','Waiting on requester','Done'],use:['ik']});
+ addL({id:'ias',n:'Assignee',t:'person',d:'Who in Legal is handling it.',use:['ik']});
+ addL({id:'ipr',n:'Priority',t:'one',d:'How soon the request needs an answer.',opts:['Standard','Urgent'],use:['ik']});
+ addL({id:'ibu',n:'Business unit',t:'one',d:'Which team asked.',opts:['Sales','Procurement','Finance','Marketing','People'],use:['ik']});
+ addL({id:'rsp',n:'Responsible party',t:'one',d:'Who has to do it.',opts:['UnifyApps','Counterparty'],use:['ob']});
+ addL({id:'trg',n:'Trigger',t:'one',d:'What sets it off.',opts:['One time','Recurring','Conditional','On an event'],use:['ob']});
+ addL({id:'opr',n:'Priority',t:'one',d:'How much it matters if it is missed.',opts:['High','Medium','Low'],use:['ob']});
+ const ot=S.lib.find(x=>x.id==='ot');if(ot&&ot.opts&&!ot.opts.includes('Data protection'))ot.opts.push('Data protection');
+ const dcx=S.lib.find(x=>x.id==='dc');if(dcx&&!(dcx.use||[]).includes('ob'))dcx.use=[...(dcx.use||[]),'ob'];
+ if(!S.forms.ip)S.forms.ip=[f('ist'),f('ias'),f('rqt'),dc(['Mutual NDA','One-way NDA'],f('pu')),dc(['Master services agreement'],f('cv'),f('pt')),dc(['Data processing addendum'],f('dc')),f('ipr'),f('nb'),f('cp'),f('ibu')];
+ if(!S.forms.op)S.forms.op=[f('ot',br(['Payment'],f('am')),br(['Renewal'],f('np')),br(['Data protection'],f('dc'))),f('dd'),f('rsp'),f('trg'),f('opr')];}
 const uid=p=>p+Math.random().toString(36).slice(2,8);
 const money=n=>'£'+Number(n||0).toLocaleString('en-GB');
 
@@ -13612,10 +13751,17 @@ function snapUndo(label){const snap=clone(S);return ()=>say(label,()=>{S=snap;sa
 /* ---- shared actions ---- */
 let flash=null;
 function addMenu(anchor,cid,{secs=true,align='left',after}={}){let q='';const here=new Set(kids(cid).filter(n=>n.k==='f').map(n=>n.f));const inForm=variant==='a'?new Set():fieldsIn(form());const own=cid!=='root'&&find(cid)&&find(cid).isBr?find(cid).parent.f:null;
- const draw=()=>{const ql=q.trim().toLowerCase();const Lb=S.lib.filter(x=>x.id!==own&&(!ql||x.n.toLowerCase().includes(ql)));
+ const drawA=()=>{const ql=q.trim().toLowerCase();const PR=PROPS[CURF];const LK=PR?PR.lock:(window.CF_LOCKF||[]);const dtOn=!S.dtRemoved&&(!PR||PR.dt);const dtAt=PR?PR.lock.length-1:0;const ord=[];(function w(items){items.forEach(n=>{if(n.k==='s')w(n.items);else if(n.k==='f')ord.push(n.f)})})(form());
+  const onL=[];ord.forEach((id,i)=>{const x=L(id);if(!x)return;onL.push({n:x.n,t:x.t,lk:LK.includes(id)});if(i===dtAt&&dtOn)onL.push({n:DTN(),t:'one',lk:1})});if(!ord.length&&dtOn)onL.push({n:DTN(),t:'one',lk:1});
+  const on=onL.filter(x=>!ql||x.n.toLowerCase().includes(ql));const inF=new Set(ord);const add=S.lib.filter(x=>x.id!==own&&!inF.has(x.id)&&(!ql||x.n.toLowerCase().includes(ql)));
+  const row=x=>`<div class="cf-afr is-on" aria-disabled="true">${x.lk?`<span class="cf-afi lk">${ic('lock',12,1.25)}</span>`:`<span class="cf-afi">${ic('grip',13,1.6)}</span>`}<span class="cf-aft">${E(x.n)}</span></div>`;
+  return `<button class="cf-afr cf-afnew" data-new="1"><span class="cf-afi">${ic('plus',14,1.8)}</span><span class="cf-aft">${q.trim()?`Create “${E(q.trim())}”`:(PR?'Create a new property':'Create a new field')}</span></button><div class="cf-msep"></div>`
+   +(on.length?'<div class="cf-afh">'+(PR?'Already added':'On the form')+'</div>'+on.map(row).join('')+'<div class="cf-msep"></div>':'')+`<div class="cf-afh">${PR?'Add a property':'Add a field'}</div>`
+   +(add.length?add.map(x=>`<button class="cf-afr" data-f="${x.id}"><span class="cf-afi">${ic('plus',14,1.6)}</span><span class="cf-aft">${E(x.n)}</span></button>`).join(''):`<div class="cf-afe">${ql?'No fields match':(PR?'Every property is added':'Every field is on the form')}</div>`)};
+ const draw=()=>{if(variant==='a')return drawA();const ql=q.trim().toLowerCase();const Lb=S.lib.filter(x=>x.id!==own&&(!ql||x.n.toLowerCase().includes(ql)));
   return (variant==='a'?mrow('data-new="1"','plus',q.trim()?`New field “${E(q.trim())}”`:'New field')+'<div class="cf-msep"></div>':'')+(Lb.length?Lb.map(x=>mrow(`data-f="${x.id}" ${here.has(x.id)?'disabled':''}`,x.t,E(x.n),undefined,here.has(x.id)?'Here':(inForm.has(x.id)?'In form':''))).join(''):'<div class="cf-mh">No fields match</div>')
    +(variant==='a'?'':'<div class="cf-msep"></div>'+mrow('data-new="1"','plus',q.trim()?`New field “${E(q.trim())}”`:'New field'))+(secs?mrow('data-sec="1"','sec','Section')+mrow('data-dt="1"','doc','Condition on Document type'):'')};
- menu(anchor,`<label class="cf-ms">${ic('search',14)}<input placeholder="Search fields" aria-label="Search fields"></label><div class="cf-ml">${draw()}</div>`,(e,m)=>{
+ menu(anchor,`<label class="cf-ms">${ic('search',14)}<input placeholder="${PROPS[CURF]?'Search properties':'Search fields'}" aria-label="Search"></label><div class="cf-ml">${draw()}</div>`,(e,m)=>{
   if(e.type==='input'){q=e.target.value;m.querySelector('.cf-ml').innerHTML=draw();return}
   if(e.type==='keydown'){const b=m.querySelector('.cf-ml [data-f]:not([disabled])');if(q.trim()&&!b){closeMenu();newField(cid,q.trim(),after)}else if(b)b.click();return}
   const b=e.target.closest('[data-f],[data-new],[data-sec],[data-dt]');if(!b||b.disabled)return;if(b.dataset.dt){dtMenu(anchor,cid,{align});return}closeMenu();
@@ -13714,11 +13860,11 @@ const main=document.querySelector('.main');let st=document.getElementById('st');
 let libQ='';
 const NI={shield:'<path d="M12 3l8 3v6c0 4.6-3.3 8-8 9-4.7-1-8-4.4-8-9V6z"/><path d="M8.5 12l2.4 2.4 4.6-4.8"/>',obr:'<rect x="8.5" y="3" width="7" height="3.5" rx="1"/><path d="M15.5 4.8h1.7A1.8 1.8 0 0 1 19 6.6v12.1a1.8 1.8 0 0 1-1.8 1.8H6.8A1.8 1.8 0 0 1 5 18.7V6.6a1.8 1.8 0 0 1 1.8-1.8h1.7"/><path d="m9.3 13.2 2 2 3.6-3.7"/>',list:'<path d="M9.5 7h10M9.5 12h10M9.5 17h10"/><path d="M5 7h.01M5 12h.01M5 17h.01" stroke-width="2.2"/>',user:'<circle cx="12" cy="8.5" r="3.5"/><path d="M5.5 19.5c1.2-3.2 3.6-4.8 6.5-4.8s5.3 1.6 6.5 4.8"/>',bell:'<path d="M6.5 16.5V11a5.5 5.5 0 0 1 11 0v5.5l1.5 1.5H5Z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 3.5v2.2M12 18.3v2.2M3.5 12h2.2M18.3 12h2.2M6 6l1.6 1.6M16.4 16.4 18 18M6 18l1.6-1.6M16.4 7.6 18 6"/>',fields:'<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>',layers:'<path d="m12 4 8 4-8 4-8-4Z"/><path d="m4 12 8 4 8-4M4 16l8 4 8-4"/>',bank:'<path d="M4 9.5 12 5l8 4.5M5.5 10v7M10 10v7M14 10v7M18.5 10v7M4 19.5h16"/>',sign:'<path d="M4 17c2-3 3.5-6 5-6s.5 5 2 5 2.5-3 4-3 1 2 2.5 2H20"/><path d="M4 20.5h16"/>',spark:'<path d="M12 4.5 13.6 10l5.4 2-5.4 2L12 19.5 10.4 14 5 12l5.4-2Z"/>',form:'<rect x="5" y="4" width="14" height="16" rx="2"/><path d="M8.5 9h7M8.5 12.5h7M8.5 16h4"/>',route:'<circle cx="6.5" cy="6.5" r="2"/><circle cx="17.5" cy="17.5" r="2"/><path d="M8.5 6.5h6a3 3 0 0 1 0 6h-5a3 3 0 0 0 0 6h6"/>',users:'<circle cx="9" cy="9" r="3"/><path d="M3.5 18.5c.9-2.7 3-4.1 5.5-4.1s4.6 1.4 5.5 4.1"/><path d="M15.5 6.2a3 3 0 0 1 0 5.6M17 14.6c1.6.5 2.8 1.8 3.5 3.9"/>',bars:'<path d="M6 19.5v-5M10 19.5V8M14 19.5v-8M18 19.5V5"/>',weight:'<path d="M7.5 9h9l2.5 10.5h-14Z"/><circle cx="12" cy="6" r="2"/>',swap:'<path d="M5 8.5h13l-3-3M19 15.5H6l3 3"/>',chat:'<path d="M5 6.5A2.5 2.5 0 0 1 7.5 4h9A2.5 2.5 0 0 1 19 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 3.5V16A2.5 2.5 0 0 1 5 13.5Z"/>',clock:'<circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/>',shield:'<path d="M12 3.5 19 6v5.5c0 4.2-3 7.4-7 9-4-1.6-7-4.8-7-9V6Z"/><path d="m9 12 2.2 2.2L15.5 10"/>',up:'<path d="M12 19.5V5M6.5 10.5 12 5l5.5 5.5"/>',link:'<path d="M5 8.5h11l-3-3M19 15.5H8l3 3"/>',brush:'<path d="M14.5 4.5 19.5 9.5 11 18l-5-5Z"/><path d="M6 13 4.5 19.5 11 18"/>',table:'<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 10h16M10 10v9"/>',check:'<circle cx="12" cy="12" r="8"/><path d="m8.5 12.2 2.4 2.3 4.6-4.8"/>',tag:'<path d="M4.5 5.5v6l8 8 7-7-8-8h-6Z"/><circle cx="8.5" cy="9" r="1.2"/>',plug:'<path d="M9 4v4M15 4v4M7 8h10v3a5 5 0 0 1-10 0ZM12 16v4.5"/>',key:'<circle cx="8.5" cy="14.5" r="3.5"/><path d="m11 12 8-8M16 7l2.5 2.5M14 9l2 2"/>',hook:'<circle cx="7" cy="16" r="2.5"/><circle cx="17" cy="16" r="2.5"/><circle cx="12" cy="7" r="2.5"/><path d="M10.8 9.2 8.2 13.8M13.2 9.2l2.6 4.6M9.5 16h5"/>',lock:'<rect x="5.5" y="10.5" width="13" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>',scroll:'<path d="M7 4.5h10a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H7Z"/><path d="M7 4.5a2 2 0 0 0-2 2v1.5h2M10 9h6M10 12.5h6M10 16h4"/>',back:'<path d="m14.5 6-6 6 6 6"/>',out:'<path d="M14 5H7.5A2.5 2.5 0 0 0 5 7.5v9A2.5 2.5 0 0 0 7.5 19H14M10.5 12H20M16.5 8.5 20 12l-3.5 3.5"/>',find:'<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/>'};
 const ni=(k)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${NI[k]||''}</svg>`;
-const SNAV=[[null,[['user','Profile'],['bell','Notifications']]],['Workspace',[['gear','General'],['fields','Fields','fields','#settings/fields/ik']]],['Intake',[['users','Lawyers','lawyers','#settings/intake/lawyers'],['scroll','Request Form','forms','#settings/intake/forms'],['route','Routing rules','rules','#settings/intake/rules'],['weight','Complexity','complexity','#settings/intake/complexity'],['clock','SLA','sla','#settings/intake/sla'],['shield','Approvals','approvals','#settings/approvals']]],['Obligations',[['obr','Obligation Rules','obrules','#settings/ob-rules'],['list','Obligation Properties','obprops','#settings/ob-props']]]];
+const SNAV=[[null,[['user','Profile'],['bell','Notifications']]],['Workspace',[['gear','General'],['fields','Fields','fields','#settings/fields/ik']]],['Intake',[['users','Legal capacity','lawyers','#settings/intake/lawyers'],['scroll','Request Form','forms','#settings/intake/forms'],['list','Intake properties','iprops','#settings/intake/props'],['route','Routing rules','rules','#settings/intake/rules'],['weight','Request size','complexity','#settings/intake/complexity'],['clock','SLA','sla','#settings/intake/sla'],['shield','Approvals','approvals','#settings/approvals']]],['Obligations',[['obr','Obligation Rules','obrules','#settings/ob-rules'],['list','Obligation properties','obprops','#settings/ob-props']]]];
 let navQ='';
 const navList=(act)=>{const q=navQ.trim().toLowerCase();const out=SNAV.map(([g,its])=>{const f=its.filter(i=>!q||i[1].toLowerCase().includes(q)||(g||'').toLowerCase().includes(q));if(!f.length)return'';return `${g?`<div class="cf-ng">${g}</div>`:''}${f.map(i=>`<button class="cf-ni${i[2]===act?' on':''}" ${i[3]?`data-nav="${i[3]}"`:'data-soon="1"'}>${ni(i[0])}<span>${i[1]}</span></button>`).join('')}`}).join('');return out||'<div class="cf-nnone">No settings match</div>'};
 const navH=(act='fields')=>`<aside class="cf-nav"><div class="cf-ntop"><button class="cf-nback" data-back="1">${ni('back')}<span>Back to app</span></button><label class="cf-nfind">${ni('find')}<input type="search" placeholder="Search settings" value="${E(navQ)}" data-navq="1" aria-label="Search settings"></label></div><div class="cf-nl" data-act="${act}">${navList(act)}</div><div class="cf-nme"><span class="av">R</span><span>Roger Bennett</span></div></aside>`;
-function render(){if(!st)return;closeMenu();{if(/^#settings\/ob-(rules|props)/.test(location.hash)&&window.OBX){window.OBX.render(st);return}}{if(/^#settings\/approvals/.test(location.hash)&&window.APX){window.APX.render(st);return}}{const fm=location.hash.match(/^#settings\/intake\/forms(?:\/(\w+))?/);if(fm){{const d=(S.fm||[]).find(x=>x.def);const id=fm[1]&&S.forms[fm[1]]?fm[1]:(d&&S.forms[d.id]?d.id:'ik');CURF=id;MODE='form';renderForm()}return}CURF='ik';MODE='lib'}{if(/^#settings\/intake\/queue/.test(location.hash)){location.replace('#settings/intake/lawyers');return}const mm=location.hash.match(/^#settings\/intake\/(sla|rules|complexity|lawyers)/);if(mm){const mod=mm[1]==='sla'?window.SLA:mm[1]==='rules'?window.RULES:mm[1]==='complexity'?window.SIZES:window.WL;if(mod){mod.render(st);return}}}const sY=main.scrollTop;const lib=asset==='lib';
+function render(){if(!st)return;closeMenu();{if(/^#settings\/(intake\/props|ob-props)\b/.test(location.hash)){CURF=/ob-props/.test(location.hash)?'op':'ip';MODE='form';renderProps();return}}{if(/^#settings\/ob-(rules|props)/.test(location.hash)&&window.OBX){window.OBX.render(st);return}}{if(/^#settings\/approvals/.test(location.hash)&&window.APX){window.APX.render(st);return}}{const fm=location.hash.match(/^#settings\/intake\/forms(?:\/(\w+))?/);if(fm){{const d=(S.fm||[]).find(x=>x.def);const id=fm[1]&&S.forms[fm[1]]?fm[1]:(d&&S.forms[d.id]?d.id:'ik');CURF=id;MODE='form';renderForm()}return}CURF='ik';MODE='lib'}{if(/^#settings\/intake\/queue/.test(location.hash)){location.replace('#settings/intake/lawyers');return}const mm=location.hash.match(/^#settings\/intake\/(sla|rules|complexity|lawyers)/);if(mm){const mod=mm[1]==='sla'?window.SLA:mm[1]==='rules'?window.RULES:mm[1]==='complexity'?window.SIZES:window.WL;if(mod){mod.render(st);return}}}const sY=main.scrollTop;const lib=asset==='lib';
  const qOn=!!(window.MQ||window.MQON);const FUl=window.CF_FU||[],FTl=window.CF_FT||[];const flab=(l,arr,nm)=>arr.length?`${l}: <b>${E(nm(arr[0]))}</b>${arr.length>1?` <i class="cf-more">+${arr.length-1}</i>`:''}`:l;
  const tabs=`<div class="tools cf-ftools"><button class="flt${FUl.length?' set':''}" data-x="fused">${flab('Used in',FUl,k=>SHORT[k])}${ic('chev',14,1.8)}</button><button class="flt${FTl.length?' set':''}" data-x="ftype">${flab('Type',FTl,k=>TN[k])}${ic('chev',14,1.8)}</button><span class="sp"></span><div class="sbox${qOn?' on':''}" id="cf-sbox">${ic('search',16)}<input id="cf-q" data-x="mq" type="text" placeholder="Search fields" aria-label="Search fields" autocomplete="off" value="${E(window.MQ||'')}"></div><div class="icons"><button class="icb${qOn?' open':''}" id="cf-sbtn" data-x="sbtn" aria-label="Search">${ic('search',16)}</button></div></div>`;
  let body='';
@@ -14059,16 +14205,16 @@ const chOf=m=>m.def?CH.map(c=>c[0]).filter(k=>!S.fm.some(o=>!o.def&&o.used.inclu
 const ownerOf=k=>S.fm.find(o=>!o.def&&o.used.includes(k))||defForm();
 function usedTxt(m){const ks=chOf(m);const parts=ks.length===CH.length?['All channels']:ks.map(k=>CHN[k]);if(m.link)parts.push('Shareable link');return parts.length?parts.join(', '):'<i>Not used yet</i>'}
 function touch(){const m=fmOf(CURF);if(m)m.upd='Today'}
-function formRowsH({req,chev,blk,ex,dts}){
- const head=`<div class="cf-g cf-gh"><span>Field</span><span>Type</span><span></span><span>Required</span><span></span></div>`;
+function formRowsH({req:req0,chev,blk,ex,dts}){const PR=PROPS[CURF];const req=PR?()=>'':req0;
+ const head=`<div class="cf-g cf-gh"><span>${PR?'Property':'Field'}</span><span>Type</span><span></span><span>${PR?'':'Required'}</span><span></span></div>`;
  const dton=dts.length>0&&ex.has('DT');
- let h=S.dtRemoved?'':`<div class="cf-g cf-gl${dton?' cf_open':''}"${dts.length?' data-ex="DT"':''} data-key="DT" style="--lv:0"><span class="cf-gn">${ic('one')}<button class="cf-gname" data-x="opendt">${E(DTN())}</button><span class="cf-glk" data-tip="Always on the form. Can’t be removed or moved.">${ic('lock',13,1.7)}</span></span><span class="cf-gt">Single select</span><span class="cf-gu"></span><span class="cf-gr">${req(S.dtReq!==0,0,'dt')}</span><span class="cf-ga cf-gk"><button class="icb cf-gac" data-x="adddt" data-c="root" data-tip="Add condition" aria-label="Add condition">${ic('plus',15,1.6)}</button><span class="cf-gmore0"></span>${dts.length?chev(dton):'<span class="cf-gchev"></span>'}</span></div>`+(dton?`<div class="cf-gx">${dts.map(c=>blk(c,1)).join('')}${addcH('DT',1,cwFree('DT').length)}</div>`:'');
+ let h=S.dtRemoved||(PR&&!PR.dt)?'':`<div class="cf-g cf-gl${dton?' cf_open':''}"${dts.length?' data-ex="DT"':''} data-key="DT" style="--lv:0"><span class="cf-drag cf-lkl" data-tip="Always on the form. Can’t be removed or moved." aria-label="Locked">${ic('lock',11,1.25)}</span><span class="cf-gn">${ic('one')}<button class="cf-gname" data-x="opendt">${E(DTN())}</button></span><span class="cf-gt">Single select</span><span class="cf-gu"></span><span class="cf-gr">${req(S.dtReq!==0,0,'dt')}</span><span class="cf-ga cf-gk"><button class="icb cf-gac" data-x="adddt" data-c="root" data-tip="Add condition" aria-label="Add condition">${ic('plus',15,1.6)}</button><span class="cf-gmore0"></span>${dts.length?chev(dton):'<span class="cf-gchev"></span>'}</span></div>`+(dton?`<div class="cf-gx">${dts.map(c=>blk(c,1)).join('')}${addcH('DT',1,cwFree('DT').length)}</div>`:'');
  const tops=[];const w=items=>items.forEach(n=>{if(n.k==='s')w(n.items);else if(n.k==='f')tops.push(n)});w(form());
- const LK=CURF==='ik'?(window.CF_LOCKF||[]):[];const LKH=`<span class="cf-glk" data-tip="Always on the form. Can’t be removed or moved.">${ic('lock',13,1.7)}</span>`;const isL=n=>LK.includes(n.f);const dtH=h;h='';let dtDone=!LK.length;
+ const LK=PR?PR.lock:CURF==='ik'?(window.CF_LOCKF||[]):[];const LKH=`<span class="cf-glk" data-tip="Always on the form. Can’t be removed or moved.">${ic('lock',13,1.7)}</span>`;const isL=n=>LK.includes(n.f);const dtH=h;h='';let dtDone=!LK.length;
  const rowH=n=>{const fd=L(n.f);if(!fd)return '';const lk=isL(n);const has=n.ifs.filter(b=>!b.draft).length>0;const on=has&&ex.has(fd.id);
-  return `<div class="cf-g cf-gl${on?' cf_open':''}${lk?' cf-glock':''}"${has?` data-ex="${fd.id}"`:''} data-key="${fd.id}" style="--lv:0">${lk?'':`<button class="cf-drag" data-drag="${fd.id}" aria-label="Drag to reorder" data-tip="Drag to reorder">${ic('grip',14,1.6)}</button>`}<span class="cf-gn">${ic(fd.t)}<button class="cf-gname" data-x="openlib" data-f="${fd.id}">${E(fd.n)}</button>${lk?LKH:''}</span><span class="cf-gt">${TN[fd.t]}</span><span class="cf-gu"></span><span class="cf-gr">${req(RQ(n),0,'n:'+n.id)}</span><span class="cf-ga cf-gk">${fd.t==='one'?`<button class="icb cf-gac" data-x="branch" data-id="${n.id}" data-tip="Add condition" aria-label="Add condition">${ic('plus',15,1.6)}</button>`:''}${lk?'<span class="cf-gmore0"></span>':`<button class="icb cf-gmore" data-x="qmore" data-id="${n.id}" aria-label="More">${ic('dots',16)}</button>`}${has?chev(on):'<span class="cf-gchev"></span>'}</span></div>`+(on?`<div class="cf-gx">${n.ifs.map(b=>blk(b,1)).join('')}${addcH(n.id,1,cwFree(n).length)}</div>`:'')};
+  return `<div class="cf-g cf-gl${on?' cf_open':''}${lk?' cf-glock':''}"${has?` data-ex="${fd.id}"`:''} data-key="${fd.id}" style="--lv:0">${lk?`<span class="cf-drag cf-lkl" data-tip="Always on the form. Can’t be removed or moved." aria-label="Locked">${ic('lock',11,1.25)}</span>`:`<button class="cf-drag" data-drag="${fd.id}" aria-label="Drag to reorder" data-tip="Drag to reorder">${ic('grip',14,1.6)}</button>`}<span class="cf-gn">${ic(fd.t)}<button class="cf-gname" data-x="openlib" data-f="${fd.id}">${E(fd.n)}</button></span><span class="cf-gt">${TN[fd.t]}</span><span class="cf-gu"></span><span class="cf-gr">${req(RQ(n),0,'n:'+n.id)}</span><span class="cf-ga cf-gk">${fd.t==='one'?`<button class="icb cf-gac" data-x="branch" data-id="${n.id}" data-tip="Add condition" aria-label="Add condition">${ic('plus',15,1.6)}</button>`:''}${lk?'<span class="cf-gmore0"></span>':`<button class="icb cf-gmore" data-x="qmore" data-id="${n.id}" aria-label="More">${ic('dots',16)}</button>`}${has?chev(on):'<span class="cf-gchev"></span>'}</span></div>`+(on?`<div class="cf-gx">${n.ifs.map(b=>blk(b,1)).join('')}${addcH(n.id,1,cwFree(n).length)}</div>`:'')};
  /* 6 Dec: locked order is Request title, Document type, Counterparty name, Counterparty address */
- const lkR=tops.filter(isL);lkR.slice(0,1).forEach(n=>{h+=rowH(n)});h+=dtH;lkR.slice(1).forEach(n=>{h+=rowH(n)});tops.filter(n=>!isL(n)).forEach(n=>{h+=rowH(n)});
+ const lkR=tops.filter(isL);if(PR){lkR.forEach(n=>{h+=rowH(n)});h+=dtH}else{lkR.slice(0,1).forEach(n=>{h+=rowH(n)});h+=dtH;lkR.slice(1).forEach(n=>{h+=rowH(n)})}tops.filter(n=>!isL(n)).forEach(n=>{h+=rowH(n)});
  if(!tops.filter(n=>!isL(n)).length&&!LK.length)h+=`<div class="cf-fempty"><span class="cf-fei">${ic('doc',20)}</span><b>No fields yet</b><span>Add the questions requesters answer. Then add conditions to show some only when they apply.</span><button class="cf-btn cf_ghost" data-x="addq" data-c="root">${ic('plus',14,1.6)}Add field</button></div>`;
  return head+h}
 function renderForms(){const nsc=st.querySelector('.cf-nl')?.scrollTop||0;
@@ -14076,12 +14222,17 @@ function renderForms(){const nsc=st.querySelector('.cf-nl')?.scrollTop||0;
  <div class="cf-flist" role="table"><div class="cf-fl cf-flh" role="row"><span>Name</span><span>Used in</span><span>Questions</span><span>Updated</span><span></span></div>
  ${S.fm.map(m=>`<div class="cf-fl" role="row" data-x="fopen" data-id="${m.id}" tabindex="0"><span class="cf-fln"><span class="cf-flt">${E(m.n)}</span>${m.def?'<span class="cf-btag">Default</span>':''}</span><span class="cf-flu">${usedTxt(m)}</span><span class="cf-flq">${fieldsIn(S.forms[m.id]).size+(S.dtRemoved?0:1)}</span><span class="cf-flu">${E(m.upd||'')}</span><span class="cf-fla"><button class="icb" data-x="fmore" data-id="${m.id}" aria-label="More">${ic('dots',16)}</button></span></div>`).join('')}</div></div></div>`;
  const nl_=st.querySelector('.cf-nl');nl_&&(nl_.scrollTop=nsc);main.scrollTop=0}
+function renderProps(){const PR=PROPS[CURF];const sY=main.scrollTop;const nsc=st.querySelector('.cf-nl')?.scrollTop||0;
+ let ch=false;fieldsIn(form()).forEach(id=>{const x=L(id);if(x&&!(x.use||[]).includes(PR.asset)){x.use=[...(x.use||[]),PR.asset];ch=true}});if(ch)save();
+ st.innerHTML=`<div class="cf-wrap">${navH(PR.nav)}<div class="cf-main cf-fp cf-props"><div class="pb-top"><h2>${PR.title}</h2><div class="cf-act"><button class="cf-btn dark cf-hadd" data-x="addq" data-c="root">${ic('plus',14,1.6)}Add property</button></div></div><div class="cf-body solo"><div class="cf-ed">${listH2()}</div></div></div></div>`;
+ const nl_=st.querySelector('.cf-nl');nl_&&(nl_.scrollTop=nsc);main.scrollTop=sY;
+ if(flash){let el=st.querySelector(`[data-id="${flash}"],[data-key="${flash}"]`);if(el){el.classList.add('cf-flash')}flash=null}}
 function renderForm(){const sY=main.scrollTop;const nsc=st.querySelector('.cf-nl')?.scrollTop||0;const m=fmOf(CURF);
  let ch=false;fieldsIn(form()).forEach(id=>{const x=L(id);if(x&&!(x.use||[]).includes('ik')){x.use=[...(x.use||[]),'ik'];ch=true}});if(ch)save();
  const chips=(()=>{const ks=chOf(m);const a=ks.length===CH.length&&m.def?['<span class="cf-chp">All channels</span>']:ks.map(k=>`<span class="cf-chp">${E(CHN[k])}</span>`);if(m.link)a.push('<span class="cf-chp">Shareable link</span>');return a.length?a.join(''):'<span class="cf-uno">Not used yet</span>'})();
  st.innerHTML=`<div class="cf-wrap">${navH('forms')}<div class="cf-main cf-fp">
  <div class="pb-top"><h2 class="cf-fh"><button class="cf-fren" data-x="fren" data-tip="Rename">${E(m.n)}</button></h2><div class="cf-act"><button class="cf-btn cf-prvb" data-x="fprev">${ic('eye',15,1.5)}Preview</button><button class="cf-btn dark cf-hadd" data-x="addq" data-c="root">${ic('plus',14,1.6)}Add field</button></div></div>
- <div class="enc-sub">The fields people fill in when they send a request, in the order they see them.</div><div class="cf-body solo"><div class="cf-ed">${listH2()}</div></div></div></div>`;
+ <div class="cf-body solo"><div class="cf-ed">${listH2()}</div></div></div></div>`;
  const nl_=st.querySelector('.cf-nl');nl_&&(nl_.scrollTop=nsc);main.scrollTop=sY;
  if(flash){let el=st.querySelector(`[data-id="${flash}"],[data-key="${flash}"]`);if(el){el.classList.add('cf-flash')}flash=null}}
 function usedPop(anchor){const m=fmOf(CURF);let sel=new Set(m.used);let link=!!m.link;
@@ -14377,7 +14528,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&M){closeMenu();e.st
 const row=(attrs,icon,label,em,cls='')=>`<button class="cf-mr${cls?' '+cls:''}" ${attrs}>${icon?ic(icon,15):''}<span class="cf_t">${label}</span>${em?`<em>${em}</em>`:''}</button>`;
 const ckrow=(attrs,label,on)=>`<button class="cf-mr cf-mrck${on?' on':''}" ${attrs} role="checkbox" aria-checked="${!!on}"><span class="cf-cb">${ic('check',11,2.2)}</span><span class="cf_t">${E(label)}</span></button>`;
 const tags=v=>v.map(x=>`<span class="cf-chp">${E(x)}</span>`).join('<em class="cf-or">or</em>');
-const SDESC={'When it applies':'Which requests this rule picks up.','Applies to':'Which requests get this SLA.','Send to':'Who can get these requests.','Assign by':'How Clavia picks one of them.','Counts as':'How much work one of these requests is.','Targets':'How fast Legal replies and finishes.','Clock':'When time counts, and when it stops.','Notify':'Who hears when a target is close or missed.','Reminders':'Who is nudged before a target is due.','Escalation':'Who hears when a target is missed.'};
+const SDESC={'When it applies':'Which requests this rule picks up.','Applies to':'Which requests get this SLA.','Assign to':'Who can get these requests.','Assign by':'How Clavia picks one of them.','Counts as':'How much work one of these requests is.','SLA Targets':'How fast Legal responds and finishes.','SLA Timer':'When time counts, and when it stops.','Notify':'Who hears when a target is close or missed.','Reminders':'Who is nudged before a target is due.','Escalation':'Who hears when a target is missed.'};
 const lrow=(label,hint,ctl,cls='')=>{const d=hint||SDESC[label]||'';return `<section class="sl-row sl-sec${cls?' '+cls:''}"><div class="sl-lb"><h3>${label}</h3>${d?`<p>${d}</p>`:''}</div><div class="sl-ctl">${ctl}</div></section>`};
 const tog=(attrs,on,label)=>`<button class="sl-tog${on?' on':''}" ${attrs} role="switch" aria-checked="${!!on}" aria-label="${label}"></button>`;
 
@@ -14390,13 +14541,13 @@ function mk(C){
  const on=()=>location.hash.startsWith(C.base);
  let st=null,ED=null,flash=null;
 
- function condTxt(c){const f=FD(c.f);if(!f)return '<span class="sl-mu">Missing field</span>';const money=f.t==='cur'&&c.v&&!isNaN(+c.v)?'£'+(+c.v).toLocaleString('en-GB'):c.v;const val=SEL(f.t)?(c.v.length?tags(c.v):'<span class="sl-mu">…</span>'):`<b>${E(money||'…')}</b>`;return `${E(f.n)} <span class="sl-mu">${opName(f.t,c.op)}</span> ${val}`}
+ function condTxt(c){const f=FD(c.f);if(!f)return '<span class="sl-mu">Missing field</span>';const money=f.t==='cur'&&c.v&&!isNaN(+c.v)?(c.cur||'£')+(+c.v).toLocaleString('en-GB'):c.v;const val=SEL(f.t)?(c.v.length?tags(c.v):'<span class="sl-mu">…</span>'):`<b>${E(money||'…')}</b>`;return `${E(f.n)} <span class="sl-mu">${opName(f.t,c.op)}</span> ${val}`}
  function applies(p){if(p.id==='def')return `<span class="sl-mu">${C.defWhen}</span>`;if(!p.conds.length)return '<span class="sl-mu">No conditions yet</span>';const first=p.conds[0];const txt=first.g?`${first.items.length} grouped conditions`:condTxt(first);const more=p.conds.length-1;return `${txt}${more?` <span class="sl-mu">${p.cj} ${more} more</span>`:''}`}
 
  /* list */
  function listH(){const rows=D.pol.map((p,i)=>`<div class="sl-r ${C.key}${flash===p.id?' cf-flash':''}${p.on?'':' off'}" data-p="${p.id}"><button class="sl-drag" data-sdrag="${p.id}" aria-label="Drag to reorder" data-tip="Drag to reorder">${ic('grip',14,1.6)}</button><span class="sl-on">${tog(`data-s="tog" data-id="${p.id}"`,p.on,'On')}</span><button class="sl-nm" data-s="open" data-id="${p.id}"><span>${E(p.name)}</span>${p.desc?`<small>${E(p.desc)}</small>`:''}</button>${C.cellsH?C.cellsH(p):`<div class="sl-ap">${applies(p)}</div>${C.thenCell?`<div class="sl-ap">${C.thenCell(p)}</div>`:''}`}<span class="sl-ac"><button class="icb" data-s="more" data-id="${p.id}" aria-label="More">${ic('dots',16)}</button></span></div>`).join('');
   const d=D.def;const dr=`<div class="sl-r ${C.key} sl-def${flash==='def'?' cf-flash':''}"><span></span><span class="sl-on" data-tip="Always on"><button class="sl-tog on sl-lock" disabled aria-label="Always on"></button></span><button class="sl-nm" data-s="open" data-id="def"><span>${E(d.name)}</span>${d.desc?`<small>${E(d.desc)}</small>`:''}</button>${C.cellsH?C.cellsH(d):`<div class="sl-ap">${applies(d)}</div>${C.thenCell?`<div class="sl-ap">${C.thenCell(d)}</div>`:''}`}<span class="sl-ac"><button class="icb" data-s="more" data-id="def" aria-label="More">${ic('dots',16)}</button></span></div>`;
-  return `<div class="pb-top"><h2>${C.title}</h2><div class="cf-act"><button class="cf-dark" data-s="new">${ic('plus',16,1.8)}${C.newLabel}</button></div></div><div class="sl-sub">${C.sub}</div>${C.subH?C.subH(D):''}
+  return `<div class="pb-top"><h2>${C.title}</h2><div class="cf-act"><button class="cf-dark" data-s="new">${ic('plus',16,1.8)}${C.newLabel}</button></div></div>${C.sub?`<div class="sl-sub">${C.sub}</div>`:''}${C.subH?C.subH(D):''}
   <div class="sl-list"><div class="sl-r ${C.key} sl-h"><span></span><span>Active</span>${C.cols.map(c=>`<span>${c}</span>`).join('')}<span></span></div>${rows}${dr}</div>`}
 
  /* condition builder */
@@ -14487,7 +14638,7 @@ const I_CLK='<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>';
 const I_PAUSE='<circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/>';
 const dot=(c,d)=>`<span class="sl-ic ${c}">${svg(d)}</span>`;
 /* SLA v8 (3 Dec): one 3-column grid for targets, clock, reminders and escalation; decimals; Resolution; SLA-only condition fields */
-const TGS=[['fr','y',I_REPLY,'First reply'],['er','b',I_LOOP,'Every reply'],['res','g',I_FLAG,'Resolution']];
+const TGS=[['fr','y',I_REPLY,'First response SLA'],['er','b',I_LOOP,'Next response SLA'],['res','g',I_FLAG,'Resolution SLA']];
 const TGN=Object.fromEntries(TGS.map(g=>[g[0],g]));
 const ROLES=[['admins','Legal admins'],['lawyer','Assigned lawyer']];
 const HRS={b:['Business hours','Only the hours set in General settings'],c:['Calendar hours','Every hour, weekends and holidays too']};
@@ -14515,7 +14666,7 @@ function pausePop(anchor,H,getP,setP){const P={...(getP()||{})};
  const row=o=>`<button class="sl-pzr${P[o[0]]?' on':''}" data-z="${o[0]}" role="checkbox" aria-checked="${!!P[o[0]]}"><span class="cf-cb">${ic('check',11,2.2)}</span><span class="sl-pzt">${E(o[1])}</span></button>`;
  const body=()=>PZG.map(g=>`<div class="sl-pzg"><div class="sl-pzgh">${g[0]}</div>${g[1].map(row).join('')}</div>`).join('');
  const foot=()=>`<span class="sl-pzn">${PZ.filter(o=>P[o[0]]).length} of ${PZ.length} paused</span>`;
- return H.menu(anchor,`<div class="sl-pzm"><div class="sl-pzl">${body()}</div><div class="sl-pzcl">${ic('lock',12,2)}<span>Signed and Cancelled always stop the clock.</span></div></div><div class="sl-pzf">${foot()}<button class="cf-btn cf_ghost" data-k="cancel">Cancel</button><button class="cf-btn dark" data-k="save">Save</button></div>`,(ev,m)=>{
+ return H.menu(anchor,`<div class="sl-pzm"><div class="sl-pzl">${body()}</div></div><div class="sl-pzf">${foot()}<button class="cf-btn cf_ghost" data-k="cancel">Cancel</button><button class="cf-btn dark" data-k="save">Save</button></div>`,(ev,m)=>{
   const z=ev.target.closest('[data-z]');if(z){P[z.dataset.z]=P[z.dataset.z]?0:1;m.querySelector('.sl-pzl').innerHTML=body();m.querySelector('.sl-pzn').outerHTML=foot();return}
   const b=ev.target.closest('[data-k]');if(!b)return;H.closeMenu();if(b.dataset.k==='save')setP(P)},{w:380})}
 const tgOn=(p,k)=>!!(p.one[k]&&p.one[k][0]>0);
@@ -14533,7 +14684,7 @@ const vsw=ED=>`<span class="sl-seg sla-vsw" role="group" aria-label="View"><butt
 function targetsC(p,ED){const t=p.one;
  const col=([k,c,d,l])=>`<div class="sla-tf"><div class="sla-fh">${dot(c,d)}<span>${l}</span></div>${split('tg',k,t[k][0],unitTxt(t[k][0],t[k][1]),'sla-tw')}</div>`;
  return `<div class="sla-c sla-tgs"><div class="sla-tcols">${TGS.map(col).join('')}</div></div>`}
-const HRSUB={b:'',c:'Every hour'};
+const HRSUB={b:'',c:''};
 function clockC(p){const t=p.one;const P=SLA.D().pause||{};const on=PZ.filter(o=>P[o[0]]);
  const chips=on.length?`<span class="sla-chip">${E(on[0][1])}</span>${on.length>1?`<span class="sla-more">+${on.length-1}</span>`:''}`:'<span class="sl-mu">Never pauses</span>';
  return `<div class="sla-c sla-clk"><div class="sla-tf"><div class="sla-fh"><span>Counts time during</span></div><button class="sla-fb" data-e="hrs" data-path="">${svg(I_CLK,15,1.7)}<span class="sla-fv">${HRS[t.hrs][0]}</span><small>${HRSUB[t.hrs]||''}</small>${chv()}</button></div><div class="sla-tf"><div class="sla-fh"><span>Pauses while the request is</span></div><button class="sla-fb" data-e="pause" data-path="" data-tip="${E(pauseTxt(P))}"><span class="sla-chips">${chips}</span>${chv()}</button></div></div>`}
@@ -14551,7 +14702,7 @@ const remTm=(q,i)=>split('rm',i,q.n,remU(q),'sla-tm');
 const escTm=(q,i)=>q.n?split('ea',i,q.n,unitTxt(q.n,q.u)+' after','sla-tm'):selB('eau',i,'<span>Right away</span>','sla-tm0');
 const I_MORE='<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="3.5" cy="8" r="1.1"/><circle cx="8" cy="8" r="1.1"/><circle cx="12.5" cy="8" r="1.1"/></svg>';
 const whoIn=a=>`<span class="sla-i">${ic('users',14,1.5)}</span>${whoTxt(a)}`;
-const slaList=(label,rows,none,addE,addL2)=>`<div class="sla-l"><div class="sla-lh">${label} <em>${rows.length}</em></div>${rows.length?`<div class="sla-rs">${rows.join('')}</div>`:`<p class="sla-none">${none}</p>`}<button class="rt-a sla-add" data-e="${addE}">${ic('plus',14,1.5)}${addL2}</button></div>`;
+const slaList=(label,rows,none,addE,addL2)=>`<div class="sla-l">${rows.length?`<div class="sla-rs">${rows.join('')}</div>`:`<p class="sla-none">${none}</p>`}<button class="rt-a sla-add" data-e="${addE}">${ic('plus',14,1.5)}${addL2}</button></div>`;
 function remL(p){const r=p.rm;const L=r.on?r.list:[];
  return slaList('Reminders',L.map((q,i)=>`<div class="sla-r">${tgtSel('rmt',i,q.t)}${remTm(q,i)}${selB('rmto',i,whoIn(q.to||['lawyer']))}<button class="icb sla-k" data-e="rmk" data-path="${i}" aria-label="More for this reminder">${I_MORE}</button></div>`),'No reminders. Nobody is nudged before a target is due.','rmadd','Add reminder')}
 function escL(p){const x=p.esc;const L=x.on?x.list:[];
@@ -14581,10 +14732,13 @@ function room(x,H,open){const m=open();if(!m)return;const r=x.getBoundingClientR
  for(let i=0;i<4;i++){const short=to-(sc.scrollHeight-sc.clientHeight);if(short<=0)break;pm.style.paddingBottom=(parseFloat(getComputedStyle(pm).paddingBottom)+short+8)+'px'}
  const sb=sc.style.scrollBehavior;sc.style.scrollBehavior='auto';sc.scrollTop=to;sc.style.scrollBehavior=sb;
  let t=null;const go=()=>{clearTimeout(t);t=setTimeout(()=>{sc.removeEventListener('scroll',go);open()},90)};sc.addEventListener('scroll',go);go()}
+/* 6 Dec: every people picker has a search box on top */
+const pplFilt=m=>{const i=m&&m.querySelector('.lw-ps input');if(!i)return;const q=i.value.trim().toLowerCase();m.querySelectorAll('.cf-ml [data-w]').forEach(b=>{b.hidden=!!q&&!b.textContent.toLowerCase().includes(q)});m.querySelectorAll('.cf-ml .cf-msep').forEach(d=>{d.hidden=!!q})};
+const pplSearch=m=>{const i=m&&m.querySelector('.lw-ps input');if(!i)return;i.addEventListener('input',()=>pplFilt(m));i.addEventListener('click',ev=>ev.stopPropagation());setTimeout(()=>i.focus(),0)};
 const mnu=(H,x,items,cur,on,w=220)=>H.menu(x,items.map(([v,l,d])=>`<button class="cf-mr${d?' sl-mr2':''}" data-v="${v}"><span class="sl-tk">${String(cur)===String(v)?ic('check',14,2):''}</span><span class="cf_t">${d?`<b>${E(l)}</b><small>${E(d)}</small>`:E(l)}</span></button>`).join(''),(ev)=>{const b=ev.target.closest('[data-v]');if(!b)return;H.closeMenu();on(b.dataset.v)},{w});
 const num=x=>{let s=x.value.replace(/[^\d.]/g,'');const i=s.indexOf('.');if(i>=0)s=s.slice(0,i+1)+s.slice(i+1).replace(/\./g,'').slice(0,2);x.value=s;return parseFloat(s)||0};
 const SLA=mk({key:'sla',base:'#settings/intake/sla',LS:'clavia-sla-v9',seed:slaSeed,title:'SLA',newLabel:'New SLA',newName:'New SLA',noun:'SLA',desc:0,
- sub:'A request gets the first SLA it matches, top to bottom.',cols:['Name',...TGS.map(([k,c,d,l])=>`<span class="sla-thi">${dot(c,d)}${l}</span>`),'Created by','Last updated'],
+ sub:'',cols:['Name',...TGS.map(([k,c,d,l])=>`<span class="sla-thi">${dot(c,d)}${l}</span>`),'Created by','Last updated'],
  cellsH:p=>{const by=p.by||'Roger Bennett';const tv=k=>{const q=(p.one||{})[k];return q&&q[0]?`<span class="sl-tgv">${fmtN(q[0])} ${unitTxt(q[0],q[1])}</span>`:'<span class="sl-tgv sl-mu">–</span>'};return `${tv('fr')}${tv('er')}${tv('res')}<span class="cf-gby"><span class="cf-ini">${E(by.split(' ').map(w=>w[0]).join('').slice(0,2))}</span><span>${E(by)}</span></span><span class="sl-upd">${E(p.upd||'Today')}</span>`},
  onSave:(p,isNew)=>{const d=new Date();p.upd=d.getDate()+' '+d.toLocaleString('en-GB',{month:'short'});if(isNew||!p.by)p.by='Roger Bennett'},
  sclick:(k,s,X)=>{if(k!=='pause')return;pausePop(s,X.H,()=>X.D.pause,P=>{const old=X.D.pause;X.D.pause=P;X.save();X.redraw();X.H.say('Pause rules saved',()=>{X.D.pause=old;X.save();X.redraw()})})},
@@ -14592,7 +14746,7 @@ const SLA=mk({key:'sla',base:'#settings/intake/sla',LS:'clavia-sla-v9',seed:slaS
  nameHint:'',namePh:'e.g. NDAs',whenL:'Applies to',whenHint:'',
  newObj:id=>({id,name:'',desc:'',on:1,cj:'or',conds:[{f:'rqt',op:'is',v:[]}],one:tg([1,'d'],[0,'d'],[5,'d']),...rmd()}),
  rowsH:(p,ED)=>{ED.view='rules';const o=!!ED.adv;const st=(l,x)=>`<span>${l} <b>${x.on?'On · '+x.list.length:'Off'}</b></span>`;
-  return lrow('Targets','',targetsC(p,ED))+lrow('Clock','',clockC(p))+lrow('Reminders','',remL(p))+lrow('Escalation','',escL(p))},
+  return lrow('SLA Targets','',targetsC(p,ED))+lrow('SLA Timer','',clockC(p))+lrow('Reminders','',remL(p))+lrow('Escalation','',escL(p))},
  builderH:p=>{RFS=SLA_FL;try{return rBuilder(p)}finally{RFS=null}},
  click:(k,x,p,ED,H)=>{RFS=SLA_FL;let hit;try{hit=rClick(k,x,p,H)}finally{RFS=null}if(hit)return;
   const P=x.dataset.path;const r=p.rm,e=p.esc;
@@ -14607,7 +14761,7 @@ const SLA=mk({key:'sla',base:'#settings/intake/sla',LS:'clavia-sla-v9',seed:slaS
   if(k==='rmtm'){const q=r.list[+P];mnu(H,x,REM_P.map(a=>[a[0],a[1]]),remKey(q),v=>{const a=REM_P.find(z=>z[0]===v);q.n=a[2];q.u=a[3];q.when=a[4];H.rer()},210);return}
   if(k==='esctm'){const q=e.list[+P];mnu(H,x,ESC_P.map(a=>[a[0],a[1]]),escKey(q),v=>{const a=ESC_P.find(z=>z[0]===v);q.n=a[2];q.u=a[3];H.rer()},190);return}
   if(k==='rmto'||k==='escto2'){const l=(k==='rmto'?r:e).list[+P];if(!l.to)l.to=['lawyer'];const draw=()=>ROLES.map(rr=>H.ckrow(`data-w="${rr[0]}"`,rr[1],l.to.includes(rr[0]))).join('')+'<div class="cf-msep"></div>'+LAW.map(a=>H.ckrow(`data-w="${a[0]}"`,a[1],l.to.includes(a[0]))).join('');
-   H.menu(x,`<div class="cf-ml">${draw()}</div>`,(ev,m)=>{const b=ev.target.closest('[data-w]');if(!b)return;const v=b.dataset.w;const nx=l.to.includes(v)?l.to.filter(q=>q!==v):[...l.to,v];if(!nx.length)return;l.to=nx;m.querySelector('.cf-ml').innerHTML=draw();x.innerHTML=whoIn(l.to)+chv()},{w:250});return}
+   const pm=H.menu(x,`<div class="lw-ps">${ic('search',14,1.6)}<input placeholder="Search people" aria-label="Search people" spellcheck="false"></div><div class="cf-ml">${draw()}</div>`,(ev,m)=>{const b=ev.target.closest('[data-w]');if(!b)return;const v=b.dataset.w;const nx=l.to.includes(v)?l.to.filter(q=>q!==v):[...l.to,v];if(!nx.length)return;l.to=nx;m.querySelector('.cf-ml').innerHTML=draw();pplFilt(m);x.innerHTML=whoIn(l.to)+chv()},{w:250});pplSearch(pm);return}
   if(k==='rmk'||k==='esck'){const o=k==='rmk'?r:e;H.menu(x,`<button class="cf-mr cf-mdel" data-v="del"><span class="cf_t">Remove ${k==='rmk'?'reminder':'escalation'}</span></button>`,(ev)=>{if(!ev.target.closest('[data-v]'))return;H.closeMenu();o.list.splice(+P,1);if(!o.list.length)o.on=0;H.rer()},{w:190});return}
   if(k==='rmon'){r.on=r.on?0:1;H.rer();return}
   if(k==='escon'){e.on=e.on?0:1;H.rer();return}
@@ -14617,7 +14771,7 @@ const SLA=mk({key:'sla',base:'#settings/intake/sla',LS:'clavia-sla-v9',seed:slaS
   if(k==='escdel'){e.list.splice(+P,1);H.rer();return}
   if(k==='escadd'){if(!e.on){e.list=[];e.on=1}const nt=(tgList(p).slice(-1)[0]||TGS[2])[0];const has=e.list.some(q=>q.t===nt);e.list.push(X(nt,['admins'],has?1:0,has?'d':'h'));H.rer();return}
   if(k==='escto'){const l=e.list[+P];const draw=()=>ROLES.map(rr=>H.ckrow(`data-w="${rr[0]}"`,rr[1],l.to.includes(rr[0]))).join('')+'<div class="cf-msep"></div>'+LAW.map(a=>H.ckrow(`data-w="${a[0]}"`,a[1],l.to.includes(a[0]))).join('');
-   H.menu(x,`<div class="cf-ml">${draw()}</div>`,(ev,m)=>{const b=ev.target.closest('[data-w]');if(!b)return;const v=b.dataset.w;l.to=l.to.includes(v)?l.to.filter(q=>q!==v):[...l.to,v];m.querySelector('.cf-ml').innerHTML=draw();x.innerHTML=whoTxt(l.to)+chv()},{w:250});return}
+   const pm=H.menu(x,`<div class="lw-ps">${ic('search',14,1.6)}<input placeholder="Search people" aria-label="Search people" spellcheck="false"></div><div class="cf-ml">${draw()}</div>`,(ev,m)=>{const b=ev.target.closest('[data-w]');if(!b)return;const v=b.dataset.w;l.to=l.to.includes(v)?l.to.filter(q=>q!==v):[...l.to,v];m.querySelector('.cf-ml').innerHTML=draw();pplFilt(m);x.innerHTML=whoTxt(l.to)+chv()},{w:250});pplSearch(pm);return}
   if(k==='trm'){const i=r.list.findIndex(q=>q.t===P);if(i>=0)r.list.splice(i,1);else r.list.push(R(P,1,'d'));H.rer();return}
   if(k==='tesc'){const has=e.list.some(q=>q.t===P);if(has)e.list=e.list.filter(q=>q.t!==P);else e.list.push(X(P,['admins']));H.rer();return}
   if(k==='tadd'){let at=-1;e.list.forEach((q,i)=>{if(q.t===P)at=i});e.list.splice(at+1,0,X(P,['admins'],1,'d'));H.rer();return}},
@@ -14640,7 +14794,7 @@ const av=id=>{const l=LP[id];return l?`<span class="sl-av" style="background:${l
 const SOURCES=['Outlook','Gmail','Slack','Teams','Salesforce','Clavia'];
 const I_TEAM='<circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.6"/><path d="M15.8 14.2c2.4.1 4.1 1.7 4.7 4.8"/>';
 const allAv=()=>`<span class="sl-av rt-all">${svg(I_TEAM,13,1.6)}</span>`;
-const PICK=[['least','Least work','Whoever has the fewest points open, skipping anyone out of office or full'],['turns','Take turns','Goes round the list in order, skipping anyone out of office or full']];
+const PICK=[['least','Most spare capacity','Goes to the lawyer with the most room'],['turns','Round robin','Lawyers take turns, in order']];
 const pickName=k=>(PICK.find(p=>p[0]===k)||PICK[0])[1].toLowerCase();
 const isPool=p=>p.to==='all'||p.to.length>1;
 const rr=(id,name,on,cj,conds,to,pick='least')=>({id,name,desc:'',on,cj,conds,to,pick});
@@ -14679,11 +14833,13 @@ const RFD=id=>[...RFL(),...window.CF.fields(),{id:'src',n:'Came in through',t:'o
 const rNew=()=>({f:'dt',op:'is',v:[]});
 const rAt=(p,path)=>{const [i,j]=String(path).split('.').map(Number);return isNaN(j)?p.conds[i]:p.conds[i].items[j]};
 const rLvl=(p,path)=>path===''?p:p.conds[+path];
+const CURCODE={'£':'GBP','$':'USD','€':'EUR','₹':'INR','S$':'SGD'};
 const chev=`<span class="rt-cv">${ic('chev',14,1.7)}</span>`;
 function rCond(c,path,lead){const f=RFD(c.f);const t=f?f.t:'one';
  let val;if(SEL(t)){val=`<button class="sl-sel rt-v" data-e="rv" data-path="${path}"><span${c.v&&c.v.length?'':' class="sl-mu"'}>${c.v&&c.v.length?E(c.v.join(', ')):'Choose…'}</span>${chev}</button>`}
  else{const money=t==='cur';const shown=money&&c.v&&!isNaN(+String(c.v).replace(/,/g,''))?(+String(c.v).replace(/,/g,'')).toLocaleString('en-GB'):(c.v||'');
-  val=`<label class="rt-v rt-in${money?' rt-cur':''}">${money?'<em>£</em>':''}<input data-e="rtx" data-path="${path}" value="${E(shown)}" placeholder="${t==='text'?'Text':'Amount'}" ${t==='text'?'':'inputmode="numeric"'} aria-label="${E(f?f.n:'Value')}"></label>`}
+  val=money?`<span class="sl-sp rt-v rt-money"><input data-e="rtx" data-path="${path}" value="${E(shown)}" placeholder="Amount" inputmode="numeric" aria-label="${E(f?f.n:'Value')}"><button class="sl-spu" data-e="rcur" data-path="${path}" aria-haspopup="menu" aria-label="Currency"><span>${E(CURCODE[c.cur||'£']||'GBP')}</span>${chv()}</button></span>`
+   :`<label class="rt-v rt-in"><input data-e="rtx" data-path="${path}" value="${E(shown)}" placeholder="${t==='text'?'Text':'Amount'}" ${t==='text'?'':'inputmode="numeric"'} aria-label="${E(f?f.n:'Value')}"></label>`}
  return `<div class="rt-line">${lead}<div class="rt-cond"><button class="sl-sel rt-f" data-e="rf" data-path="${path}"><span${f?'':' class="sl-mu"'}>${f?E(f.n):'Choose a field'}</span>${chev}</button><button class="sl-sel rt-o" data-e="ro" data-path="${path}"><span>${opName(t,c.op)}</span>${chev}</button>${val}<button class="rt-x" data-e="rx" data-path="${path}" aria-label="Remove condition" data-tip="Remove">${ic('x',14,1.6)}</button></div></div>`}
 const rJoin=(cj,lvl)=>`<button class="rt-j" data-e="rj" data-path="${lvl}" data-tip="Switch between and / or">${cj==='or'?'or':'and'}</button>`;
 function rBuilder(p){
@@ -14692,7 +14848,8 @@ function rBuilder(p){
   const inner=c.items.map((x,j)=>rCond(x,i+'.'+j,j===0?'<span class="rt-j0">Where</span>':rJoin(c.cj,''+i))).join('');
   return `<div class="rt-line">${lead}<div class="rt-grp">${inner}<div class="rt-acts"><button class="rt-a" data-e="radd" data-path="${i}">${ic('plus',14,1.5)}Add rule</button><button class="rt-gx" data-e="rgdel" data-path="${i}" aria-label="Remove group" title="Remove group">${ic('x',14,1.6)}</button></div></div></div>`}).join('');
  return `<div class="rt-bld rt-box"><div class="rt-cs">${rows||'<div class="rt-none">No conditions: every request.</div>'}</div><div class="rt-acts rt-top"><button class="rt-a" data-e="raddm">${ic('plus',14,1.5)}Add rule<span class="rt-cv2">${ic('chev',13,1.6)}</span></button></div></div>`}
-function rClick(k,x,p,H){const path=x.dataset.path;
+function rClick(k,x,p,H){if(k==='rcur'){const c=rAt(p,x.dataset.path);const CUR=[['£','GBP'],['$','USD'],['€','EUR'],['₹','INR'],['S$','SGD']];H.menu(x,CUR.map(([sy,cd])=>`<button class="cf-mr" data-v="${sy}"><span class="sl-tk">${(c.cur||'£')===sy?ic('check',14,2):''}</span><span class="cf_t">${cd}</span><span class="sl-mu" style="margin-left:auto">${sy}</span></button>`).join(''),(ev)=>{const b=ev.target.closest('[data-v]');if(!b)return;H.closeMenu();c.cur=b.dataset.v;H.rer()},{w:150});return 1}
+const path=x.dataset.path;
  if(k==='rf'){const c=rAt(p,path);H.menu(x,RFL().map(f=>H.row(`data-f="${f.id}"`,'',E(f.n),'',f.id===c.f?'on':'')).join(''),(ev)=>{const b=ev.target.closest('[data-f]');if(!b)return;H.closeMenu();const f=RFD(b.dataset.f);c.f=f.id;c.op=OPS[f.t][0][0];c.v=SEL(f.t)?[]:'';H.rer()},{w:260});return 1}
  if(k==='ro'){const c=rAt(p,path);const f=RFD(c.f);if(!f)return 1;H.menu(x,OPS[f.t].map(o=>H.row(`data-o="${o[0]}"`,'',o[1],'',o[0]===c.op?'on':'')).join(''),(ev)=>{const b=ev.target.closest('[data-o]');if(!b)return;H.closeMenu();c.op=b.dataset.o;H.rer()},{w:180});return 1}
  if(k==='rv'){const c=rAt(p,path);const f=RFD(c.f);if(!f)return 1;const draw=()=>f.opts.map(o=>H.ckrow(`data-o="${E(o)}"`,o,c.v.includes(o))).join('');
@@ -14705,7 +14862,7 @@ function rClick(k,x,p,H){const path=x.dataset.path;
  if(k==='rgdel'){p.conds.splice(+path,1);H.rer();return 1}
  return 0}
 const RULES=mk({key:'rules',base:'#settings/intake/rules',LS:'clavia-rules-v2',seed:rulesSeed,title:'Routing rules',newLabel:'New rule',newName:'New rule',noun:'rule',desc:0,
- sub:'A request goes to the first rule it matches, top to bottom.',cols:['Rule','Send to','Created by','Last updated'],
+ sub:'',cols:['Rule','Assign to','Created by','Last updated'],
  cellsH:p=>{const d=RBY[p.id]||[];const by=p.by||d[0]||'Roger Bennett';return `<div class="sl-ap">${thenTxt(p)}</div><span class="cf-gby"><span class="cf-ini">${E(by.split(' ').map(w=>w[0]).join('').slice(0,2))}</span><span>${E(by)}</span></span><span class="sl-upd">${E(p.upd||d[1]||'Today')}</span>`},
  onSave:(p,isNew)=>{const d=new Date();p.upd=d.getDate()+' '+d.toLocaleString('en-GB',{month:'short'});if(isNew||!p.by)p.by='Roger Bennett'},
  builderH:p=>rBuilder(p),
@@ -14719,7 +14876,7 @@ const RULES=mk({key:'rules',base:'#settings/intake/rules',LS:'clavia-rules-v2',s
  rowsH:p=>{
   const chips=p.to==='all'?`<span class="rt-tc">${allAv()}<span>Anyone in Legal</span></span>`
    :p.to.map((id,i)=>`<span class="rt-tc">${av(id)}<span>${E(LP[id][1])}</span><button class="icb" data-e="todel" data-path="${i}" aria-label="Remove ${E(LP[id][1])}">${ic('x',12,1.6)}</button></span>`).join('');
-  let h=lrow('Send to','',`<div class="rt-tobox" data-e="toadd" role="button" tabindex="0" aria-label="Choose lawyers">${chips}<span class="rt-tph">${p.to==='all'?'Choose lawyers':`${ic('plus',13,1.6)}Add`}</span><span class="rt-tcv">${ic('chev',14,1.6)}</span></div>`);
+  let h=lrow('Assign to','',`<div class="rt-tobox" data-e="toadd" role="button" tabindex="0" aria-label="Choose lawyers">${chips}<span class="rt-tph">${p.to==='all'?'Choose lawyers':`${ic('plus',13,1.6)}Add`}</span><span class="rt-tcv">${ic('chev',14,1.6)}</span></div>`);
   if(isPool(p)){const o=PICK.find(o=>o[0]===p.pick)||PICK[0];h+=lrow('Assign by','',`<button class="sl-sel rt-pk" data-e="pickm" aria-haspopup="menu"><span>${o[1]}</span>${ic('chev',14,1.7)}</button>`)}
   return h},
  click:(k,x,p,ED,H)=>{
@@ -14753,8 +14910,8 @@ const sizeSeed=()=>({pol:[
 const CBY={c1:['Grace Coleman','1 Dec'],c2:['Roger Bennett','29 Nov'],c3:['Aisha Rahman','26 Nov'],c4:['Roger Bennett','20 Nov'],def:['Clavia','2 Oct']};
 const ptTxt=n=>`${n} ${n===1?'point':'points'}`;
 const ptsCell=p=>`<span class="cx-pts${p.pts>=4?' hi':p.pts>=2?' md':''}">${ptTxt(p.pts||1)}</span>`;
-const SIZES=mk({key:'complexity',base:'#settings/intake/complexity',LS:'clavia-size-v2',seed:sizeSeed,title:'Complexity',newLabel:'New rule',newName:'New rule',noun:'rule',desc:0,
- sub:'How much work a request is, in points. Least work adds them up to see who has room.',cols:['Rule','Counts as','Created by','Last updated'],
+const SIZES=mk({key:'complexity',base:'#settings/intake/complexity',LS:'clavia-size-v2',seed:sizeSeed,title:'Request size',newLabel:'New rule',newName:'New rule',noun:'rule',desc:0,
+ sub:'',cols:['Rule','Counts as','Created by','Last updated'],
  cellsH:p=>{const d=CBY[p.id]||[];const by=p.by||d[0]||'Roger Bennett';return `<div class="sl-ap"><span class="cx-pt2">${ptTxt(p.pts||1)}</span></div><span class="cf-gby"><span class="cf-ini">${E(by.split(' ').map(w=>w[0]).join('').slice(0,2))}</span><span>${E(by)}</span></span><span class="sl-upd">${E(p.upd||d[1]||'Today')}</span>`},
  onSave:(p,isNew)=>{const d=new Date();p.upd=d.getDate()+' '+d.toLocaleString('en-GB',{month:'short'});if(isNew||!p.by)p.by='Roger Bennett'},
  builderH:p=>{RFS=CX_FL;try{return rBuilder(p)}finally{RFS=null}},
@@ -14812,6 +14969,10 @@ const ruleNo=rid=>{const R=rulesD();const on=R.pol.filter(p=>p.on);const i=on.fi
 const rulesFor=id=>{const R=rulesD();return [...R.pol.filter(p=>p.on&&p.to!=='all'&&p.to.includes(id)),...R.pol.filter(p=>p.on&&p.to==='all'),...(R.def.on!==0&&R.def.to==='all'?[R.def]:(R.def.to!=='all'&&R.def.to.includes(id)?[R.def]:[]))]};
 const DMO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];const dfmt=d=>{const x=new Date(d+'T00:00');return x.getDate()+' '+DMO[x.getMonth()]};
 const law=()=>window.CF_LAW||[];
+/* 7 Dec v114: Add member. Workspace people not yet in Legal; added ones live in D.add as [id,name,colour,team] and join CF_LAW (the one lawyer list every menu reads) */
+const PEOPLE=[['priya','Priya Shah','#e8e3f3','Commercial'],['fiona','Fiona Grant','#f3e6e3','Finance'],['tom','Tom Fisher','#e3f3ea','Procurement'],['arjun','Arjun Rao','#f3efe3','Sales'],['ana','Ana Mehta','#e3eaf3','Operations'],['liam','Liam Ortiz','#eef0e3','Marketing']];
+if(!D.add)D.add=[];
+const joinLaw=()=>{const L=window.CF_LAW;if(!L)return;D.add.forEach(a=>{if(!L.some(l=>l[0]===a[0]))L.push(a)})};joinLaw();
 const ini=n=>n.split(' ').map(w=>w[0]).join('');
 const av=l=>`<span class="sl-av" style="background:${l[2]}">${ini(l[1])}</span>`;
 const lim=id=>D.per[id]||D.limit;
@@ -14822,34 +14983,48 @@ const tog=(attrs,on,label)=>`<button class="sl-tog${on?' on':''}" ${attrs} role=
 
 function cxH(){
  const rows=DTS().map(n=>{const s=sizeOf(n);return `<div class="wl-r"><span class="wl-n">${E(n)}</span><div class="rt-seg wl-sz" role="radiogroup" aria-label="Size of ${E(n)}">${SZ.map(z=>`<button data-w="size" data-n="${E(n)}" data-v="${z[0]}" role="radio" aria-checked="${s===z[0]}" class="${s===z[0]?'on':''}">${z[1]}<i>${pts(z[0])}</i></button>`).join('')}</div></div>`}).join('');
- return `<div class="pb-top"><h2>Complexity</h2></div><div class="sl-sub">How much work each kind of request is, in points. Least work in Routing rules adds them up.</div>
+ return `<div class="pb-top"><h2>Request size</h2></div><div class="sl-sub">How much work each kind of request is, in points. Least work in Routing rules adds them up.</div>
  <div class="sl-rows">${lrow('Points per size','',`<div class="wl-pts">${SZ.map(z=>`<label class="wl-pt"><span>${z[1]}</span><input class="cf-in wl-num" data-w="pts" data-v="${z[0]}" inputmode="numeric" value="${pts(z[0])}" aria-label="Points for ${z[1]}"></label>`).join('')}</div>`)}
  ${lrow('Size by document type','',`<div class="wl-list">${rows||'<span class="sl-mu">No document types yet</span>'}</div>`)}
  ${lrow('Their paper','',`<div class="sl-inl">${tog('data-w="theirs"',D.theirs,'Their paper adds points')}${D.theirs?`<span class="sl-onl">Adds</span><input class="cf-in wl-num wl-n1" data-w="tpts" inputmode="numeric" value="${D.theirsPts}" aria-label="Points added for their paper"><span class="sl-onl">${D.theirsPts===1?'point':'points'} when we review the other side’s draft</span>`:'<span class="sl-onl">Counts the same as our paper</span>'}</div>`)}</div>`}
 
 const cntTxt=()=>{const on=STAT.filter(x=>D.count[x[0]]).map(x=>x[1]);return on.length?on.slice(0,-1).join(', ')+(on.length>1?' and ':'')+on[on.length-1]:'no'};
 /* Lawyers table: filters, sort, cover picker with search (like the platform's assignee picker), editable limits */
-let LF={st:'all',cov:'all',q:''},LS2={k:'name',dir:1};
+let LF={st:'all',flt:[],q:'',grp:'none',so:0},LS2={k:'name',dir:1},LCOL={load:1,cover:1,limit:1};
+/* 6 Dec v109: platform filter bar (view menu, + Add filter chips, Group, search icon, columns) */
+const LVW=[['all','Everyone'],['avail','Available'],['full','At capacity'],['away','Away']];
+/* 7 Dec: filters work exactly like Obligation rules — Add filter lists fields, each becomes a 'Field' chip with a multi-select list and Remove filter */
+const ldOf=id=>{const u=(OPEN[id]||0)/lim(id);return u>=1?'Full':u>=.75?'Nearly full':'Has room'};
+const LFD=[{key:'status',label:'Status',opts:['Available','At capacity','Away'],of:id=>({avail:'Available',full:'At capacity',away:'Away'})[stOf(id)]},{key:'backup',label:'Backup',opts:['Has backup','No backup'],of:id=>D.cover[id]?'Has backup':'No backup'},{key:'load',label:'Open work',opts:['Has room','Nearly full','Full'],of:ldOf}];
+const LLD=[['all','Any'],['room','Has room'],['near','Nearly full'],['fullw','Full']];
+const LGR=[['none','No grouping'],['status','Status'],['cover','Backup']];
+const LCL=[['load','Open work'],['cover','Backup'],['limit','Capacity']];
+const stOf=id=>isOff(id)?'away':isFull(id)?'full':'avail';
+const RFI={chev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m7 10 5 5 5-5"/></svg>',plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',grp:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h6"/></svg>',srch:'<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"><path d="m17 17-3.4-3.4M15.4 9.2a6.2 6.2 0 1 1-12.4 0 6.2 6.2 0 0 1 12.4 0"/></svg>',cols:'<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"><path d="M3 6.5h7.5M14.5 6.5H17M3 13.5h2M9.5 13.5H17"/><circle cx="12.5" cy="6.5" r="2"/><circle cx="7.5" cy="13.5" r="2"/></svg>',x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>'};
 const LST=[['all','Any status'],['avail','Available'],['away','Away today'],['full','Full']];
 const LCV=[['all','Any backup'],['has','Has backup'],['none','No backup']];
 const lwList=()=>{const q=LF.q.trim().toLowerCase();let L=law().filter(l=>{const id=l[0];
   if(LF.st==='avail'&&!free(id))return false;if(LF.st==='away'&&!isOff(id))return false;if(LF.st==='full'&&(isOff(id)||!isFull(id)))return false;
-  if(LF.cov==='has'&&!D.cover[id])return false;if(LF.cov==='none'&&D.cover[id])return false;
+  if(!LF.flt.every(f=>!f.vals.length||f.vals.includes(LFD.find(d=>d.key===f.key).of(id))))return false;
   return !q||l[1].toLowerCase().includes(q)});
  const key={name:l=>l[1],load:l=>(OPEN[l[0]]||0)/lim(l[0]),cover:l=>D.cover[l[0]]?nm(D.cover[l[0]]):'~',limit:l=>lim(l[0])}[LS2.k];
  return L.sort((a,b)=>{const x=key(a),y=key(b);return (x<y?-1:x>y?1:0)*LS2.dir})};
 const sortBtn=(k,l)=>`<button class="lw-sb${LS2.k===k?' on':''}" data-w="sort" data-k="${k}" aria-label="Sort by ${l}">${l}${LS2.k===k?ic(LS2.dir>0?'chev':'chev',13,1.7).replace('<svg','<svg class="'+(LS2.dir>0?'':'lw-up')+'"'):''}</button>`;
 const lab=(arr,v,def)=>v==='all'?def:(arr.find(x=>x[0]===v)||[,def])[1];
-function lwRowsH(){return lwList().map(l=>{const id=l[0];const used=OPEN[id]||0;const mx=lim(id);const pc=Math.min(100,Math.round(used/mx*100));const col=isOff(id)?'#c9c8c4':used>=mx?'var(--wl-red)':pc>=75?'var(--wl-amber)':'var(--wl-green)';
+function lwRowsH(){const L=lwList();if(!L.length)return '<p class="q-none">No lawyers match these filters.</p>';
+ if(LF.grp==='none')return L.map(lwRowH).join('');
+ const key=LF.grp==='status'?(l=>stOf(l[0])):(l=>D.cover[l[0]]?'has':'none');const ord=LF.grp==='status'?[['avail','Available'],['full','At capacity'],['away','Away']]:[['has','Has backup'],['none','No backup']];
+ return ord.map(([k,t])=>{const xs=L.filter(l=>key(l)===k);return xs.length?`<div class="lw-gh"><span>${t}</span><i>${xs.length}</i></div>`+xs.map(lwRowH).join(''):''}).join('')}
+const lwRowH=l=>{const id=l[0];const used=OPEN[id]||0;const mx=lim(id);const pc=Math.min(100,Math.round(used/mx*100));const col=isOff(id)?'#c9c8c4':used>=mx?'var(--wl-red)':pc>=75?'var(--wl-amber)':'var(--wl-green)';
   const cv=D.cover[id];const cvl=cv&&law().find(x=>x[0]===cv);
   const stt=isOff(id)?`<span class="lw-st off"><i></i>${E((CAL[id][1]||'Away').replace(/^Out of office/,'Away'))}</span>`:used>=mx?'<span class="lw-st full"><i></i>Full</span>':'<span class="lw-st ok"><i></i>Available</span>';
   const cvSub=c=>isOff(c)?'Away too':isFull(c)?'Also full':`${lim(c)-(OPEN[c]||0)} points free`;
   const cvh=cvl?`<button class="sl-sel wl-cov" data-w="cov" data-id="${id}" aria-haspopup="menu" aria-label="Backup for ${E(l[1])}">${av(cvl)}<span>${E(cvl[1])}</span><span class="rt-cv">${ic('chev',14,1.6)}</span></button>`:`<button class="lw-addcv" data-w="cov" data-id="${id}" aria-haspopup="menu" aria-label="Add a backup for ${E(l[1])}">${ic('plus',13,1.6)}Add backup</button>`;
-  return `<div class="wl-tr lw-tr"><span class="wl-who">${av(l)}<span class="lw-nm2"><span>${E(l[1])}</span>${stt}</span></span><span class="wl-load" data-tip="${used} of ${mx} points in use"><span class="wl-bar"><i style="width:${pc}%;background:${col}"></i></span><b>${used}</b><span>of ${mx}</span></span><span>${cvh}</span><span class="wl-lim"><input class="cf-in wl-num lw-lim" data-w="per" data-id="${id}" inputmode="numeric" value="${mx}" aria-label="Capacity for ${E(l[1])} in points"><span class="lw-unit">points</span></span></div>`}).join('')||'<p class="q-none">No lawyers match these filters.</p>'}
+  return `<div class="wl-tr lw-tr"><span class="wl-who">${av(l)}<span class="lw-nm2"><span>${E(l[1])}</span></span></span><span class="wl-load" data-tip="${used} of ${mx} points in use"><span class="wl-bar"><i style="width:${pc}%;background:${col}"></i></span><b>${used}</b><span>of ${mx}</span></span><span>${cvh}</span><span class="wl-lim"><input class="cf-in wl-num lw-lim" data-w="per" data-id="${id}" inputmode="numeric" value="${mx}" aria-label="Capacity for ${E(l[1])} in points"><span class="lw-unit">points</span></span></div>`.replace(/(<span class="wl-load"[\s\S]*?<\/span><\/span>)/,LCOL.load?'$1':'').replace(/<span>(<button class="(?:sl-sel wl-cov|lw-addcv)"[\s\S]*?<\/button>)<\/span>/,LCOL.cover?'<span>$1</span>':'').replace(/<span class="wl-lim">[\s\S]*?<span class="lw-unit">points<\/span><\/span>/,m=>LCOL.limit?m:'')};
 function lwH(){
- return `<div class="pb-top"><h2>Lawyers</h2></div><div class="sl-sub">Set how much each lawyer can take on, and who backs them up when they’re away or full.</div>
- <div class="lw-tools"><span class="lw-tabs2">${[['all','All',law().length],['avail','Available',law().filter(x=>free(x[0])).length],['full','Full',law().filter(x=>!isOff(x[0])&&isFull(x[0])).length],['away','Away',law().filter(x=>isOff(x[0])).length]].map(([v,t,n])=>`<button class="lw-tab2${LF.st===v?' on':''}" data-w="lwtab" data-v="${v}">${t}<i>${n}</i></button>`).join('')}</span><button class="flt${LF.cov!=='all'?' set':''}" data-w="flt" data-k="cov">${lab(LCV,LF.cov,'Backup')}${ic('chev',14,1.7)}</button><span class="lw-sp"></span><label class="lw-s">${ic('search',15,1.6)}<input type="text" data-w="lwq" placeholder="Search lawyers" value="${E(LF.q)}" aria-label="Search lawyers"></label></div>
- <div class="wl-t lw-t"><div class="wl-tr lw-tr wl-th">${sortBtn('name','Lawyer')}${sortBtn('load','Open work')}${sortBtn('cover','Backup')}${sortBtn('limit','Capacity')}</div><div class="lw-rows">${lwRowsH()}</div></div>`}
+ return `<div class="pb-top"><h2>Legal capacity</h2><div class="cf-act"><button class="cf-dark" data-w="lwnew" aria-haspopup="dialog">${ic('plus',16,1.8)}Add member</button></div></div>
+ <div class="lw-bar"><div class="rf-left"><button class="rf-flt${LF.st!=='all'?' set':''}" data-w="lwv" aria-haspopup="menu"><span>${lab(LVW,LF.st,'Everyone')}</span><span class="rf-chev">${RFI.chev}</span></button>${LF.flt.map(f=>{const d=LFD.find(x=>x.key===f.key);return `<button class="rf-flt rf-afc" data-w="lwchip" data-chip="${f.key}" aria-haspopup="menu"><span class="rf-afc-l">${d.label}${f.vals.length?`<i>${E(f.vals.length>1?f.vals[0]+' +'+(f.vals.length-1):f.vals[0])}</i>`:''}</span><span class="rf-chev">${RFI.chev}</span></button>`}).join('')}<button class="rf-flt rf-add" data-w="lwadd" aria-haspopup="menu"><span class="rf-plus">${RFI.plus}</span>Add filter</button><button class="rf-flt rf-gb${LF.grp!=='none'?' set':''}" data-w="lwgrp" aria-haspopup="menu"><span class="rf-gb-ic">${RFI.grp}</span><span>${LF.grp==='none'?'Group':'Group by '+lab(LGR,LF.grp,'').toLowerCase()}</span></button></div><span class="rf-sp"></span><div class="rf-sbox${LF.so||LF.q?' on':''}"><span class="rf-sbox-ic">${RFI.srch}</span><input type="text" data-w="lwq" placeholder="Search lawyers" value="${E(LF.q)}" aria-label="Search lawyers" autocomplete="off"></div><div class="rf-icons"><button class="rf-icb${LF.so||LF.q?' open':''}" data-w="lwsrch" aria-label="Search" data-tip="Search">${RFI.srch}</button><button class="rf-icb" data-w="lwcols" aria-label="Columns" data-tip="Columns" aria-haspopup="menu">${RFI.cols}</button></div></div>
+ <div class="wl-t lw-t"><div class="wl-tr lw-tr wl-th">${sortBtn('name','Lawyer')}${LCOL.load?sortBtn('load','Open work'):''}${LCOL.cover?sortBtn('cover','Backup'):''}${LCOL.limit?sortBtn('limit','Capacity'):''}</div><div class="lw-rows">${lwRowsH()}</div></div>`}
 const TODAY='2026-11-27';const dd=d=>Math.round((new Date(d+'T00:00')-new Date(TODAY+'T00:00'))/864e5);
 const dueTag=d=>{const n=dd(d);const cls=n<=1?'q-red':n<=3?'q-amb':'q-neu';return `<span class="q-due ${cls}">${n<0?'Overdue':n===0?'Today':n===1?'Tomorrow':dfmt(d)}</span>`};
 const whoTag=id=>{const l=law().find(x=>x[0]===id);const st=isOff(id)?['Away','q-neu']:isFull(id)?['Full','q-red']:['Free','q-grn'];return `<span class="q-who">${l?av(l):''}<span>${E(first(id))}</span><span class="q-st ${st[1]}">${st[0]}</span></span>`};
@@ -14870,6 +15045,41 @@ function qH(){
   return `<div class="q-r" data-q="${w[0]}"><span class="q-no">${i+1}</span><a class="q-req" href="#intake/${w[0]}"><b>${E(w[1])}</b><small>${w[0]} · ${E(w[5]||'')}${w[6]?`<span class="q-back" data-tip="Given back by ${E(nm(w[6]))}. It kept its place in line."> · Given back by ${E(first(w[6]))}</span>`:''}</small></a><span class="q-rule">${p?E(p.name):''}</span><span class="q-law">${ids.map(id=>`<span class="q-lw" data-tip="${E(nm(id))} is ${st(id)}"><span class="q-av">${E(nm(id).split(' ').map(x=>x[0]).join(''))}</span><span>${E(first(id))}</span><em>${isOff(id)?'away':`${OPEN[id]||0} of ${lim(id)}`}</em></span>`).join('')}</span><span class="q-since">${agoC(w[4])}</span><span class="q-d${due<=1?' q-soon':''}">${dueT}</span><span class="q-a"><button class="q-asg" data-w="qasg" data-id="${w[0]}">Assign</button></span></div>`}).join('');
  return `<div class="pb-top"><h2>Queue</h2><div class="cf-act">${alertB}</div></div><div class="sl-sub">Requests no lawyer can take yet. Each goes to the first lawyer on its rule who frees up, nearest due date first.</div>
  ${stats}${byRule}${W.length?`<div class="q-t"><div class="q-r q-h"><span></span><span>Request</span><span>Rule</span><span>Lawyers on the rule</span><span>Waiting</span><span>Due</span><span></span></div>${rows}</div>`:'<p class="q-none">Nothing in the queue. Every request has a lawyer.</p>'}`}
+/* 7 Dec v114: the Add member dialog — same scrim + cf-modal as the Fields page */
+let AM=null;
+function amClose(){if(!AM)return;window.CF_MENU&&window.CF_MENU.close();AM.sc.remove();AM.el.remove();window.removeEventListener('keydown',AM.kd,true);AM=null}
+function amOpen(){amClose();const S={p:'',v:D.limit,cv:''};const M=window.CF_MENU;
+ const sc=document.createElement('div');sc.className='cf-scrim';const el=document.createElement('aside');el.className='cf-sp cf-modal lw-am';el.setAttribute('role','dialog');el.setAttribute('aria-label','Add a legal team member');
+ const cand=()=>PEOPLE.filter(p=>!law().some(l=>l[0]===p[0]||l[1]===p[1]));
+ const pv=p=>`<span class="sl-av" style="background:${p[2]}">${ini(p[1])}</span>`;
+ const chev=`<span class="lw-amcv">${ic('chev',14,1.6)}</span>`;
+ const pBtn=()=>{const p=PEOPLE.find(x=>x[0]===S.p);return (p?pv(p)+`<span class="cf_t">${E(p[1])}</span>`:'<span class="cf_t lw-amph">Choose a person</span>')+chev};
+ const cBtn=()=>{const c=law().find(x=>x[0]===S.cv);return (c?av(c)+`<span class="cf_t">${E(c[1])}</span>`:'<span class="cf_t lw-amph">No backup</span>')+chev};
+ const hint=t=>`<div class="lw-amh">${t}</div>`;
+ el.innerHTML=`<div class="cf-sph"><h4>Add a legal team member</h4><button class="icb" data-a="close" aria-label="Close">${ic('x',16,1.6)}</button></div><div class="cf-spb">
+  <div class="cf-f"><div class="cf-l">Person</div><button class="cf-in lw-amsel" data-a="person" aria-haspopup="menu" aria-label="Person">${pBtn()}</button></div>
+  <div class="cf-f"><div class="cf-l">Capacity</div><div class="lw-amcap"><input class="cf-in" data-a="cap" inputmode="numeric" value="${S.v}" aria-label="Capacity in points"><span>points at once</span></div></div>
+  <div class="cf-f"><div class="cf-l">Backup <span class="lw-amopt">(optional)</span></div><button class="cf-in lw-amsel" data-a="cover" aria-haspopup="menu" aria-label="Backup">${cBtn()}</button></div>
+ </div><div class="cf-spf"><span class="sp"></span><button class="cf-btn cf_ghost" data-a="close">Cancel</button><button class="cf-btn dark" data-a="add" disabled>Add member</button></div>`;
+ document.body.append(sc,el);
+ const paint=()=>{el.querySelector('[data-a="person"]').innerHTML=pBtn();el.querySelector('[data-a="cover"]').innerHTML=cBtn();el.querySelector('[data-a="add"]').disabled=!S.p};
+ const kd=e=>{if(e.key!=='Escape'||document.querySelector('.menu.cf-menu'))return;e.stopPropagation();amClose()};window.addEventListener('keydown',kd,true);
+ AM={sc,el,kd};sc.onclick=amClose;
+ const search=m=>{const qi=m.querySelector('.lw-ps input');qi.addEventListener('input',()=>{const q=qi.value.trim().toLowerCase();let any=0;m.querySelectorAll('.lw-p').forEach(r=>{const on=!q||r.textContent.toLowerCase().includes(q);r.hidden=!on;if(on)any=1});let em=m.querySelector('.lw-pe');if(!any&&!em){em=document.createElement('p');em.className='lw-pe';em.textContent='No one matches';m.querySelector('.lw-pl').after(em)}else if(any&&em)em.remove()});
+  qi.addEventListener('mousedown',ev=>ev.stopPropagation());qi.addEventListener('click',ev=>ev.stopPropagation());setTimeout(()=>qi.focus(),20)};
+ const tk=on=>`<span class="lw-tk">${on?ic('check',14,2):''}</span>`;
+ el.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+  if(a==='close'){amClose();return}
+  if(a==='person'){e.stopPropagation();const L=cand();
+   const m=M.menu(b,`<div class="lw-ps">${ic('search',14,1.6)}<input placeholder="Search people" aria-label="Search people" spellcheck="false"></div><div class="lw-pl">${L.map(p=>`<button class="cf-mr lw-p" data-pp="${p[0]}">${pv(p)}<span class="cf_t">${E(p[1])}<small>${E(p[3])}</small></span>${tk(S.p===p[0])}</button>`).join('')}</div>${L.length?'':'<p class="lw-pe">Everyone is already in Legal</p>'}`,ev=>{const o=ev.target.closest('[data-pp]');if(!o)return;M.close();S.p=o.dataset.pp;if(S.cv===S.p)S.cv='';paint();el.querySelector('[data-a="cap"]').focus()},{w:b.offsetWidth});search(m);return}
+  if(a==='cover'){e.stopPropagation();
+   const m=M.menu(b,`<div class="lw-ps">${ic('search',14,1.6)}<input placeholder="Search people" aria-label="Search people" spellcheck="false"></div><div class="lw-pl">${law().map(x=>`<button class="cf-mr lw-p" data-pc="${x[0]}">${av(x)}<span class="cf_t">${E(x[1])}<small>${isOff(x[0])?'Away today':`${OPEN[x[0]]||0} of ${lim(x[0])} points`}</small></span>${tk(S.cv===x[0])}</button>`).join('')}</div><div class="cf-msep"></div><button class="cf-mr" data-pc=""><span class="cf_t">No backup</span>${tk(!S.cv)}</button>`,ev=>{const o=ev.target.closest('[data-pc]');if(!o)return;M.close();S.cv=o.dataset.pc;paint()},{w:b.offsetWidth});search(m);return}
+  if(a==='add'){if(!S.p)return;const p=PEOPLE.find(x=>x[0]===S.p);const iv=el.querySelector('[data-a="cap"]');const v=parseInt(iv.value,10);if(!(v>0&&v<1000)){iv.classList.add('need');iv.focus();return}
+   const row=[p[0],p[1],p[2],p[3]];D.add.push(row);joinLaw();if(v!==D.limit)D.per[p[0]]=v;if(S.cv)D.cover[p[0]]=S.cv;save();amClose();rer();
+   say(`${p[1]} added to the legal team`,()=>{D.add=D.add.filter(x=>x[0]!==p[0]);const L=window.CF_LAW;if(L){const i=L.findIndex(l=>l[0]===p[0]);if(i>=0)L.splice(i,1)}delete D.per[p[0]];delete D.cover[p[0]];Object.keys(D.cover).forEach(k=>{if(D.cover[k]===p[0])delete D.cover[k]});Object.keys(D.manual).forEach(k=>{if(D.manual[k]===p[0])delete D.manual[k]});save();rer()})}});
+ el.addEventListener('input',e=>{if(e.target.dataset.a==='cap'){e.target.classList.remove('need');S.v=e.target.value}});
+ el.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.a==='cap'){e.preventDefault();el.querySelector('[data-a="add"]').click()}});
+ setTimeout(()=>el.querySelector('[data-a="person"]').focus(),30)}
 const pg=()=>lwH();
 let st=null,bound=null;
 const which=()=>(location.hash.match(/^#settings\/intake\/(queue|lawyers)/)||[])[1];
@@ -14887,10 +15097,15 @@ function bind(host){if(bound===host)return;bound=host;
    M.menu(b,`<div class="sl-pzm"><div class="sl-pzh">Capacity</div><label class="cx-pr lw-pl"><span>Each lawyer can hold</span><input class="cf-in cx-n" data-lim="1" inputmode="numeric" value="${T.limit}" aria-label="Points each lawyer can hold"><em>points</em></label><div class="rt-pg">Count requests that are</div><div class="lw-ck">${ck()}</div></div><div class="sl-pzf"><button class="cf-btn cf_ghost" data-k="cancel">Cancel</button><button class="cf-btn dark" data-k="save">Save</button></div>`,(ev,m)=>{
     const c=ev.target.closest('[data-ct]');if(c){T.count[c.dataset.ct]=T.count[c.dataset.ct]?0:1;m.querySelector('.lw-ck').innerHTML=ck();return}
     const k2=ev.target.closest('[data-k]');if(!k2)return;M.close();if(k2.dataset.k!=='save')return;const v=parseInt(m.querySelector('[data-lim]').value,10);const old={limit:D.limit,count:D.count};const w0=waiting().length;if(v>0)D.limit=v;D.count=T.count;save();rer();const gone=w0-waiting().length;say('Capacity saved',()=>{D.limit=old.limit;D.count=old.count;save();rer()})},{w:300});return}
+  if(k==='lwnew'){e.stopPropagation();amOpen();return}
   if(k==='sort'){const kk=b.dataset.k;if(LS2.k===kk)LS2.dir*=-1;else{LS2.k=kk;LS2.dir=1}rer();return}
-  if(k==='lwtab'){LF.st=b.dataset.v;rer();return}
-  if(k==='flt'){e.stopPropagation();const M=window.CF_MENU;const kk=b.dataset.k;const arr=kk==='st'?LST:LCV;
-   M.menu(b,arr.map(x=>`<button class="cf-mr" data-fv="${x[0]}"><span class="sl-tk">${LF[kk]===x[0]?ic('check',14,2):''}</span><span class="cf_t">${x[1]}</span></button>`).join(''),(ev)=>{const o=ev.target.closest('[data-fv]');if(!o)return;M.close();LF[kk]=o.dataset.fv;rer()},{w:200});return}
+  if(k==='lwsrch'){LF.so=LF.so||LF.q?0:1;if(!LF.so)LF.q='';rer();if(LF.so){const i=st.querySelector('.lw-bar input[data-w="lwq"]');i&&i.focus()}return}
+  if(k==='lwv'){e.stopPropagation();window.OBX.menu(b,LVW.map(v=>({label:v[1],tick:LF.st===v[0],run:()=>{LF.st=v[0];rer()}})),{left:true,search:false});return}
+  if(k==='lwgrp'){e.stopPropagation();window.OBX.menu(b,LGR.map(v=>({label:v[1],tick:LF.grp===v[0],run:()=>{LF.grp=v[0];rer()}})),{left:true,search:false});return}
+  if(k==='lwadd'){e.stopPropagation();window.OBX.menu(b,LFD.filter(d=>!LF.flt.some(f=>f.key===d.key)).map(d=>({label:d.label,run:()=>{LF.flt.push({key:d.key,vals:[]});rer();setTimeout(()=>st.querySelector(`.lw-bar [data-chip="${d.key}"]`)?.click(),0)}})),{left:true,search:false});return}
+  if(k==='lwchip'){e.stopPropagation();const f=LF.flt.find(x=>x.key===b.dataset.chip);const d=LFD.find(x=>x.key===f.key);const set=new Set(f.vals);
+   window.OBX.menu(b,[...d.opts.map(o=>({label:o,tick:set.has(o),run:()=>{set.has(o)?set.delete(o):set.add(o);f.vals=[...set];rer();setTimeout(()=>st.querySelector(`.lw-bar [data-chip="${f.key}"]`)?.click(),0)}})),{rule:true},{label:'Remove filter',icon:'trash',danger:true,run:()=>{LF.flt=LF.flt.filter(x=>x!==f);rer()}}],{left:true});return}
+  if(k==='lwcols'){e.stopPropagation();window.OBX.menu(b,LCL.map(c=>({label:c[1],tick:!!LCOL[c[0]],run:()=>{LCOL[c[0]]=LCOL[c[0]]?0:1;rer();setTimeout(()=>st.querySelector('.lw-bar [data-w="lwcols"]')?.click(),0)}})),{search:false});return}
   if(k==='qalert'){e.stopPropagation();window.CF_ALERT.pop(b,old=>{rer();say('Alert saved',()=>{window.RULES.D().alert=old;window.RULES.save();rer()})});return}
   if(k==='qasg'){e.stopPropagation();const rid=b.dataset.id;const M=window.CF_MENU;
    const it=x=>`<button class="cf-mr lw-p" data-ap="${x[0]}"><span class="sl-av" style="background:${x[2]}">${ini(x[1])}</span><span class="cf_t">${E(x[1])}<small>${isOff(x[0])?'Away today':`${OPEN[x[0]]||0} of ${lim(x[0])} points`+(isFull(x[0])?' · full':'')}</small></span></button>`;
@@ -14901,6 +15116,7 @@ function bind(host){if(bound===host)return;bound=host;
    const m=M.menu(b,`<div class="lw-ps">${ic('search',14,1.6)}<input placeholder="Search people" aria-label="Search people" spellcheck="false"></div><div class="lw-pl">${law().filter(x=>x[0]!==id).map(it).join('')}</div>${cur?`<div class="cf-msep"></div><button class="cf-mr" data-cv=""><span class="cf_t">Remove backup</span></button>`:''}`,(ev)=>{const o=ev.target.closest('[data-cv]');if(!o)return;M.close();const v=o.dataset.cv;const old=D.cover[id]||'';const w0=waiting().length;if(v)D.cover[id]=v;else delete D.cover[id];save();rer();const gone=w0-waiting().length;say((v?`${nm(v)} is ${first(id)}’s backup`:`${first(id)} has no backup`),()=>{if(old)D.cover[id]=old;else delete D.cover[id];save();rer()})},{w:280});
    const qi=m.querySelector('.lw-ps input');qi.addEventListener('input',()=>{const q=qi.value.trim().toLowerCase();let any=0;m.querySelectorAll('.lw-p').forEach(r=>{const on=!q||r.textContent.toLowerCase().includes(q);r.hidden=!on;if(on)any=1});let em=m.querySelector('.lw-pe');if(!any&&!em){em=document.createElement('p');em.className='lw-pe';em.textContent='No one matches';m.querySelector('.lw-pl').after(em)}else if(any&&em)em.remove()});
    qi.addEventListener('mousedown',ev=>ev.stopPropagation());qi.addEventListener('click',ev=>ev.stopPropagation());setTimeout(()=>qi.focus(),20);return}});
+ host.addEventListener('focusout',e=>{const x=e.target.closest&&e.target.closest('[data-w="lwq"]');if(!x||!which()||x.value.trim())return;setTimeout(()=>{if(LF.so&&!LF.q){LF.so=0;rer()}},150)});
  host.addEventListener('input',e=>{const x=e.target.closest('[data-w="lwq"]');if(!x||!which())return;LF.q=x.value;const r=st.querySelector('.lw-rows');if(r)r.innerHTML=lwRowsH()});
  host.addEventListener('change',e=>{if(!which())return;const x=e.target.closest('[data-w]');if(!x)return;const k=x.dataset.w;const v=parseInt(x.value,10);
   if(k==='limit'){if(v>0){const w0=waiting().length;D.limit=v;save();rer();const gone=w0-waiting().length;say(`Each lawyer can hold ${v} points`)}else{x.value=D.limit}return}
@@ -14923,7 +15139,7 @@ window.CF_WHY=(name,r)=>{const L=law();
  for(const p of rules){n=p.id==='def'?0:R.pol.filter(q=>q.on).indexOf(p)+1;if(p.to==='all'||p.to.includes(me[0])){hit=p;break}}
  if(!hit)return ['assigned it to '+name,''];
  const pool=hit.to==='all'||hit.to.length>1;const used=OPEN[me[0]]||0;
- const why=pool?(hit.pick==='turns'?'Their turn.':`Least work: ${used} of ${lim(me[0])} points.`):'The only lawyer on this rule.';
+ const why=pool?(hit.pick==='turns'?'Round robin: their turn.':`Most spare capacity: ${used} of ${lim(me[0])} points in use.`):'The only lawyer on this rule.';
  return [`assigned it to ${name}`,`${n?`Rule ${n} · `:''}${hit.name}. ${why}`]};
 })();
 
@@ -15266,7 +15482,14 @@ const OBS_SEED_TYPES={
 const obsType=t=>OBS_SEED_TYPES[t]||{owner:null,risk:'medium',remind:'7 days before',esc:'Never'};
 const obsRemindSeed=t=>[...String(t.remind||'').matchAll(/\d+/g)].map(m=>({d:-Number(m[0]),to:'@a'}))
  .concat(/(\d+) days? late/.test(t.esc||'')?[{d:Number(RegExp.$1)>=7?7:Number(RegExp.$1)>=3?3:1,to:(t.esc.match(/tell (.+)$/)||[])[1]||'@a'}]:[])
- .filter(r=>OBS_WHEN.some(([d])=>d===r.d)).sort((a,b)=>a.d-b.d);
+ .filter(r=>Number.isFinite(r.d)).sort((a,b)=>a.d-b.d);
+/* 7 Dec: reminder time is typed — a number plus one unit menu (days before … weeks after), like SLA reminders */
+const OBS_U={day:1,week:7,month:30};
+const OBS_UO=[['day','before'],['week','before'],['month','before'],['day','after'],['week','after']];
+const obsRu=r=>r.u&&OBS_U[r.u]?r.u:'day';
+const obsRn=r=>Math.round(Math.abs(r.d)/OBS_U[obsRu(r)]);
+const obsRw=r=>r.d>0?'after':'before';
+const obsUl=(n,u,w)=>`${n===1?u:u+'s'} ${w}`;
 const obsAll=(...doc)=>({op:'all',items:[{f:'doc',o:'is',v:doc}]});
 const OBS_SEED_RULES=[
  {name:'Notice to stop a renewal',type:'Renewal',match:'renew|notice to end|terminat',rec:['due','notice','method','missed'],ask:'The last day either side can give notice so the contract does not renew, how much notice is needed and how it must be given.',cond:obsAll('MSA','Services agreement','Reseller agreement')},
@@ -15310,6 +15533,8 @@ if(!D||!D.rules){const at='2026-11-18T10:20:00';
   x.createdBy=x.by;const had=new Set(x.rec);if(had.has('notice'))had.add('due');x.rec=OBS_REC.map(([k])=>k).filter(k=>had.has(k));if(!x.rec.length)x.rec=['due'];
   x.risk=obsType(x.type).risk;x.owner=obsType(x.type).owner;x.remind=obsRemindSeed(obsType(x.type));return x}),props:PROP_SEED()};save()}
 for(const x of D.props)if(!x.locked&&!OBS_REC.some(([k])=>k===x.id))OBS_REC.push([x.id,x.name,()=>(TYPES[x.t]?TYPES[x.t][1]:'').replace(/^\s*<svg[^>]*>/,'').replace(/<\/svg>\s*$/,'')]);
+/* 7 Dec: 'Add property' in a rule lists exactly what is on Settings › Obligation properties (cf.js S.forms.op). Old keys kept for saved rules. */
+const obsRecSync=()=>{if(!window.CF_OBPROPS)return;const A={dd:'due',rsp:'by',trg:'every',am:'amount'};const L=window.CF_OBPROPS();OBS_REC.length=0;L.forEach(p=>OBS_REC.push([A[p.k]||p.k,p.label,()=>p.svg.replace(/^\s*<svg[^>]*>/,'').replace(/<\/svg>\s*$/,'')]))};obsRecSync();
 const obsMadeBy=x=>x.createdBy||x.by;
 const obsModified=x=>{if(x.updated!=='2026-11-18T10:20:00')return x.updated;const n=+String(x.id).replace(/\D/g,'')||0,d=new Date('2026-12-02T16:40:00');d.setDate(d.getDate()-((n*5)%23));d.setHours(9+(n*3)%8,(n*17)%60);return d.toISOString().slice(0,19)};
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -15424,7 +15649,7 @@ function listPage({key,title,noun,cta,items,open,view,cols,groups,menu:rowMenu,f
    body.replaceChildren(...[...by.entries()].sort((a,b)=>g.order(a[0])-g.order(b[0])).flatMap(([k,xs])=>[h('div',{class:'rf-gh obx-gh'},h('span',{class:'obx-gh-m'},g.mark(k)),h('span',{class:'obx-gh-t'},k),h('span',{class:'obx-gh-n'},String(xs.length))),...xs.map(rowEl)]))}
   else body.replaceChildren(...rs.map(rowEl))}
  paintBody();
- const table=h('div',{class:'pb-table',role:'table','aria-label':title,style:`--pb-cols:${vis.map(c=>c.track).join(' ')} 28px;--pb-eq:repeat(${vis.length},minmax(0,1fr)) 28px`},head,body);
+ const table=h('div',{class:'pb-table',role:'table','aria-label':title,style:`--pb-cols:${vis.map(c=>c.track).join(' ')} 28px`},head,body);
  return h('div',{class:'pb mx rf-page'},h('header',{class:'lib-head pb-head rf-top'},h('h1',{class:'view-title'},title),cta),h('div',{class:'pb-card rf-list has-filters'},tools,table))}
 let flash=null;
 
@@ -15478,7 +15703,7 @@ function obsEditAsk(b,v){const lo=v.toLowerCase(),ss=b.match(/[^.]+\.(\s|$)/g)||
 
 function rulePage(id){
  const rule=D.rules.find(x=>x.id===id);if(!rule){nav('ob-rules');return h('div')}
- const f=JSON.parse(JSON.stringify(rule));f.rec=(f.rec||[]).filter(k=>OBS_REC.some(([x])=>x===k));
+ obsRecSync(); const f=JSON.parse(JSON.stringify(rule));f.rec=(f.rec||[]).filter(k=>OBS_REC.some(([x])=>x===k));
  if(!f.remind)f.remind=f.type?obsRemindSeed(obsType(f.type)):[];f.backfill=!!rule.draft;let dirty=!!rule.draft;
  const title=h('input',{class:'obs-title obs-nm',value:f.name,placeholder:'Name','aria-label':'Name',spellcheck:'false',oninput:e=>{f.name=e.target.value;touch()},onkeydown:e=>{if(e.key==='Enter')e.target.blur()}});
  const save1=h('button',{class:'obs-btn is-primary',type:'button',onclick:()=>{const run=f.backfill&&f.on;Object.assign(rule,f,{by:USER.name,updated:mxNow()});delete rule.draft;delete rule.backfill;save();f.backfill=false;back.paint();dirty=false;sync();run?obsRun(rule):toast(`${rule.name} saved`)}},'Save');
@@ -15556,16 +15781,22 @@ function rulePage(id){
  const opts=h('div',{class:'obs-opts obs-card'},back,skip,proof);
  /* reminders */
  const remCard=h('div',{class:'obs-rem obs-card'}),rem=h('div',{class:'obs-list-w'});
- const addRem=()=>{const next=OBS_WHEN.map(([d])=>d).find(d=>!f.remind.some(r=>r.d===d));if(next===undefined)return;f.remind.push({d:next,to:'@a'});f.remind.sort((a,b)=>a.d-b.d);paintRem();touch()};
+ const addRem=()=>{const next=OBS_WHEN.map(([d])=>d).find(d=>!f.remind.some(r=>r.d===d))??-1;f.remind.push({d:next,u:'day',to:'@a'});f.remind.sort((a,b)=>a.d-b.d);paintRem();touch()};
  const remAdd=h('button',{class:'obs-add',type:'button',onclick:addRem},h('span',{html:OBS_SVG.plus}),'Add reminder');
  const remNone=emptyRow('Add reminder',addRem);
  const paintRem=()=>{const rows=f.remind.map(r=>{const k=r.d<0?'before':r.d===0?'on':'late';
-   const whenB=h('button',{class:'obs-dd',type:'button','aria-haspopup':'menu',onclick:e=>{e.stopPropagation();menu(whenB,OBS_WHEN.filter(([d])=>d===r.d||!f.remind.some(y=>y.d===d)).map(([d,l])=>({label:l,tick:d===r.d,run:()=>{r.d=d;f.remind.sort((a,b)=>a.d-b.d);paintRem();touch()}})),{fit:true})}},
-    h('span',{class:'obs-dd-t'},h('span',{class:'obs-dd-ic'+(k==='late'?' is-late':''),html:OBS_SVG.bell}),OBS_WHEN.find(([d])=>d===r.d)[1]),h('span',{class:'obs-dd-c',html:OBS_SVG.chev}));
+   const nIn=h('input',{class:'obs-tn',type:'text',inputmode:'numeric','aria-label':'How long',value:String(obsRn(r)),
+     oninput:e=>{const v=parseInt(e.target.value,10);if(!(v>=0))return;r.d=(obsRw(r)==='after'?1:-1)*v*OBS_U[obsRu(r)];uL.textContent=obsUl(v,obsRu(r),obsRw(r));touch()},
+     onchange:()=>{f.remind.sort((a,b)=>a.d-b.d);paintRem()}});
+   const uL=h('span',{class:'obs-dd-t'},obsUl(obsRn(r),obsRu(r),obsRw(r)));
+   const uB=h('button',{class:'obs-tu',type:'button','aria-haspopup':'menu','aria-label':'Unit',onclick:e=>{e.stopPropagation();const n=obsRn(r);
+     menu(uB,OBS_UO.map(([u,w])=>({label:obsUl(n,u,w),tick:u===obsRu(r)&&w===obsRw(r),run:()=>{r.u=u;r.d=(w==='after'?1:-1)*n*OBS_U[u];f.remind.sort((a,b)=>a.d-b.d);paintRem();touch()}})),{left:true,search:false})}},
+    uL,h('span',{class:'obs-dd-c',html:OBS_SVG.chev}));
+   const whenB=h('div',{class:'obs-dd obs-tsp'+(k==='late'?' is-late':'')},nIn,h('span',{class:'obs-tsep'}),uB);
    const toB=h('button',{class:'obs-dd',type:'button','aria-haspopup':'dialog',onclick:e=>{e.stopPropagation();peoplePick(toB,r.to,v=>{r.to=v;paintRem();touch()},{lead:{label:'Assignee',value:'@a'},ph:'Send to a person or team…'})}},
     h('span',{class:'obs-dd-t'},(r.to==='@a'||obIsTeam(r.to))?h('span',{class:'obs-tm','aria-hidden':'true',html:OBS_SVG.tm}):face(r.to,'pb-av obs-av'),r.to==='@a'?'Assignee':r.to),h('span',{class:'obs-dd-c',html:OBS_SVG.chev}));
    return h('div',{class:'obs-rr'},whenB,toB,obsMore('More for this reminder',[{label:'Remove',icon:'trash',danger:true,run:()=>{f.remind=f.remind.filter(y=>y!==r);paintRem();touch()}}]))});
-  remN.textContent=f.remind.length;remCard.replaceChildren(...rows);remAdd.hidden=!f.remind.length||f.remind.length>=OBS_WHEN.length;rem.replaceChildren(...(f.remind.length?[remCard]:[remNone]))};paintRem();
+  remN.textContent=f.remind.length;remCard.replaceChildren(...rows);remAdd.hidden=!f.remind.length;rem.replaceChildren(...(f.remind.length?[remCard]:[remNone]))};paintRem();
  const dsec=(t,say,...body)=>h('section',{class:'obs-dsec'},h('div',{class:'obs-dl'},h('h3',{},t),h('p',{},say)),h('div',{class:'obs-dr'},...body));
  const dfield=(label,...control)=>h('div',{class:'obs-df'},h('div',{class:'obs-dlbl'},...[].concat(label)),...control.filter(Boolean));
  sync();requestAnimationFrame(()=>{grow(ask);if(f.example)grow(ex)});new ResizeObserver(()=>{grow(ask);if(!exBox.hidden)grow(ex)}).observe(pbIn);
@@ -15623,7 +15854,7 @@ function testPanel(f){const api={onOpen:null};let docs=[],n=0,timers=[],ranSig=n
   return h('div',{class:'tpn-zone obs-t2-zone',role:'button',tabindex:'0',onclick:choose,onkeydown:e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose()}}},
    h('span',{class:'tpn-fan','aria-hidden':'true'},h('span',{class:'tpn-page is-l'},h('i'),h('i'),h('i'),h('b',{class:'is-pdf'},'PDF')),h('span',{class:'tpn-page is-r'},h('i'),h('i'),h('i'),h('b',{},'DOC')),h('span',{class:'tpn-zone-ic',html:ICON_UP})),
    h('span',{class:'tpn-zone-t'},'Drop signed contracts here'),h('span',{class:'tpn-acts'},h('button',{class:'btn',type:'button',onclick:e=>{e.stopPropagation();choose()}},'Choose Files'),fromB))};
- const LAB=Object.fromEntries(OBS_REC.map(([k,l])=>[k,l]));
+ obsRecSync(); const LAB=Object.fromEntries(OBS_REC.map(([k,l])=>[k,l]));
  const hl=(text,head)=>{const words=(f.match||'').split('|').filter(w=>w&&!/[.*]/.test(w));if(!words.length)return [text];const re=new RegExp('('+words.join('|')+')','i');const m=text.match(re);if(!m)return [text];const i=m.index;
   const s=text.lastIndexOf('.',i)+1,e2=text.indexOf('.',i);const a=text.slice(0,s),b=text.slice(s,e2<0?text.length:e2+1),c=e2<0?'':text.slice(e2+1);return [a,h('mark',{},b),c]};
  const card=(o,c)=>h('div',{class:'obs-card obs-t2-card'},h('div',{class:'obs-card-b'},h('div',{class:'obs-card-t'},o.title),
@@ -15717,7 +15948,7 @@ function go(){if(!host)return;const w=which();if(!w)return;closeMenu();
  wrap.append(w.p==='rules'?(w.id?rulePage(w.id):rulesPage()):propsPage());
  const sc=document.querySelector('.main');if(sc)sc.scrollTop=w.id&&lastId!==w.id?0:y;lastId=w.id}
 let lastId=null;
-window.OBX={render(h0){host=h0;go()},on:()=>!!which()};
+window.OBX={render(h0){host=h0;go()},on:()=>!!which(),menu:(a,i,o)=>menu(a,i,o),closeMenu:()=>closeMenu()};  /* 7 Dec: Legal capacity reuses the platform list menus */
 
 if(/^#settings\/ob-(rules|props)/.test(location.hash)){const st=document.getElementById('st');st&&window.OBX.render(st)}
 })();
@@ -15762,7 +15993,7 @@ const AP_F={
  'What they need':{ops:['is','is not'],vals:['New contract','Review their paper','Amendment','Renewal','Termination']},
  'Start date':{ops:['is before','is after'],text:'1 Jan 2027'},
  'End date':{ops:['is before','is after'],text:'31 Dec 2027'},
- 'Yearly value':{ops:['is more than','is less than'],text:'£250,000'},
+ 'Yearly value':{ops:['is more than','is less than'],text:'250,000',money:1},
  'Governing law':{ops:['is','is not'],vals:['England and Wales','New York','Delaware','India','Singapore']},
  'Budget holder':{ops:['is','is not'],vals:['Sales','Finance','Procurement','Marketing','People']},
  'Counterparty':{ops:['is','is not'],text:'Brightwell'},
@@ -15774,14 +16005,15 @@ const AP_F={
  'Stage of document':{ops:['is'],vals:['Drafting','In negotiation','Out for signature']},
  'Version changes':{ops:['is'],vals:['Version upgraded','Any edit']}
 };
+const AP_CUR=['GBP','USD','EUR','INR','SGD'];const AP_SYM={GBP:'£',USD:'$',EUR:'€',INR:'₹',SGD:'S$'};const apCurOf=v=>{const x=String(v||'');return ['SGD','GBP','USD','EUR','INR'].find(c=>x.startsWith(AP_SYM[c]))||'GBP'};const apNumOf=v=>String(v||'').replace(/^[^0-9]*/,'');
 const AP_FG=[{h:'Fields'},'Companies signing','What they need','Start date','End date','Yearly value','Governing law','Budget holder','Counterparty',{h:'About the request'},'Type','Intake channel','Paper','Counterparty country','Stage of request','Stage of document','Version changes'];
 const AP_TICK='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 8.5 3 3 6-7"/></svg>';
 const AP_REM=['1 working day','2 working days','3 working days','1 week','Never'];
 const AP_RW=['1 working day after asking','2 working days after asking','3 working days after asking','1 week after asking','2 weeks after asking'];
 const AP_RWHO=['Approvers','Requester','Grace Coleman','Roger Bennett','Matt Rivera','Elena Petrova','Tom Fisher','Arjun Rao','Ana Mehta'];
-const AP_UNITS=[['hour','hours'],['working day','working days'],['day','days'],['week','weeks']];
-const apRP=w=>{const m=String(w||'').match(/^(\d+)\s+(working days?|hours?|days?|weeks?)/);if(!m)return {n:2,u:'working day'};const u=AP_UNITS.find(x=>m[2]===x[0]||m[2]===x[1]);return {n:+m[1],u:u?u[0]:'working day'}};
-const apUL=(n,u)=>{const x=AP_UNITS.find(y=>y[0]===u)||AP_UNITS[1];return (n===1?x[0]:x[1])+' after asking'};
+const AP_UNITS=[['hour','hours'],['day','days'],['week','weeks']];
+const apRP=w=>{const m=String(w||'').match(/^(\d+)\s+(working days?|hours?|days?|weeks?)/);if(!m)return {n:2,u:'day'};const k=m[2].replace(/^working /,'');const u=AP_UNITS.find(x=>k===x[0]||k===x[1]);return {n:+m[1],u:u?u[0]:'day'}};/* 6 Dec: units are hours, days, weeks; no 'after asking' */
+const apUL=(n,u)=>{const x=AP_UNITS.find(y=>y[0]===u)||AP_UNITS[1];return n===1?x[0]:x[1]};
 const apRW=(n,u)=>`${n} ${apUL(n,u)}`;
 const AP_BELL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9a6 6 0 1 0-12 0c0 5-2 6.5-2 6.5h16S18 14 18 9z"/><path d="M13.7 19a2 2 0 0 1-3.4 0"/></svg>';
 const AP_TEAM='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="3"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5"/><circle cx="17" cy="9.5" r="2.4"/><path d="M15.5 14.6c2.4-.3 4.4 1 5 3.9"/></svg>';
@@ -15821,15 +16053,13 @@ function apPage(){if(apEd)return apEdPage();
  const rows=AP.map((r,i)=>`<div class="ap-tr${r.on?'':' off'}" role="row" tabindex="0" data-ap-row="${i}">
   <div class="ap-on">${sw(r.on,r.n+' is on','data-ap-sw="'+i+'"')}</div>
   <div class="ap-nm"><b>${e(r.n)}</b></div>
-  <div class="ap-wait">${waitH(r,i)}</div>
   <div class="ap-by">${byH(r.by||(AP_BY[i]||[])[0]||'Roger Bennett')}</div><div class="ap-upd">${e(r.upd||(AP_BY[i]||[])[1]||'Today')}</div>
   <div class="ap-mw"><button class="ap-kb" data-ap-kb="${i}" aria-label="More for ${e(r.n)}" aria-haspopup="menu" aria-expanded="${apMenu===i}">${AP_MORE}</button>${apMenu===i?`<div class="ap-menu" role="menu"><button class="ap-mi" role="menuitem" data-ap-mi="edit" data-i="${i}">Edit</button><button class="ap-mi" role="menuitem" data-ap-mi="dup" data-i="${i}">Duplicate</button><button class="ap-mi dng" role="menuitem" data-ap-mi="del" data-i="${i}">Delete rule</button></div>`:''}</div>
  </div>`).join('');
  return `<div class="st-pg ap-pg"><div class="st-top"><h2>Approvals</h2><button class="primary" data-ap-new>${SV.plus}New rule</button></div>
- <p class="ap-lead">When a contract matches a rule, Clavia asks the people in its approval chain for an OK before the contract goes to signing.</p>
- <div class="ap-tbl" role="table"><div class="ap-th" role="row"><div>Active</div><div>Rule</div><div>Waiting now</div><div>Created by</div><div>Last updated</div><div></div></div>
+ <div class="ap-tbl" role="table"><div class="ap-th" role="row"><div>Active</div><div>Rule</div><div>Created by</div><div>Last updated</div><div></div></div>
  ${rows||'<div class="ap-empty">No approval rules yet.</div>'}
- <div class="ap-tr ap-fall${apPeople(AP_FALL).length?' has':''}" role="row" tabindex="0" data-ap-row="fall"><div class="ap-on" data-tip="Always on"><button class="st-sw on ap-lock" disabled aria-label="Always on"><i></i></button></div><div class="ap-nm"><b>Everything else</b></div><div class="ap-wait"><span class="ap-wn0">–</span></div><div class="ap-by">${byH('Clavia')}</div><div class="ap-upd">2 Oct</div><div class="ap-mw"><button class="ap-kb" data-ap-kb="fall" aria-label="More for Everything else" aria-haspopup="menu" aria-expanded="${apMenu==='fall'}">${AP_MORE}</button>${apMenu==='fall'?`<div class="ap-menu" role="menu"><button class="ap-mi" role="menuitem" data-ap-mi="edit" data-i="fall">Edit</button></div>`:''}</div></div>
+ <div class="ap-tr ap-fall${apPeople(AP_FALL).length?' has':''}" role="row" tabindex="0" data-ap-row="fall"><div class="ap-on" data-tip="Always on"><button class="st-sw on ap-lock" disabled aria-label="Always on"><i></i></button></div><div class="ap-nm"><b>Everything else</b></div><div class="ap-by">${byH('Clavia')}</div><div class="ap-upd">2 Oct</div><div class="ap-mw"><button class="ap-kb" data-ap-kb="fall" aria-label="More for Everything else" aria-haspopup="menu" aria-expanded="${apMenu==='fall'}">${AP_MORE}</button>${apMenu==='fall'?`<div class="ap-menu" role="menu"><button class="ap-mi" role="menuitem" data-ap-mi="edit" data-i="fall">Edit</button></div>`:''}</div></div>
  </div></div>`;
 }
 function apOpen(i){const src=i==='fall'?AP_FALL:i==null?{n:'',ins:'',on:1,cj:'and',cs:[['Type','is','NDA']],ppl:[],jn:[],rem:'2 working days'}:AP[i];
@@ -15840,7 +16070,7 @@ const apIsFall=()=>apEd&&apEd.i==='fall';
 const apDirty=()=>!!apEd&&JSON.stringify(apEd.r)!==apEd.orig;
 const apDirtySync=()=>{const b=document.querySelector('.ap-ed [data-ap-save]');if(b)b.disabled=!apDirty()};
 function apDd(key,cur,opts,ph,cls,ic){const open=apEd.dd===key;
- return `<div class="ap-dd${cls?' '+cls:''}"><button type="button" class="ap-ddb${cur?'':' is-ph'}${ic?' has-ic':''}" data-ap-dd="${key}" aria-haspopup="listbox" aria-expanded="${open}">${ic?ic(cur):''}<span>${e(cur||ph)}</span>${SV.down}</button>${open?`<div class="ap-menu${key==='p'?'':' ap-tk'}" role="listbox">${opts.map(o=>typeof o==='object'?`<div class="ap-mh" role="presentation">${e(o.h)}</div>`:`<button type="button" class="ap-mi${o===cur?' cur':''}" role="option" aria-selected="${o===cur}" data-ap-pick="${key}" data-v="${e(o)}">${key==='p'?apAv(o):`<span class="ap-tkc">${o===cur?AP_TICK:''}</span>`}${ic&&key[1]==='p'?ic(o):''}${e(o)}</button>`).join('')}</div>`:''}</div>`}
+ return `<div class="ap-dd${cls?' '+cls:''}"><button type="button" class="ap-ddb${cur?'':' is-ph'}${ic?' has-ic':''}" data-ap-dd="${key}" aria-haspopup="listbox" aria-expanded="${open}">${ic?ic(cur):''}<span>${e(cur||ph)}</span>${SV.down}</button>${open?`<div class="ap-menu${key==='p'?'':' ap-tk'}" role="listbox">${/^(p|pg\d+|rp\d+)$/.test(key)?`<div class="ap-mq">${SV.search||''}<input data-ap-q placeholder="Search people" aria-label="Search people" autocomplete="off"></div>`:''}${opts.map(o=>typeof o==='object'?`<div class="ap-mh" role="presentation">${e(o.h)}</div>`:`<button type="button" class="ap-mi${o===cur?' cur':''}" role="option" aria-selected="${o===cur}" data-ap-pick="${key}" data-v="${e(o)}">${key==='p'?apAv(o):`<span class="ap-tkc">${o===cur?AP_TICK:''}</span>`}${ic&&key[1]==='p'?ic(o):''}${e(o)}</button>`).join('')}</div>`:''}</div>`}
 function apPv(r){const why=apIsFall()?'This contract matches none of the approval rules.':`It matches “${r.n||'this rule'}”${r.cs.length?': '+apWhen(r):''}.`;
  return `<p class="ap-pv-l"><span>Why you’re asked</span>${e(why)}</p><p class="ap-pv-l"><span>What to look at</span>${r.ins&&r.ins.trim()?e(r.ins):'<em>No instructions yet. Approvers will only see why they were asked.</em>'}</p>`}
 const apPvPaint=()=>{const v=document.querySelector('.ap-ed .ap-pv');if(v&&apEd)v.innerHTML='<div class="ap-pv-h">What approvers see in the request</div>'+apPv(apEd.r)};
@@ -15848,7 +16078,7 @@ function apPaint(){if(!apEd)return;render();requestAnimationFrame(()=>{const m=d
 function apEdPage(){const r=apEd.r;
  const jt=(j,g)=>`<button type="button" class="ap-cj" data-ap-cj="${g}" title="Switch between and / or">${j==='or'?'or':'and'}</button>`;
  const lab=(k,j,g)=>k?jt(j,g):'<span class="ap-wh">Where</span>';
- const cond=(c,path,label)=>{const [f,o,v]=c,F=AP_F[f];return `<div class="ap-cr"><span class="ap-cl">${label}</span>${apDd('f'+path,f,AP_FG,'','ap-fdd')}${apDd('o'+path,o,F.ops)}${F.text?`<input class="st-in ap-vi" data-ap-val="${path}" value="${e(v)}" placeholder="${F.text}" aria-label="${e(f)}">`:apDd('v'+path,v,F.vals,'Choose')}<button type="button" class="ap-x" data-ap-cx="${path}" aria-label="Remove condition">${SV.x}</button></div>`};
+ const cond=(c,path,label)=>{const [f,o,v]=c,F=AP_F[f];return `<div class="ap-cr"><span class="ap-cl">${label}</span>${apDd('f'+path,f,AP_FG,'','ap-fdd')}${apDd('o'+path,o,F.ops)}${F.money?`<div class="ap-tsp ap-money"><input class="ap-mn" data-ap-val="${path}" value="${e(apNumOf(v))}" placeholder="${F.text}" aria-label="${e(f)}" inputmode="numeric"><span class="ap-tsep"></span>${apDd('cur'+path,apCurOf(v),AP_CUR,'','ap-ru ap-curdd')}</div>`:F.text?`<input class="st-in ap-vi" data-ap-val="${path}" value="${e(v)}" placeholder="${F.text}" aria-label="${e(f)}">`:apDd('v'+path,v,F.vals,'Choose')}<button type="button" class="ap-x" data-ap-cx="${path}" aria-label="Remove condition">${SV.x}</button></div>`};
  const conds=r.cs.map((c,i)=>c.g?`<div class="ap-cr ap-gr"><span class="ap-cl">${lab(i,r.cj,'')}</span><div class="ap-g">${c.items.map((x,j)=>cond(x,i+'.'+j,lab(j,c.j,i))).join('')}<div class="ap-ga"><button type="button" class="ap-add" data-ap-gadd="${i}">${SV.plus}Add rule</button><button type="button" class="ap-gx" data-ap-gdel="${i}" aria-label="Remove group" title="Remove group">${SV.x}</button></div></div></div>`:cond(c,String(i),lab(i,r.cj,''))).join('');
  const ch=apCh(r);const left0=AP_PEOPLE.concat(AP_ANY).filter(p=>!apPeople(r).includes(p));
  const who=(x,path)=>`<span class="ap-pn"><b>${e(x)}</b></span><button type="button" class="ap-x" data-ap-px="${path}" aria-label="Remove ${e(x)}">${SV.x}</button>`;
@@ -15862,7 +16092,7 @@ function apEdPage(){const r=apEd.r;
   ${fall?`<section class="ap-sec"><div class="ap-sl"><h3>When it applies</h3><p>Contracts that match none of your rules.</p></div><div class="ap-sr"><p class="ap-fl-lead">Leave the chain empty and these contracts go straight to signing.</p></div></section>`:`<section class="ap-sec"><div class="ap-sl"><h3>When it applies</h3><p>Which contracts need this approval.</p></div><div class="ap-sr"><div class="ap-cbox"><div class="ap-cs">${conds}</div><div class="ap-cft"><div class="ap-addw"><button type="button" class="ap-add" data-ap-dd="addm" aria-haspopup="menu" aria-expanded="${apEd.dd==='addm'}">${SV.plus}Add rule<span class="ap-cv2">${SV.down}</span></button>${apEd.dd==='addm'?`<div class="ap-menu ap-addm" role="menu"><button type="button" class="ap-mi" role="menuitem" data-ap-cadd>Rule</button><button type="button" class="ap-mi" role="menuitem" data-ap-gnew>Group</button></div>`:''}</div></div></div></div></section>`}
   <section class="ap-sec"><div class="ap-sl"><h3>Approval chain</h3><p>Who says OK, and in what order.</p></div><div class="ap-sr"><div class="ap-path${ch.length?'':' empty'}">${chain}${ch.length?'<div class="ap-lk"><span class="ap-ln dash"></span></div>':''}<div class="ap-st ap-st-add"><span class="ap-mk add">${SV.plus}</span><div class="ap-adds2">${left.length?apDd('p','',left,ch.length?'Add approver':fall?'No approval needed · Add approver':'Choose an approver','ap-padd'):''}<button type="button" class="ap-add" data-ap-pgnew>${SV.plus}Add group</button></div></div></div></div></section>
   <section class="ap-sec"><div class="ap-sl"><h3>Instructions for approvers</h3><p>What to check before saying OK.</p></div><div class="ap-sr"><textarea class="st-in ap-ins" id="ap-ins" data-ap-ins rows="3" placeholder="What should they check before they say OK? e.g. Check the liability cap and the payment terms against our playbook.">${e(r.ins||'')}</textarea></div></section>
-  <section class="ap-sec"><div class="ap-sl"><h3>Reminders</h3><p>Who is nudged, and when, if an approval is still waiting.</p></div><div class="ap-sr"><div class="ap-rh"><span class="ap-lb">Reminders <em>${r.rems.length}</em></span></div>${r.rems.length?`<div class="ap-rl">${r.rems.map((m,k)=>`<div class="ap-rr">${(()=>{const q=apRP(m.w);return `<div class="ap-tsp"><input class="ap-rn" data-ap-rn="${k}" inputmode="numeric" value="${q.n}" aria-label="How long"><span class="ap-tsep"></span>${apDd('ru'+k,apUL(q.n,q.u),AP_UNITS.map(x=>apUL(q.n,x[0])),'','ap-up ap-ru')}</div>`})()}${apDd('rp'+k,m.p,AP_RWHO,'','ap-up',apWhoIc)}<div class="ap-mw"><button type="button" class="ap-kb" data-ap-rkb="${k}" aria-label="More for this reminder" aria-expanded="${apEd.rm===k}">${AP_MORE}</button>${apEd.rm===k?`<div class="ap-menu ap-up-m" role="menu"><button type="button" class="ap-mi dng" role="menuitem" data-ap-rdel="${k}">Remove reminder</button></div>`:''}</div></div>`).join('')}</div>`:'<p class="ap-rnone">No reminders. Approvers are asked once.</p>'}<button type="button" class="ap-add ap-radd2" data-ap-radd>${SV.plus}Add reminder</button></div></section>
+  <section class="ap-sec"><div class="ap-sl"><h3>Reminders</h3><p>Who is nudged, and when, if an approval is still waiting.</p></div><div class="ap-sr">${r.rems.length?`<div class="ap-rl">${r.rems.map((m,k)=>`<div class="ap-rr">${(()=>{const q=apRP(m.w);return `<div class="ap-tsp"><input class="ap-rn" data-ap-rn="${k}" inputmode="numeric" value="${q.n}" aria-label="How long"><span class="ap-tsep"></span>${apDd('ru'+k,apUL(q.n,q.u),AP_UNITS.map(x=>apUL(q.n,x[0])),'','ap-up ap-ru')}</div>`})()}${apDd('rp'+k,m.p,AP_RWHO,'','ap-up',apWhoIc)}<div class="ap-mw"><button type="button" class="ap-kb" data-ap-rkb="${k}" aria-label="More for this reminder" aria-expanded="${apEd.rm===k}">${AP_MORE}</button>${apEd.rm===k?`<div class="ap-menu ap-up-m" role="menu"><button type="button" class="ap-mi dng" role="menuitem" data-ap-rdel="${k}">Remove reminder</button></div>`:''}</div></div>`).join('')}</div>`:'<p class="ap-rnone">No reminders. Approvers are asked once.</p>'}<button type="button" class="ap-add ap-radd2" data-ap-radd>${SV.plus}Add reminder</button></div></section>
   
  </div>
  <div class="ap-foot"><div class="ap-fin"><span class="sp"></span>${apEd.err?`<span class="ap-err" role="alert">${e(apEd.err)}</span>`:''}<button type="button" class="st-btn" data-ap-cancel>Cancel</button><button type="button" class="st-btn pri" data-ap-save${apDirty()?'':' disabled'}>${apEd.i==null?'Create rule':'Save'}</button></div></div></div>`;
@@ -15870,20 +16100,23 @@ function apEdPage(){const r=apEd.r;
 function apDelete(i){const r=AP[i];AP.splice(i,1);render();toast(`${r.n} deleted`,{label:'Undo',run:()=>{AP.splice(i,0,r);render()}})}
 document.addEventListener('input',ev=>{if(!apEd)return;queueMicrotask(apDirtySync);const t=ev.target;
  if(t.matches('[data-ap-rn]')){const m=apEd.r.rems[+t.dataset.apRn];const q=apRP(m.w);const n=Math.max(1,parseInt(t.value.replace(/[^0-9]/g,''),10)||1);m.w=apRW(n,q.u);const b=t.parentElement.querySelector('.ap-ru .ap-ddb span');if(b)b.textContent=apUL(n,q.u);return}
+ if(t.matches('[data-ap-q]')){const q=t.value.trim().toLowerCase();const m=t.closest('.ap-menu');m.querySelectorAll('.ap-mi').forEach(b=>{b.hidden=!!q&&!b.textContent.toLowerCase().includes(q)});m.querySelectorAll('.ap-mh').forEach(h=>{h.hidden=!!q});return}
  if(t.matches('[data-ap-ins]')){apEd.r.ins=t.value;apPvPaint();return}
  if(t.matches('[data-ap-name]')){apEd.r.n=t.value;apPvPaint();return}
- else if(t.matches('[data-ap-val]')){apAt(t.dataset.apVal)[2]=t.value;apPvPaint()}});
+ else if(t.matches('[data-ap-val]')){const c=apAt(t.dataset.apVal);c[2]=AP_F[c[0]]&&AP_F[c[0]].money?AP_SYM[apCurOf(c[2])]+t.value:t.value;apPvPaint()}});
 document.addEventListener('click',ev=>{const t=ev.target;
  if(apEd&&t.closest&&t.closest('.ap-ed')){const r=apEd.r;
   if(t.closest('[data-ap-cancel]')){apClose();return}
   if(t.closest('[data-ap-on]')){r.on=r.on?0:1;apPaint();return}
-  if(t.closest('[data-ap-radd]')){const used=new Set(r.rems.map(m=>m.w));r.rems.push({w:apRW(2,'working day'),p:'Approvers'});apEd.rm=null;apPaint();return}
+  if(t.closest('[data-ap-radd]')){const used=new Set(r.rems.map(m=>m.w));r.rems.push({w:apRW(2,'day'),p:'Approvers'});apEd.rm=null;apPaint();return}
   const rkb=t.closest('[data-ap-rkb]');if(rkb){const k=+rkb.dataset.apRkb;apEd.rm=apEd.rm===k?null:k;apEd.dd=null;apPaint();return}
   const rdl=t.closest('[data-ap-rdel]');if(rdl){r.rems.splice(+rdl.dataset.apRdel,1);apEd.rm=null;apPaint();return}
   if(apEd.rm!=null){apEd.rm=null;apPaint()}
-  const d=t.closest('[data-ap-dd]');if(d){apEd.dd=apEd.dd===d.dataset.apDd?null:d.dataset.apDd;apPaint();return}
+  if(t.closest('.ap-mq'))return;
+  const d=t.closest('[data-ap-dd]');if(d){apEd.dd=apEd.dd===d.dataset.apDd?null:d.dataset.apDd;apPaint();setTimeout(()=>document.querySelector('.ap-menu [data-ap-q]')?.focus(),0);return}
   const pk=t.closest('[data-ap-pick]');if(pk){const k=pk.dataset.apPick,v=pk.dataset.v;apEd.dd=null;apEd.err='';
    if(k==='rem')r.rem=v;else if(/^ru\d/.test(k)){const m=r.rems[+k.slice(2)];const q=apRP(m.w);const u=(AP_UNITS.find(x=>apUL(q.n,x[0])===v)||AP_UNITS[1])[0];m.w=apRW(q.n,u)}else if(/^r[wp]\d/.test(k)){const m=r.rems[+k.slice(2)];if(k[1]==='w')m.w=v;else m.p=v}else if(k==='p'){apCh(r).push({p:v,j:'then'})}else if(/^pg\d/.test(k)){apCh(r)[+k.slice(2)].items.push(v)}
+   else if(/^cur/.test(k)){const c=apAt(k.slice(3));c[2]=AP_SYM[v]+apNumOf(c[2])}
    else{const c=apAt(k.slice(1));if(k[0]==='f'){if(c[0]!==v){const F=AP_F[v];c.splice(0,3,v,F.ops[0],F.text?'':F.vals[0])}}else if(k[0]==='o')c[1]=v;else c[2]=v}
    apPaint();return}
   if(apEd.dd!==null&&!t.closest('.ap-menu')){apEd.dd=null;apPaint()}
@@ -15995,7 +16228,7 @@ if(APX_on()){const st=document.getElementById('st');st&&window.APX.render(st)}
   .wl-t.lw-t > .wl-th,.wl-t.lw-t .lw-rows > .wl-tr{grid-template-columns:var(--enc-cols,minmax(240px,1.5fr) minmax(180px,1fr) minmax(180px,1fr) 128px)!important}
   .sl-main .sl-list > .sl-r.rules,.sl-main .sl-list > .sl-r.complexity{grid-template-columns:var(--enc-cols,36px minmax(190px,2fr) repeat(3,minmax(0,1fr)) 40px)!important}
   .sl-main .sl-list > .sl-r.sla{grid-template-columns:var(--enc-cols,36px minmax(200px,2fr) repeat(5,minmax(0,1fr)) 40px)!important}
-  .apx .ap-tbl > .ap-th,.apx .ap-tbl > .ap-tr{grid-template-columns:var(--enc-cols,36px minmax(190px,2fr) repeat(3,minmax(0,1fr)) 40px)!important}
+  .apx .ap-tbl > .ap-th,.apx .ap-tbl > .ap-tr{grid-template-columns:var(--enc-cols,36px minmax(190px,2fr) repeat(2,minmax(0,1fr)) 40px)!important}
   .obx .pb-card.rf-list .pb-table .pb-tr{grid-template-columns:var(--enc-cols,var(--pb-eq))!important}
 
   /* drag handles: 22px box, 8px from the border, 12px to the first column; header follows */
@@ -16029,9 +16262,12 @@ if(APX_on()){const st=document.getElementById('st');st&&window.APX.render(st)}
 .sl-main > .sl-sub,.ap-pg > .ap-lead,.cf-main > .enc-sub{margin:4px 0 0!important;padding:0!important;font-size:13px;line-height:21px!important}
 .cf-main > .enc-sub{color:var(--ink-3,#6f6e6a)}
 .sl-main > .sl-sub + *,.ap-pg > .ap-lead + .ap-tbl,.cf-main > .enc-sub + .cf-body,.cf-main > .pb-top + .cf-body{margin-top:22px!important}
+/* 6 Dec: descriptions under list titles removed; the 22px now runs from the title row itself */
+.sl-main > .pb-top + *,.ap-pg > .st-top + .ap-tbl{margin-top:22px!important}
 .cf-main > .cf-ftools{margin-top:20px!important}  /* its row is 32px around 28px filters: the filters land 22px under the title, like Obligations */
 .cf-main > .cf-ftools + .cf-body{margin-top:12px!important}
 .sl-main > .lw-tools + .wl-t{margin-top:14px!important}
+.sl-main > .lw-bar + .wl-t{margin-top:12px!important}
 .cf-main > .cf-body > .cf-ed{margin-top:0!important}
 
 /* column gaps doubled to 32px (his note: ~16 felt tight; Active → Rule is the target). Active narrows to its label so that gap stays ~38px. */
@@ -16086,7 +16322,7 @@ if(APX_on()){const st=document.getElementById('st');st&&window.APX.render(st)}
   var T=[
     {box:'.cf-ed', rows:':scope > .cf-g.cf-g6', cols:function(){return ['main:220','fit+40','fit','fit','fit','56px']}},  /* 6 Dec: Name no longer takes all the spare; it is shared like Routing/SLA */
     {box:'.cf-fp .cf-ed', rows:':scope > .cf-g, :scope > .cf-gx > .cf-g', cols:function(){return ['fill:260:1','fit+48','0px','72px','64px']}},
-    {box:'.wl-t.lw-t', rows:':scope > .wl-th, :scope .lw-rows > .wl-tr', cols:function(){return ['fill:240:1.5','fill:180:1','fill:180:1','fit']}},
+    {box:'.wl-t.lw-t', rows:':scope > .wl-th, :scope .lw-rows > .wl-tr', cols:function(h){return h.map(function(l){return l==='Lawyer'?'fill:240:1.5':l==='Capacity'?'fit':'fill:180:1'})}},
     {box:'.sl-main .sl-list', rows:':scope > .sl-r.rules, :scope > .sl-r.complexity', cols:function(){return ['36px','main:190','fit','fit','fit','40px']}},
     {box:'.sl-main .sl-list', rows:':scope > .sl-r.sla', cols:function(){return ['36px','main:200','fit','fit','fit','fit','fit','40px']}},
     {box:'.apx .ap-tbl', rows:':scope > .ap-th, :scope > .ap-tr', cols:function(){return ['36px','main:190','fit','fit','fit','40px']}},
