@@ -14131,7 +14131,7 @@ function openReqForm(opts){opts=opts||{};closePanel();rfCloseMenu();PV='ik';PRV=
  const types=()=>[...new Set(V.__docs.filter(d=>d.k==='tp').map(d=>d.t))];
  const sync=()=>{const t=types();if(typeof V.dt==='string')V.__pdt=V.dt;V.dt=t.length?t:undefined};
  /* 9 Dec Q49: only their paper → just the four base fields, no conditional ones. Q50: several of our templates → every field of every type, each once (tItems' seen set) */
- const BASE=['rtl','rqt','cp'];const theirs=()=>V.__docs.length>0&&!V.__docs.some(d=>d.k==='tp');
+ const BASE=['rtl','cp','cad'];/* 9 Dec Q49 check: their paper = Title, the upload, Counterparty name and address; Clavia sets Request type (and Document type) from the upload and the title */const theirs=()=>V.__docs.length>0&&!V.__docs.some(d=>d.k==='tp');
  const bare=fid=>{let n0=null;const w=items=>items.forEach(n=>{if(n0)return;if(n.k==='f'){if(n.f===fid){n0=n;return}n.ifs.forEach(b=>w(b.items))}else w(n.items||[])});w(S.forms.ik||form());return n0};
  const draw=()=>{sync();const seen=new Set();const all=S.forms.ik||form();const top=all.filter(n=>n.k==='f'&&LK.includes(n.f));const rest=all.filter(n=>!(n.k==='f'&&LK.includes(n.f)));
   const one=f=>tItems(top.filter(n=>n.f===f),V,0,seen,tShown,tNeed);
@@ -14140,9 +14140,8 @@ function openReqForm(opts){opts=opts||{};closePanel();rfCloseMenu();PV='ik';PRV=
   const rows=V.__docs.map((d,i)=>`<div class="cf-rfrow"><span class="cf-rfri">${d.k==='tp'?ic('doc',14,1.5):UPI}</span><span class="cf-pvdt"><b>${E(d.n)}</b><em>${d.k==='tp'?'Our paper · '+E(d.t):'Their paper'}</em></span><button class="icb" data-p="rm" data-i="${i}" aria-label="Remove ${E(d.n)}">${ic('x',14,1.6)}</button></div>`).join('');
   const docs=`<div class="cf-fi cf-pvdocs${bad?' cf-pvbad':''}"><label>Documents</label>${V.__docs.length?`<div class="cf-rflist">${rows}</div><button class="cf-rfadd" data-p="add">${ic('plus',14,1.6)}Add</button>`:`<div class="cf-pvdg">${card('ours',ic('doc',15,1.5),'Our templates',`${rfTpls().length} approved, ready to fill`)}${card('theirs',UPI,'Their paper','Upload a Word .docx')}</div>`}${bad?'<div class="cf-pverr">Add at least one document</div>':''}</div>`;
   if(theirs()){const b1=fid=>{const n=bare(fid);return n&&fid!=='rtl'?tItems([{...n,ifs:[]}],V,0,seen,tShown,tNeed):''};
-   const dtc=`<div class="cf-fi${tShown&&!tShown.has('dt')?' rise':''}"><label for="cft-pvdt">${E(DTN())} <span>· optional</span></label>${ctrl({id:'pvdt',f:'dt',ifs:[]},DTF,{dt:V.__pdt},'t',false)}</div>`;
-   host.innerHTML=one('rtl')+docs+dtc+b1('rqt')+b1('cp');seen.add('dt');tShown=seen;
-   const tst=PANEL.querySelector('#cf-tst');if(tst)tst.textContent='Their paper: only the basic fields are asked';return}
+   host.innerHTML=one('rtl')+docs+b1('cp')+b1('cad');seen.add('dt');seen.add('rqt');tShown=seen;
+   const tst=PANEL.querySelector('#cf-tst');if(tst)tst.textContent='Their paper: Clavia sets the request type from the document and title';return}
   host.innerHTML=one('rtl')+docs+one('cp')+one('cad')+(V.dt?tItems(rest,V,0,seen,tShown,tNeed):'');tShown=seen;
   const t=types();const n=seen.size+1;const tst=PANEL.querySelector('#cf-tst');
   if(tst)tst.textContent=!V.__docs.length?'Add a document to see its questions':!t.length?'Add one of our templates to see its questions':`${n} fields for ${t.length===1?t[0]:t.length+' document types'}`};
