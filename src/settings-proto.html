@@ -6054,6 +6054,9 @@ button.cf-pv:hover{background:#e9e9e8}
 .cf-glki{display:inline-flex;align-items:center;margin-left:6px;color:#a3a29d}
 .cf-glki svg{width:11px;height:11px}
 
+/* 10 Dec: one tooltip only. The page-wide dark tooltip (.gtip) shows every data-tip; the old CSS ::after copy overlapped it and left a pale smudge next to the Required tick */
+[data-tip]::after,[data-tip]:hover::after{content:none!important;display:none!important}
+
 /* ---------- Settings › Intake › SLA ---------- */
 .sl-main{}
 .sl-sub{margin-top:4px;font-size:13px;color:var(--ink-3)}
@@ -13951,10 +13954,11 @@ const form=()=>S.forms[CURF]||S.forms.ik;
 window.CF_OBPROPS=()=>{const out=[];const w=items=>items.forEach(n=>{if(n.k==='f'){const x=S.lib.find(y=>y.id===n.f);if(x&&!out.some(o=>o.k===x.id))out.push({k:x.id,label:n.lbl||x.n,svg:ic(x.t,16)});(n.ifs||[]).forEach(b=>w(b.items))}else w(n.items||[])});w(S.forms.op||[]);return out.filter(o=>o.k!=='ot')};  /* 7 Dec: obligation rules pick from Obligation properties */
 /* 9 Dec: Template + Repository properties, built like Intake properties. dtAfter = the row Document type sits after (null = top of the first section) */
 /* 10 Dec: each properties page = the platform's Details tab today. Flat lists (no conditions). dtLbl = what Document type is called on that page */
-const PROPS={ip:{title:'Intake properties',asset:'ik',nav:'iprops',lock:['rqt','ist','istg','idue','idsrc','isla','ias','ihb','iwo','isb','ison','icin','irb','idoc'],dt:1,dtAfter:'rqt'},
- tp:{title:'Template properties',asset:'tp',nav:'tprops',lock:['town','tst','tver','tcr','lupd'],dt:1,dtAfter:null,dtLbl:'Type'},
- rp:{title:'Repository properties',asset:'rp',nav:'rprops',lock:['cp','rst','red','lupd','rsrc'],dt:1,dtAfter:'cp',dtLbl:'Type'},
- op:{title:'Obligation properties',asset:'ob',nav:'obprops',lock:['ost','dd','oown','ork','rsp','ot','trg','octr','cp','rsd'],dt:0}};
+/* 10 Dec (PM): locks — Intake: Type, Document type, Status; Template: Type only; Repository: Counterparty, Type; Obligation: Type only */
+const PROPS={ip:{title:'Intake properties',asset:'ik',nav:'iprops',lock:['rqt','ist'],dt:1,dtAfter:'rqt'},
+ tp:{title:'Template properties',asset:'tp',nav:'tprops',lock:[],dt:1,dtAfter:null,dtLbl:'Type'},
+ rp:{title:'Repository properties',asset:'rp',nav:'rprops',lock:['cp'],dt:1,dtAfter:'cp',dtLbl:'Type'},
+ op:{title:'Obligation properties',asset:'ob',nav:'obprops',lock:['ot'],dt:0}};
 /* 10 Dec: section building is on hold until the PM picks a design (Add section + section ⋯ menu hidden; code kept) */
 const SEC_EDIT=false;
 /* 9 Dec Q65: a field locked on the Request Form or any properties page (built-ins Clavia fills) can be edited, never deleted */
@@ -14679,7 +14683,7 @@ const chOf=m=>m.def?CH.map(c=>c[0]).filter(k=>!S.fm.some(o=>!o.def&&o.used.inclu
 const ownerOf=k=>S.fm.find(o=>!o.def&&o.used.includes(k))||defForm();
 function usedTxt(m){const ks=chOf(m);const parts=ks.length===CH.length?['All channels']:ks.map(k=>CHN[k]);if(m.link)parts.push('Shareable link');return parts.length?parts.join(', '):'<i>Not used yet</i>'}
 function touch(){const m=fmOf(CURF);if(m)m.upd='Today'}
-function formRowsH({req:req0,chev,blk,ex,dts}){const PR=PROPS[CURF];const req=PR?()=>'':req0;const LTIP=PR?'Always shown. Can’t be removed.':'Always on the form. Can’t be removed or moved.';
+function formRowsH({req:req0,chev,blk,ex,dts}){const PR=PROPS[CURF];const req=PR?()=>'':req0;const LTIP=PR?'Always shown. Can’t be removed or moved.':'Always on the form. Can’t be removed or moved.';
  /* 10 Dec: properties pages show the same columns as Fields (Property, Type, Created by, Last updated), read from the field library */
  const byH=mt=>`<span class="cf-gby"><span class="cf-ini">${E((mt.by||'').split(' ').map(w=>w[0]).join('').slice(0,2))}</span><span>${E(mt.by||'')}</span></span><span class="cf-gwhen">${fmtD(mt.d)}</span>`;
  const lockH=`<span class="cf-drag cf-lkl" data-tip="${LTIP}" aria-label="Locked">${ic('lock',11,1.25)}</span>`;
@@ -14687,13 +14691,13 @@ function formRowsH({req:req0,chev,blk,ex,dts}){const PR=PROPS[CURF];const req=PR
  const lkB=`<span class="cf-glki" data-tip="${LTIP}" aria-label="Locked">${ic('lock',11,1.4)}</span>`;const grip=k=>`<button class="cf-drag" data-drag="${k}" aria-label="Drag to reorder" data-tip="Drag to reorder">${ic('grip',14,1.6)}</button>`;
  const head=PR?`<div class="cf-g cf-gp cf-gh"><span>Property</span><span>Type</span><span>Created by</span><span>Last updated</span><span></span></div>`:`<div class="cf-g cf-gh"><span>Field</span><span>Type</span><span></span><span>Required</span><span></span></div>`;
  const dton=!PR&&dts.length>0&&ex.has('DT');
- let h=S.dtRemoved||(PR&&!PR.dt)?'':PR?`<div class="cf-g cf-gp cf-gl" data-key="DT" style="--lv:0">${grip('DT')}<span class="cf-gn">${ic('one')}<button class="cf-gname" data-x="opendt"${PR.dtLbl?` title="Field: ${E(DTN())}"`:''}>${E(PR.dtLbl||DTN())}</button>${lkB}</span><span class="cf-gt">Single select</span>${byH(fMeta('DT'))}<span class="cf-ga cf-gk"><button class="icb cf-gmore" data-x="rowmore" data-f="DT" aria-label="More">${ic('dots',16)}</button><span class="cf-gchev"></span></span></div>`
+ let h=S.dtRemoved||(PR&&!PR.dt)?'':PR?`<div class="cf-g cf-gp cf-gl cf-glock" data-key="DT" style="--lv:0">${lockH}<span class="cf-gn">${ic('one')}<button class="cf-gname" data-x="opendt"${PR.dtLbl?` title="Field: ${E(DTN())}"`:''}>${E(PR.dtLbl||DTN())}</button></span><span class="cf-gt">Single select</span>${byH(fMeta('DT'))}<span class="cf-ga cf-gk"><button class="icb cf-gmore" data-x="rowmore" data-f="DT" aria-label="More">${ic('dots',16)}</button><span class="cf-gchev"></span></span></div>`
   :`<div class="cf-g cf-gl${dton?' cf_open':''}"${dts.length?' data-ex="DT"':''} data-key="DT" style="--lv:0">${lockH}<span class="cf-gn">${ic('one')}<button class="cf-gname" data-x="opendt">${E(DTN())}</button></span><span class="cf-gt">Single select</span><span class="cf-gu"></span><span class="cf-gr">${req(true,1,'dt')}</span><span class="cf-ga cf-gk"><button class="icb cf-gac" data-x="adddt" data-c="root" data-tip="Add condition" aria-label="Add condition">${ic('plus',15,1.6)}</button><button class="icb cf-gmore" data-x="rowmore" data-f="DT" aria-label="More">${ic('dots',16)}</button>${dts.length?chev(dton):'<span class="cf-gchev"></span>'}</span></div>`+(dton?`<div class="cf-gx">${dts.map(c=>blk(c,1)).join('')}${addcH('DT',1,cwFree('DT').length)}</div>`:'');
  const tops=[];const w=items=>items.forEach(n=>{if(n.k==='s')w(n.items);else if(n.k==='f')tops.push(n)});w(form());
  const LK=PR?PR.lock:CURF==='ik'?FLOCK:[];const isL=n=>LK.includes(n.f);const dtH=h;h='';
  const moreH=n=>`<button class="icb cf-gmore" data-x="qmore" data-id="${n.id}" aria-label="More">${ic('dots',16)}</button>`;
- const rowH=n=>{const fd=L(n.f);if(!fd)return '';const lk=isL(n);const drag=PR?grip(fd.id):lk?lockH:`<button class="cf-drag" data-drag="${fd.id}" aria-label="Drag to reorder" data-tip="Drag to reorder">${ic('grip',14,1.6)}</button>`;
-  if(PR){const nm=n.lbl||fd.n;return `<div class="cf-g cf-gp cf-gl" data-key="${fd.id}" style="--lv:0">${drag}<span class="cf-gn">${ic(fd.t)}<button class="cf-gname" data-x="openlib" data-f="${fd.id}"${nm!==fd.n?` title="Field: ${E(fd.n)}"`:''}>${E(nm)}</button>${lk?lkB:''}</span><span class="cf-gt">${TN[fd.t]}</span>${byH(fMeta(fd.id))}<span class="cf-ga cf-gk">${moreH(n)}<span class="cf-gchev"></span></span></div>`}
+ const rowH=n=>{const fd=L(n.f);if(!fd)return '';const lk=isL(n);const drag=lk?lockH:`<button class="cf-drag" data-drag="${fd.id}" aria-label="Drag to reorder" data-tip="Drag to reorder">${ic('grip',14,1.6)}</button>`;
+  if(PR){const nm=n.lbl||fd.n;return `<div class="cf-g cf-gp cf-gl${lk?' cf-glock':''}" data-key="${fd.id}" style="--lv:0">${drag}<span class="cf-gn">${ic(fd.t)}<button class="cf-gname" data-x="openlib" data-f="${fd.id}"${nm!==fd.n?` title="Field: ${E(fd.n)}"`:''}>${E(nm)}</button></span><span class="cf-gt">${TN[fd.t]}</span>${byH(fMeta(fd.id))}<span class="cf-ga cf-gk">${moreH(n)}<span class="cf-gchev"></span></span></div>`}
   const has=n.ifs.filter(b=>!b.draft).length>0;const on=has&&ex.has(fd.id);
   return `<div class="cf-g cf-gl${on?' cf_open':''}${lk?' cf-glock':''}"${has?` data-ex="${fd.id}"`:''} data-key="${fd.id}" style="--lv:0">${drag}<span class="cf-gn">${ic(fd.t)}<button class="cf-gname" data-x="openlib" data-f="${fd.id}">${E(fd.n)}</button></span><span class="cf-gt">${TN[fd.t]}</span><span class="cf-gu"></span><span class="cf-gr">${req(RQ(n),CURF==='ik'&&AREQ.includes(n.f),'n:'+n.id)}</span><span class="cf-ga cf-gk">${fd.t==='one'?`<button class="icb cf-gac" data-x="branch" data-id="${n.id}" data-tip="Add condition" aria-label="Add condition">${ic('plus',15,1.6)}</button>`:''}${moreH(n)}${has?chev(on):'<span class="cf-gchev"></span>'}</span></div>`+(on?`<div class="cf-gx">${n.ifs.map(b=>blk(b,1)).join('')}${addcH(n.id,1,cwFree(n).length)}</div>`:'')};
  if(PR){/* 10 Dec: page order as stored; Document type sits after PR.dtAfter (null = first row). Section headings show; their ⋯ only when SEC_EDIT */
