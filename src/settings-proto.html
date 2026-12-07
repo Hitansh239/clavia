@@ -5899,6 +5899,161 @@ button.cf-pv:hover{background:#e9e9e8}
 .cf-gsec .cf-ren{height:26px;width:240px;margin-bottom:-5px;font-size:13px;font-weight:500}
 .cf-gsece{padding:10px 10px 10px 40px;border-bottom:.5px solid #ebeae7;font-size:13px;color:var(--ink-3,#676767)}
 
+/* 10 Dec: properties pages use the Fields columns — Property | Type | Created by | Last updated | ⋯ (no conditions, no Required) */
+.cf-fp .cf-g.cf-gp{grid-template-columns:minmax(260px,2fr) minmax(110px,.7fr) minmax(150px,1fr) 92px 56px}
+#st .cf-fp.cf-props .cf-ed>.cf-g.cf-gp{grid-template-columns:minmax(240px,1fr) minmax(120px,160px) minmax(150px,210px) 110px 64px!important}  /* beats the enclose column fitter, which measures this table as the 0-width-Used-in form layout */
+.cf-fp .cf-g.cf-gh.cf-gp>span{justify-self:start;text-align:left}
+.cf-g.cf-gp .cf-gname[title]{cursor:pointer}
+.cf-gmore:focus-visible{opacity:1}
+/* 11 Dec: Edit sections window + section picker when adding a property */
+.cf-secw .cf-secsub{margin:0 0 14px;font-size:13px;line-height:19px;color:var(--ink-3)}
+.cf-secw .cf-secrow .cf-oph,.cf-secw .cf-secrow .icb{opacity:1!important}
+.cf-secw .cf-secrow .icb{color:var(--ink-3)}
+.cf-secw .cf-secrow .icb:hover{color:#b4483c}
+.cf-secw .cf-secc{flex:none;margin:0 6px 0 8px;font-size:12.5px;color:var(--ink-3);white-space:nowrap}
+.cf-secw .cf-secrow .cf-btag{margin:0 6px 0 8px}
+.cf-secw .cf-secerr{margin:0;padding:0 14px 8px 42px;font-size:12.5px}
+.cf-secw .cf-secnote{margin-top:10px;font-size:12.5px;line-height:18px;color:var(--ink-3)}
+.cf-secw .cf-btn.dark[disabled]{background:#c9c9c6;cursor:default}
+.cf-addto{display:flex;align-items:center;gap:8px;margin:0 0 4px;padding:2px 4px 4px 9px;font-size:12.5px;color:var(--ink-3)}
+.cf-addto>span{flex:none}
+.cf-addto .cf-addsel{flex:1;min-width:0;width:auto;height:28px;font-size:13px;border-radius:7px}
+
+/* 9 Dec: whole row opens the edit window; no underline on the name */
+.cf-g6.cf-gl,.cf-gp.cf-gl{cursor:pointer}
+.cf-g6.cf-gl:hover,.cf-gp.cf-gl:hover{background:#fafaf9}
+.cf-gname:hover{text-decoration:none!important}
+
+/* 10 Dec (PM option B): option icon + colour */
+.cf-oic{flex:none;display:inline-block;vertical-align:-2px}
+.cf-odot{flex:none;display:inline-block;width:9px;height:9px;border-radius:50%;vertical-align:0}
+.cf-oempty{display:block;box-sizing:border-box;width:14px;height:14px;border-radius:50%;border:1px dashed #c4c3bf}
+.cf-olk{display:inline-flex;align-items:center;gap:6px;min-width:0;max-width:100%;vertical-align:middle}
+.cf-olk>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cf-ans .cf-olk{gap:5px}
+.cf-chp .cf-oic,.cf-chp .cf-odot{margin-right:5px}
+.cf-chip{display:inline-flex;align-items:center}
+.cf-chip .cf-oic,.cf-chip .cf-odot{margin-right:6px}
+.cf-bo svg.cf-oic{width:13px;height:13px}
+.cf-bo .cf-odot{width:8px;height:8px}
+.cf-bo.on .cf-odot,.cf-chip.on .cf-odot{box-shadow:0 0 0 1.5px rgba(255,255,255,.85)}
+/* field window: look button before each option */
+.cf-olb{flex:none;width:26px;height:26px;border-radius:7px;display:grid;place-items:center;background:none;border:0;padding:0;cursor:pointer;color:var(--ink-3)}
+.cf-olb:hover,.cf-olb.open{background:#f3f3f2}
+.cf-olb .cf-odot{width:10px;height:10px}
+.cf-modal .cf-op .cf-olb{margin-left:2px}
+.cf-modal .cf-op .cf-olb+input{padding-left:8px!important}
+.cf-olb.ro{display:inline-grid;width:auto;height:auto;margin-right:8px;cursor:default;background:none;vertical-align:-2px}
+/* look popover */
+.menu.cf-menu.cf-lookm{padding:6px;max-height:none}
+.cf-lkh{padding:6px 6px 4px;font-size:11.5px;letter-spacing:.02em;color:var(--ink-ph)}
+.cf-lkg{display:grid;grid-template-columns:repeat(7,28px);gap:4px;padding:2px 4px 4px}
+.cf-lkt{width:28px;height:28px;border-radius:7px;display:grid;place-items:center;padding:0;border:0;background:none;cursor:pointer;color:var(--ink-2)}
+.cf-lkt:hover{background:#f3f3f2}
+.cf-lkt.on{background:#f3f3f2;box-shadow:inset 0 0 0 1px #1a1a18}
+.cf-lknone{font-size:10.5px;color:var(--ink-3)}
+.cf-lkc{display:flex;gap:5px;padding:4px 4px 6px}
+.cf-lks{flex:none;width:20px;height:20px;border-radius:50%;padding:0;border:0;cursor:pointer}
+.cf-lks:hover{transform:scale(1.08)}
+.cf-lks.on{box-shadow:0 0 0 2px #fff,0 0 0 3.5px #1a1a18}
+.cf-lksn{background:#fff linear-gradient(135deg,transparent calc(50% - .75px),#b4483c calc(50% - .75px),#b4483c calc(50% + .75px),transparent calc(50% + .75px));box-shadow:inset 0 0 0 .5px #c9c8c4}
+.cf-lksn.on{box-shadow:inset 0 0 0 .5px #c9c8c4,0 0 0 2px #fff,0 0 0 3.5px #1a1a18}
+/* "Shows as" preview under the options */
+.cf-oprev{margin-top:10px;padding:10px 12px;border-radius:10px;background:#f8f8f7;font-size:12.5px;color:#5a5a57}
+.cf-oprevr{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:6px;font-size:13px;color:var(--ink)}
+.cf-oprevr>span{display:inline-flex;align-items:center;gap:6px}
+/* Request Form preview: the chosen answer's look inside a single select */
+.cf-oselw{position:relative}
+.cf-oselk{position:absolute;left:11px;top:50%;transform:translateY(-50%);display:flex;align-items:center;pointer-events:none}
+.cf-oselw.on .cf-sel{padding-left:32px}
+/* 11 Dec (PM): a coloured answer shows as a TAG, same as the platform's Review Tables answer pill (rvt-pill) */
+.cf-tag{display:inline-flex;align-items:center;gap:4px;height:20px;padding:0 7px;border-radius:5px;font-size:12px;font-weight:400;line-height:20px;white-space:nowrap;max-width:100%;min-width:0;vertical-align:middle;box-sizing:border-box;flex:none}
+.cf-tag>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cf-tag>svg.cf-oic{width:12px;height:12px;flex:none;margin:0!important;vertical-align:0}
+.cf-chp .cf-olk .cf-oic,.cf-chip .cf-olk .cf-oic{margin-right:0}
+.cf-olk{gap:5px}
+/* mini tag on the option-row button and in a select box */
+.cf-omini{flex:none;display:inline-grid;place-items:center;border-radius:5px;box-sizing:border-box}
+.cf-omini>b{font-size:11px;font-weight:500;line-height:1}
+.cf-omini>svg.cf-oic{width:12px;height:12px;vertical-align:0}
+.cf-oselk .cf-omini{width:18px;height:18px}
+.cf-oselw.on .cf-sel{padding-left:36px}
+/* tags inside choice buttons / chips / menus keep their own colours */
+.cf-bo .cf-tag,.cf-chip .cf-tag{margin:0 -2px}
+.cf-bo.on .cf-tag,.cf-chip.on .cf-tag{box-shadow:0 0 0 1.5px rgba(255,255,255,.85)}
+.cf-mrck .cf_t>.cf-tag,.cf-ans .cf-tag,.cf-gans .cf-tag{vertical-align:middle}
+.cf-ans .cf-tag+.cf-tag,.cf-cvv .cf-tag{margin-right:2px}
+.cf-cw .cf-cwv .cf-tag{height:20px}
+.cf-oprevr{gap:8px 12px}
+.cf-oprevr>span{min-height:22px}
+/* look picker: colour swatches are mini tags */
+.cf-lkc{display:flex;flex-wrap:wrap;gap:4px;padding:4px 4px 6px}
+.cf-lks{flex:none;width:auto;min-width:24px;height:20px;padding:0 4px;border-radius:5px;border:0;cursor:pointer;font-family:inherit;font-size:12px;font-weight:400;line-height:20px;display:inline-grid;place-items:center}
+.cf-lks:hover{transform:none;filter:brightness(.97)}
+.cf-lks.on{box-shadow:0 0 0 2px #fff,0 0 0 3.5px #1a1a18}
+.cf-lksn{background:#fff;color:#8a8a86;box-shadow:inset 0 0 0 .5px #c9c8c4;font-size:11px}
+.cf-lksn.on{box-shadow:inset 0 0 0 .5px #c9c8c4,0 0 0 2px #fff,0 0 0 3.5px #1a1a18}
+.cf-lknone{font-size:11px}
+
+/* 12 Dec (PM mock 10 Dec): section rows on properties pages look like property rows — chevron, name, count, ⋯ */
+.cf-g.cf-gsec.cf-gsec2{display:flex;align-items:center;gap:8px;height:46px;min-height:46px;padding:0 10px 0 8px;border-bottom:.5px solid #f2f1ee;background:#fff;font-size:13.5px;font-weight:500;color:var(--ink,#1a1a18)}
+.cf-gh + .cf-gsec.cf-gsec2{height:46px}
+.cf-gsec2 .cf-gsecv{flex:none;display:grid;place-items:center;width:22px;height:22px;padding:0;border:0;border-radius:6px;background:none;color:#5a5a57;cursor:pointer}
+.cf-gsec2 .cf-gsecv:hover{background:#f3f3f2}
+.cf-gsec2 .cf-gsecn{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cf-gsec2 .cf-gsecc{flex:none;font-size:12.5px;font-weight:400;color:#8a8a86}
+.cf-gsec2 .cf-gsecd{flex:none;margin-left:auto;display:grid;place-items:center;width:28px;height:28px;padding:0;border:0;border-radius:7px;background:none;color:#5a5a57;cursor:pointer;opacity:1}
+.cf-gsec2 .cf-gsecd:hover,.cf-gsec2 .cf-gsecd.open{background:#f3f3f2}
+.cf-gsec2 .cf-ren.cf-gsecin{flex:0 1 260px;width:260px;height:30px;margin:0;font-size:13.5px;font-weight:500}
+.cf-gsec2 .cf-gsecerr{margin:0;font-size:12.5px;font-weight:400;white-space:nowrap}
+.cf-gsec2.cf_ren .cf-gsecc{display:none}
+
+/* 12 Dec: answer looks — every answer is a tag; look picker = colour swatches, then icons */
+.cf-tag{gap:5px;height:20px;padding:0 7px;border-radius:5px;font-size:12px;font-weight:400}
+.cf-tag>svg.cf-oic{width:12px;height:12px}
+.cf-omini{border-radius:6px}
+.cf-omini>svg.cf-oic{width:58%;height:58%}
+.cf-omini>b{font-size:12px}
+.cf-oselk .cf-omini{border-radius:5px}
+.cf-olb .cf-omini{width:24px;height:24px}
+.menu.cf-menu.cf-lookm{padding:6px;box-sizing:border-box}
+.cf-lookm .cf-lkh{padding:8px 10px 6px;font-size:11.5px;letter-spacing:.02em;color:#8a8a86}
+.cf-lksw{display:grid;grid-template-columns:repeat(6,26px);gap:8px;padding:2px 10px 8px}
+.cf-lkd{width:22px;height:22px;margin:2px;padding:0;border:0;border-radius:50%;cursor:pointer}
+.cf-lkd:hover{transform:scale(1.08)}
+.cf-lkd.on{box-shadow:0 0 0 2px #fff,0 0 0 3.5px #1a1a18}
+.cf-lkd.on:hover{transform:none}
+.cf-lkg.cf-lkg9{grid-template-columns:repeat(9,30px);gap:3px;padding:2px 4px 6px}
+.cf-lkg9 .cf-lkt{width:30px;height:30px;border-radius:7px;color:#5a5a57}
+.cf-lkg9 .cf-lknone{font-size:11px;color:#8a8a86}
+
+/* 10 Dec: section row spacing like the mock: chevron at the row edge, count right after the name */
+#st .cf-g.cf-gsec.cf-gsec2,.cf-g.cf-gsec.cf-gsec2{padding:0 10px 0 6px!important;column-gap:0!important;gap:6px!important}
+.cf-gsec2 .cf-gsecc{margin-left:4px}
+.cf-gsec2 .cf-gsecd{margin-left:auto}
+
+/* 10 Dec: icon tiles take the chosen colour's tag background + text colour */
+.cf-lkg9 .cf-lkt{border:0!important}
+.cf-lkg9 .cf-lkt:hover{filter:brightness(.96)}
+.cf-lkg9 .cf-lkt.on{box-shadow:0 0 0 1.5px var(--lkr,#1a1a18)!important}
+.cf-lkg9 .cf-lknone{font-weight:500}
+
+/* 10 Dec: colours fill the same 9-column grid as icons */
+.cf-lksw{grid-template-columns:repeat(9,30px)!important;gap:3px!important;padding:2px 4px 8px!important;justify-items:center}
+.cf-lkd{width:24px;height:24px;margin:3px}
+
+/* 10 Dec: no COLOUR / ICON headings — even spacing above each grid */
+.cf-lookm .cf-lksw{padding-top:6px!important}
+.cf-lookm .cf-lkg9{padding-top:6px!important}
+
+/* 10 Dec: 14 colours + 21 icon tiles, 7 per row */
+.cf-lksw{grid-template-columns:repeat(7,30px)!important}
+.cf-lkg.cf-lkg9{grid-template-columns:repeat(7,30px)!important}
+
+/* 10 Dec: locked properties can be dragged; the lock moves after the name */
+.cf-glki{display:inline-flex;align-items:center;margin-left:6px;color:#a3a29d}
+.cf-glki svg{width:11px;height:11px}
+
 /* ---------- Settings › Intake › SLA ---------- */
 .sl-main{}
 .sl-sub{margin-top:4px;font-size:13px;color:var(--ink-3)}
@@ -6442,6 +6597,18 @@ table.sl-grid tr:nth-child(2) td{border-top:0}
 .rt-tobox.rt-fixed{cursor:default}
 .rt-tobox.rt-fixed:hover{background:inherit}
 .cx-step.cx-fixed{min-height:34px;align-items:center}
+
+/* 10 Dec: select answer looks (icon or dot) in rules, size and SLA pickers and summaries */
+.cf-mrck .cf_t>.cf-oic,.cf-mrck .cf_t>.cf-odot{margin-right:7px}
+.cf-mrck .cf_t>.cf-odot,.rt-v .cf-odot,.sl-ap .cf-chp .cf-odot,.sl-val .cf-chp .cf-odot{width:8px;height:8px}
+.sl-lkv{white-space:nowrap}
+.sl-lkv>.cf-oic,.sl-lkv>.cf-odot{margin-right:5px}
+/* 11 Dec: coloured answers are tags (cf-tag from cf.css) */
+.sl-lkv{display:inline-flex;align-items:center;vertical-align:middle}
+.sl-lkv .cf-olk>.cf-oic{margin-right:0}
+.rt-v .cf-tag,.sl-val .cf-tag,.sl-ap .cf-tag{vertical-align:middle}
+.sl-val .cf-tag+.cf-or,.sl-ap .cf-tag+.cf-or{margin-left:6px}
+.cf-mrck .cf_t>.cf-tag{max-width:100%}
 /* routing session (3 Dec 2026): Send to / Pick on Routing rules, Complexity, Workload */
 :root{--wl-green:#3e9a62;--wl-amber:#e0a03a;--wl-red:#d2503c}
 /* design skill: weight never above 500 (bare <b> in rule summaries defaulted to 700) */
@@ -9460,6 +9627,19 @@ body.cf-opdragging,body.cf-opdragging *{cursor:grabbing!important;user-select:no
 .apx .ap-tr.ap-fall>.ap-nm{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .apx .ap-nm .ap-fall-tag{display:inline-flex;margin:0;align-items:center;height:20px;padding:0 7px;border-radius:5px;background:#f0efec;color:#6b6b67;font-size:12px;font-weight:500;white-space:nowrap}
 .apx .ap-fl-lead.ap-fl-fix{margin:0;font-size:13.5px;line-height:1.5;color:#3d3d3a}
+.apx .ap-ddb span .cf-oic,.apx .ap-ddb svg.cf-oic{width:13px;height:13px;margin-right:6px;vertical-align:-2px}
+.apx .ap-ddb span .cf-odot{width:8px;height:8px;margin-right:6px;overflow:visible}
+.apx .ap-mi .cf-oic{width:13px;height:13px;flex:none}
+.apx .ap-mi .cf-odot{width:8px;height:8px;flex:none}
+.apx .ap-pv-l .ap-pvt{font-style:normal;color:inherit;min-width:0}
+.apx .ap-pv-l .ap-lkv{color:inherit;white-space:nowrap}
+.apx .ap-pv-l .ap-lkv .cf-oic,.apx .ap-pv-l .ap-lkv .cf-odot{margin-right:5px}
+.apx .ap-pv-l .ap-lkv .cf-odot{width:8px;height:8px}
+.apx .ap-ddb span .cf-tag,.apx .ap-mi .cf-tag{vertical-align:middle}
+.apx .ap-ddb span .cf-tag svg.cf-oic,.apx .ap-mi .cf-tag svg.cf-oic{width:12px;height:12px;margin:0;vertical-align:0}
+.apx .ap-ddb span .cf-olk svg.cf-oic{margin-right:0}
+.apx .ap-pv-l .ap-lkv{display:inline-flex;align-items:center;vertical-align:middle}
+.apx .ap-pv-l .ap-lkv .cf-olk .cf-oic{margin-right:0}
 </style>
 </head>
 <body><script id="clavia-embed">/* Inside Clavia (account menu > Settings): only the settings pages show.
@@ -13623,6 +13803,8 @@ document.addEventListener('focusout',hide);
 /* ---------- Settings › Fields · conditional fields, three designs ---------- */
 (()=>{
 const LS='clavia-cf-v7',LSV='clavia-cf-variant';
+/* 10 Dec (PM): Request type is Contract review, Ask a question, Draft a contract, Amend or renew, End a contract. Saved data everywhere moves Review their paper → Contract review and Terminate → End a contract */
+try{if(!localStorage.getItem('clavia-rqt5')){for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||!k.startsWith('clavia-'))continue;const v=localStorage.getItem(k);if(v&&(v.includes('"Review their paper"')||v.includes('"Terminate"')))localStorage.setItem(k,v.split('"Review their paper"').join('"Contract review"').split('"Terminate"').join('"End a contract"'))}localStorage.setItem('clavia-rqt5','1')}}catch(e){}
 const E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const IC={copy:'<rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/>',spark:'<path d="M12 4.5 13.6 10l5.4 2-5.4 2L12 19.5 10.4 14 5 12l5.4-2Z"/>',
  text:'<path d="M5 6.5h14M12 6.5V19"/>',
@@ -13664,9 +13846,40 @@ const ASSETS=[['ik','Intake','Request Form','New request'],['tp','Templates','Te
 const AN=Object.fromEntries(ASSETS.map(a=>[a[0],a[1]]));
 const SEL=t=>t==='one'||t==='many';
 const CAN=t=>t==='one';
-const DT=['Master services agreement (MSA)','Mutual Non-disclosure agreement (Mutual NDA)','One-way Non-disclosure agreement (One-way NDA)','Statement of work (SOW)','Order form','Data processing agreement (DPA)','Amendment / addendum','SaaS agreement','Vendor agreement','Notice of non-renewal','Employment agreement','Sales agreement','Reseller agreement','Service level agreement'];
+/* 10 Dec (PM picked option B): each Single / Multi select answer may have an icon and a colour. Field: os = {answer:{i,c}}; Document type: S.dtOs. opts stay plain strings */
+/* 12 Dec (PM mock 10 Dec): 24 distinct icons (no look-alikes), in default order. Old saved keys map to the nearest new one */
+const OI={check:'<circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.2 2.4 2.4 4.6-4.8"/>',x:'<circle cx="12" cy="12" r="8.5"/><path d="m9 9 6 6M15 9l-6 6"/>',alert:'<path d="M12 4 21 19H3Z"/><path d="M12 10v4M12 16.5h.01"/>',info:'<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/>',clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',flag:'<path d="M6 21V4h11l-2 4 2 4H6"/>',star:'<path d="m12 4 2.5 5.2 5.5.8-4 3.9 1 5.6-5-2.7-5 2.7 1-5.6-4-3.9 5.5-.8z"/>',bolt:'<path d="M13 3 5 14h6l-1 7 8-11h-6z"/>',shield:'<path d="M12 3.5 19 6v5.5c0 4.2-3 7.4-7 9-4-1.6-7-4.8-7-9V6Z"/>',lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',user:'<circle cx="12" cy="8.5" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/>',building:'<path d="M5 21V5l7-2v18M12 8h7v13M8 8h1M8 12h1M8 16h1M15 12h1M15 16h1"/>',file:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/>',scale:'<path d="M12 4v16M6 20h12M5 8h14"/><path d="m5 8-2.5 6a3 3 0 0 0 5 0Zm14 0-2.5 6a3 3 0 0 0 5 0Z"/>',pen:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',coin:'<circle cx="12" cy="12" r="8.5"/><path d="M14.5 9.2c-.6-.8-1.5-1.2-2.5-1.2-1.4 0-2.5.8-2.5 2s1.1 1.6 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1 0-1.9-.4-2.5-1.2M12 6.5v1.5M12 16v1.5"/>',globe:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 2.5 14.4 0 17M12 3.5c-2.5 2.6-2.5 14.4 0 17"/>',mail:'<rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/>',chat:'<path d="M5 6.5A2.5 2.5 0 0 1 7.5 4h9A2.5 2.5 0 0 1 19 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 3.5V16A2.5 2.5 0 0 1 5 13.5Z"/>',pause:'<circle cx="12" cy="12" r="8.5"/><path d="M10 9v6M14 9v6"/>',bars:'<path d="M6 19v-4M12 19v-8M18 19V6"/>',archive:'<rect x="3.5" y="4.5" width="17" height="4" rx="1"/><path d="M5 8.5V19h14V8.5M10 12h4"/>',eye:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/>',renew:'<path d="M19.5 12a7.5 7.5 0 0 1-13.3 4.8M4.5 12a7.5 7.5 0 0 1 13.3-4.8"/><path d="M18 3.5v4h-4M6 20.5v-4h4"/>',link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'};
+/* 10 Dec (PM): picker shows 20 icons; star, bolt, globe, eye, link, mail are kept only so old saved looks still draw */
+const OIDROP=new Set(['star','bolt','globe','eye','link','mail']);const OIK=Object.keys(OI).filter(k=>!OIDROP.has(k));
+const OIOLD={circle:'info',half:'clock',dash:'pause',ring:'eye',slash:'x',card:'coin'};
+const oIk=k=>!k?null:OI[k]?k:(OIOLD[k]||null);
+/* Review Tables' 12 colours, in order. [key, name, tag text, tag background, swatch] */
+const OCOL=[['grey','Grey','#6b6862','#f1efea','#a29e96'],['blue','Blue','#2e5e9e','#eaf1fb','#5b84bd'],['green','Green','#1e6b45','#e6f2ea','#4f8f6a'],['amber','Amber','#8a5a12','#fbf1de','#c99540'],['red','Red','#9a3d2a','#f8e8e3','#c06b56'],['purple','Purple','#5b4a9e','#efebfa','#8676bd'],['teal','Teal','#1f6460','#e2f1ef','#3f8f8a'],['sky','Sky','#2a6688','#e3f0f7','#5a9fc4'],['rose','Rose','#8e3f58','#f8e6ec','#c0718a'],['olive','Olive','#5c5c22','#f0f0dc','#8a8a45'],['brown','Brown','#664632','#f2e9e3','#94705a'],['slate','Slate','#3b4552','#e8ebef','#5f6b7a'],['orange','Orange','#8f4a1c','#fbeadd','#d27f4a'],['indigo','Indigo','#3a4290','#eaebf8','#5f68b8']];
+/* retired picks (PM trimmed to 14, 10 Dec): still drawn if already saved */
+const OCOLX=[['yellow','Yellow','#76620f','#f8f3d6','#c9b03f'],['lime','Lime','#4a6a1e','#edf4e0','#7fa24a'],['magenta','Magenta','#833a75','#f6e6f2','#b866a8'],['charcoal','Charcoal','#2a2a28','#e7e7e4','#3a3a38']];const OCALL=OCOL.concat(OCOLX);
+const OCK=OCOL.map(x=>x[0]);
+const OCH=Object.fromEntries(OCALL.map(x=>[x[0],x[2]]));
+const OBG=Object.fromEntries(OCALL.map(x=>[x[0],x[3]]));
+const OGREY='#8a8a86';/* an icon with no colour */
+const oSvg=(k,c,s=14,w=1.9)=>{k=oIk(k);return k?`<svg class="cf-oic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" style="color:${c}" aria-hidden="true">${OI[k]}</svg>`:''};
+/* the look an option gets by default: after the one before it, the next colour and the next unused icon */
+const oNext=(prev,used)=>{const pc=prev&&OCK.indexOf(prev.c);const c=prev?OCK[((pc>=0?pc:-1)+1)%OCK.length]:'grey';const pi=prev&&prev.i?OIK.indexOf(oIk(prev.i)):-1;let i=null;for(let j=1;j<=OIK.length;j++){const k=OIK[(pi+j+OIK.length)%OIK.length];if(!used.has(k)){i=k;break}}if(!i)i=OIK[(pi+1+OIK.length)%OIK.length];if(!prev)i='check';return {i,c}};
+/* fill every option with a look: stored ones (old keys mapped), else defaults in order. list = [{v, st}] */
+const oFill=list=>{const used=new Set(list.map(o=>o.st&&oIk(o.st.i)).filter(Boolean));let prev=null;list.forEach(o=>{if(o.st&&(o.st.i||o.st.c)){o.st={i:oIk(o.st.i),c:OCH[o.st.c]?o.st.c:(prev?oNext(prev,used).c:'grey')}}else{o.st=oNext(prev,used);used.add(o.st.i)}prev=o.st});return list};
+/* icon only (CF.look): the icon in the tag's text colour; no icon = '' */
+const oLook=(st,s=14)=>{if(!st||!oIk(st.i))return '';return oSvg(st.i,st.c&&OCH[st.c]?OCH[st.c]:OGREY,s)};
+/* every answer is a tag: pill in its colour, icon (if any) inside before the text */
+const oTag=(st,t,o={})=>{const tx=E(t);const c=st&&OCH[st.c]?st.c:'grey';const ic=st&&oIk(st.i)?oSvg(st.i,OCH[c],12):'';return `<span class="cf-tag${o.cls?' '+o.cls:''}" style="color:${OCH[c]};background:${OBG[c]}">${ic}<span>${tx}</span></span>`};
+/* a mini tag for the option-row button / select box: rounded square in the bg colour + icon or initial in the text colour */
+const oMini=(st,t,s=24)=>{const c=st&&OCH[st.c]?st.c:'grey';const is=Math.round(s*.58);const k=st&&oIk(st.i)?oSvg(st.i,OCH[c],is):`<b>${E((String(t||'').trim()[0]||'A').toUpperCase())}</b>`;return `<span class="cf-omini" style="width:${s}px;height:${s}px;border-radius:${Math.round(s/4)}px;color:${OCH[c]};background:${OBG[c]}" aria-hidden="true">${k}</span>`};
+/* a field's looks for every answer, defaults filled in for answers with none stored */
+const osOf=fid=>{if(typeof S==='undefined'||!S)return {};const x=fid==='dt'?{opts:DT,os:S.dtOs||{}}:S.lib.find(y=>y.id===fid);if(!x)return {};const os=x.os||{};const list=oFill((x.opts||[]).map(v=>({v,st:os[v]?{...os[v]}:null})));const out={};list.forEach(o=>{out[o.v]=o.st});Object.keys(os).forEach(k=>{if(!out[k])out[k]={i:oIk(os[k].i),c:OCH[os[k].c]?os[k].c:'grey'}});return out};
+const oMk=(fid,o,s)=>oLook(osOf(fid)[o],s);
+const oLab=(fid,o,opt)=>oTag(osOf(fid)[o],o,opt);
+const oHas=(fid,o)=>!!osOf(fid)[o];
+const DT=['Master services agreement (MSA)','Mutual Non-disclosure agreement (Mutual NDA)','One-way Non-disclosure agreement (One-way NDA)','Statement of work (SOW)','Order form','Data processing agreement (DPA)','Amendment / addendum','SaaS agreement','Software services agreement','Vendor agreement','Notice of non-renewal','Employment agreement','Sales agreement','Reseller agreement','Service level agreement'];
 const LIB=[
- {id:'rqt',n:'Request type',t:'one',d:'What the requester needs Legal to do.',opts:['Draft a contract','Review their paper','Amend or renew','Terminate','Ask a question'],use:['ik'],req:1},
+ {id:'rqt',n:'Request type',t:'one',d:'What the requester needs Legal to do.',opts:['Contract review','Ask a question','Draft a contract','Amend or renew','End a contract'],use:['ik'],req:1},
  {id:'rtl',n:'Request title',t:'text',d:'A short name for the request.',use:['ik']},
  {id:'cp',n:'Counterparty name',t:'text',d:'The other party, as named in the preamble.'},
  {id:'cad',n:'Counterparty address',t:'text',d:'Where the other party is based.',use:['ik']},
@@ -13700,7 +13913,7 @@ const LL=id=>id==='dt'?DTF:L(id);
 const USE={rqt:['ik'],cp:['ik','rp','ob','rt'],oe:['ik','tp'],nb:['ik'],pu:['ik'],ct:['ik','tp'],cv:['ik','rp'],fa:['ik'],pt:['ik','tp','pb'],pd:['ik'],dc:['ik'],te:['ik'],tm:['ik'],hs:['ik'],nt:['ik'],gl:['tp','pb','rt'],lc:['tp','pb','rt'],tc:['pb','rt'],sd:['pb'],ed:['rp','rt'],rn:['rp'],np:['rp','ob'],ot:['ob'],am:['ob'],dd:['ob'],fq:['ob'],rr:['ob']};
 const REQ=['rqt','cp','pu','cv','fa','pd','dc','te','tm','hs','sd','np','ot','am','dd'];
 function seed(){const lib=JSON.parse(JSON.stringify(LIB));lib.forEach(x=>{x.use=USE[x.id]||[];x.req=REQ.includes(x.id)?1:0});return{lib,forms:{
-  ik:[f('rqt',br(['Review their paper'],f('gl')),br(['Amend or renew'],f('rn',br(['Auto-renews'],f('np'))))),f('cp'),f('oe'),f('nb'),
+  ik:[f('rqt',br(['Contract review'],f('gl')),br(['Amend or renew'],f('rn',br(['Auto-renews'],f('np'))))),f('cp'),f('oe'),f('nb'),
    dc(['Mutual Non-disclosure agreement (Mutual NDA)','One-way Non-disclosure agreement (One-way NDA)'],f('pu'),f('ct')),
    dc(['Master services agreement (MSA)'],f('cv'),f('pt'),f('pd',br(['Yes'],f('dc'),f('te')))),
    dc(['Order form'],f('cv'),f('pt')),
@@ -13710,6 +13923,7 @@ function seed(){const lib=JSON.parse(JSON.stringify(LIB));lib.forEach(x=>{x.use=
 const clone=o=>JSON.parse(JSON.stringify(o));
 let S;try{S=JSON.parse(localStorage.getItem(LS))}catch(e){}
 if(!S||!S.forms||!S.lib)S=seed();
+if(S.dtOpts&&S.dtOpts.length&&!S.dtSsa){if(!S.dtOpts.includes('Software services agreement')){const i=S.dtOpts.indexOf('SaaS agreement');S.dtOpts.splice(i>=0?i+1:S.dtOpts.length,0,'Software services agreement')}S.dtSsa=1}/* 10 Dec (PM): Software services agreement added */
 if(S.dtOpts&&S.dtOpts.length)DT.splice(0,DT.length,...S.dtOpts);
 if(!S.rq2){const mg=items=>items.forEach(n=>{if(n.k==='f'){const x=S.lib.find(y=>y.id===n.f);n.req=(n.req||(x&&x.req))?1:0;n.ifs.forEach(b=>mg(b.items))}else mg(n.items||[])});Object.values(S.forms).forEach(mg);S.rq2=1}
 const LOCKF=S.cpOrd?['rtl']:['rtl','cp','cad'];window.CF_LOCKF=['rtl'];/* 8 Dec D1: counterparty fields are free once the one-time order step ran *//* 6 Dec: all three always on the form; only Request title is locked */
@@ -13723,7 +13937,8 @@ if(!S.fm)S.fm=[{id:'ik',n:'Request Form',def:1,used:[],link:0,upd:'2 Dec'}];S.fm
 const FLOCK=['rtl','rqt'],AREQ=['rtl','rqt'],NODEL=['rtl','rqt'];if(S.dtReq===0)S.dtReq=1;
 if(S.forms.ik&&S.lib.some(x=>x.id==='rqt')&&!fieldsIn(S.forms.ik).has('rqt'))S.forms.ik.splice(1,0,{k:'f',id:nid(),f:'rqt',req:1,ifs:[]});/* a locked row is always on the form */
 const CURS={GBP:'£',USD:'$',EUR:'€',INR:'₹',SGD:'S$'};
-if(!S.lib.some(x=>x.id==='rqt')){S.lib.unshift({id:'rqt',n:'Request type',t:'one',d:'What the requester needs Legal to do.',opts:['Draft a contract','Review their paper','Amend or renew','Terminate','Ask a question'],use:['ik'],req:1});const r=S.forms.ik;const sec=r.find(n=>n.k==='s');(sec?sec.items:r).unshift({k:'f',id:'nrqt',f:'rqt',req:1,ifs:[]})}
+{const x=S.lib.find(y=>y.id==='rqt');if(x&&!S.rqt5){x.opts=['Contract review','Ask a question','Draft a contract','Amend or renew','End a contract'];x.d='What the requester wants Legal to do. Read it from the request message and any attached document: a contract or the other side’s draft sent for checking is Contract review; a question with no document to work on is Ask a question; preparing a new agreement is Draft a contract; changing or extending a signed agreement is Amend or renew; ending one is End a contract. Pick one.';S.rqt5=1}}
+if(!S.lib.some(x=>x.id==='rqt')){S.lib.unshift({id:'rqt',n:'Request type',t:'one',d:'What the requester needs Legal to do.',opts:['Contract review','Ask a question','Draft a contract','Amend or renew','End a contract'],use:['ik'],req:1});const r=S.forms.ik;const sec=r.find(n=>n.k==='s');(sec?sec.items:r).unshift({k:'f',id:'nrqt',f:'rqt',req:1,ifs:[]})}
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
 let V0='a';try{V0=localStorage.getItem(LSV)||'a'}catch(e){}
 let asset='ik',variant='a';
@@ -13733,12 +13948,15 @@ const UI=fid=>(L(fid)?.use)||[];
 let CURF='ik',MODE='lib';
 const form=()=>S.forms[CURF]||S.forms.ik;
 /* 7 Dec: Intake + Obligation properties — what shows in each item's Details section. Same editor as the Request Form (order, locks, display rules); no Required column. */
-window.CF_OBPROPS=()=>{const out=[];const w=items=>items.forEach(n=>{if(n.k==='f'){const x=S.lib.find(y=>y.id===n.f);if(x&&!out.some(o=>o.k===x.id))out.push({k:x.id,label:x.n,svg:ic(x.t,16)});(n.ifs||[]).forEach(b=>w(b.items))}else w(n.items||[])});w(S.forms.op||[]);return out.filter(o=>o.k!=='ot')};  /* 7 Dec: obligation rules pick from Obligation properties */
+window.CF_OBPROPS=()=>{const out=[];const w=items=>items.forEach(n=>{if(n.k==='f'){const x=S.lib.find(y=>y.id===n.f);if(x&&!out.some(o=>o.k===x.id))out.push({k:x.id,label:n.lbl||x.n,svg:ic(x.t,16)});(n.ifs||[]).forEach(b=>w(b.items))}else w(n.items||[])});w(S.forms.op||[]);return out.filter(o=>o.k!=='ot')};  /* 7 Dec: obligation rules pick from Obligation properties */
 /* 9 Dec: Template + Repository properties, built like Intake properties. dtAfter = the row Document type sits after (null = top of the first section) */
-const PROPS={ip:{title:'Intake properties',asset:'ik',nav:'iprops',lock:['ist','ias','rqt','idue','isla','isb','ison'],dt:1,dtAfter:'rqt'},
- tp:{title:'Template properties',asset:'tp',nav:'tprops',lock:['town','tst','tver','tcr','lupd'],dt:1,dtAfter:null},
- rp:{title:'Repository properties',asset:'rp',nav:'rprops',lock:['cp','rst','red','rsd','lupd','rsrc'],dt:1,dtAfter:'cp'},
- op:{title:'Obligation properties',asset:'ob',nav:'obprops',lock:['ot','dd','rsp','trg'],dt:0}};
+/* 10 Dec: each properties page = the platform's Details tab today. Flat lists (no conditions). dtLbl = what Document type is called on that page */
+const PROPS={ip:{title:'Intake properties',asset:'ik',nav:'iprops',lock:['rqt','ist','istg','idue','idsrc','isla','ias','ihb','iwo','isb','ison','icin','irb','idoc'],dt:1,dtAfter:'rqt'},
+ tp:{title:'Template properties',asset:'tp',nav:'tprops',lock:['town','tst','tver','tcr','lupd'],dt:1,dtAfter:null,dtLbl:'Type'},
+ rp:{title:'Repository properties',asset:'rp',nav:'rprops',lock:['cp','rst','red','lupd','rsrc'],dt:1,dtAfter:'cp',dtLbl:'Type'},
+ op:{title:'Obligation properties',asset:'ob',nav:'obprops',lock:['ost','dd','oown','ork','rsp','ot','trg','octr','cp','rsd'],dt:0}};
+/* 10 Dec: section building is on hold until the PM picks a design (Add section + section ⋯ menu hidden; code kept) */
+const SEC_EDIT=false;
 /* 9 Dec Q65: a field locked on the Request Form or any properties page (built-ins Clavia fills) can be edited, never deleted */
 const noDel=fid=>NODEL.includes(fid)||Object.values(PROPS).some(p=>p.lock.includes(fid));
 {const addL=o=>{if(!S.lib.some(x=>x.id===o.id))S.lib.push(o)};
@@ -13796,6 +14014,120 @@ const noDel=fid=>NODEL.includes(fid)||Object.values(PROPS).some(p=>p.lock.includ
  ['cp','np','pt','gl'].forEach(id=>{const x=S.lib.find(y=>y.id===id);if(x&&!(x.use||[]).includes('rp'))x.use=[...(x.use||[]),'rp']});
  if(!S.forms.tp)S.forms.tp=[s('Details',f('tjur'),f('tlang'),f('town'),f('tst'),f('tver'),f('tcr'),f('lupd'))];
  if(!S.forms.rp)S.forms.rp=[s('Document Fields',f('cp'),f('rst'),f('red'),f('rren'),f('rsd'),f('rlr'),f('lupd'),f('rsrc')),s('Custom Fields',f('reff'),f('np'),f('pt'),f('rlc'),f('gl'))];}
+/* 10 Dec (PM): properties pages are configured exactly like the platform's Details tab, as flat lists per section. lbl = the property's own label on that page (the field keeps its name) */
+{const addL=o=>{if(!S.lib.some(x=>x.id===o.id))S.lib.push(o)};
+ addL({id:'idoc',n:'Documents',t:'text',d:'The documents on the request. Set by Clavia.',use:['ik'],by:'Clavia'});
+ addL({id:'ost',n:'Status',t:'one',d:'Where the obligation is now.',opts:['Open','In progress','Met','Waived'],use:['ob']});
+ addL({id:'oown',n:'Owner',t:'person',d:'Who makes sure the obligation is met.',use:['ob']});
+ addL({id:'ork',n:'Risk',t:'one',d:'How much it matters if it is missed.',opts:['High','Medium','Low'],use:['ob']});
+ addL({id:'omis',n:'If missed',t:'text',d:'What happens if the obligation is not met.',use:['ob']});
+ addL({id:'octr',n:'Contract',t:'text',d:'The contract the obligation comes from.',use:['ob']});
+ addL({id:'onot',n:'Notices to',t:'text',d:'Who notices under the contract go to.',use:['ob']});
+ addL({id:'osnt',n:'Sent',t:'one',d:'How notices are sent.',opts:['By email','By post','By courier'],use:['ob']});
+ const P=(fid,lbl)=>{const n=f(fid);if(lbl)n.lbl=lbl;return n};
+ const SEED={
+  ip:()=>[s('Request',P('rqt','Type'),P('ist'),P('ipr'),P('idue'),P('isla'),P('ias'),P('isb'),P('ison')),
+   s('Counterparty',P('cp','Name'),P('cty'),P('crg'),P('cno','Company no.'),P('cro'),P('gl'),P('cpi'),P('cct')),
+   s('Deal',P('dnm','Name'),P('dvl','Value'),P('dst'),P('dec'),P('dow','Owner')),
+   s('Paper',P('psf'),P('ptp'),P('idoc'))],
+  tp:()=>[P('tjur'),P('tlang'),P('town'),P('tst'),P('tver'),P('tcr'),P('lupd')],
+  rp:()=>[s('Document Fields',P('cp','Counterparty'),P('rst'),P('red'),P('rren'),P('rsd'),P('rlr'),P('lupd'),P('rsrc')),
+   s('Custom Fields',P('reff'),P('np'),P('pt'),P('rlc'),P('gl'))],
+  op:()=>[s('Obligation',P('ost'),P('dd'),P('oown'),P('ork'),P('omis'),P('rsp'),P('ot','Type'),P('trg'),P('am')),
+   s('Contract',P('octr'),P('cp','Counterparty'),P('rsd','Signed'),P('cv','Value'),P('onot'),P('osnt'))]};
+ if(S.platProps!==1){Object.keys(SEED).forEach(k=>{S.forms[k]=SEED[k]()});S.platProps=1}
+ /* 10 Dec (PM): properties pages copy the QA platform's Details tabs exactly (sections, fields, options, locks, required), with descriptions written for extraction */
+ if(S.platProps2!==1){
+  const JUR=['United Kingdom','England and Wales','Scotland','Northern Ireland','United States','European Union','Australia','Austria','Belgium','Brazil','Canada','China','Denmark','Finland','France','Germany','Hong Kong','India','Ireland','Israel','Italy','Japan','Luxembourg','Mexico','Netherlands','New Zealand','Norway','Poland','Portugal','Singapore','South Africa','South Korea','Spain','Sweden','Switzerland','United Arab Emirates','California','Delaware','Florida','Illinois','Massachusetts','New York','Texas','Washington'];
+  const LANG=['Arabic','Chinese','Czech','Danish','Dutch','English','Finnish','French','German','Greek','Hebrew','Hindi','Hungarian','Italian','Japanese','Korean','Norwegian','Polish','Portuguese','Romanian','Russian','Spanish','Swedish','Turkish','Ukrainian'];
+  const U=(id,o,looks)=>{let x=S.lib.find(y=>y.id===id);if(!x){x={id,use:[],req:0,by:'Clavia'};S.lib.push(x)}Object.assign(x,o);if(o.t&&o.t!=='one'&&o.t!=='many'){delete x.opts;delete x.os}if(o.opts){x.os={};if(looks)Object.keys(looks).forEach(k=>{if(o.opts.includes(k))x.os[k]={i:looks[k][0],c:looks[k][1]}})}x.upd=x.upd||'2026-12-03';return x};
+  /* Intake — Request */
+  U('rqt',{d:'What the requester wants Legal to do. Read it from the request message and any attached document: a contract or the other side’s draft sent for checking is Contract review; a question with no document to work on is Ask a question; preparing a new agreement is Draft a contract; changing or extending a signed agreement is Amend or renew; ending one is End a contract. Pick one.'});
+  U('ist',{n:'Status',t:'one',opts:['New','Drafting','Negotiation','Waiting','Out for signature','Signed','Cancelled'],d:'Where the request is in Legal’s work. Every request starts as New. Clavia moves it on as work happens (Drafting, Negotiation, Waiting, Out for signature) and closes it as Signed or Cancelled. Not read from documents.'},{New:['info','grey'],Drafting:['pen','blue'],Negotiation:['chat','purple'],Waiting:['pause','amber'],'Out for signature':['file','teal'],Signed:['check','green'],Cancelled:['x','red']});
+  U('istg',{n:'Stage',t:'one',opts:['Intake','Drafting','Review','Research','Negotiation','Signing','Notice Sent','Answered','Signed'],d:'The step the request is at: Intake when it arrives, then the step that fits the work (Drafting, Review, Research, Negotiation, Signing), ending at Notice Sent, Answered or Signed. Set by Clavia from what has happened on the request; not read from documents.',use:['ik']},{Intake:['info','grey'],Drafting:['pen','blue'],Review:['file','sky'],Research:['archive','slate'],Negotiation:['chat','purple'],Signing:['pen','teal'],'Notice Sent':['flag','orange'],Answered:['check','indigo'],Signed:['check','green']});
+  U('ipr',{n:'Priority',t:'one',opts:['Normal','Urgent'],d:'How urgent the request is. Urgent only when the requester says so in plain words (for example “urgent”, “ASAP”, “we sign tomorrow”) or a Legal admin marks it. Everything else is Normal.'},{Normal:['bars','grey'],Urgent:['flag','red']});
+  U('idue',{n:'Due',t:'date',d:'The date Legal should finish by. Use the date the requester asks for (“by Friday”, “needed for the 15th”), turned into a calendar date from when the request arrived. If they give none, Clavia uses the workspace default. Never invent a date the requester did not give.'});
+  U('idsrc',{n:'Where the date came from',t:'text',d:'Why the request has its due date: the requester’s own words, a date in the attached document, or the workspace default. Set by Clavia when it sets Due.',use:['ik']});
+  U('isla',{d:'Time left against the request’s SLA targets, from the SLA rule that applies. Worked out by Clavia; not read from documents.'});
+  U('ias',{d:'The lawyer handling the request. Set by the routing rules or by a Legal admin; Unassigned until then. Not read from documents.'});
+  U('ihb',{n:'Handled by',t:'one',opts:['Clavia, end to end','Clavia first, then a lawyer','A lawyer'],d:'Who does the work on the request. Today every request is handled by A lawyer. Set by Clavia; not read from documents.',use:['ik']},{'Clavia, end to end':['renew','purple'],'Clavia first, then a lawyer':['user','indigo'],'A lawyer':['scale','blue']});
+  U('iwo',{n:'Waiting on',t:'one',opts:['Nobody','the requester','the counterparty','legal'],d:'Who the request is waiting for. Set when Legal asks the requester or the counterparty for something, or when it sits with Legal; back to Nobody when the answer comes in. Read from the latest messages on the request.',use:['ik']},{Nobody:['check','grey'],'the requester':['user','blue'],'the counterparty':['building','amber'],legal:['scale','purple']});
+  U('isb',{d:'The person who raised the request: the sender of the email or message, or the person who filled in the form. Set by Clavia.'});
+  U('ison',{d:'When the request arrived. Set by Clavia.'});
+  U('icin',{n:'Came in on',t:'one',opts:['Teams','Slack','Outlook','Gmail','Jira','ServiceNow','Salesforce','Form','Manual','Chat'],d:'The channel the request arrived through. Set by Clavia.',use:['ik']});
+  U('cpi',{n:'Proposed in',t:'one',opts:['Our template','Our draft','Their paper','Their redline'],d:'Whose document the deal is being negotiated on. Our template: a clean copy of one of our templates. Our draft: our own draft that is not a template. Their paper: the other side’s first draft. Their redline: our document with the other side’s tracked changes. Read it from the attached document: its title, header and footer, file name, who drafted it and whether it has tracked changes.'},{'Our template':['file','blue'],'Our draft':['pen','blue'],'Their paper':['file','amber'],'Their redline':['pen','amber']});
+  /* Intake — Counterparty */
+  U('cp',{d:'The other party’s full legal name, exactly as written in the agreement’s opening paragraph or signature block (for example “Harbor Retail Limited”), not a trading name, brand or person. If there are several other parties, list each one. Leave empty if none is named.'});
+  U('cty',{t:'text',d:'The other party’s legal form, from the words after its name in the agreement (“a private limited company incorporated in …”) or the official company register, for example Private Limited Company, Public Limited Company, LLP, Corporation or LLC.'});
+  U('crg',{t:'text',d:'The country (or US state) where the other party is incorporated, from “incorporated in …” or “registered in …” in the agreement, or the company register. Give the place name only, for example United Kingdom.'});
+  U('cno',{d:'The other party’s company registration number exactly as written (for example 16613345), from “company number” or “registration number” in the agreement or the company register. Keep leading zeros and letters.'});
+  U('cro',{d:'The other party’s registered office address on one line, from “whose registered office is at …” or the company register. Not a trading or notices address.'});
+  U('gl',{t:'one',opts:JUR,d:'The law that governs the agreement, from the governing law clause (“governed by the laws of …”). Pick the place named. Leave empty if there is no such clause.'});
+  /* Intake — Deal */
+  U('dnm',{d:'The CRM deal this request belongs to, as named on the linked Salesforce opportunity. Filled from the linked deal; not read from the agreement.'});
+  U('dvl',{d:'The deal’s amount on the linked CRM opportunity, with its currency. Filled from the linked deal.'});
+  U('dst',{d:'The deal’s stage on the linked CRM opportunity. Filled from the linked deal.'});
+  U('dec',{d:'The expected close date on the linked CRM opportunity. Filled from the linked deal.'});
+  U('dow',{d:'The salesperson who owns the linked CRM opportunity. Filled from the linked deal.'});
+  /* Intake — Paper */
+  U('psf',{n:'Starts from',t:'one',opts:['Our paper','Their paper'],d:'Whether the work starts from our paper (one of our templates or drafts) or their paper (a document the other side sent). Their paper when the attached document was drafted by the other side; Our paper otherwise, including when there is no document yet.'},{'Our paper':['file','blue'],'Their paper':['file','amber']});
+  U('irb',{n:'Routed by',t:'text',d:'The routing rule that assigned the request, or “No routing rule fits”. Set by Clavia.',use:['ik']});
+  U('idoc',{d:'The documents on the request, added by the requester or by Clavia. Not extracted.'});
+  /* Templates */
+  S.dtDesc='The kind of agreement, read from its title and opening paragraph (for example “Mutual Non-Disclosure Agreement”). Pick the closest type in the list.';
+  U('tjur',{t:'one',opts:JUR,d:'Where the template is meant to be used: the place named in its governing law clause, or else the country of the parties it is written for. Pick from the list.'});
+  U('tlang',{t:'one',opts:LANG,d:'The language the template is written in, read from the text itself, not the file name.'});
+  U('town',{d:'The person who looks after the template. Set when it is created; changed by its owner or a Legal admin.'});
+  U('tst',{t:'one',opts:['Draft','Published','Archived'],d:'Draft while it is being written, Published once people can use it, Archived when it is retired. Set by Clavia when the template is published or archived.'},{Draft:['clock','amber'],Published:['check','green'],Archived:['archive','grey']});
+  U('tver',{d:'The template’s version, for example v3. Goes up by one each time it is published. Set by Clavia.'});
+  U('tcr',{d:'When the template was first made. Set by Clavia.'});
+  U('lupd',{d:'When it last changed. Set by Clavia.'});
+  /* Repository */
+  U('rst',{t:'one',opts:['Active','Expired','Terminated'],d:'Active until the end date passes (Expired) or a termination ends it early (Terminated). Worked out by Clavia from End date and any termination notice; not read directly.'},{Active:['check','green'],Expired:['clock','amber'],Terminated:['x','red']});
+  U('red',{d:'The date the agreement ends, from the term clause: a stated end date, or the start date plus the initial term (for example 3 Feb 2026 plus three years is 3 Feb 2029). Leave empty if it runs until someone ends it.'});
+  U('rsrc',{t:'one',opts:['Device upload','SharePoint','Google Drive','Clavia'],d:'Where the document came into the repository from. Set by Clavia.'},{'Device upload':['file','grey'],SharePoint:['building','teal'],'Google Drive':['archive','green'],Clavia:['check','purple']});
+  U('reff',{d:'The date the agreement starts to apply, from “effective date”, “commencement date” or “made on”. If none is stated, the date the last party signed.'});
+  U('rit',{n:'Initial term',t:'text',d:'How long the agreement first runs, quoted from the term clause, for example “three (3) years unless ended earlier under clause 5”.',use:['rp']});
+  U('pt',{t:'text',d:'When invoices must be paid, quoted from the payment clause, for example “within forty-five (45) days of receiving a valid invoice”.'});
+  U('rtn',{n:'Termination notice period',t:'text',d:'How much notice a party must give to end the agreement or stop it renewing, quoted from the termination or renewal clause, for example “ninety (90) days written notice to the other Party”.',use:['rp']});
+  U('rlpi',{n:'Late payment interest',t:'text',d:'The interest charged on late payments, quoted from the late payment clause, for example “two percent (2%) above the base rate”.',use:['rp']});
+  U('rlc',{d:'The most a party can be liable for, quoted from the limitation of liability clause, for example “the fees paid in the twelve (12) months before the claim”.'});
+  U('rjx',{n:'Jurisdiction (courts)',t:'text',d:'The courts that hear disputes, from the jurisdiction clause, for example “Irish courts” or “the courts of England and Wales”.',use:['rp']});
+  /* Obligations */
+  U('ost',{t:'one',opts:['Open','In progress','Met','Waived'],d:'Open until someone starts on it, In progress while it is being done, Met once evidence shows it was done, Waived if the other side formally lets it go. New obligations start as Open; not read from the contract.'},{Open:['info','grey'],'In progress':['clock','amber'],Met:['check','green'],Waived:['x','grey']});
+  U('dd',{d:'When the obligation must be done, worked out from the clause: a fixed date, or a period after an event (for example “within thirty (30) days of receiving the invoice”). For repeating obligations, the next date it falls due. Empty for perpetual obligations.'});
+  U('oown',{d:'The person or team on our side who makes sure it is done. Suggested from the obligation type (for example Payment goes to the Finance Team); a Legal admin can change it.'});
+  U('ork',{t:'one',opts:['High','Medium','Low'],d:'How much it matters if it is missed. High when missing it can end the contract, cost a large sum or break a law or regulator’s rule; Medium when it brings a penalty, interest or loss of a right; Low otherwise. Base it on what the contract says happens if missed.'},{High:['bars','red'],Medium:['bars','amber'],Low:['bars','grey']});
+  U('omis',{d:'What the contract says happens if the obligation is not met, in one short sentence, from the clause itself or the remedies clause it links to (for example “Late interest at 4% above base, and we may suspend the platform”). Write “Not stated” if the contract says nothing.'});
+  U('rsp',{t:'one',opts:['UnifyApps','Counterparty'],d:'Which party has to do it, from the subject of the clause (“The Customer will pay …”). UnifyApps when we must act; Counterparty when the other side must.'},{UnifyApps:['building','blue'],Counterparty:['building','amber']});
+  U('ot',{t:'one',opts:['Renewal','Payment','Data protection','Confidentiality','Service levels','Compliance','Insurance','Pricing','Restrictions','Acceptance'],d:'The kind of obligation, from what the clause asks for: Renewal (renewal or notice dates), Payment (paying money), Data protection (personal data duties), Confidentiality, Service levels (uptime, response times, service credits), Compliance (laws, audits, certifications), Insurance (keeping or proving cover), Pricing (price changes and caps), Restrictions (things a party must not do) or Acceptance (accepting or rejecting deliverables).'},{Renewal:['renew','teal'],Payment:['coin','green'],'Data protection':['shield','blue'],Confidentiality:['lock','slate'],'Service levels':['bars','sky'],Compliance:['scale','purple'],Insurance:['shield','amber'],Pricing:['coin','orange'],Restrictions:['x','red'],Acceptance:['check','indigo']});
+  U('trg',{t:'one',opts:['Perpetual','One time','Monthly','Quarterly','Yearly'],d:'How often it falls due: One time for a single deadline; Monthly, Quarterly or Yearly when the clause repeats on that cycle; Perpetual when it applies all the time with no deadline (for example keeping information confidential).'},{Perpetual:['renew','slate'],'One time':['cal','grey'],Monthly:['cal','blue'],Quarterly:['cal','teal'],Yearly:['cal','indigo']});
+  U('am',{d:'The money involved, with its currency, from the clause or the order form it points to (for example £105,000 for a quarterly invoice). Empty if no amount applies.'});
+  U('octr',{d:'The agreement the obligation comes from, linked to its Repository record. Set by Clavia when it finds the obligation.'});
+  U('rsd',{d:'The date the last party signed, from the signature blocks or the e-signature certificate.'});
+  U('cv',{d:'What the contract is worth, with its currency and period, from the fees clause or order form (for example £420,000 a year).'});
+  U('onot',{d:'Who formal notices to the other side go to (name or role, and address or email), quoted from the notices clause.'});
+  U('osnt',{t:'text',d:'How notices must be sent, quoted from the notices clause, for example “By email” or “By email and by recorded delivery”.'});
+  const R=(fid,lbl)=>{const n=P(fid,lbl);n.req=1;return n};
+  S.forms.ip=[s('Request',R('rqt','Type'),R('ist'),P('istg'),R('ipr'),P('idue'),P('idsrc'),P('isla'),P('ias'),P('ihb'),P('iwo'),R('isb'),R('ison'),P('icin'),P('cpi')),
+   s('Counterparty',P('cp','Name'),P('cty'),P('crg'),P('cno','Company no.'),P('cro'),P('gl')),
+   s('Deal',P('dnm','Name'),P('dvl','Value'),P('dst','Stage'),P('dec'),P('dow','Owner')),
+   s('Paper',P('psf'),P('irb'),P('idoc'))];
+  S.forms.tp=[R('tjur'),R('tlang'),R('town'),R('tst'),P('tver'),P('tcr'),P('lupd')];
+  S.forms.rp=[s('Document Fields',R('cp','Counterparty'),R('rst'),P('red'),R('rsrc'),P('lupd')),
+   s('Custom Fields',P('reff'),P('rit'),P('pt'),P('rtn'),P('rlpi'),P('rlc'),P('gl'),P('rjx','Jurisdiction'))];
+  S.forms.op=[s('Obligation',R('ost'),P('dd'),R('oown'),R('ork'),P('omis'),R('rsp'),R('ot','Type'),R('trg'),P('am')),
+   s('Contract',R('octr'),P('cp','Counterparty'),P('rsd','Signed'),P('cv','Value'),P('onot'),P('osnt'))];
+  S.platProps2=1;S.platProps=1}
+  /* 10 Dec (PM): Template properties gets three sections, one per divider group on QA's template Details tab */
+  if(!S.tpSec2&&S.forms.tp&&!S.forms.tp.some(n=>n.k==='s')){const all=S.forms.tp.filter(n=>n.k==='f');const take=ids=>ids.map(id=>all.find(n=>n.f===id)).filter(Boolean);const G=[['About',['tjur','tlang']],['Ownership',['town','tst']],['Version',['tver','tcr','lupd']]];const used=new Set(G.flatMap(g=>g[1]));const secs=G.map(([n,ids])=>s(n,...take(ids)));all.filter(n=>!used.has(n.f)).forEach(n=>secs[0].items.push(n));S.forms.tp=secs;S.tpSec2=1}
+ /* no conditions on properties pages: any condition node becomes plain rows (fields kept once, conditions dropped) */
+ const flatP=items=>{const seen=new Set();const walk=(n,into)=>{if(n.k==='f'){if(seen.has(n.f))return;seen.add(n.f);const ifs=n.ifs||[];n.ifs=[];into.push(n);ifs.forEach(b=>(b.items||[]).forEach(c=>walk(c,into)))}else if(n.k==='s'){const sec=Object.assign({},n,{items:[]});(n.items||[]).forEach(c=>walk(c,sec.items));into.push(sec)}else(n.items||[]).forEach(c=>walk(c,into))};const out=[];items.forEach(n=>walk(n,out));return out};
+ Object.keys(PROPS).forEach(k=>{if(!S.forms[k])return;S.forms[k]=flatP(S.forms[k]);const a=PROPS[k].asset;fieldsIn(S.forms[k]).forEach(id=>{const x=S.lib.find(y=>y.id===id);if(x&&!(x.use||[]).includes(a))x.use=[...(x.use||[]),a]})});
+ save()}
+/* 10 Dec: starting looks for the built-in status-like fields (only when the field has none yet) */
+{const SO={ist:{New:['circle','grey'],'In review':['half','amber'],'Waiting on requester':['pause','blue'],Done:['check','green']},ipr:{Urgent:['flag','red']},ost:{Open:['circle','grey'],'In progress':['half','amber'],Met:['check','green'],Waived:['slash','grey']},ork:{High:['bars','red'],Medium:['bars','amber'],Low:['bars','grey']},tst:{Draft:['circle','grey'],'In approval':['half','amber'],Published:['check','green']},rst:{Active:['check','green'],Expired:['clock','amber'],Terminated:['slash','red']}};
+ Object.keys(SO).forEach(id=>{const x=S.lib.find(y=>y.id===id);if(!x||x.os)return;x.os={};Object.keys(SO[id]).forEach(o=>{if((x.opts||[]).includes(o))x.os[o]={i:SO[id][o][0],c:SO[id][o][1]}})})}
 const uid=p=>p+Math.random().toString(36).slice(2,8);
 const money=n=>'£'+Number(n||0).toLocaleString('en-GB');
 
@@ -13817,7 +14149,8 @@ const brOwner=bid=>{const r=find(bid);return r&&r.isBr?r.parent:null};
 const match=(b,x)=>{if(b.op==='is'){if(!b.v.length)return false;return Array.isArray(x)?x.some(y=>b.v.includes(y)):b.v.includes(x)}if(x===''||x==null)return false;return +x>+b.v};
 const srcF=b=>b.k==='c'?DTF:L(brOwner(b.id).f);
 const opW=b=>b.op==='over'?'is over':(b.k!=='c'&&L(brOwner(b.id)?.f)?.t==='many'?'includes':'is');
-const ansTxt=(b,max=3)=>{if(b.op==='over')return E(money(b.v));if(!b.v.length)return '<span class="cf_ph">Choose answers</span>';return b.v.slice(0,max).map(E).join(' <i>or</i> ')+(b.v.length>max?` <i class="cf-more">+${b.v.length-max}</i>`:'')};
+const brFid=b=>b.k==='c'?'dt':(brOwner(b.id)||{}).f;
+const ansTxt=(b,max=3)=>{if(b.op==='over')return E(money(b.v));if(!b.v.length)return '<span class="cf_ph">Choose answers</span>';const fid=b.k==='c'?'dt':(brOwner(b.id)||{}).f;return b.v.slice(0,max).map(v=>oLab(fid,v)).join(' <i>or</i> ')+(b.v.length>max?` <i class="cf-more">+${b.v.length-max}</i>`:'')};
 const condTxt=(b,max)=>{return `${E(srcF(b).n)} ${opW(b)} ${b.op==='over'?money(b.v):b.v.slice(0,max||2).join(' or ')+(b.v.length>(max||2)?` +${b.v.length-(max||2)}`:'')}`};
 
 /* ---- menus ---- */
@@ -13840,40 +14173,45 @@ function snapUndo(label){const snap=clone(S);return ()=>say(label,()=>{S=snap;sa
 
 /* ---- shared actions ---- */
 let flash=null;
-function addMenu(anchor,cid,{secs=true,align='left',after}={}){let q='';const here=new Set(kids(cid).filter(n=>n.k==='f').map(n=>n.f));const inForm=variant==='a'?new Set():fieldsIn(form());const own=cid!=='root'&&find(cid)&&find(cid).isBr?find(cid).parent.f:null;
+function addMenu(anchor,cid,{secs=true,align='left',after}={}){let q='';
+ /* 11 Dec: properties pages — pick the section a new property goes to (default = last section) */
+ const pSecs=PROPS[CURF]&&MODE==='form'&&cid==='root'&&!after?form().filter(n=>n.k==='s'):[];let secPick=pSecs.length?pSecs[pSecs.length-1].id:null;
+ const secRow=pSecs.length?`<label class="cf-addto"><span>Add to</span><select class="cf-in cf-sel cf-addsel" data-secpick="1" aria-label="Section">${pSecs.map(x=>`<option value="${x.id}"${x.id===secPick?' selected':''}>${E(x.n)}</option>`).join('')}</select></label>`:'';
+ const toCid=()=>secPick||cid;const nf=nm=>secPick?openField(null,null,{cid:secPick,name:nm,secPick:1}):newField(cid,nm,after);const here=new Set(kids(cid).filter(n=>n.k==='f').map(n=>n.f));const inForm=variant==='a'?new Set():fieldsIn(form());const own=cid!=='root'&&find(cid)&&find(cid).isBr?find(cid).parent.f:null;
  const drawA=()=>{const ql=q.trim().toLowerCase();const PR=PROPS[CURF];const LK=PR?PR.lock:FLOCK;const dtOn=!S.dtRemoved&&(!PR||PR.dt);const AS=PR?PR.asset:'ik';let ord=[];(function w(items){items.forEach(n=>{if(n.k==='s')w(n.items);else if(n.k==='f')ord.push(n.f)})})(form());
   if(!PR)ord=[...ord.filter(id=>LK.includes(id)),...ord.filter(id=>!LK.includes(id))];/* same order as the page: locked rows first */
   const dtAt=PR?(PR.dtAfter?ord.indexOf(PR.dtAfter):-2):0;/* Document type sits after Request title on the form; on properties pages after PR.dtAfter (-2 = first) */
-  const onL=[];if(dtAt===-2&&dtOn)onL.push({n:DTN(),t:'one',lk:1});ord.forEach((id,i)=>{const x=L(id);if(!x)return;onL.push({n:x.n,t:x.t,lk:LK.includes(id)});if(i===dtAt&&dtOn)onL.push({n:DTN(),t:'one',lk:1})});if((!ord.length||dtAt===-1)&&dtOn&&dtAt!==-2)onL.push({n:DTN(),t:'one',lk:1});
+  const dtN=(PR&&PR.dtLbl)||DTN();const lbOf={};(function w(items){items.forEach(n=>{if(n.k==='s')w(n.items);else if(n.k==='f'&&n.lbl)lbOf[n.f]=n.lbl})})(form());const onL=[];if(dtAt===-2&&dtOn)onL.push({n:dtN,t:'one',lk:1});ord.forEach((id,i)=>{const x=L(id);if(!x)return;onL.push({n:(PR&&lbOf[id])||x.n,t:x.t,lk:LK.includes(id)});if(i===dtAt&&dtOn)onL.push({n:dtN,t:'one',lk:1})});if((!ord.length||dtAt===-1)&&dtOn&&dtAt!==-2)onL.push({n:dtN,t:'one',lk:1});
   /* 8 Dec D7: only fields whose Used in includes this feature can be added */
   const on=onL.filter(x=>!ql||x.n.toLowerCase().includes(ql));const inF=new Set(ord);const add=S.lib.filter(x=>x.id!==own&&!inF.has(x.id)&&(x.use||[]).includes(AS)&&(!ql||x.n.toLowerCase().includes(ql)));
   const row=x=>`<div class="cf-afr is-on" aria-disabled="true">${x.lk?`<span class="cf-afi lk">${ic('lock',12,1.25)}</span>`:`<span class="cf-afi">${ic('grip',13,1.6)}</span>`}<span class="cf-aft">${E(x.n)}</span></div>`;
   return `<button class="cf-afr cf-afnew" data-new="1"><span class="cf-afi">${ic('plus',14,1.8)}</span><span class="cf-aft">${q.trim()?`Create “${E(q.trim())}”`:(PR?'Create a new property':'Create a new field')}</span></button><div class="cf-msep"></div>`
    +(on.length?'<div class="cf-afh">'+(PR?'Already added':'On the form')+'</div>'+on.map(row).join('')+'<div class="cf-msep"></div>':'')+`<div class="cf-afh">${PR?'Add a property':'Add a field'}</div>`
    +(add.length?add.map(x=>`<button class="cf-afr" data-f="${x.id}"><span class="cf-afi">${ic('plus',14,1.6)}</span><span class="cf-aft">${E(x.n)}</span></button>`).join(''):`<div class="cf-afe">${ql?'No fields match':(PR?'Every property is added':'Every field is on the form')}</div>`)
-   +(PR&&cid==='root'&&!ql?`<div class="cf-msep"></div><button class="cf-afr cf-afsec" data-sec="1"><span class="cf-afi">${ic('sec',14,1.6)}</span><span class="cf-aft">Add section</span></button>`:'')};/* 9 Dec: sections are admin-managed on properties pages */
+   +(SEC_EDIT&&PR&&cid==='root'&&!ql?`<div class="cf-msep"></div><button class="cf-afr cf-afsec" data-sec="1"><span class="cf-afi">${ic('sec',14,1.6)}</span><span class="cf-aft">Add section</span></button>`:'')};/* 9 Dec: sections are admin-managed on properties pages */
  const draw=()=>{if(variant==='a')return drawA();const ql=q.trim().toLowerCase();const Lb=S.lib.filter(x=>x.id!==own&&(!ql||x.n.toLowerCase().includes(ql)));
   return (variant==='a'?mrow('data-new="1"','plus',q.trim()?`New field “${E(q.trim())}”`:'New field')+'<div class="cf-msep"></div>':'')+(Lb.length?Lb.map(x=>mrow(`data-f="${x.id}" ${here.has(x.id)?'disabled':''}`,x.t,E(x.n),undefined,here.has(x.id)?'Here':(inForm.has(x.id)?'In form':''))).join(''):'<div class="cf-mh">No fields match</div>')
    +(variant==='a'?'':'<div class="cf-msep"></div>'+mrow('data-new="1"','plus',q.trim()?`New field “${E(q.trim())}”`:'New field'))+(secs?mrow('data-sec="1"','sec','Section')+mrow('data-dt="1"','doc','Condition on Document type'):'')};
- menu(anchor,`<label class="cf-ms">${ic('search',14)}<input placeholder="${PROPS[CURF]?'Search properties':'Search fields'}" aria-label="Search"></label><div class="cf-ml">${draw()}</div>`,(e,m)=>{
+ menu(anchor,`<label class="cf-ms">${ic('search',14)}<input placeholder="${PROPS[CURF]?'Search properties':'Search fields'}" aria-label="Search"></label>${secRow}<div class="cf-ml">${draw()}</div>`,(e,m)=>{
+  if(e.target.dataset&&e.target.dataset.secpick){if(e.type==='input')secPick=e.target.value;return}
   if(e.type==='input'){q=e.target.value;m.querySelector('.cf-ml').innerHTML=draw();return}
-  if(e.type==='keydown'){const b=m.querySelector('.cf-ml [data-f]:not([disabled])');if(q.trim()&&!b){closeMenu();newField(cid,q.trim(),after)}else if(b)b.click();return}
+  if(e.type==='keydown'){const b=m.querySelector('.cf-ml [data-f]:not([disabled])');if(q.trim()&&!b){closeMenu();nf(q.trim())}else if(b)b.click();return}
   const b=e.target.closest('[data-f],[data-new],[data-sec],[data-dt]');if(!b||b.disabled)return;if(b.dataset.dt){dtMenu(anchor,cid,{align});return}closeMenu();
-  if(b.dataset.new){newField(cid,q.trim(),after);return}
-  if(b.dataset.sec&&PROPS[CURF]&&MODE==='form'){addSec();return}
-  const node=b.dataset.sec?s('New section'):f(b.dataset.f);insertNode(cid,node,after);
+  if(b.dataset.new){nf(q.trim());return}
+  if(b.dataset.sec&&PROPS[CURF]&&MODE==='form'){if(SEC_EDIT)addSec();return}
+  const node=b.dataset.sec?s('New section'):f(b.dataset.f);insertNode(b.dataset.sec?cid:toCid(),node,b.dataset.sec||!secPick?after:undefined);
   if(b.dataset.sec){renameAfter=node.id}},{w:280,align})}
 let renameAfter=null;
 function dtMenu(anchor,cid,{align='left'}={}){const sib=()=>kids(cid).filter(n=>n.k==='c');
- menu(anchor,`<div class="cf-mh">Show fields when Document type is…</div>`+DT.map(o=>{const c=sib().find(x=>x.v.includes(o));const k=c?countF(c.items):0;return mrow(`data-o="${E(o)}"`,'',E(o),undefined,c?`${k} field${k===1?'':'s'}`:'')}).join(''),(e)=>{const x=e.target.closest('[data-o]');if(!x)return;closeMenu();const o=x.dataset.o;
+ menu(anchor,`<div class="cf-mh">Show fields when Document type is…</div>`+DT.map(o=>{const c=sib().find(x=>x.v.includes(o));const k=c?countF(c.items):0;return mrow(`data-o="${E(o)}"`,'',oLab('dt',o),undefined,c?`${k} field${k===1?'':'s'}`:'')}).join(''),(e)=>{const x=e.target.closest('[data-o]');if(!x)return;closeMenu();const o=x.dataset.o;
   let c=sib().find(y=>y.v.includes(o));if(!c){c=dc([o]);kids(cid).push(c);save()}flash=c.id;render();afterBranch(c)},{w:280,align})}
 function insertNode(cid,node,after){let arr=kids(cid);
  /* 8 Dec D13: on a properties page with sections, a new property goes to the end of the last section */
- if(cid==='root'&&MODE==='form'&&PROPS[CURF]&&!after){const secs=form().filter(n=>n.k==='s');if(secs.length)arr=secs[secs.length-1].items}if(after){const r=find(after);const i=r?r.arr.indexOf(r.n):-1;if(r&&r.arr===arr&&i>=0){arr.splice(i+1,0,node)}else arr.push(node)}else arr.push(node);save();flash=node.id;render();
+ if(cid==='root'&&MODE==='form'&&PROPS[CURF]&&!after){const secs=form().filter(n=>n.k==='s');if(secs.length)arr=secs[secs.length-1].items}if(after){const r=find(after);const i=r?r.arr.indexOf(r.n):-1;if(r&&r.arr===arr&&i>=0){arr.splice(i+1,0,node)}else arr.push(node)}else arr.push(node);secOpenFor(node.id);save();flash=node.id;render();
  if(node.k==='f')say(`${L(node.f).n} added`)}
 function branchMenu(anchor,fnode,{align='left',then}={}){const fd=L(fnode.f);
  if(SEL(fd.t)){const has=o=>fnode.ifs.find(b=>b.v.includes(o));
-  menu(anchor,`<div class="cf-mh">Show more fields when ${E(fd.n)} ${fd.t==='many'?'includes':'is'}…</div>`+fd.opts.map(o=>{const b=has(o);return mrow(`data-o="${E(o)}"`,'',E(o),undefined,b?countF(b.items)+' field'+(countF(b.items)===1?'':'s'):'')}).join(''),(e)=>{const x=e.target.closest('[data-o]');if(!x)return;closeMenu();const o=x.dataset.o;let b=has(o);
+  menu(anchor,`<div class="cf-mh">Show more fields when ${E(fd.n)} ${fd.t==='many'?'includes':'is'}…</div>`+fd.opts.map(o=>{const b=has(o);return mrow(`data-o="${E(o)}"`,'',oLab(fd.id,o),undefined,b?countF(b.items)+' field'+(countF(b.items)===1?'':'s'):'')}).join(''),(e)=>{const x=e.target.closest('[data-o]');if(!x)return;closeMenu();const o=x.dataset.o;let b=has(o);
    if(!b){b=br([o]);fnode.ifs.push(b);save()}flash=b.id;render();then&&then(b)},{w:280,align})}
  else{menu(anchor,`<div class="cf-amt"><div class="cf-mh">Show more fields when ${E(fd.n)} is over…</div><div class="cf_row2"><div class="cf-pre" style="flex:1"><i>£</i><input class="cf-in" inputmode="numeric" placeholder="250,000" aria-label="Amount"></div><button class="cf-dark" data-go="1">Add</button></div></div>`,(e,m)=>{
    const inp=m.querySelector('input');if(e.type==='input'){const n=inp.value.replace(/[^\d]/g,'');inp.value=n?Number(n).toLocaleString('en-GB'):'';return}
@@ -13881,7 +14219,7 @@ function branchMenu(anchor,fnode,{align='left',then}={}){const fd=L(fnode.f);
 function ansMenu(anchor,b,{align='left',done=false}={}){const isC=b.k==='c';const o=isC?null:brOwner(b.id);const fd=isC?DTF:L(o.f);
  if(b.op==='over'){menu(anchor,`<div class="cf-amt"><div class="cf-mh">${E(fd.n)} is over</div><div class="cf-pre"><i>£</i><input class="cf-in" inputmode="numeric" value="${Number(b.v).toLocaleString('en-GB')}" aria-label="Amount"></div></div>`,(e,m)=>{const inp=m.querySelector('input');if(e.type==='input'){const n=inp.value.replace(/[^\d]/g,'');inp.value=n?Number(n).toLocaleString('en-GB'):'';b.v=n?+n:0;save()}if(e.type==='keydown'){closeMenu()}},{w:240,align});M.after=()=>render();return}
  const sibs=isC?find(b.id).arr.filter(x=>x.k==='c'):o.ifs;const taken=o2=>sibs.some(x=>x!==b&&x.v.includes(o2));
- const draw=()=>fd.opts.map(op=>`<button class="cf-mr cf-mrck${b.v.includes(op)?' on':''}${taken(op)?' cf-tk':''}" data-o="${E(op)}" ${taken(op)?'disabled title="Already used in another condition"':''} role="checkbox" aria-checked="${b.v.includes(op)||taken(op)}"><span class="cf-cb">${ic('check',11,2.2)}</span><span class="cf_t">${E(op)}</span></button>`).join('');
+ const draw=()=>fd.opts.map(op=>`<button class="cf-mr cf-mrck${b.v.includes(op)?' on':''}${taken(op)?' cf-tk':''}" data-o="${E(op)}" ${taken(op)?'disabled title="Already used in another condition"':''} role="checkbox" aria-checked="${b.v.includes(op)||taken(op)}"><span class="cf-cb">${ic('check',11,2.2)}</span><span class="cf_t">${oLab(fd.id,op)}</span></button>`).join('');
  menu(anchor,`<div class="cf-mh">When ${E(fd.n)} ${fd.t==='many'?'includes':'is'}</div><div class="cf-ml">${draw()}</div>${done?`<div class="cf-ansf"><button class="cf-btn dark" data-done="1">Done</button></div>`:''}`,(e,m)=>{if(e.target.closest('[data-done]')){closeMenu();return}const x=e.target.closest('[data-o]');if(!x||x.disabled)return;const v=new Set(b.v);if(!done&&v.has(x.dataset.o)&&v.size===1){say('A condition needs at least one answer');return}v.has(x.dataset.o)?v.delete(x.dataset.o):v.add(x.dataset.o);b.v=fd.opts.filter(y=>v.has(y));if(!b.draft)save();m.querySelector('.cf-ml').innerHTML=draw();softRender()},{w:300,align,gap:8,cls:'cf-ansm'});if(done&&M)M.after=()=>finishDraft(b)}
 const fnode2=n=>n;
 function startCond(own){const isDT=own==='DT';{const opts=(isDT?DTF:L(own.f)).opts||[];const used=new Set((isDT?form().filter(x=>x.k==='c'):own.ifs).flatMap(x=>x.v));if(opts.every(o=>used.has(o))){say('Every answer already has its own condition');return}}const b=isDT?dc([]):br([]);b.draft=1;(isDT?form():own.ifs).push(b);
@@ -14001,12 +14339,12 @@ function brRow(fd,b,d,isDt){const k=countF(b.items);return `<div class="cf-row c
 function nodeOf(fid){let r=null;const w=items=>items.forEach(n=>{if(r)return;if(n.k==='f'){if(n.f===fid){r=n;return}n.ifs.forEach(b=>w(b.items))}else w(n.items)});w(form());return r}
 const PEOPLE=['Priya Shah','Matt Rivera','Roger Bennett','Fiona Grant'];const MON3=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const TODAY_ISO='2026-12-03';
-function fMeta(id){if(id==='DT')return {by:S.dtBy||'Clavia',d:S.dtUpd||'2026-10-02'};const x=L(id);if(!x)return {by:'',d:''};
- if(!x.by||!x.upd){let h=0;for(const c of x.id)h=(h*31+c.charCodeAt(0))>>>0;x.by=x.by||(x.sys?'Clavia':PEOPLE[h%PEOPLE.length]);if(!x.upd){const dt=new Date('2026-11-28T00:00');dt.setDate(dt.getDate()-(h%40));x.upd=dt.toISOString().slice(0,10)}}
- return {by:x.by,d:x.upd}}
+function fMeta(id){if(id==='DT')return {by:(S.dtBy&&S.dtBy!=='Clavia')?S.dtBy:'Admin',d:S.dtUpd||'2026-10-02'};const x=L(id);if(!x)return {by:'',d:''};
+ if(!x.by||!x.upd){let h=0;for(const c of x.id)h=(h*31+c.charCodeAt(0))>>>0;x.by=x.by||(x.sys?'Admin':PEOPLE[h%PEOPLE.length]);if(!x.upd){const dt=new Date('2026-11-28T00:00');dt.setDate(dt.getDate()-(h%40));x.upd=dt.toISOString().slice(0,10)}}
+ return {by:(noDel(x.id)||x.by==='Clavia')?'Admin':x.by,d:x.upd}}/* 9 Dec: built-in (locked, undeletable) fields show Admin as creator */
 const fmtD=d=>{if(!d)return '';const x=new Date(d+'T00:00');return x.getDate()+' '+MON3[x.getMonth()]};
-function c2H(b,lv,shut){const own=ownOfBr(b.id);const okey=own==='DT'?'DT':(own&&own.id)||'';const ch=b.op==='over'?`<span class="cf-chp">over ${E(money(b.v))}</span>`:b.v.length?b.v.map(v=>`<span class="cf-chp">${E(v)}</span>`).join('<em class="cf-or">or</em>'):'<span class="cf-gph2">Choose an answer</span>';const k=directFields(b.items).length;
- return `<div class="cf-g cf-gc cf-gcl cf-c2${shut?' cf_shut':''}" data-x="crow" data-id="${b.id}" aria-expanded="${!shut}" style="--lv:${lv}"><span class="cf-gn cf-c2l"><span class="cf-c2i">${ic('branch',14)}</span>${(()=>{const tg=b.op==='over'?'span':'button';const at=b.op==='over'?'':` data-x="cedit" data-id="${b.id}"`;const av=b.op==='over'?[`over ${money(b.v)}`]:b.v;const ans=!av.length?'<span class="cf-pph">Choose an answer</span>':av.length<=2?av.map(E).join(' <em>or</em> '):`${E(av[0])} <em>+${av.length-1}</em>`;const fn=directFields(b.items).filter(n=>L(n.f));const noRq=!!PROPS[CURF];const rq=n=>n.req&&!noRq?'<i class="cf-preq" aria-label="required">*</i>':'';const fl=!fn.length?'<span class="cf-pph">Choose fields</span>':`${E(L(fn[0].f).n)}${rq(fn[0])}${fn.length>1?`<b class="cf-pcnt" data-cfl="${b.id}">+${fn.length-1}</b>`:''}`;return `<span class="cf-pill"><span class="cf-ps cf-pk">If</span><${tg} class="cf-ps cf-pv"${at} title="${E(av.join(' or '))}">${ans}</${tg}><span class="cf-ps cf-pk">then show</span><${tg} class="cf-ps cf-pv"${at}>${fl}</${tg}></span>`})()}</span><span class="cf-gt cf-c2ty">Display rule</span><span class="cf-gu"></span><span class="cf-gr"></span><span class="cf-ga cf-c2a"><button class="icb" data-x="cdel" data-id="${b.id}" data-tip="Remove condition" aria-label="Remove condition">${ic('trash',15)}</button>${k?`<button class="icb cf-c2t" data-x="cfold" data-id="${b.id}" aria-label="${shut?'Show':'Hide'} fields">${ic('chev',14,1.7)}</button>`:'<span class="cf-c2t0"></span>'}</span></div>`}
+function c2H(b,lv,shut){const own=ownOfBr(b.id);const okey=own==='DT'?'DT':(own&&own.id)||'';const ch=b.op==='over'?`<span class="cf-chp">over ${E(money(b.v))}</span>`:b.v.length?b.v.map(v=>oLab(brFid(b),v,{chip:'cf-chp'})).join('<em class="cf-or">or</em>'):'<span class="cf-gph2">Choose an answer</span>';const k=directFields(b.items).length;
+ return `<div class="cf-g cf-gc cf-gcl cf-c2${shut?' cf_shut':''}" data-x="crow" data-id="${b.id}" aria-expanded="${!shut}" style="--lv:${lv}"><span class="cf-gn cf-c2l"><span class="cf-c2i">${ic('branch',14)}</span>${(()=>{const tg=b.op==='over'?'span':'button';const at=b.op==='over'?'':` data-x="cedit" data-id="${b.id}"`;const av=b.op==='over'?[`over ${money(b.v)}`]:b.v;const ans=!av.length?'<span class="cf-pph">Choose an answer</span>':b.op==='over'?av.map(E).join(''):av.length<=2?av.map(v=>oLab(brFid(b),v)).join(' <em>or</em> '):`${oLab(brFid(b),av[0])} <em>+${av.length-1}</em>`;const fn=directFields(b.items).filter(n=>L(n.f));const noRq=!!PROPS[CURF];const rq=n=>n.req&&!noRq?'<i class="cf-preq" aria-label="required">*</i>':'';const fl=!fn.length?'<span class="cf-pph">Choose fields</span>':`${E(L(fn[0].f).n)}${rq(fn[0])}${fn.length>1?`<b class="cf-pcnt" data-cfl="${b.id}">+${fn.length-1}</b>`:''}`;return `<span class="cf-pill"><span class="cf-ps cf-pk">If</span><${tg} class="cf-ps cf-pv"${at} title="${E(av.join(' or '))}">${ans}</${tg}><span class="cf-ps cf-pk">then show</span><${tg} class="cf-ps cf-pv"${at}>${fl}</${tg}></span>`})()}</span><span class="cf-gt cf-c2ty">Display rule</span><span class="cf-gu"></span><span class="cf-gr"></span><span class="cf-ga cf-c2a"><button class="icb" data-x="cdel" data-id="${b.id}" data-tip="Remove condition" aria-label="Remove condition">${ic('trash',15)}</button>${k?`<button class="icb cf-c2t" data-x="cfold" data-id="${b.id}" aria-label="${shut?'Show':'Hide'} fields">${ic('chev',14,1.7)}</button>`:'<span class="cf-c2t0"></span>'}</span></div>`}
 (()=>{let tt=null;const hide=()=>{if(tt){tt.remove();tt=null}};
  document.addEventListener('mouseover',e=>{const g=e.target.closest&&e.target.closest('.cf-pcnt[data-cfl]');if(!g){hide();return}if(tt&&tt._for===g)return;hide();const r=find(g.dataset.cfl);if(!r)return;const fs=directFields(r.n.items).filter(n=>L(n.f));
   tt=document.createElement('div');tt.className='cf-ftt';tt.setAttribute('role','tooltip');tt._for=g;tt.innerHTML=`<div class="cf-ftth">${fs.length} fields shown</div>`+fs.map(n=>`<div class="cf-fttr"><span>${E(L(n.f).n)}${n.req?'<i>*</i>':''}</span><em>${E(TN[L(n.f).t]||'')}</em></div>`).join('');document.body.appendChild(tt);
@@ -14020,7 +14358,7 @@ function listH2(){const ex=window.EX;
  const req=(r,lock,fid)=>`<button class="cf-gcb${r?' on':''}${lock?' lock':''}" ${fid&&!lock?`data-x="req" data-f="${fid}"`:''} role="checkbox" aria-checked="${!!r}" aria-label="Required" ${lock?'aria-disabled="true" data-tip="Always required"':''}>${ic('check',11,2.2)}</button>`;
  const chev=on=>`<span class="cf-gchev${on?' on':''}">${ic('chev',14,1.7)}</span>`;
  const acts=(id,add,cond,tail)=>`<span class="cf-ga">${cond?`<button class="icb" ${cond} data-tip="Add condition" aria-label="Add condition">${ic('plus',15,1.6)}</button>`:''}<button class="icb" data-x="more" data-id="${id}" aria-label="More">${ic('dots',16)}</button>${tail===undefined?'<span class="cf-gchev"></span>':tail}</span>`;
- const cond=(b,lv,src)=>{const lst=b.v.map(x=>`<span class="cf-chp">${E(x)}</span>`);const v=!lst.length&&b.op!=='over'?'<span class="cf-gph2">Choose an answer</span>':b.op==='over'?`over ${E(money(b.v))}`:lst.length<=3?lst.join('<em class="cf-or">or</em>'):lst.slice(0,2).join('<em class="cf-or">or</em>')+`<em class="cf-or">or</em><span class="cf-chp">${lst.length-2} more</span>`;const verb=src&&src.t==='many'?'includes':'is';
+ const cond=(b,lv,src)=>{const lst=b.v.map(x=>oLab(brFid(b),x,{chip:'cf-chp'}));const v=!lst.length&&b.op!=='over'?'<span class="cf-gph2">Choose an answer</span>':b.op==='over'?`over ${E(money(b.v))}`:lst.length<=3?lst.join('<em class="cf-or">or</em>'):lst.slice(0,2).join('<em class="cf-or">or</em>')+`<em class="cf-or">or</em><span class="cf-chp">${lst.length-2} more</span>`;const verb=src&&src.t==='many'?'includes':'is';
   const shut=shutB(b);const fm=MODE==='form';if(fm)return c2H(b,lv,shut);return `<div class="cf-g cf-gc${shut?' cf_shut':''}${fm?' cf-gcl':''}" data-x="${fm?'crow':'fold'}" data-id="${b.id}" aria-expanded="${!shut}" style="--lv:${lv}"><span class="cf-gn">${ic('branch',14)}<span><em>If</em> ${src?`${E(src.n)} <em>${b.op==='over'?'is':verb}</em> `:''}<button class="cf-gans" data-x="ans" data-id="${b.id}" title="${E(b.v.join(', '))}">${v}</button></span></span>${fm?`<span class="cf-gt cf-gcn">${(()=>{const k=directFields(b.items).length;return k?`${k} field${k>1?'s':''}`:'No fields'})()}</span><span></span><span></span>`:'<span></span>'}${acts(b.id,0,'',fm?`<button class="cf-gchev cf-gchevb${shut?'':' on'}" data-x="cfold" data-id="${b.id}" aria-label="${shut?'Show':'Hide'} fields">${ic('chev',14,1.7)}</button>`:`<span class="cf-gchev${shut?'':' on'}">${ic('chev',14,1.7)}</span>`)}</div>`};
  const blk=(b,lv,src)=>b.draft?'':cond(b,lv,src)+(shutB(b)?'':(directFields(b.items).length?rows(b.items,lv):`<div class="cf-g cf-gph" style="--lv:${lv}"><span class="cf-gn"><button class="cf-gaddf" data-x="addf" data-c="${b.id}">${ic('plus',15,1.6)}<span>Add field</span></button></span></div>`));
  const rows=(items,lv)=>items.map(n=>{
@@ -14073,11 +14411,11 @@ function cList(items,d,step,root){let h='';items.forEach(n=>{
  const fd=L(n.f);const can=CAN(fd.t);const nb=n.ifs.length;const open=step&&step.f===n.id;
  h+=`<div class="cf-ci${open?' cf_open':''}" role="button" tabindex="0" aria-expanded="${open}" data-x="${can?'drill':'open'}" data-id="${n.id}" style="--d:${d}"><span class="cf_ti">${ic(fd.t)}</span><span class="cf_nm">${E(fd.n)}</span>${RQ(n)?'<span class="cf_rq">Required</span>':''}${useH(n,1)}<button class="icb cf_hov" data-x="more" data-id="${n.id}" aria-label="More">${ic('dots',15)}</button>${can?`${nb&&!open?`<em>${nb}</em>`:''}${ic('chev',14,1.6).replace('<svg','<svg class="cf_cv"')}`:''}</div>`;
  if(open){const cnt=b=>{const k=countF(b.items);return `<em>${k}</em>`};
-  if(SEL(fd.t))h+=fd.opts.map(o=>{const b=n.ifs.find(x=>x.v.includes(o));return `<div class="cf-ci cf_ans${step.o===o?' on':''}" role="button" tabindex="0" data-x="pick" data-o="${E(o)}" data-id="${n.id}" style="--d:${d+1}"><span class="cf_nm">${E(o)}</span>${b?cnt(b):''}${ic('chevr',14,1.6).replace('<svg','<svg class="cf_cv"')}</div>`}).join('');
+  if(SEL(fd.t))h+=fd.opts.map(o=>{const b=n.ifs.find(x=>x.v.includes(o));return `<div class="cf-ci cf_ans${step.o===o?' on':''}" role="button" tabindex="0" data-x="pick" data-o="${E(o)}" data-id="${n.id}" style="--d:${d+1}"><span class="cf_nm">${oLab(n.f,o)}</span>${b?cnt(b):''}${ic('chevr',14,1.6).replace('<svg','<svg class="cf_cv"')}</div>`}).join('');
   else h+=n.ifs.map(b=>`<div class="cf-ci cf_ans${step.b===b.id?' on':''}" role="button" tabindex="0" data-x="pickb" data-b="${b.id}" data-id="${n.id}" style="--d:${d+1}"><span class="cf_nm">Over ${E(money(b.v))}</span>${cnt(b)}${ic('chevr',14,1.6).replace('<svg','<svg class="cf_cv"')}</div>`).join('')+`<button class="cf-ci cf_ans cf_more" data-x="branch" data-id="${n.id}" style="--d:${d+1}"><span class="cf_nm">Add amount</span></button>`}});return h}
 function dtRowC(step){const cs=form().filter(x=>x.k==='c');const open=step&&step.f==='DT';
  let h=`<div class="cf-ci${open?' cf_open':''}" role="button" tabindex="0" aria-expanded="${open}" data-x="drill" data-id="DT" style="--d:0"><span class="cf_ti">${ic('doc')}</span><span class="cf_nm">Document type</span>${cs.length&&!open?`<em>${cs.length}</em>`:''}${ic('chev',14,1.6).replace('<svg','<svg class="cf_cv"')}</div>`;
- if(open)h+=DT.map(o=>{const c=cs.find(x=>x.v.includes(o));return `<div class="cf-ci cf_ans${step.o===o?' on':''}" role="button" tabindex="0" data-x="pick" data-o="${E(o)}" data-id="DT" style="--d:1"><span class="cf_nm">${E(o)}</span>${c?`<em>${countF(c.items)}</em>`:''}${ic('chevr',14,1.6).replace('<svg','<svg class="cf_cv"')}</div>`}).join('');
+ if(open)h+=DT.map(o=>{const c=cs.find(x=>x.v.includes(o));return `<div class="cf-ci cf_ans${step.o===o?' on':''}" role="button" tabindex="0" data-x="pick" data-o="${E(o)}" data-id="DT" style="--d:1"><span class="cf_nm">${oLab('dt',o)}</span>${c?`<em>${countF(c.items)}</em>`:''}${ic('chevr',14,1.6).replace('<svg','<svg class="cf_cv"')}</div>`}).join('');
  return h}
 function cH(){const P=path();const cols=[];let items=form();let title='Every form';let sub='';let cid='root';
  for(let i=0;i<P.length;i++){if(P[i].f==='DT')continue;const r=find(P[i].f);if(!r||r.isBr||r.n.k!=='f'){P.length=i;break}if(P[i].b&&!r.n.ifs.find(x=>x.id===P[i].b))P.length=i+1,P[i]={f:P[i].f}}
@@ -14187,9 +14525,9 @@ function openTry(){closePanel();SCRIM=document.createElement('div');SCRIM.classN
 
 /* ---- controls + input binding ---- */
 function ctrl(n,fd,V,pre,chipsForOne,need){const id=`cf${pre}-${n.id}`;const val=V[n.f];const nd=need?' need':'';const hasBr=o=>n.ifs.some(b=>b.op==='is'&&b.v.includes(o));
- if(fd.t==='one'&&chipsForOne&&fd.opts.length<=8)return `<div class="cf-bopt" role="radiogroup" aria-label="${E(fd.n)}">${fd.opts.map(o=>`<button type="button" class="cf-bo${val===o?' on':''}" data-v="${n.f}" data-o="${E(o)}" data-one="1">${E(o)}${hasBr(o)?ic('branch',12,1.6):''}</button>`).join('')}</div>`;
- if(fd.t==='one')return `<select class="cf-in cf-sel${val?'':' cf_empty'}${nd}" id="${id}" data-v="${n.f}"><option value="">Choose</option>${fd.opts.map(o=>`<option${o===val?' selected':''}>${E(o)}</option>`).join('')}</select>`;
- if(fd.t==='many'){const a=val||[];return `<div class="cf-chips${nd}" role="group" aria-label="${E(fd.n)}">${fd.opts.map(o=>`<button type="button" class="cf-chip${a.includes(o)?' on':''}" data-v="${n.f}" data-o="${E(o)}">${E(o)}</button>`).join('')}</div>`}
+ if(fd.t==='one'&&chipsForOne&&fd.opts.length<=8)return `<div class="cf-bopt" role="radiogroup" aria-label="${E(fd.n)}">${fd.opts.map(o=>`<button type="button" class="cf-bo${val===o?' on':''}" data-v="${n.f}" data-o="${E(o)}" data-one="1">${oLab(fd.id,o)}${hasBr(o)?ic('branch',12,1.6):''}</button>`).join('')}</div>`;
+ if(fd.t==='one'){const hasLk=fd.opts.some(o=>oHas(fd.id,o));const mk=v=>oMini(osOf(fd.id)[v],v,18);const sel=`<select class="cf-in cf-sel${val?'':' cf_empty'}${nd}" id="${id}" data-v="${n.f}"><option value="">Choose</option>${fd.opts.map(o=>`<option${o===val?' selected':''}>${E(o)}</option>`).join('')}</select>`;return hasLk?`<div class="cf-oselw${val&&mk(val)?' on':''}"><span class="cf-oselk">${val?mk(val):''}</span>${sel}</div>`:sel}
+ if(fd.t==='many'){const a=val||[];return `<div class="cf-chips${nd}" role="group" aria-label="${E(fd.n)}">${fd.opts.map(o=>`<button type="button" class="cf-chip${a.includes(o)?' on':''}" data-v="${n.f}" data-o="${E(o)}">${oLab(fd.id,o)}</button>`).join('')}</div>`}
  if(fd.t==='cur')return `<div class="cf-pre"><i>${E(CURS[fd.cur]||'£')}</i><input class="cf-in${nd}" id="${id}" data-v="${n.f}" inputmode="numeric" value="${val?Number(val).toLocaleString('en-GB'):''}" placeholder="0"></div>`;
  if(fd.t==='num')return `<div class="cf-sfx"><input class="cf-in${nd}" id="${id}" data-v="${n.f}" inputmode="numeric" value="${E(val||'')}">${fd.u?`<i>${E(fd.u)}</i>`:''}</div>`;
  if(fd.t==='date')return `<input type="date" class="cf-in${nd}" id="${id}" data-v="${n.f}" value="${E(val||'')}">`;
@@ -14201,7 +14539,7 @@ function bindInputs(host,V,redraw,pre,onAny){host.dataset.sig=sig(V);
   if(c.dataset.one){V[id]=V[id]===o?'':o}else{const a=new Set(V[id]||[]);a.has(o)?a.delete(o):a.add(o);V[id]=LL(id).opts.filter(x=>a.has(x))}onAny&&onAny();host.dataset.sig=sig(V);redraw()});
  const onv=e=>{const el=e.target.closest('[data-v]');if(!el||el.dataset.o)return;const id=el.dataset.v;const fd=LL(id);let v=el.value;
   if(fd.t==='cur'){const n=v.replace(/[^\d]/g,'');V[id]=n?+n:'';const p=el.selectionStart,Ln=el.value.length;el.value=n?Number(n).toLocaleString('en-GB'):'';const np=Math.max(0,p+(el.value.length-Ln));try{el.setSelectionRange(np,np)}catch(_){}}else V[id]=v;
-  el.classList.remove('need');if(fd.t==='one')el.classList.toggle('cf_empty',!v);onAny&&onAny();
+  el.classList.remove('need');if(fd.t==='one'){el.classList.toggle('cf_empty',!v);const w=el.closest('.cf-oselw');if(w){const mk=v?oMini(osOf(fd.id||id)[v],v,18):'';w.querySelector('.cf-oselk').innerHTML=mk;w.classList.toggle('on',!!mk)}}onAny&&onAny();
   const now=sig(V);if(host.dataset.sig!==now){host.dataset.sig=now;redraw()}};
  host.addEventListener('input',onv);host.addEventListener('change',onv)}
 
@@ -14213,9 +14551,9 @@ function libH(){const ql=libQ.trim().toLowerCase();const Lb=S.lib.filter(x=>!ql|
 /* ---- field panel ---- */
 let P=null,PANEL=null,SCRIM=null;
 function closePanel(){closeMenu();PANEL&&PANEL.remove();SCRIM&&SCRIM.remove();PANEL=SCRIM=null;P=null}
-function openField(fid,nodeId,opts={}){closePanel();const fd=fid==='dt'?{id:'dt',n:DTN(),t:'one',d:S.dtDesc||'',opts:[...DT],use:[...(S.dtUse||ASSETS.map(a=>a[0]))],req:S.dtReq!==0?1:0}:fid?L(fid):{id:uid('f'),n:opts.name||'',t:'text',d:'',opts:[]};const d=clone(fd);d.opts=(d.opts||[]).map(o=>({o,v:o}));
- const node=nodeId?find(nodeId)?.n:null;if(!fid){d.use=[MODE==='form'&&PROPS[CURF]?PROPS[CURF].asset:'ik'];d.req=0}d.use=[...(d.use||[])];P={isNew:!fid,d,node,req:!!d.req,cid:opts.cid,after:opts.after,dirty:false,t0:fd.t};
- SCRIM=document.createElement('div');SCRIM.className='cf-scrim'+(P.isNew?' cf-scrim2':'');document.body.appendChild(SCRIM);SCRIM.onclick=tryClose;
+function openField(fid,nodeId,opts={}){closePanel();const fd=fid==='dt'?{id:'dt',n:DTN(),t:'one',d:S.dtDesc||'',opts:[...DT],os:clone(S.dtOs||{}),use:[...(S.dtUse||ASSETS.map(a=>a[0]))],req:S.dtReq!==0?1:0}:fid?L(fid):{id:uid('f'),n:opts.name||'',t:'text',d:'',opts:[]};const d=clone(fd);const os0=d.os||{};d.opts=oFill((d.opts||[]).map(o=>({o,v:o,st:os0[o]&&(os0[o].i||os0[o].c)?{i:os0[o].i||null,c:os0[o].c||null}:null})));delete d.os;/* 12 Dec: every answer gets a look; old data gets defaults in order */
+ const node=nodeId?find(nodeId)?.n:null;if(!fid){d.use=[MODE==='form'&&PROPS[CURF]?PROPS[CURF].asset:'ik'];d.req=0}d.use=[...(d.use||[])];P={isNew:!fid,d,node,req:!!d.req,cid:opts.cid,after:opts.after,dirty:false,t0:fd.t,secPick:!fid&&opts.secPick&&PROPS[CURF]&&MODE==='form'?1:0};
+ SCRIM=document.createElement('div');SCRIM.className='cf-scrim'+(P.isNew?' cf-scrim2':'');document.body.appendChild(SCRIM);SCRIM.onclick=()=>{if(Date.now()-LKT<500)return;tryClose()};
  PANEL=document.createElement('aside');PANEL.className='cf-sp cf-modal';PANEL.setAttribute('role','dialog');PANEL.setAttribute('aria-label',P.isNew?'New field':d.n);
  PANEL.innerHTML=`<div class="cf-sph"><h4>${P.isNew?'New field':E(d.n)}</h4><button class="icb" data-p="close" aria-label="Close">${ic('x',16,1.6)}</button></div><div class="cf-spb"></div><div class="cf-spf"></div>`;document.body.appendChild(PANEL);paint();
  PANEL.addEventListener('pointerdown',e=>{const hd=e.target.closest('.cf-oph');if(!hd||!P)return;e.preventDefault();const row=hd.closest('.cf-op'),list=row.parentElement;
@@ -14233,7 +14571,7 @@ function openField(fid,nodeId,opts={}){closePanel();const fd=fid==='dt'?{id:'dt'
  if(P.isNew)setTimeout(()=>{const i=PANEL&&PANEL.querySelector('[data-p="n"]');i&&(i.focus(),i.setSelectionRange(i.value.length,i.value.length))},60)}
 const useSum=u=>{const n=ASSETS.filter(a=>u.includes(a[0])).map(a=>E(a[1]));return !n.length?'<span class="cf_ph">Not used</span>':n.length===ASSETS.length?'All':n.length<=3?n.join(', '):n.slice(0,3).join(', ')+` <i class="cf-more">+${n.length-3}</i>`};
 /* 8 Dec: a field locked on the Request Form or a properties page keeps that feature ticked */
-function useLock(fid){const out={};Object.values(PROPS).forEach(p=>{if(p.lock.includes(fid))out[p.asset]='Always on '+p.title});if(fid==='dt'||FLOCK.includes(fid))out.ik='Always on the Request Form';return out}
+function useLock(fid){const out={};Object.values(PROPS).forEach(p=>{if(p.lock.includes(fid)||(fid==='dt'&&p.dt))out[p.asset]='Always on '+p.title});if(fid==='dt'||FLOCK.includes(fid))out.ik='Always on the Request Form';return out}
 function useDD(b,get,set,lk={}){const draw=()=>{const u=get();const all=u.length===ASSETS.length;return `<button class="cf-mr cf-mrck${all?' on':''}" data-all="1" role="checkbox" aria-checked="${all}"><span class="cf-cb">${ic('check',11,2.2)}</span><span class="cf_t">Select all</span></button><div class="cf-msep"></div>`+ASSETS.map(a=>{const on=u.includes(a[0]);const l=lk[a[0]];return `<button class="cf-mr cf-mrck${on?' on':''}${l?' cf-tk':''}" data-a="${a[0]}" role="checkbox" aria-checked="${on}" ${l?'disabled':''}><span class="cf-cb">${ic('check',11,2.2)}</span><span class="cf_t">${E(a[1])}</span>${l?`<em>${E(l)}</em>`:''}</button>`}).join('')};
  menu(b,draw(),(ev,m)=>{const x=ev.target.closest('[data-a],[data-all]');if(!x||x.disabled)return;let u=get();if(x.dataset.all)u=u.length===ASSETS.length?Object.keys(lk):ASSETS.map(a=>a[0]);else{const k=x.dataset.a;u=u.includes(k)?u.filter(y=>y!==k):[...u,k]}u=ASSETS.map(a=>a[0]).filter(k=>u.includes(k));set(u);m.innerHTML=draw();b.querySelector('.cf_t').innerHTML=useSum(u)},{w:Math.max(240,b.offsetWidth)})}
 function condCount(fid){return brsOf(fid).length}
@@ -14242,19 +14580,30 @@ function paint(focusSel){const d=P.d;const hasBr=!P.isNew&&ASSETS.some(a=>{const
  const typeBtn=lockT?`<div class="cf-in ro" title="${d.sys?'Set by Clavia':d.id==='dt'?'Document type is always a single select':'Conditions use its answers, so its type stays fixed'}">${ic(d.t,15)}<span>${TN[d.t]}</span><span class="lk">${ic('lock',13)}</span></div>`:`<button class="cf-in" data-p="type">${ic(d.t,15)}<span class="cf_t">${TN[d.t]}</span>${ic('chev',14,1.8).replace('<svg','<svg class="cf_cv"')}</button>`;
  let h=`<div class="cf-f"><div class="cf-l">Name</div><input class="cf-in" data-p="n" value="${E(d.n)}" placeholder="e.g. Contract value" ${d.sys?'readonly':''} aria-label="Name"></div>
  <div class="cf-f"><div class="cf-l">Type</div>${typeBtn}</div>${d.t==='num'?`<div class="cf-f"><div class="cf-l">Unit</div><input class="cf-in" data-p="u" value="${E(d.u||'')}" placeholder="Optional, e.g. months or days" aria-label="Unit"></div>`:''}${d.t==='cur'?`<div class="cf-f"><div class="cf-l">Default currency</div><select class="cf-in cf-sel" data-p="cur" aria-label="Default currency">${Object.keys(CURS).map(k=>`<option value="${k}"${(d.cur||'GBP')===k?' selected':''}>${k}</option>`).join('')}</select></div>`:''}${warnT?`<div class="cf-warn">Only single selects can have conditions. Its ${nConds} condition${nConds>1?'s':''} will be removed when you save.</div>`:''}`;
- if(SEL(d.t))h+=`<div class="cf-f"><div class="cf-l">Options</div><div class="cf-ops">${d.sys?d.opts.map(o=>`<div class="cf-op ro">${E(o.v)}</div>`).join(''):d.opts.map((o,i)=>{const k=o.o?brCount(d.id,o.o):0;return `<div class="cf-op" data-oi="${i}"><span class="cf-oph" title="Drag to reorder" aria-label="Drag to reorder option ${i+1}"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="6" cy="4" r="1.1"/><circle cx="10" cy="4" r="1.1"/><circle cx="6" cy="8" r="1.1"/><circle cx="10" cy="8" r="1.1"/><circle cx="6" cy="12" r="1.1"/><circle cx="10" cy="12" r="1.1"/></svg></span><input data-p="opt" data-i="${i}" value="${E(o.v)}" placeholder="Option ${i+1}" aria-label="Option ${i+1}">${k?`<button class="cf-optgo" data-p="optgo" data-o="${E(o.o)}">Shows ${k}</button>`:''}<button class="icb" data-p="optdel" data-i="${i}" aria-label="Remove option">${ic('x',13,1.6)}</button></div>`}).join('')}${d.sys?'':`<button class="cf-plus cf-opadd" data-p="optadd">${ic('plus',14,1.6)}Add option</button>`}</div></div>`;
+ if(SEL(d.t))h+=`<div class="cf-f"><div class="cf-l">Options</div><div class="cf-ops">${d.sys?d.opts.map(o=>`<div class="cf-op ro">${oTag(o.st,o.v)}</div>`).join(''):d.opts.map((o,i)=>{const k=o.o?brCount(d.id,o.o):0;return `<div class="cf-op" data-oi="${i}"><span class="cf-oph" title="Drag to reorder" aria-label="Drag to reorder option ${i+1}"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="6" cy="4" r="1.1"/><circle cx="10" cy="4" r="1.1"/><circle cx="6" cy="8" r="1.1"/><circle cx="10" cy="8" r="1.1"/><circle cx="6" cy="12" r="1.1"/><circle cx="10" cy="12" r="1.1"/></svg></span><button type="button" class="cf-olb" data-p="olook" data-i="${i}" aria-haspopup="true" aria-label="Icon and colour for option ${i+1}" title="Icon and colour">${oBtn(o.st,o.v)}</button><input data-p="opt" data-i="${i}" value="${E(o.v)}" placeholder="Option ${i+1}" aria-label="Option ${i+1}"><button class="icb" data-p="optdel" data-i="${i}" aria-label="Remove option">${ic('x',13,1.6)}</button></div>`}).join('')}${d.sys?'':`<button class="cf-plus cf-opadd" data-p="optadd">${ic('plus',14,1.6)}Add option</button>`}</div>${oPrevH(d)}</div>`;
  h+=`<div class="cf-f"><div class="cf-l">Description</div><textarea class="cf-in" data-p="d" rows="2" placeholder="What it is and where it usually appears" aria-label="Description">${E(d.d||'')}</textarea></div>`;
  
+ if(P.isNew&&P.secPick){const sc=form().filter(n=>n.k==='s');if(sc.length)h+=`<div class="cf-f"><div class="cf-l">Section</div><select class="cf-in cf-sel" data-p="sec" aria-label="Section">${sc.map(x=>`<option value="${x.id}"${x.id===P.cid?' selected':''}>${E(x.n)}</option>`).join('')}</select></div>`}
  h+=`<div class="cf-f"><div class="cf-l">Used in</div><button class="cf-in cf-usedd" data-p="usedd" aria-haspopup="true"><span class="cf_t">${useSum(d.use)}</span>${ic('chev',14,1.8).replace('<svg','<svg class="cf_cv"')}</button></div>`;
  const b=PANEL.querySelector('.cf-spb');const y=b.scrollTop;b.innerHTML=h;b.scrollTop=y;
  PANEL.querySelector('.cf-spf').innerHTML=`<span class="sp"></span><button class="cf-btn cf_ghost" data-p="close">Cancel</button><button class="cf-btn dark" data-p="save">${P.isNew?(P.cid?'Create and add':'Create field'):'Save'}</button>`;
  if(focusSel){const el=PANEL.querySelector(focusSel);el&&el.focus()}}
+/* 10 Dec: option looks in the field window — row button, popover, "Shows as" preview */
+const oBtn=(st,t)=>oMini(st,t,24);
+function oPrevH(d){return '<div class="cf-oprev" hidden></div>';/* 10 Dec (PM): no "Shows as" preview */const rows=d.opts.filter(o=>o.v.trim());if(!rows.length)return '<div class="cf-oprev" hidden></div>';return `<div class="cf-oprev"><div class="cf-oprevh">Shows as</div><div class="cf-oprevr">${rows.map(o=>`<span>${oTag(o.st,o.v.trim())}</span>`).join('')}</div></div>`}
+function oPrevUpd(){if(!PANEL||!P)return;const el=PANEL.querySelector('.cf-oprev');if(el)el.outerHTML=oPrevH(P.d)}
+function lookPop(b,i){if(M&&M.anchor===b){closeMenu();return}const o=P.d.opts[i];if(!o)return;
+ const html=()=>{const st=o.st||{};const ci=oIk(st.i);const cc=OCALL.find(x=>x[0]===(st.c||'grey'))||OCOL[0];const tb=`style="background:${cc[3]};color:${cc[2]};--lkr:${cc[2]}"`;return `<div class="cf-lksw" role="group" aria-label="Colour">${OCOL.map(([k,n,c,bg,sw])=>`<button type="button" class="cf-lkd${st.c===k?' on':''}" data-lc="${k}" style="background:${sw}" title="${n}" aria-label="${n}" aria-pressed="${st.c===k}"></button>`).join('')}</div><div class="cf-msep"></div><div class="cf-lkg cf-lkg9" role="group" aria-label="Icon"><button type="button" class="cf-lkt cf-lknone${!ci?' on':''}" ${tb} data-li="" aria-pressed="${!ci}" title="No icon">NA</button>${OIK.map(k=>`<button type="button" class="cf-lkt${ci===k?' on':''}" ${tb} data-li="${k}" aria-pressed="${ci===k}" title="${k[0].toUpperCase()+k.slice(1)}" aria-label="${k} icon">${oSvg(k,cc[2],16,1.7)}</button>`).join('')}</div>`};
+ menu(b,html(),(e,m)=>{const t=e.target.closest('[data-li],[data-lc]');if(!t)return;const st=Object.assign({i:null,c:'grey'},o.st||{});if('li' in t.dataset)st.i=t.dataset.li||null;else if(t.dataset.lc)st.c=t.dataset.lc;o.st=st;P.dirty=true;
+  m.innerHTML=html();b.innerHTML=oBtn(o.st,o.v);oPrevUpd()},{w:250,cls:'cf-lookm',gap:6});if(M)M.after=()=>{LKT=Date.now()}}
+let LKT=0;/* a click outside the look popover only closes the popover, never the field window */
 function tryClose(){if(P&&P.dirty){closePanel();say('Changes discarded')}else closePanel()}
-function onPI(e){const p=e.target.dataset.p;if(!p)return;P.dirty=true;if(p==='n'){P.d.n=e.target.value;e.target.classList.remove('need');const er=PANEL.querySelector('.cf-err');er&&er.remove()}if(p==='u')P.d.u=e.target.value;if(p==='cur')P.d.cur=e.target.value;if(p==='d')P.d.d=e.target.value;if(p==='opt')P.d.opts[+e.target.dataset.i].v=e.target.value}
+function onPI(e){const p=e.target.dataset.p;if(!p)return;P.dirty=true;if(p==='n'){P.d.n=e.target.value;e.target.classList.remove('need');const er=PANEL.querySelector('.cf-err');er&&er.remove()}if(p==='u')P.d.u=e.target.value;if(p==='cur')P.d.cur=e.target.value;if(p==='sec')P.cid=e.target.value;if(p==='d')P.d.d=e.target.value;if(p==='opt'){const oo=P.d.opts[+e.target.dataset.i];oo.v=e.target.value;const lb=e.target.parentNode.querySelector('.cf-olb');if(lb&&oo.st&&!oIk(oo.st.i))lb.innerHTML=oBtn(oo.st,oo.v);oPrevUpd()}}
 function onP(e){const b=e.target.closest('[data-p]');if(!b)return;const p=b.dataset.p;const d=P.d;
  if(p==='close'){tryClose();return}
- if(p==='type'){menu(b,TYPES.map(t=>mrow(`data-t="${t[0]}"`,t[0],t[1],d.t===t[0])).join(''),(ev)=>{const x=ev.target.closest('[data-t]');if(!x)return;closeMenu();d.t=x.dataset.t;if(SEL(d.t)&&!d.opts.length)d.opts=[{o:null,v:''},{o:null,v:''}];P.dirty=true;paint()},{w:b.offsetWidth});return}
- if(p==='optadd'){d.opts.push({o:null,v:''});P.dirty=true;paint(`[data-p="opt"][data-i="${d.opts.length-1}"]`);return}
+ if(p==='type'){menu(b,TYPES.map(t=>mrow(`data-t="${t[0]}"`,t[0],t[1],d.t===t[0])).join(''),(ev)=>{const x=ev.target.closest('[data-t]');if(!x)return;closeMenu();d.t=x.dataset.t;if(SEL(d.t)&&!d.opts.length)d.opts=oFill([{o:null,v:''},{o:null,v:''}]);P.dirty=true;paint()},{w:b.offsetWidth});return}
+ if(p==='optadd'){const used=new Set(d.opts.map(o=>o.st&&oIk(o.st.i)).filter(Boolean));const last=d.opts.length?d.opts[d.opts.length-1].st:null;d.opts.push({o:null,v:'',st:oNext(last,used)});P.dirty=true;paint(`[data-p="opt"][data-i="${d.opts.length-1}"]`);return}
+ if(p==='olook'){lookPop(b,+b.dataset.i);return}
  if(p==='optdel'){d.opts.splice(+b.dataset.i,1);P.dirty=true;paint();return}
  if(p==='req'){P.req=!P.req;P.dirty=true;b.classList.toggle('on');return}
  if(p==='usedd'){useDD(b,()=>d.use,u=>{d.use=u;P.dirty=true},useLock(d.id));return}
@@ -14266,7 +14615,7 @@ function commit(){const d=P.d;if(d.id==='dt')return commitDT();const nm=d.n.trim
  if(!nm){err('Give the field a name.');return}
  const dup=S.lib.find(x=>x.id!==d.id&&x.n.trim().toLowerCase()===nm.toLowerCase()&&(!(x.use||[]).length||!d.use.length||(x.use||[]).some(k=>d.use.includes(k))));/* 9 Dec: the same name may live in different features (Status on Intake, Templates, Repository) */if(dup){err(`${E(dup.n)} already exists.`);return}
  if(SEL(d.t)&&d.opts.filter(o=>o.v.trim()).length<2){const a=PANEL.querySelector('[data-p="opt"]');a&&a.classList.add('need');say('A select field needs at least two options');return}
- const ren={};const opts=[];d.opts.forEach(o=>{const v=o.v.trim();if(!v)return;opts.push(v);if(o.o&&o.o!==v)ren[o.o]=v});
+ const ren={};const opts=[];const os={};d.opts.forEach(o=>{const v=o.v.trim();if(!v)return;opts.push(v);if(o.st&&(o.st.i||o.st.c)&&!os[v])os[v]={i:o.st.i||null,c:o.st.c||null};if(o.o&&o.o!==v)ren[o.o]=v});
  const prev0=L(d.id);
  /* 9 Dec Q66 + Q70: a field in use warns before its type changes or a select loses answers */
  const usedAt=!P.isNew&&prev0?placesOf(d.id,Object.keys(S.forms)):[];
@@ -14280,7 +14629,7 @@ function commit(){const d=P.d;if(d.id==='dt')return commitDT();const nm=d.n.trim
  const lostPl=[...new Set(lost.flatMap(x=>x.pl))];const lostLab=lost.map(x=>x.lab).join(' and ');
  if(lost.length&&!P.okLost){confirmBox(`Remove ${lostLab} from ${nm}?`,`${nm} is used on ${plTxt(lostPl)}. Removing ${lostLab} takes it off there too.`,'Remove',()=>{if(P){P.okLost=1;commit()}});return}
  const undoLost=lost.length?snapUndo(`${nm} removed from ${plTxt(lostPl)}`):null;
- const fd={id:d.id,n:nm,t:d.t,d:(d.d||'').trim(),use:d.use,req:P.req?1:0,by:(prev0&&prev0.by)||'Roger Bennett',upd:TODAY_ISO};if(d.sys)fd.sys=1;if(SEL(d.t))fd.opts=opts;if(d.t==='num'&&d.u&&d.u.trim())fd.u=d.u.trim();if(d.t==='cur')fd.cur=d.cur||'GBP';
+ const fd={id:d.id,n:nm,t:d.t,d:(d.d||'').trim(),use:d.use,req:P.req?1:0,by:(prev0&&prev0.by)||'Roger Bennett',upd:TODAY_ISO};if(d.sys)fd.sys=1;if(SEL(d.t)){fd.opts=opts;fd.os=os}if(d.t==='num'&&d.u&&d.u.trim())fd.u=d.u.trim();if(d.t==='cur')fd.cur=d.cur||'GBP';
  const i=S.lib.findIndex(x=>x.id===d.id);if(i>=0)S.lib[i]=fd;else S.lib.push(fd);
  if(lost.length)lostPl.forEach(k=>stripF(S.forms[k],fd.id));
  // carry renamed / removed options into every form's conditions
@@ -14298,9 +14647,9 @@ function stripF(items,fid){if(!items)return;for(let i=items.length-1;i>=0;i--){c
 function commitDT(){const d=P.d;const nm=d.n.trim();const inp=PANEL.querySelector('[data-p="n"]');
  if(!nm){inp.classList.add('need');inp.focus();return}
  if(S.lib.some(x=>x.n.trim().toLowerCase()===nm.toLowerCase())){inp.classList.add('need');say(`${nm} already exists`);return}
- const ren={};const opts=[];d.opts.forEach(o=>{const v=o.v.trim();if(!v||opts.includes(v))return;opts.push(v);if(o.o&&o.o!==v)ren[o.o]=v});
+ const ren={};const opts=[];const os={};d.opts.forEach(o=>{const v=o.v.trim();if(!v||opts.includes(v))return;opts.push(v);if(o.st&&(o.st.i||o.st.c))os[v]={i:o.st.i||null,c:o.st.c||null};if(o.o&&o.o!==v)ren[o.o]=v});
  if(opts.length<2){say('Document type needs at least two options');return}
- DT.splice(0,DT.length,...opts);S.dtOpts=[...opts];S.dtName=nm==='Document type'?undefined:nm;S.dtDesc=(d.d||'').trim();S.dtUse=d.use.includes('ik')?d.use:ASSETS.map(x=>x[0]).filter(k=>k==='ik'||d.use.includes(k));S.dtReq=1;S.dtUpd=TODAY_ISO;
+ DT.splice(0,DT.length,...opts);S.dtOpts=[...opts];S.dtOs=os;S.dtName=nm==='Document type'?undefined:nm;S.dtDesc=(d.d||'').trim();S.dtUse=d.use.includes('ik')?d.use:ASSETS.map(x=>x[0]).filter(k=>k==='ik'||d.use.includes(k));S.dtReq=1;S.dtUpd=TODAY_ISO;
  const walk=items=>{for(let i=items.length-1;i>=0;i--){const n=items[i];if(n.k==='c'){n.v=n.v.map(v=>ren[v]||v).filter(v=>opts.includes(v));if(!n.v.length){items.splice(i,1);continue}walk(n.items)}else if(n.k==='f')n.ifs.forEach(b=>walk(b.items));else walk(n.items||[])}};Object.keys(S.forms).forEach(k=>walk(S.forms[k]));
  closePanel();save();render();say('Saved')}
 function openDT(){closePanel();let req=S.dtReq!==0;let use=[...(S.dtUse||ASSETS.map(a=>a[0]))];
@@ -14330,21 +14679,36 @@ const chOf=m=>m.def?CH.map(c=>c[0]).filter(k=>!S.fm.some(o=>!o.def&&o.used.inclu
 const ownerOf=k=>S.fm.find(o=>!o.def&&o.used.includes(k))||defForm();
 function usedTxt(m){const ks=chOf(m);const parts=ks.length===CH.length?['All channels']:ks.map(k=>CHN[k]);if(m.link)parts.push('Shareable link');return parts.length?parts.join(', '):'<i>Not used yet</i>'}
 function touch(){const m=fmOf(CURF);if(m)m.upd='Today'}
-function formRowsH({req:req0,chev,blk,ex,dts}){const PR=PROPS[CURF];const req=PR?()=>'':req0;const LTIP=PR?'Always shown. Can’t be removed or moved.':'Always on the form. Can’t be removed or moved.';
- const head=`<div class="cf-g cf-gh"><span>${PR?'Property':'Field'}</span><span>Type</span><span></span><span>${PR?'':'Required'}</span><span></span></div>`;
- const dton=dts.length>0&&ex.has('DT');
- let h=S.dtRemoved||(PR&&!PR.dt)?'':`<div class="cf-g cf-gl${dton?' cf_open':''}"${dts.length?' data-ex="DT"':''} data-key="DT" style="--lv:0"><span class="cf-drag cf-lkl" data-tip="${LTIP}" aria-label="Locked">${ic('lock',11,1.25)}</span><span class="cf-gn">${ic('one')}<button class="cf-gname" data-x="opendt">${E(DTN())}</button></span><span class="cf-gt">Single select</span><span class="cf-gu"></span><span class="cf-gr">${req(true,1,'dt')}</span><span class="cf-ga cf-gk"><button class="icb cf-gac" data-x="adddt" data-c="root" data-tip="Add condition" aria-label="Add condition">${ic('plus',15,1.6)}</button><span class="cf-gmore0"></span>${dts.length?chev(dton):'<span class="cf-gchev"></span>'}</span></div>`+(dton?`<div class="cf-gx">${dts.map(c=>blk(c,1)).join('')}${addcH('DT',1,cwFree('DT').length)}</div>`:'');
+function formRowsH({req:req0,chev,blk,ex,dts}){const PR=PROPS[CURF];const req=PR?()=>'':req0;const LTIP=PR?'Always shown. Can’t be removed.':'Always on the form. Can’t be removed or moved.';
+ /* 10 Dec: properties pages show the same columns as Fields (Property, Type, Created by, Last updated), read from the field library */
+ const byH=mt=>`<span class="cf-gby"><span class="cf-ini">${E((mt.by||'').split(' ').map(w=>w[0]).join('').slice(0,2))}</span><span>${E(mt.by||'')}</span></span><span class="cf-gwhen">${fmtD(mt.d)}</span>`;
+ const lockH=`<span class="cf-drag cf-lkl" data-tip="${LTIP}" aria-label="Locked">${ic('lock',11,1.25)}</span>`;
+ /* 10 Dec (PM): on properties pages every property can be dragged; a locked one keeps a small lock after its name */
+ const lkB=`<span class="cf-glki" data-tip="${LTIP}" aria-label="Locked">${ic('lock',11,1.4)}</span>`;const grip=k=>`<button class="cf-drag" data-drag="${k}" aria-label="Drag to reorder" data-tip="Drag to reorder">${ic('grip',14,1.6)}</button>`;
+ const head=PR?`<div class="cf-g cf-gp cf-gh"><span>Property</span><span>Type</span><span>Created by</span><span>Last updated</span><span></span></div>`:`<div class="cf-g cf-gh"><span>Field</span><span>Type</span><span></span><span>Required</span><span></span></div>`;
+ const dton=!PR&&dts.length>0&&ex.has('DT');
+ let h=S.dtRemoved||(PR&&!PR.dt)?'':PR?`<div class="cf-g cf-gp cf-gl" data-key="DT" style="--lv:0">${grip('DT')}<span class="cf-gn">${ic('one')}<button class="cf-gname" data-x="opendt"${PR.dtLbl?` title="Field: ${E(DTN())}"`:''}>${E(PR.dtLbl||DTN())}</button>${lkB}</span><span class="cf-gt">Single select</span>${byH(fMeta('DT'))}<span class="cf-ga cf-gk"><button class="icb cf-gmore" data-x="rowmore" data-f="DT" aria-label="More">${ic('dots',16)}</button><span class="cf-gchev"></span></span></div>`
+  :`<div class="cf-g cf-gl${dton?' cf_open':''}"${dts.length?' data-ex="DT"':''} data-key="DT" style="--lv:0">${lockH}<span class="cf-gn">${ic('one')}<button class="cf-gname" data-x="opendt">${E(DTN())}</button></span><span class="cf-gt">Single select</span><span class="cf-gu"></span><span class="cf-gr">${req(true,1,'dt')}</span><span class="cf-ga cf-gk"><button class="icb cf-gac" data-x="adddt" data-c="root" data-tip="Add condition" aria-label="Add condition">${ic('plus',15,1.6)}</button><button class="icb cf-gmore" data-x="rowmore" data-f="DT" aria-label="More">${ic('dots',16)}</button>${dts.length?chev(dton):'<span class="cf-gchev"></span>'}</span></div>`+(dton?`<div class="cf-gx">${dts.map(c=>blk(c,1)).join('')}${addcH('DT',1,cwFree('DT').length)}</div>`:'');
  const tops=[];const w=items=>items.forEach(n=>{if(n.k==='s')w(n.items);else if(n.k==='f')tops.push(n)});w(form());
- const LK=PR?PR.lock:CURF==='ik'?FLOCK:[];const isL=n=>LK.includes(n.f);const dtH=h;h='';let dtDone=!LK.length;
- const rowH=n=>{const fd=L(n.f);if(!fd)return '';const lk=isL(n);const has=n.ifs.filter(b=>!b.draft).length>0;const on=has&&ex.has(fd.id);
-  return `<div class="cf-g cf-gl${on?' cf_open':''}${lk?' cf-glock':''}"${has?` data-ex="${fd.id}"`:''} data-key="${fd.id}" style="--lv:0">${lk?`<span class="cf-drag cf-lkl" data-tip="${LTIP}" aria-label="Locked">${ic('lock',11,1.25)}</span>`:`<button class="cf-drag" data-drag="${fd.id}" aria-label="Drag to reorder" data-tip="Drag to reorder">${ic('grip',14,1.6)}</button>`}<span class="cf-gn">${ic(fd.t)}<button class="cf-gname" data-x="openlib" data-f="${fd.id}">${E(fd.n)}</button></span><span class="cf-gt">${TN[fd.t]}</span><span class="cf-gu"></span><span class="cf-gr">${req(RQ(n),!PR&&CURF==='ik'&&AREQ.includes(n.f),'n:'+n.id)}</span><span class="cf-ga cf-gk">${fd.t==='one'?`<button class="icb cf-gac" data-x="branch" data-id="${n.id}" data-tip="Add condition" aria-label="Add condition">${ic('plus',15,1.6)}</button>`:''}${lk?'<span class="cf-gmore0"></span>':`<button class="icb cf-gmore" data-x="qmore" data-id="${n.id}" aria-label="More">${ic('dots',16)}</button>`}${has?chev(on):'<span class="cf-gchev"></span>'}</span></div>`+(on?`<div class="cf-gx">${n.ifs.map(b=>blk(b,1)).join('')}${addcH(n.id,1,cwFree(n).length)}</div>`:'')};
- /* 6 Dec: locked order is Request title, Document type, Counterparty name, Counterparty address */
- const secs=PR?form().filter(n=>n.k==='s'):[];
- if(PR&&secs.length){/* 8 Dec: Intake properties keep the Details tab's sections; Document type sits after Request type */
-  /* 9 Dec: each section header has a ⋯ menu (Rename, Move up, Move down, Remove section) */
-  let first=true;const dA=PR.dtAfter;form().forEach(n=>{if(n.k==='s'){const fs=n.items.filter(x=>x.k==='f');h+=`<div class="cf-g cf-gsec" data-sec="${n.id}"><span class="cf-gsecn" data-ren="${n.id}">${E(n.n)}</span><button class="icb cf-gsecm" data-x="secmore" data-id="${n.id}" aria-label="Section menu for ${E(n.n)}">${ic('dots',16)}</button></div>`;if(first&&!dA)h+=dtH;fs.forEach(x=>{h+=rowH(x);if(dA&&x.f===dA)h+=dtH});if(!fs.length&&!(first&&!dA))h+=`<div class="cf-gsece">No properties in this section yet</div>`;first=false}else if(n.k==='f'){h+=rowH(n);if(dA&&n.f===dA)h+=dtH}});
+ const LK=PR?PR.lock:CURF==='ik'?FLOCK:[];const isL=n=>LK.includes(n.f);const dtH=h;h='';
+ const moreH=n=>`<button class="icb cf-gmore" data-x="qmore" data-id="${n.id}" aria-label="More">${ic('dots',16)}</button>`;
+ const rowH=n=>{const fd=L(n.f);if(!fd)return '';const lk=isL(n);const drag=PR?grip(fd.id):lk?lockH:`<button class="cf-drag" data-drag="${fd.id}" aria-label="Drag to reorder" data-tip="Drag to reorder">${ic('grip',14,1.6)}</button>`;
+  if(PR){const nm=n.lbl||fd.n;return `<div class="cf-g cf-gp cf-gl" data-key="${fd.id}" style="--lv:0">${drag}<span class="cf-gn">${ic(fd.t)}<button class="cf-gname" data-x="openlib" data-f="${fd.id}"${nm!==fd.n?` title="Field: ${E(fd.n)}"`:''}>${E(nm)}</button>${lk?lkB:''}</span><span class="cf-gt">${TN[fd.t]}</span>${byH(fMeta(fd.id))}<span class="cf-ga cf-gk">${moreH(n)}<span class="cf-gchev"></span></span></div>`}
+  const has=n.ifs.filter(b=>!b.draft).length>0;const on=has&&ex.has(fd.id);
+  return `<div class="cf-g cf-gl${on?' cf_open':''}${lk?' cf-glock':''}"${has?` data-ex="${fd.id}"`:''} data-key="${fd.id}" style="--lv:0">${drag}<span class="cf-gn">${ic(fd.t)}<button class="cf-gname" data-x="openlib" data-f="${fd.id}">${E(fd.n)}</button></span><span class="cf-gt">${TN[fd.t]}</span><span class="cf-gu"></span><span class="cf-gr">${req(RQ(n),CURF==='ik'&&AREQ.includes(n.f),'n:'+n.id)}</span><span class="cf-ga cf-gk">${fd.t==='one'?`<button class="icb cf-gac" data-x="branch" data-id="${n.id}" data-tip="Add condition" aria-label="Add condition">${ic('plus',15,1.6)}</button>`:''}${moreH(n)}${has?chev(on):'<span class="cf-gchev"></span>'}</span></div>`+(on?`<div class="cf-gx">${n.ifs.map(b=>blk(b,1)).join('')}${addcH(n.id,1,cwFree(n).length)}</div>`:'')};
+ if(PR){/* 10 Dec: page order as stored; Document type sits after PR.dtAfter (null = first row). Section headings show; their ⋯ only when SEC_EDIT */
+  const dPos=(S.dtPos||{})[CURF];const dA=dPos?dPos.after:PR.dtAfter;const dTop=dPos&&!dPos.after?dPos.sec:null;let dtDone=false;let first=true;const secs=form().filter(n=>n.k==='s');
+  if(!dA&&!secs.length){h+=dtH;dtDone=true}
+  /* 12 Dec (PM mock 10 Dec): a section row looks like a property row; chevron folds it, count after the name, ⋯ at the end (Edit, Delete) */
+  const shutS=secShut();const dtOn=!!dtH;let dtSec=null;if(dtOn&&secs.length){let f0=true;form().forEach(n=>{if(n.k!=='s')return;if(dtSec)return;if(dA?n.items.some(x=>x.k==='f'&&x.f===dA):dTop?n.id===dTop:f0)dtSec=n.id;f0=false})}
+  form().forEach(n=>{if(n.k==='s'){const fs=n.items.filter(x=>x.k==='f');const shut=shutS.has(n.id);const cnt=fs.length+(dtSec===n.id&&!dtDone?1:0);
+   h+=`<div class="cf-g cf-gsec cf-gsec2${shut?' cf_shut':''}" data-sec="${n.id}"><button class="icb cf-gsecv" data-x="secfold" data-id="${n.id}" aria-expanded="${!shut}" aria-label="${shut?'Show':'Hide'} ${E(n.n)}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${shut?'<path d="m10 7 5 5-5 5"/>':'<path d="m7 10 5 5 5-5"/>'}</svg></button><span class="cf-gsecn" data-ren="${n.id}">${E(n.n)}</span><span class="cf-gsecc">${cnt}</span><button class="icb cf-gsecd" data-x="secrow" data-id="${n.id}" aria-haspopup="true" aria-label="Section menu for ${E(n.n)}">${ic('dots',16)}</button></div>`;
+   if(shut){if(dtSec===n.id)dtDone=true;first=false;return}
+   if(!dA&&!dtDone&&(dTop?n.id===dTop:first)){h+=dtH;dtDone=true}fs.forEach(x=>{h+=rowH(x);if(dA&&x.f===dA&&!dtDone){h+=dtH;dtDone=true}});if(!fs.length&&!(first&&!dA))h+=`<div class="cf-gsece">No properties in this section yet</div>`;first=false}else if(n.k==='f'){if(!dA&&!dtDone){h+=dtH;dtDone=true}h+=rowH(n);if(dA&&n.f===dA&&!dtDone){h+=dtH;dtDone=true}}});
+  if(!dtDone)h=dtH+h;
   return head+h}
- const lkR=tops.filter(isL);if(PR){lkR.forEach(n=>{h+=rowH(n)});h+=dtH}else{lkR.slice(0,1).forEach(n=>{h+=rowH(n)});h+=dtH;lkR.slice(1).forEach(n=>{h+=rowH(n)})}tops.filter(n=>!isL(n)).forEach(n=>{h+=rowH(n)});
+ /* 6 Dec: locked order is Request title, Document type, Counterparty name, Counterparty address */
+ const lkR=tops.filter(isL);lkR.slice(0,1).forEach(n=>{h+=rowH(n)});h+=dtH;lkR.slice(1).forEach(n=>{h+=rowH(n)});tops.filter(n=>!isL(n)).forEach(n=>{h+=rowH(n)});
  if(!tops.filter(n=>!isL(n)).length&&!LK.length)h+=`<div class="cf-fempty"><span class="cf-fei">${ic('doc',20)}</span><b>No fields yet</b><span>Add the questions requesters answer. Then add conditions to show some only when they apply.</span><button class="cf-btn cf_ghost" data-x="addq" data-c="root">${ic('plus',14,1.6)}Add field</button></div>`;
  return head+h}
 function renderForms(){const nsc=st.querySelector('.cf-nl')?.scrollTop||0;
@@ -14354,19 +14718,79 @@ function renderForms(){const nsc=st.querySelector('.cf-nl')?.scrollTop||0;
  const nl_=st.querySelector('.cf-nl');nl_&&(nl_.scrollTop=nsc);main.scrollTop=0}
 function renderProps(){const PR=PROPS[CURF];if(!S.forms[CURF])S.forms[CURF]=[];const sY=main.scrollTop;const nsc=st.querySelector('.cf-nl')?.scrollTop||0;
  let ch=false;fieldsIn(form()).forEach(id=>{const x=L(id);if(x&&!(x.use||[]).includes(PR.asset)){x.use=[...(x.use||[]),PR.asset];ch=true}});if(ch)save();
- st.innerHTML=`<div class="cf-wrap">${navH(PR.nav)}<div class="cf-main cf-fp cf-props"><div class="pb-top"><h2>${PR.title}</h2><div class="cf-act"><button class="cf-btn dark cf-hadd" data-x="addq" data-c="root">${ic('plus',14,1.6)}Add property</button></div></div><div class="cf-body solo"><div class="cf-ed">${listH2()}</div></div></div></div>`;
+ st.innerHTML=`<div class="cf-wrap">${navH(PR.nav)}<div class="cf-main cf-fp cf-props"><div class="pb-top"><h2>${PR.title}</h2><div class="cf-act"><button class="cf-btn cf-prvb" data-x="secedit">${form().some(n=>n.k==='s')?'Edit sections':'Add sections'}</button><button class="cf-btn dark cf-hadd" data-x="addq" data-c="root">${ic('plus',14,1.6)}Add property</button></div></div><div class="cf-body solo"><div class="cf-ed">${listH2()}</div></div></div></div>`;
  const nl_=st.querySelector('.cf-nl');nl_&&(nl_.scrollTop=nsc);main.scrollTop=sY;
  if(flash){let el=st.querySelector(`[data-id="${flash}"],[data-key="${flash}"],[data-sec="${flash}"]`);if(el){el.classList.add('cf-flash');const rr=el.getBoundingClientRect();if(rr.top<60||rr.bottom>innerHeight-60)el.scrollIntoView({block:'center',behavior:'smooth'})}flash=null}
  if(renameAfter){const id=renameAfter;renameAfter=null;startRename(id)}}
+/* 12 Dec: folded sections, per properties page (S.secFold[page] = [section ids]) */
+function secShut(){const a=(S.secFold||{})[CURF]||[];return new Set(a)}
+function secSetShut(id,on){if(!S.secFold)S.secFold={};const z=secShut();on?z.add(id):z.delete(id);const ids=new Set(form().filter(n=>n.k==='s').map(n=>n.id));S.secFold[CURF]=[...z].filter(x=>ids.has(x));save()}
+/* a property placed into a folded section unfolds it */
+function secOpenFor(nodeId){if(!(MODE==='form'&&PROPS[CURF]))return;const z=secShut();if(!z.size)return;const sec=form().find(n=>n.k==='s'&&n.items.some(x=>x.id===nodeId));if(sec&&z.has(sec.id))secSetShut(sec.id,false)}
+/* 12 Dec: the section row's ⋯ — Edit (rename in the row) and Delete; works whatever SEC_EDIT says */
+function secRowMenu(anchor,id){const sec=form().find(n=>n.k==='s'&&n.id===id);if(!sec)return;
+ menu(anchor,mrow('data-k="ren"','pen','Edit')+'<div class="cf-msep"></div>'+mrow('data-k="rm"','trash','Delete',undefined,'','red'),ev=>{const b=ev.target.closest('[data-k]');if(!b)return;closeMenu();if(b.dataset.k==='ren')secRen(id);else secDel(id)},{w:180,align:'right'})}
+function secRen(id){const row=st.querySelector(`.cf-gsec[data-sec="${id}"]`);const el=row&&row.querySelector('.cf-gsecn');const sec=form().find(n=>n.k==='s'&&n.id===id);if(!el||!sec)return;
+ const inp=document.createElement('input');inp.className='cf-in cf-ren cf-gsecin';inp.value=sec.n;inp.setAttribute('aria-label','Section name');el.replaceWith(inp);row.classList.add('cf_ren');inp.focus();inp.select();let done=false;
+ const err=m=>{inp.classList.add('need');let er=row.querySelector('.cf-err');if(!er){er=document.createElement('span');er.className='cf-err cf-gsecerr';inp.after(er)}er.textContent=m;inp.focus()};
+ const fin=ok=>{if(done)return;const v=inp.value.trim();if(ok){if(!v){err('Give the section a name.');return}if(form().some(n=>n.k==='s'&&n!==sec&&n.n.trim().toLowerCase()===v.toLowerCase())){err(`${v} already exists.`);return}}done=true;if(ok&&v!==sec.n){sec.n=v;touch();save()}render()};
+ inp.addEventListener('input',()=>{inp.classList.remove('need');const er=row.querySelector('.cf-err');er&&er.remove()});
+ inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();fin(true)}if(e.key==='Escape'){e.stopPropagation();fin(false)}});
+ inp.addEventListener('blur',()=>setTimeout(()=>{if(done||document.activeElement===inp)return;const v=inp.value.trim();const bad=!v||form().some(n=>n.k==='s'&&n!==sec&&n.n.trim().toLowerCase()===v.toLowerCase());fin(!bad)},0))}
+function secDel(id){const arr=form();const secs=arr.filter(n=>n.k==='s');const sec=secs.find(n=>n.id===id);if(!sec)return;const si=secs.indexOf(sec);const fs=sec.items.filter(n=>n.k==='f');const to=si>0?secs[si-1]:secs[si+1]||null;
+ const go=()=>{const u=snapUndo(`${sec.n} deleted`);const i=arr.indexOf(sec);arr.splice(i,1);if(sec.items.length){if(!to)arr.splice(i,0,...sec.items);else if(si>0)to.items.push(...sec.items);else to.items.unshift(...sec.items)}
+  if(S.secFold&&S.secFold[CURF])S.secFold[CURF]=S.secFold[CURF].filter(x=>x!==id&&!(fs.length&&to&&x===to.id));touch();save();render();u()};
+ if(!fs.length){go();return}confirmBox(`Delete ${sec.n}?`,!to?'Its properties stay on the page without a section.':si>0?'Its properties move to the section above.':'Its properties move to the section below.','Delete',go)}
 /* 9 Dec: sections on properties pages — add, rename, move, remove */
 function addSec(){const node=s('New section');form().push(node);save();renameAfter=node.id;flash=node.id;render()}
 function secMenu(anchor,id){const arr=form();const secs=arr.filter(n=>n.k==='s');const sec=secs.find(n=>n.id===id);if(!sec)return;const si=secs.indexOf(sec);
- menu(anchor,mrow('data-k="ren"','pen','Rename')+mrow(`data-k="up"${si===0?' disabled':''}`,'up','Move up')+mrow(`data-k="down"${si===secs.length-1?' disabled':''}`,'down','Move down')+'<div class="cf-msep"></div>'+mrow('data-k="rm"','trash','Remove section',undefined,'','red'),ev=>{const b=ev.target.closest('[data-k]');if(!b||b.disabled)return;closeMenu();const k=b.dataset.k;
+ menu(anchor,mrow('data-k="ren"','pen','Rename')+/* 9 Dec: sections move by drag only */'<div class="cf-msep"></div>'+mrow('data-k="rm"','trash','Remove section',undefined,'','red'),ev=>{const b=ev.target.closest('[data-k]');if(!b||b.disabled)return;closeMenu();const k=b.dataset.k;
   if(k==='ren'){startRename(id);return}
   if(k==='up'||k==='down'){const o=secs[si+(k==='up'?-1:1)];if(!o)return;const a=arr.indexOf(sec),c=arr.indexOf(o);arr[a]=o;arr[c]=sec;save();flash=id;render();return}
   if(k==='rm'){const fs=sec.items.filter(n=>n.k==='f');const to=si>0?secs[si-1]:secs[si+1]||null;
    const go=()=>{const u=snapUndo(`${sec.n} removed`);const i=arr.indexOf(sec);arr.splice(i,1);if(sec.items.length){if(!to)arr.splice(i,0,...sec.items);else if(si>0)to.items.push(...sec.items);else to.items.unshift(...sec.items)}save();render();u()};
    if(!fs.length){go();return}confirmBox(`Remove ${sec.n}?`,`Its properties move to ${!to?'the top of the list':si>0?'the section above':'the section below'}.`,'Remove',go)}},{w:200,align:'right'})}
+/* 11 Dec: "Edit sections" window (PM pick, mock sC) — rename, reorder, add and remove sections in one go */
+function secWin(){closeMenu();const arr0=form();const old=arr0.filter(n=>n.k==='s');
+ let rows=old.map(x=>({id:x.id,n:x.n,c:x.items.filter(y=>y.k==='f').length}));const sig=()=>JSON.stringify(rows.map(r=>[r.id,r.n]));const orig=sig();let errs={};
+ const sc=document.createElement('div');sc.className='cf-scrim cf-scrim2';const el=document.createElement('aside');el.className='cf-sp cf-modal cf-secw';el.setAttribute('role','dialog');el.setAttribute('aria-label','Sections');
+ const grip=`<span class="cf-oph" title="Drag to reorder" aria-label="Drag to reorder">${ic('grip',14,1.6)}</span>`;
+ const rowH=(r,i)=>`<div class="cf-op cf-secrow" data-ri="${i}">${grip}<input data-s="n" data-i="${i}" value="${E(r.n)}" placeholder="Section name" aria-label="Section name"${errs[i]?' class="need"':''}>${r.isNew?'<span class="cf-secc"></span>':`<span class="cf-secc">${r.c?`${r.c} propert${r.c===1?'y':'ies'}`:'No properties'}</span>`}<button class="icb" data-s="rm" data-i="${i}" aria-label="Remove ${E(r.n||'section')}">${ic('trash',15)}</button></div>${errs[i]?`<div class="cf-err cf-secerr">${errs[i]}</div>`:''}`;
+ const okBtn=()=>{const b=el.querySelector('[data-s="save"]');if(b)b.disabled=sig()===orig};
+ const paintW=focusI=>{el.querySelector('.cf-spb').innerHTML=`<p class="cf-secsub">The Details tab shows properties in these sections, in this order.</p><div class="cf-ops cf-secl">${rows.map(rowH).join('')}<button class="cf-plus cf-opadd" data-s="add">${ic('plus',14,1.6)}Add section</button></div>${old.length?'':'<div class="cf-secnote">Properties on this page go into the first section you add.</div>'}`;okBtn();
+  if(focusI!=null){const i=el.querySelector(`[data-s="n"][data-i="${focusI}"]`);i&&i.focus()}};
+ el.innerHTML=`<div class="cf-sph"><h4>${old.length?'Sections':'Add sections'}</h4><button class="icb" data-s="close" aria-label="Close">${ic('x',16,1.6)}</button></div><div class="cf-spb"></div><div class="cf-spf"><span class="sp"></span><button class="cf-btn cf_ghost" data-s="close">Cancel</button><button class="cf-btn dark" data-s="save" disabled>Save</button></div>`;
+ const close=()=>{sc.remove();el.remove();document.removeEventListener('keydown',kd,true)};
+ const kd=e=>{if(e.key!=='Escape'||M||document.querySelector('.cf-cfm'))return;e.stopPropagation();close()};
+ document.addEventListener('keydown',kd,true);sc.onclick=close;document.body.append(sc,el);paintW();
+ el.addEventListener('input',e=>{const t=e.target;if(t.dataset.s!=='n')return;const i=+t.dataset.i;rows[i].n=t.value;if(errs[i]){delete errs[i];t.classList.remove('need');const er=t.closest('.cf-secrow').nextElementSibling;er&&er.classList.contains('cf-secerr')&&er.remove()}okBtn()});
+ el.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.s==='n'){e.preventDefault();const b=el.querySelector('[data-s="save"]');if(b&&!b.disabled)b.click()}});
+ el.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b||b.tagName==='INPUT')return;const k=b.dataset.s;
+  if(k==='close'){close();return}
+  if(k==='add'){rows.push({id:uid('nsec'),n:'',c:0,isNew:1});paintW(rows.length-1);return}
+  if(k==='rm'){const i=+b.dataset.i;rows.splice(i,1);const e2={};Object.keys(errs).forEach(j=>{j=+j;if(j<i)e2[j]=errs[j];else if(j>i)e2[j-1]=errs[j]});errs=e2;paintW();return}
+  if(k==='save'){if(b.disabled)return;errs={};const seen={};rows.forEach((r,i)=>{r.n=r.n.trim();const lc=r.n.toLowerCase();if(!r.n)errs[i]='Give the section a name';else if(lc in seen){errs[i]='Two sections can’t have the same name';if(!errs[seen[lc]])errs[seen[lc]]='Two sections can’t have the same name'}else seen[lc]=i});
+   if(Object.keys(errs).length){paintW(+Object.keys(errs)[0]);return}
+   const u=snapUndo('Sections saved');const arr=form();const keep=new Set(rows.map(r=>r.id));const byId=Object.fromEntries(old.map(x=>[x.id,x]));
+   const fin=rows.map(r=>{if(byId[r.id]){byId[r.id].n=r.n;return byId[r.id]}return s(r.n)});const flat=arr.filter(n=>n.k!=='s');const tail=[];
+   old.forEach((x,oi)=>{if(keep.has(x.id)||!x.items.length)return;let to=null,up=true;for(let j=oi-1;j>=0;j--)if(keep.has(old[j].id)){to=byId[old[j].id];break}
+    if(!to){up=false;for(let j=oi+1;j<old.length;j++)if(keep.has(old[j].id)){to=byId[old[j].id];break}}if(!to&&fin.length){to=fin[0];up=false}
+    if(!to)tail.push(...x.items);else if(up)to.items.push(...x.items);else to.items.unshift(...x.items)});
+   let lead=flat;if(!old.length&&fin.length){fin[0].items.unshift(...flat.filter(n=>n.k==='f'));lead=flat.filter(n=>n.k!=='f')}
+   arr.splice(0,arr.length,...lead,...fin,...tail);touch();save();close();render();u();return}});
+ /* drag rows by the handle (same feel as answer options in the field window) */
+ el.addEventListener('pointerdown',e=>{const hd=e.target.closest('.cf-oph');if(!hd)return;e.preventDefault();const row=hd.closest('.cf-secrow'),list=row.parentElement;
+  list.querySelectorAll('.cf-secerr').forEach(x=>x.remove());
+  let moved=false;const sy=e.clientY;const lr=()=>list.getBoundingClientRect().top;const grab=e.clientY-(lr()+row.offsetTop);hd.setPointerCapture(e.pointerId);
+  const mv=ev=>{if(!moved&&Math.abs(ev.clientY-sy)<3)return;if(!moved){moved=true;row.classList.add('cf-opdrag');document.body.classList.add('cf-opdragging')}
+   const y=ev.clientY-lr();const rs=[...list.querySelectorAll('.cf-secrow')].filter(x=>x!==row);let before=null;for(const x of rs){if(y<x.offsetTop+x.offsetHeight/2){before=x;break}}
+   const tgt=before||list.querySelector('.cf-opadd');if(tgt!==row.nextElementSibling){const f0=rs.map(c=>[c,c.offsetTop]);list.insertBefore(row,tgt);
+    f0.forEach(([c,t])=>{const d=t-c.offsetTop;if(d)c.animate([{transform:`translateY(${d}px)`},{transform:'none'}],{duration:160,easing:'cubic-bezier(.2,.8,.2,1)'})})}
+   const min=-row.offsetTop,max=list.scrollHeight-row.offsetTop-row.offsetHeight;row.style.transform=`translateY(${Math.max(min,Math.min(max,y-grab-row.offsetTop))}px)`};
+  const up=()=>{hd.removeEventListener('pointermove',mv);hd.removeEventListener('pointerup',up);hd.removeEventListener('pointercancel',up);document.body.classList.remove('cf-opdragging');
+   if(!moved){if(Object.keys(errs).length)paintW();return}row.style.transition='transform .16s cubic-bezier(.2,.8,.2,1)';row.style.transform='';
+   setTimeout(()=>{row.classList.remove('cf-opdrag');row.style.transition='';const order=[...list.querySelectorAll('.cf-secrow')].map(x=>+x.dataset.ri);const o=rows.slice();rows=order.map(i=>o[i]);const e2={};order.forEach((oi,ni)=>{if(errs[oi])e2[ni]=errs[oi]});errs=e2;paintW()},170)};
+  hd.addEventListener('pointermove',mv);hd.addEventListener('pointerup',up);hd.addEventListener('pointercancel',up)})}
 function renderForm(){const sY=main.scrollTop;const nsc=st.querySelector('.cf-nl')?.scrollTop||0;const m=fmOf(CURF);
  let ch=false;fieldsIn(form()).forEach(id=>{const x=L(id);if(x&&!(x.use||[]).includes('ik')){x.use=[...(x.use||[]),'ik'];ch=true}});if(ch)save();
  const chips=(()=>{const ks=chOf(m);const a=ks.length===CH.length&&m.def?['<span class="cf-chp">All channels</span>']:ks.map(k=>`<span class="cf-chp">${E(CHN[k])}</span>`);if(m.link)a.push('<span class="cf-chp">Shareable link</span>');return a.length?a.join(''):'<span class="cf-uno">Not used yet</span>'})();
@@ -14404,18 +14828,21 @@ function formMenu(anchor,id){const m=fmOf(id);
   if(k==='dup'){const nid2=uid('fm');let n='Copy of '+m.n;let i=2;while(S.fm.some(x=>x.n===n))n=`Copy of ${m.n} (${i++})`;S.forms[nid2]=reid(clone(S.forms[id]));S.fm.splice(S.fm.indexOf(m)+1,0,{id:nid2,n,def:0,used:[],link:0,upd:'Today'});save();render();say(`${n} created`);return}
   if(k==='def'){const u=snapUndo(`${m.n} is now the default`);S.fm.forEach(x=>{x.def=x===m?1:0});m.used=[];m.link=0;save();render();u();return}
   if(k==='del'){const u=snapUndo(m.used.length?`${m.n} deleted. Its channels now use ${defForm().n}`:`${m.n} deleted`);S.fm=S.fm.filter(x=>x!==m);delete S.forms[id];save();render();u()}},{w:200,align:'right'})}
-function qMenu(anchor,id){const r=find(id);if(!r)return;const n=r.n;const fd=L(n.f);const PR=PROPS[CURF];
- const lk=PR?PR.lock.includes(n.f):CURF==='ik'&&FLOCK.includes(n.f);menu(anchor,mrow('data-k="edit"','pen','Edit field')+(fd.t==='one'?mrow('data-k="cond"','plus','Add condition'):'')+(lk?'':'<div class="cf-msep"></div>'+mrow('data-k="rm"','trash',PR?'Remove':'Remove from form',undefined,'','red')),ev=>{const b=ev.target.closest('[data-k]');if(!b)return;closeMenu();const k=b.dataset.k;
+/* 10 Dec: every row's ⋯ = Edit + Delete (red); locked rows Edit only. Request Form keeps Add condition between them for single-select rows. On a properties page Delete takes the property off that page; the field stays in the library */
+function qMenu(anchor,id){const r=find(id);if(!r)return;const n=r.n;const fd=L(n.f);const PR=PROPS[CURF];const nm=(PR&&n.lbl)||fd.n;
+ const lk=PR?PR.lock.includes(n.f):CURF==='ik'&&FLOCK.includes(n.f);menu(anchor,mrow('data-k="edit"','pen','Edit')+(!PR&&!lk&&fd.t==='one'?mrow('data-k="cond"','plus','Add condition'):'')+(lk?'':'<div class="cf-msep"></div>'+mrow('data-k="rm"','trash','Delete',undefined,'','red')),ev=>{const b=ev.target.closest('[data-k]');if(!b)return;closeMenu();const k=b.dataset.k;
   if(k==='edit'){openField(n.f,id);return}
   if(k==='cond'){cwOpen({own:n});return}/* 8 Dec D9: same window as the row's + */
-  if(k==='rm'){const where=PR?PR.title:(fmOf(CURF)||{n:'Request Form'}).n;const go=()=>{const u=snapUndo(`${fd.n} removed from ${where}`);r.arr.splice(r.i,1);touch();save();render();u()};const nc=countConds(n.ifs);if(!nc){go();return}const nf=n.ifs.reduce((a,b)=>a+countF(b.items),0);confirmBox(`Remove ${fd.n}?`,`It has ${nc} condition${nc>1?'s':''} with ${nf} field${nf>1?'s':''} under ${nc>1?'them':'it'}. They are removed too.`,'Remove',go)}},{w:210,align:'right'})}
+  if(k==='rm'){const where=PR?PR.title:(fmOf(CURF)||{n:'Request Form'}).n;const go=()=>{const u=snapUndo(`${nm} deleted from ${where}`);r.arr.splice(r.i,1);touch();save();render();u()};const nc=countConds(n.ifs);if(!nc){go();return}const nf=n.ifs.reduce((a,b)=>a+countF(b.items),0);confirmBox(`Remove ${fd.n}?`,`It has ${nc} condition${nc>1?'s':''} with ${nf} field${nf>1?'s':''} under ${nc>1?'them':'it'}. They are removed too.`,'Remove',go)}},{w:210,align:'right'})}
 function countConds(ifs){let k=0;ifs.forEach(b=>{if(b.draft)return;k++;directFields(b.items).forEach(n=>k+=countConds(n.ifs))});return k}
 function confirmBox(title,text,ok,onOk){cwClose();const sc=document.createElement('div');sc.className='cf-scrim cf-scrim2';const el=document.createElement('aside');el.className='cf-sp cf-modal cf-cfm';el.setAttribute('role','alertdialog');el.innerHTML=`<div class="cf-sph"><h4>${E(title)}</h4></div><div class="cf-spb"><p>${E(text)}</p></div><div class="cf-spf"><span class="sp"></span><button class="cf-btn cf_ghost" data-c="no">Cancel</button><button class="cf-btn cf-red" data-c="ok">${E(ok)}</button></div>`;const close=()=>{sc.remove();el.remove();document.removeEventListener('keydown',kd,true)};const kd=e=>{if(e.key==='Escape'){e.stopPropagation();close()}};document.addEventListener('keydown',kd,true);sc.onclick=close;el.onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;close();if(b.dataset.c==='ok')onOk()};document.body.append(sc,el);setTimeout(()=>el.querySelector('[data-c=ok]').focus(),50)}
 function startFRen(){const h=st.querySelector('.cf-fren');if(!h)return;const m=fmOf(CURF);const inp=document.createElement('input');inp.className='cf-ren cf-fren-in';inp.value=m.n;inp.setAttribute('aria-label','Form name');h.replaceWith(inp);inp.focus();inp.select();let done=false;
  const fin=ok=>{if(done)return;done=true;const v=inp.value.trim();if(ok&&v&&v!==m.n){if(S.fm.some(x=>x!==m&&x.n.toLowerCase()===v.toLowerCase())){say(`${v} already exists`)}else{m.n=v;touch();save();say('Renamed')}}render()};
  inp.addEventListener('keydown',e=>{if(e.key==='Enter')fin(true);if(e.key==='Escape'){e.stopPropagation();fin(false)}});inp.addEventListener('blur',()=>fin(true))}
 function formsClick(x,k,id,e){
- if(k==='secmore'){e.stopPropagation();secMenu(x,id);return true}
+ if(k==='secmore'){e.stopPropagation();if(SEC_EDIT)secMenu(x,id);return true}
+ if(k==='secfold'){e.stopPropagation();secSetShut(id,!secShut().has(id));render();return true}
+ if(k==='secrow'){e.stopPropagation();if(M&&M.anchor===x){closeMenu();return true}secRowMenu(x,id);return true}
  if(k==='fopen'){if(e.target.closest('button'))return true;location.hash='#settings/intake/forms/'+id;return true}
  if(k==='fnew'){newFormModal();return true}
  if(k==='fmore'){e.stopPropagation();formMenu(x,id);return true}
@@ -14424,6 +14851,7 @@ function formsClick(x,k,id,e){
  if(k==='ftry'){PV='ik';openTry();PANEL&&PANEL.classList.add('cf_nopv');return true}
  if(k==='qmore'){qMenu(x,id);return true}
  if(k==='addq'){addMenu(x,'root',{secs:false,align:'left'});return true}
+ if(k==='secedit'){secWin();return true}
  return false}
 
 /* ---- Condition window (Zendesk-style: field → answer → show fields) + Conditions tab ---- */
@@ -14450,7 +14878,7 @@ function cwTaken(own,bid){return new Set(cwBrs(own).filter(x=>x.id!==bid&&!x.dra
 function cwFree(own){const t=cwTaken(own,null);return (cwSrc(own).opts||[]).filter(o=>!t.has(o))}
 function cwPaint(focus){const c=CW;const src=cwSrc(c.own);const ps=cwParents();
  const ownSel=`<select class="cf-in cf-sel" data-k="own" ${c.bid?'disabled':''} aria-label="When filling out">${ps.map(p=>`<option value="${p.key}"${(p.own===c.own)?' selected':''}>${E(p.fd.n)}${p.ctx?` · inside “${E(p.ctx)}”`:''}</option>`).join('')}</select>`;
- const vals=c.v.length?c.v.map(v=>`<span class="cf-chp">${E(v)}</span>`).join(''):'<span class="cf-cwph">Choose answers</span>';
+ const vals=c.v.length?c.v.map(v=>oLab(src.id,v,{chip:'cf-chp'})).join(''):'<span class="cf-cwph">Choose answers</span>';
  const PRc=PROPS[CURF];const rowsH=c.picked.map((p,i)=>{const fd=L(p.f);return `<div class="cf-cwr">${ic(fd.t,15)}<span class="cf_t">${E(fd.n)}</span>${PRc?'':`<button class="cf-cwreq${p.req?' on':''}" data-k="req" data-i="${i}" aria-pressed="${p.req}" data-tip="${p.req?'Make optional':'Make required'}">${p.req?'Required':'Optional'}</button>`}<button class="icb" data-k="rm" data-i="${i}" aria-label="Remove ${E(fd.n)}">${ic('x',13,1.6)}</button></div>`}).join('');
  const ql=c.q.trim().toLowerCase();const have=new Set(c.picked.map(p=>p.f));const ownF=c.own==='DT'?'':c.own.f;
  const sib=new Set(cwBrs(c.own));const onForm=new Set();const wk=(items,inSib)=>items.forEach(n=>{if(n.k==='f'){if(!inSib)onForm.add(n.f);n.ifs.forEach(b=>wk(b.items,inSib||sib.has(b)))}else wk(n.items||[],inSib||sib.has(n))});wk(form(),false);
@@ -14485,9 +14913,9 @@ function cwClick(e){const t=e.target.closest('[data-k]');
  if(k==='rm'){c.picked.splice(+t.dataset.i,1);cwPaint();return}
  if(k==='q'){if(!c.dd){c.dd=true;cwPaint('input[data-k="q"]')}return}
  if(k==='vals'){const src=cwSrc(c.own);const taken=cwTaken(c.own,c.bid);
-  const draw=()=>src.opts.map(o=>{const tk=taken.has(o);const on=c.v.includes(o);return `<button class="cf-mr cf-mrck${on?' on':''}${tk?' cf-tk':''}" data-o="${E(o)}" ${tk?'disabled':''} role="checkbox" aria-checked="${on}"><span class="cf-cb">${ic('check',11,2.2)}</span><span class="cf_t">${E(o)}</span>${tk?'<em>Has its own condition</em>':''}</button>`}).join('');
+  const draw=()=>src.opts.map(o=>{const tk=taken.has(o);const on=c.v.includes(o);return `<button class="cf-mr cf-mrck${on?' on':''}${tk?' cf-tk':''}" data-o="${E(o)}" ${tk?'disabled':''} role="checkbox" aria-checked="${on}"><span class="cf-cb">${ic('check',11,2.2)}</span><span class="cf_t">${oLab(src.id,o)}</span>${tk?'<em>Has its own condition</em>':''}</button>`}).join('');
   menu(t,`<div class="cf-ml">${draw()}</div>`,(ev,m)=>{const x=ev.target.closest('[data-o]');if(!x||x.disabled)return;const o=x.dataset.o;const s=new Set(c.v);s.has(o)?s.delete(o):s.add(o);c.v=src.opts.filter(y=>s.has(y));m.querySelector('.cf-ml').innerHTML=draw();
-   t.querySelector('.cf_t').innerHTML=c.v.length?c.v.map(v=>`<span class="cf-chp">${E(v)}</span>`).join(''):'<span class="cf-cwph">Choose answers</span>';
+   t.querySelector('.cf_t').innerHTML=c.v.length?c.v.map(v=>oLab(src.id,v,{chip:'cf-chp'})).join(''):'<span class="cf-cwph">Choose answers</span>';
    const okb=CWEL.querySelector('[data-k="ok"]');okb.disabled=!(c.v.length&&c.picked.length)},{w:t.offsetWidth,cls:'cf-ansm'});
   M.after=()=>cwPaint();return}
  if(k==='new'){if(!c.v.length){say('Choose an answer first');return}const name=c.q.trim();const b=cwCommit(true);if(!b)return;cwClose();openField(null,null,{cid:b.id,name});return}
@@ -14513,10 +14941,11 @@ function condsH(){const ps=cwParents().filter(p=>cwBrs(p.own).some(b=>!b.draft))
  if(!ps.length)return head+`<div class="cf-cvempty">${ic('branch',20)}<b>No conditions yet</b><span>Add one to show fields only when they apply, for example “If ${E(DTN())} is NDA, show Mutual or one-way”.</span></div>`;
  return head+ps.map(p=>`<section class="cf-cv"><header>${ic(p.fd.t,16)}<b>${E(p.fd.n)}</b>${p.ctx?`<span class="cf-cvx">inside “${E(p.ctx)}”</span>`:''}<span class="sp"></span><button class="cf-cvclr" data-x="cclear" data-id="${p.key}">Clear all</button></header>
   <div class="cf-cvg cf-cvgh"><span>If the answer is</span><span>Then show</span><span></span></div>
-  ${cwBrs(p.own).filter(b=>!b.draft).map(b=>{const fs=directFields(b.items);return `<div class="cf-cvg"><span class="cf-cvv">${b.op==='over'?`over ${E(money(b.v))}`:b.v.map(v=>`<span class="cf-chp">${E(v)}</span>`).join('<em class="cf-or">or</em>')}</span><span class="cf-cvf">${fs.length?fs.map(n=>{const fd=L(n.f);const sub=n.ifs.filter(x=>!x.draft).length;return `<span>${E(fd.n)}${fd.req?' <i>(Required)</i>':''}${sub?` <i>· ${sub} condition${sub>1?'s':''} of its own</i>`:''}</span>`}).join(''):'<i>No fields</i>'}</span><span class="cf-cva">${b.op==='over'?'':`<button class="icb" data-x="cedit" data-id="${b.id}" data-tip="Edit" aria-label="Edit">${ic('pen',15)}</button><button class="icb" data-x="ccopy" data-id="${b.id}" data-own="${p.key}" data-tip="Copy" aria-label="Copy">${ic('copy',15)}</button>`}<button class="icb" data-x="cdel" data-id="${b.id}" data-tip="Remove" aria-label="Remove">${ic('x',15,1.6)}</button></span></div>`}).join('')}</section>`).join('')}
+  ${cwBrs(p.own).filter(b=>!b.draft).map(b=>{const fs=directFields(b.items);return `<div class="cf-cvg"><span class="cf-cvv">${b.op==='over'?`over ${E(money(b.v))}`:b.v.map(v=>oLab(brFid(b),v,{chip:'cf-chp'})).join('<em class="cf-or">or</em>')}</span><span class="cf-cvf">${fs.length?fs.map(n=>{const fd=L(n.f);const sub=n.ifs.filter(x=>!x.draft).length;return `<span>${E(fd.n)}${fd.req?' <i>(Required)</i>':''}${sub?` <i>· ${sub} condition${sub>1?'s':''} of its own</i>`:''}</span>`}).join(''):'<i>No fields</i>'}</span><span class="cf-cva">${b.op==='over'?'':`<button class="icb" data-x="cedit" data-id="${b.id}" data-tip="Edit" aria-label="Edit">${ic('pen',15)}</button><button class="icb" data-x="ccopy" data-id="${b.id}" data-own="${p.key}" data-tip="Copy" aria-label="Copy">${ic('copy',15)}</button>`}<button class="icb" data-x="cdel" data-id="${b.id}" data-tip="Remove" aria-label="Remove">${ic('x',15,1.6)}</button></span></div>`}).join('')}</section>`).join('')}
 function addcH(key,lv,free){if(!free)return '';return `<div class="cf-g cf-gaddc" style="--lv:${lv}"><span class="cf-gn"><button class="cf-gaddf" data-x="${key==='DT'?'adddt':'branch'}" data-id="${key==='DT'?'':key}">${ic('plus',15,1.6)}<span>Add condition</span></button></span></div>`}
 function ownOfBr(bid){const p=cwParents().find(p=>cwBrs(p.own).some(b=>b.id===bid));return p&&p.own}
 function condClick(x,k,id,e){
+ if(PROPS[CURF]&&MODE==='form'&&['branch','adddt','crow','cedit','ans','cadd','ccopy'].includes(k))return true;/* 10 Dec: no conditions on properties pages */
  if(k==='ftab'){FTAB=x.dataset.t;render();return true}
  if(k==='crow'){if(e.target.closest('button'))return true;const own=ownOfBr(id);const r=find(id);if(own&&r&&r.n.op!=='over')cwOpen({own,bid:id});return true}
  if(k==='cfold'){e.stopPropagation();OPENR.has(id)?OPENR.delete(id):OPENR.add(id);render();return true}
@@ -14558,7 +14987,7 @@ function bind(){
   if(k==='fused'||k==='ftype'){const isU=k==='fused';const key=isU?'CF_FU':'CF_FT';const opts=isU?ASSETS.map(a=>[a[0],a[1],S.lib.filter(f2=>usedIn(f2.id).includes(a[0])).length]):TYPES.map(t=>[t[0],t[1],S.lib.filter(f2=>f2.t===t[0]).length]).filter(o=>o[2]);
    const draw=()=>{const sel=window[key]||[];return opts.map(o=>`<button class="cf-mr cf-mrck${sel.includes(o[0])?' on':''}" data-o="${o[0]}" role="checkbox" aria-checked="${sel.includes(o[0])}"><span class="cf-cb">${ic('check',11,2.2)}</span><span class="cf_t">${E(o[1])}</span><em>${o[2]}</em></button>`).join('')+(sel.length?`<div class="cf-msep"></div><button class="cf-mr" data-clr="1"><span class="cf_t">Clear</span></button>`:'')};
    menu(x,draw(),(ev,m)=>{if(ev.target.closest('[data-clr]')){window[key]=[];closeMenu();render();return}const b=ev.target.closest('[data-o]');if(!b)return;const sel=new Set(window[key]||[]);sel.has(b.dataset.o)?sel.delete(b.dataset.o):sel.add(b.dataset.o);window[key]=[...sel];const y=main.scrollTop;const keep=M;M=null;render();M=keep;const nb=st.querySelector(`[data-x="${k}"]`);if(nb){M.anchor=nb;nb.classList.add('open')}m.innerHTML=draw();main.scrollTop=y},{w:240});return}
-  if(k==='rowmore'){const fid=x.dataset.f;const isDT=fid==='DT';const fixed=isDT||noDel(fid);menu(x,mrow('data-k="edit"','pen','Edit')+(fixed?'':'<div class="cf-msep"></div>'+mrow('data-k="del"','trash','Remove',undefined,'','red')),(ev)=>{const b=ev.target.closest('[data-k]');if(!b)return;closeMenu();
+  if(k==='rowmore'){const fid=x.dataset.f;const isDT=fid==='DT';const fixed=isDT||noDel(fid);menu(x,mrow('data-k="edit"','pen','Edit')+(fixed?'':'<div class="cf-msep"></div>'+mrow('data-k="del"','trash','Delete',undefined,'','red')),(ev)=>{const b=ev.target.closest('[data-k]');if(!b)return;closeMenu();
     if(b.dataset.k==='edit'){isDT?openField('dt'):openField(fid);return}
     if(isDT){const u=snapUndo('Document type removed');S.dtRemoved=1;Object.keys(S.forms).forEach(a=>{const strip=items=>{for(let i2=items.length-1;i2>=0;i2--){const n=items[i2];if(n.k==='c'){items.splice(i2,1);continue}if(n.k==='f')n.ifs.forEach(b2=>strip(b2.items));else strip(n.items||[])}};strip(S.forms[a])});window.EX.delete('DT');save();render();u();return}
     const fd=L(fid);const go=()=>{const u=snapUndo(`${fd.n} deleted`);S.lib=S.lib.filter(x2=>x2.id!==fid);Object.keys(S.forms).forEach(a=>stripF(S.forms[a],fid));window.EX.delete(fid);save();render();u()};
@@ -14610,11 +15039,11 @@ bind();
 const sync=()=>{const h=location.hash;const inS=/^#settings/.test(h);document.body.classList.toggle('cf-st',inS);if(inS)window.__cfLast=h;else window.__cfBack=h||'#';if(inS){const m=h.match(/fields\/(\w+)/);if(m)asset=m[1]==='lib'?'lib':'ik';render()}else{closePanel();const sw=document.getElementById('cf-sw');sw&&(sw.hidden=true)}};
 addEventListener('hashchange',sync);sync();
 window.CF={/* 8 Dec D13: properties pages save the order inside and between sections. seq = [[sectionId|null, fieldId], …] in page order */
- reorderSecs(seq){const arr=form();const secs=arr.filter(n=>n.k==='s');const by={};const w=items=>items.forEach(n=>{if(n.k==='f')by[n.f]=n;else if(n.k==='s')w(n.items)});w(arr);
-  const moved=new Set(seq.map(x=>x[1]).filter(k=>by[k]));const bk=new Map([[null,[]],...secs.map(x=>[x.id,[]])]);seq.forEach(([sid,k])=>{if(by[k])(bk.get(bk.has(sid)?sid:null)).push(by[k])});
+ reorderSecs(seq){{const di=seq.findIndex(x=>x[1]==='DT');if(di>=0){S.dtPos=S.dtPos||{};S.dtPos[CURF]={sec:seq[di][0]||null,after:di>0&&seq[di-1][0]===seq[di][0]?seq[di-1][1]:null}}}const arr=form();const secs=arr.filter(n=>n.k==='s');const by={};const w=items=>items.forEach(n=>{if(n.k==='f')by[n.f]=n;else if(n.k==='s')w(n.items)});w(arr);
+  const moved=new Set(seq.map(x=>x[1]).filter(k=>by[k]));{const z=secShut();seq.forEach(([sid])=>{if(sid&&z.has(sid))secSetShut(sid,false)})}/* 12 Dec: a property dropped into a folded section unfolds it */const bk=new Map([[null,[]],...secs.map(x=>[x.id,[]])]);seq.forEach(([sid,k])=>{if(by[k])(bk.get(bk.has(sid)?sid:null)).push(by[k])});
   secs.forEach(x=>{const rest=x.items.filter(n=>!(n.k==='f'&&moved.has(n.f)));x.items.splice(0,x.items.length,...bk.get(x.id),...rest)});
   const rest=arr.filter(n=>!(n.k==='f'&&moved.has(n.f)));arr.splice(0,arr.length,...bk.get(null),...rest);touch();save()},
- reorderForm(order){const arr=form();const fs=arr.filter(n=>n.k==='f');const rest=arr.filter(n=>n.k!=='f');const by=Object.fromEntries(fs.map(n=>[n.f,n]));const out=order.map(k=>by[k]).filter(Boolean);fs.forEach(n=>{if(!out.includes(n))out.push(n)});arr.splice(0,arr.length,...out,...rest);touch();save()},nav:a=>navH(a),ic:(k,s,w)=>ic(k,s,w),fields:()=>[...(S.dtRemoved?[]:[{id:'dt',n:'Document type',t:'one',opts:DT}]),...S.lib],save:()=>save(),S:()=>S,reset(){S=seed();save();Object.keys(BV).forEach(k=>delete BV[k]);Object.keys(PATH).forEach(k=>delete PATH[k]);Object.keys(TV).forEach(k=>delete TV[k]);render()},set(v){variant=v;render()}};
+ reorderForm(order){const arr=form();const fs=arr.filter(n=>n.k==='f');const rest=arr.filter(n=>n.k!=='f');const by=Object.fromEntries(fs.map(n=>[n.f,n]));const out=order.map(k=>by[k]).filter(Boolean);fs.forEach(n=>{if(!out.includes(n))out.push(n)});arr.splice(0,arr.length,...out,...rest);touch();save()},nav:a=>navH(a),ic:(k,s,w)=>ic(k,s,w),fields:()=>[...(S.dtRemoved?[]:[{id:'dt',n:'Document type',t:'one',opts:DT,os:S.dtOs||{}}]),...S.lib],look:(fid,o,s)=>oMk(fid,o,s),tag:(fid,o,opt)=>{try{return oLab(fid,o,opt||{})}catch(x){return E(o)}},save:()=>save(),S:()=>S,reset(){S=seed();save();Object.keys(BV).forEach(k=>delete BV[k]);Object.keys(PATH).forEach(k=>delete PATH[k]);Object.keys(TV).forEach(k=>delete TV[k]);render()},set(v){variant=v;render()}};
 })();
 
 document.addEventListener('click',e=>{const r=e.target.closest('[data-ex]');if(!r||e.target.closest('button'))return;const k=r.dataset.ex;window.EX.has(k)?window.EX.delete(k):window.EX.add(k);CF.set('a')});
@@ -14648,11 +15077,13 @@ document.addEventListener('click',e=>{const r=e.target.closest('[data-ex]');if(!
   const order=[];[...d.slot.parentElement.children].forEach(x=>{if(x===d.slot)order.push(d.key);else if(x.matches('.cf-gl[data-key]')&&x!==d.row)order.push(x.dataset.key)});
   const sr=d.slot.getBoundingClientRect();const a=d.ghost.animate([{top:d.ghost.style.top},{top:sr.top+'px'}],{duration:140,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'});
   let done=false;const fin=()=>{if(done)return;done=true;d.ghost.remove();document.body.classList.remove('cf-dragging');
-   if(st.querySelector('.cf-props')){const seq=[];let sec=null;[...d.slot.parentElement.children].forEach(x=>{if(x.matches('.cf-gsec[data-sec]'))sec=x.dataset.sec;else if(x===d.slot)seq.push([sec,d.key]);else if(x.matches('.cf-gl[data-key]')&&x!==d.row&&x.dataset.key!=='DT')seq.push([sec,x.dataset.key])});CF.reorderSecs(seq);CF.set('a');const nr1=st.querySelector(`.cf-gl[data-key="${d.key}"]`);nr1&&nr1.classList.add('cf-flash');return}
+   if(st.querySelector('.cf-props')){const seq=[];let sec=null;[...d.slot.parentElement.children].forEach(x=>{if(x.matches('.cf-gsec[data-sec]'))sec=x.dataset.sec;else if(x===d.slot)seq.push([sec,d.key]);else if(x.matches('.cf-gl[data-key]')&&x!==d.row)seq.push([sec,x.dataset.key])});CF.reorderSecs(seq);CF.set('a');const nr1=st.querySelector(`.cf-gl[data-key="${d.key}"]`);nr1&&nr1.classList.add('cf-flash');return}
    if(st.querySelector('.cf-fp')){CF.reorderForm(order.filter(k=>k!=='DT'));CF.set('a');const nr0=st.querySelector(`.cf-gl[data-key="${d.key}"]`);nr0&&nr0.classList.add('cf-flash');return}
    const S=CF.S();const dI=order.indexOf('DT');if(dI>=0)S.dtBefore=dI+1<order.length?order[dI+1]:null;const vis=order.filter(k=>k!=='DT');const byId=Object.fromEntries(S.lib.map(f=>[f.id,f]));
    const out=[];let vi=0;S.lib.forEach(f=>{if(vis.includes(f.id))out.push(byId[vis[vi++]]);else out.push(f)});S.lib.splice(0,S.lib.length,...out);
    CF.save();CF.set('a');const nr=st.querySelector(`.cf-gl[data-key="${d.key}"]`);nr&&nr.classList.add('cf-flash')};a.onfinish=fin;setTimeout(fin,190)})})();
+/* 9 Dec: on Fields and properties pages a click anywhere on a row opens its edit window (controls in the row keep their own clicks) */
+document.addEventListener('click',e=>{const row=e.target.closest('.cf-g6.cf-gl, .cf-gp.cf-gl');if(!row)return;if(e.target.closest('button,input,select,a,label,textarea,[data-drag],[data-x]'))return;const n=row.querySelector('.cf-gname');if(n)n.click()});
 
 /* ---------- Settings › Intake › SLA + Routing rules (shared list + row editor) ---------- */
 (()=>{
@@ -14676,8 +15107,13 @@ function menu(a,html,on,{w=240,align='left'}={}){closeMenu();const m=document.cr
 document.addEventListener('mousedown',e=>{if(M&&!M.m.contains(e.target)&&!M.a.contains(e.target))closeMenu()},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&M){closeMenu();e.stopPropagation()}},true);
 const row=(attrs,icon,label,em,cls='')=>`<button class="cf-mr${cls?' '+cls:''}" ${attrs}>${icon?ic(icon,15):''}<span class="cf_t">${label}</span>${em?`<em>${em}</em>`:''}</button>`;
-const ckrow=(attrs,label,on)=>`<button class="cf-mr cf-mrck${on?' on':''}" ${attrs} role="checkbox" aria-checked="${!!on}"><span class="cf-cb">${ic('check',11,2.2)}</span><span class="cf_t">${E(label)}</span></button>`;
-const tags=v=>v.map(x=>`<span class="cf-chp">${E(x)}</span>`).join('<em class="cf-or">or</em>');
+/* 10 Dec: a library field's select answer shows its look (icon or dot) before the text; other fields stay plain */
+const LK=(fid,o)=>{try{const C=window.CF;if(!fid||!C||!C.look||!C.fields().some(f=>f.id===fid))return '';return C.look(fid,o,13)||''}catch(e){return ''}};
+/* 11 Dec: the full answer — a coloured answer is a tag (CF.tag); icon only = grey icon + text; else text. opt.chip wraps a non-coloured answer */
+const TG=(fid,o,opt)=>{opt=opt||{};const plain=()=>opt.chip?`<span class="${opt.chip}">${E(o)}</span>`:E(o);try{const C=window.CF;if(!fid||!C||!C.tag||!C.fields().some(f=>f.id===fid))return plain();return C.tag(fid,o,opt)||plain()}catch(e){return plain()}};
+const ckrow=(attrs,label,on,fid)=>`<button class="cf-mr cf-mrck${on?' on':''}" ${attrs} role="checkbox" aria-checked="${!!on}"><span class="cf-cb">${ic('check',11,2.2)}</span><span class="cf_t">${fid?TG(fid,label):E(label)}</span></button>`;
+const tags=(v,fid)=>v.map(x=>TG(fid,x,{chip:'cf-chp'})).join('<em class="cf-or">or</em>');
+const lkList=(v,fid)=>v.map(x=>{const k=TG(fid,x);return k!==E(x)?`<span class="sl-lkv">${k}</span>`:k}).join(', ');
 const SDESC={'When it applies':'Which requests this rule picks up.','Applies to':'Which requests get this SLA.','Assign to':'Who can get these requests.','Assign by':'How Clavia picks one of them.','Counts as':'How much work one of these requests is.','SLA Targets':'How fast Legal responds and finishes.','SLA Timer':'When time counts, and when it stops.','Notify':'Who hears when a target is close or missed.','Reminders':'Who is nudged before a target is due.','Escalation':'Who hears when a target is missed.'};
 const lrow=(label,hint,ctl,cls='')=>{const d=hint||SDESC[label]||'';return `<section class="sl-row sl-sec${cls?' '+cls:''}"><div class="sl-lb"><h3>${label}</h3>${d?`<p>${d}</p>`:''}</div><div class="sl-ctl">${ctl}</div></section>`};
 const tog=(attrs,on,label)=>`<button class="sl-tog${on?' on':''}" ${attrs} role="switch" aria-checked="${!!on}" aria-label="${label}"></button>`;
@@ -14696,7 +15132,7 @@ function mk(C){
  const on=()=>location.hash.startsWith(C.base);
  let st=null,ED=null,flash=null;
 
- function condTxt(c){const f=FD(c.f);if(!f)return '<span class="sl-mu">Missing field</span>';const money=f.t==='cur'&&c.v&&!isNaN(+c.v)?(c.cur||'£')+(+c.v).toLocaleString('en-GB'):c.v;const val=SEL(f.t)?(c.v.length?tags(c.v):'<span class="sl-mu">…</span>'):`<b>${E(money||'…')}</b>`;return `${E(f.n)} <span class="sl-mu">${opName(f.t,c.op)}</span> ${val}`}
+ function condTxt(c){const f=FD(c.f);if(!f)return '<span class="sl-mu">Missing field</span>';const money=f.t==='cur'&&c.v&&!isNaN(+c.v)?(c.cur||'£')+(+c.v).toLocaleString('en-GB'):c.v;const val=SEL(f.t)?(c.v.length?tags(c.v,f.id):'<span class="sl-mu">…</span>'):`<b>${E(money||'…')}</b>`;return `${E(f.n)} <span class="sl-mu">${opName(f.t,c.op)}</span> ${val}`}
  function applies(p){if(p.id==='def')return `<span class="sl-mu">${C.defWhen}</span>`;if(!p.conds.length)return '<span class="sl-mu">No conditions yet</span>';const first=p.conds[0];const txt=first.g?`${first.items.length} grouped conditions`:condTxt(first);const more=p.conds.length-1;return `${txt}${more?` <span class="sl-mu">${p.cj} ${more} more</span>`:''}`}
 
  /* list */
@@ -14709,7 +15145,7 @@ function mk(C){
  const fieldMenu=(a,cur,onPick)=>{const fs=FL().filter(f=>OK(f.t));menu(a,fs.map(f=>row(`data-f="${f.id}"`,f.t,E(f.n),'',f.id===cur?'on':'')).join(''),(e)=>{const b=e.target.closest('[data-f]');if(!b)return;closeMenu();onPick(b.dataset.f)},{w:250})};
  const lead=(i,cj,path)=>i===0?`<span class="sl-lw">Where</span>`:i===1?`<button class="sl-cjt" data-e="cj" data-path="${path}" data-tip="Switch between and / or">${cj==='and'?'and':'or'}${ic('swap',13,1.6)}</button>`:`<span class="sl-lw">${cj==='and'?'and':'or'}</span>`;
  function condRow(c,i,path,inGroup,cj){const f=FD(c.f);const t=f?f.t:'one';
-  const val=SEL(t)?`<button class="sl-val" data-e="val" data-path="${path}">${c.v&&c.v.length?tags(c.v):'<span class="sl-mu">Choose answers</span>'}</button>`:`<input class="sl-val sl-inp" data-e="txt" data-path="${path}" value="${E(c.v||'')}" placeholder="${t==='text'?'Text':'Amount'}" ${t!=='text'?'inputmode="numeric"':''}>`;
+  const val=SEL(t)?`<button class="sl-val" data-e="val" data-path="${path}">${c.v&&c.v.length?tags(c.v,f&&f.id):'<span class="sl-mu">Choose answers</span>'}</button>`:`<input class="sl-val sl-inp" data-e="txt" data-path="${path}" value="${E(c.v||'')}" placeholder="${t==='text'?'Text':'Amount'}" ${t!=='text'?'inputmode="numeric"':''}>`;
   return `<div class="sl-cr"><div class="sl-lead">${lead(i,cj,inGroup?path.split('.')[0]:'')}</div><button class="sl-sel" data-e="field" data-path="${path}">${f?ic(f.t,14)+`<span>${E(f.n)}</span>`:'<span class="sl-mu">Choose a field</span>'}${ic('chev',14,1.7)}</button><button class="sl-sel sl-op" data-e="op" data-path="${path}"><span>${opName(t,c.op)}</span>${ic('chev',14,1.7)}</button>${val}<span class="sl-ra"><button class="icb" data-e="cmore" data-path="${path}" data-g="${inGroup?1:0}" aria-label="Condition options">${ic('dots',15)}</button></span></div>`}
  function builderH(p){const items=p.conds.map((c,i)=>{if(!c.g)return condRow(c,i,''+i,false,p.cj);
    return `<div class="sl-cr sl-gw"><div class="sl-lead">${lead(i,p.cj,'')}</div><div class="sl-grp">${c.items.map((x,j)=>condRow(x,j,i+'.'+j,true,c.cj)).join('')}<div class="sl-gf"><button class="sl-lnk" data-e="addc" data-path="${i}">${ic('plus',14,1.6)}Add condition</button><button class="sl-lnk" data-e="delg" data-path="${i}">Remove group</button></div></div></div>`}).join('');
@@ -14761,7 +15197,7 @@ function mk(C){
    if(!x||!ED)return;const p=ED.p;const k=x.dataset.e,path=x.dataset.path;
    if(k==='field'){const c=at(p,path);fieldMenu(x,c.f,fid=>{const f=FD(fid);c.f=fid;c.op=OPS[f.t][0][0];c.v=SEL(f.t)?[]:'';rer();if(SEL(f.t)){const v=st.querySelector(`[data-e="val"][data-path="${path}"]`);v&&v.click()}});return}
    if(k==='op'){const c=at(p,path);const f=FD(c.f);if(!f)return;menu(x,OPS[f.t].map(o=>row(`data-o="${o[0]}"`,'',o[1],'',o[0]===c.op?'on':'')).join(''),(ev)=>{const b=ev.target.closest('[data-o]');if(!b)return;closeMenu();c.op=b.dataset.o;rer()},{w:180});return}
-   if(k==='val'){const c=at(p,path);const f=FD(c.f);if(!f)return;const draw=()=>f.opts.map(o=>ckrow(`data-o="${E(o)}"`,o,c.v.includes(o))).join('');menu(x,`<div class="cf-mh">${E(f.n)} ${opName(f.t,c.op)}</div><div class="cf-ml">${draw()}</div>`,(ev,m)=>{const b=ev.target.closest('[data-o]');if(!b)return;const v=new Set(c.v);v.has(b.dataset.o)?v.delete(b.dataset.o):v.add(b.dataset.o);c.v=f.opts.filter(o=>v.has(o));m.querySelector('.cf-ml').innerHTML=draw();const keep=M;M=null;rer();M=keep;const na=st.querySelector(`[data-e="val"][data-path="${path}"]`);if(na){M.a=na;na.classList.add('open')}},{w:280});return}
+   if(k==='val'){const c=at(p,path);const f=FD(c.f);if(!f)return;const draw=()=>f.opts.map(o=>ckrow(`data-o="${E(o)}"`,o,c.v.includes(o),f.id)).join('');menu(x,`<div class="cf-mh">${E(f.n)} ${opName(f.t,c.op)}</div><div class="cf-ml">${draw()}</div>`,(ev,m)=>{const b=ev.target.closest('[data-o]');if(!b)return;const v=new Set(c.v);v.has(b.dataset.o)?v.delete(b.dataset.o):v.add(b.dataset.o);c.v=f.opts.filter(o=>v.has(o));m.querySelector('.cf-ml').innerHTML=draw();const keep=M;M=null;rer();M=keep;const na=st.querySelector(`[data-e="val"][data-path="${path}"]`);if(na){M.a=na;na.classList.add('open')}},{w:280});return}
    if(k==='cj'){const o=path===''?p:p.conds[+path];o.cj=o.cj==='and'?'or':'and';rer();return}
    if(k==='cmore'){const g=x.dataset.g==='1';menu(x,(g?'':row('data-k="grp"','brace','Group with a new condition'))+row('data-k="del"','trash','Remove','','red'),(ev)=>{const b=ev.target.closest('[data-k]');if(!b)return;closeMenu();
      if(b.dataset.k==='del'){delCond(p,path);rer();return}
@@ -14813,8 +15249,8 @@ const rmd=(esc)=>({rm:{on:1,list:[R('fr',2,'h'),R('res',1,'d')]},esc:{on:1,list:
 const slaSeed=()=>({pause:{rq:1,ot:1,sg:1},pol:[
  {id:'p1',name:'Urgent questions',desc:'',by:'Matt Rivera',upd:'28 Nov',on:1,cj:'or',conds:[{f:'rqt',op:'is',v:['Ask a question']}],one:tg([4,'h'],[1,'d'],[2,'d']),...rmd([X('fr',['admins']),X('res',['admins'])])},
  {id:'p2',name:'NDAs',desc:'',by:'Grace Coleman',upd:'2 Dec',on:1,cj:'or',conds:[{f:'dt',op:'is',v:['Mutual Non-disclosure agreement (Mutual NDA)','One-way Non-disclosure agreement (One-way NDA)']}],one:tg([1,'d'],[1,'d'],[3,'d']),...rmd([X('res',['admins']),X('res',['grace'],1,'d')])},
- {id:'p3',name:'Their paper, EMEA',desc:'',by:'Roger Bennett',upd:'19 Nov',on:0,cj:'and',conds:[{f:'rqt',op:'is',v:['Review their paper']},{g:1,cj:'or',items:[{f:'oe',op:'is',v:['Lumen Analytics Ltd']},{f:'oe',op:'is',v:['Lumen Analytics GmbH']}]}],one:tg([2,'d'],[0,'d'],[10,'d']),...rmd()}
-],def:{id:'def',name:'Default SLA',desc:'',by:'Clavia',upd:'2 Oct',on:1,cj:'or',conds:[],one:tg([2,'d'],[0,'d'],[7,'d']),...rmd()}});
+ {id:'p3',name:'Their paper, EMEA',desc:'',by:'Roger Bennett',upd:'19 Nov',on:0,cj:'and',conds:[{f:'rqt',op:'is',v:['Contract review']},{g:1,cj:'or',items:[{f:'oe',op:'is',v:['Lumen Analytics Ltd']},{f:'oe',op:'is',v:['Lumen Analytics GmbH']}]}],one:tg([2,'d'],[0,'d'],[10,'d']),...rmd()}
+],def:{id:'def',name:'Default SLA',desc:'',by:'Clavia',upd:'2 Oct',on:1,cj:'or',conds:[],one:tg([0,'d'],[0,'d'],[0,'d']),rm:{on:0,list:[]},esc:{on:0,list:[]}}}/* 9 Dec: the Default SLA ships with no targets; the admin fills them in later. It can't be switched off or removed */);
 const fmtN=n=>n?String(n):'';
 const unitTxt=(n,u)=>u==='h'?(n==1?'hour':'hours'):(n==1?'day':'days');
 const WHN={before:'before it’s due',after:'after it’s missed'};
@@ -14898,11 +15334,11 @@ const pplFilt=m=>{const i=m&&m.querySelector('.lw-ps input');if(!i)return;const 
 const pplSearch=m=>{const i=m&&m.querySelector('.lw-ps input');if(!i)return;i.addEventListener('input',()=>pplFilt(m));i.addEventListener('click',ev=>ev.stopPropagation());setTimeout(()=>i.focus(),0)};
 const mnu=(H,x,items,cur,on,w=220)=>H.menu(x,items.map(([v,l,d])=>`<button class="cf-mr${d?' sl-mr2':''}" data-v="${v}"><span class="sl-tk">${String(cur)===String(v)?ic('check',14,2):''}</span><span class="cf_t">${d?`<b>${E(l)}</b><small>${E(d)}</small>`:E(l)}</span></button>`).join(''),(ev)=>{const b=ev.target.closest('[data-v]');if(!b)return;H.closeMenu();on(b.dataset.v)},{w});
 const num=x=>{let s=x.value.replace(/[^\d.]/g,'');const i=s.indexOf('.');if(i>=0)s=s.slice(0,i+1)+s.slice(i+1).replace(/\./g,'').slice(0,2);x.value=s;return parseFloat(s)||0};
-const SLA=mk({key:'sla',base:'#settings/intake/sla',LS:'clavia-sla-v10',seed:slaSeed,title:'SLA',newLabel:'New SLA',newName:'New SLA',noun:'SLA',desc:0,
+const SLA=mk({key:'sla',base:'#settings/intake/sla',LS:'clavia-sla-v11',seed:slaSeed,title:'SLA',newLabel:'New SLA',newName:'New SLA',noun:'SLA',desc:0,
  sub:'',cols:['Name',...TGS.map(([k,c,d,l])=>`<span class="sla-thi">${dot(c,d)}${l}</span>`),'Created by','Last updated'],
  cellsH:p=>{const by=p.by||'Roger Bennett';const tv=k=>{const q=(p.one||{})[k];return q&&q[0]?`<span class="sl-tgv">${fmtN(q[0])} ${unitTxt(q[0],q[1])}</span>`:'<span class="sl-tgv sl-mu">–</span>'};return `${tv('fr')}${tv('er')}${tv('res')}<span class="cf-gby"><span class="cf-ini">${E(by.split(' ').map(w=>w[0]).join('').slice(0,2))}</span><span>${E(by)}</span></span><span class="sl-upd">${E(p.upd||'Today')}</span>`},
  onSave:(p,isNew)=>{const d=new Date();p.upd=d.getDate()+' '+d.toLocaleString('en-GB',{month:'short'});if(isNew||!p.by)p.by='Roger Bennett'},
- check:p=>tgList(p).length?'':'Set at least one target: first response, next response or resolution',
+ check:p=>p.id==='def'||tgList(p).length?'':'Set at least one target: first response, next response or resolution',
  /* 7 Dec (PM D32): warn before an edit or a removal reaches open requests */
  warnEdit:p=>['Update this SLA?',`Open requests that use ${p.name} will follow the new targets and timer.`],
  warnDel:p=>[`Remove ${p.name}?`,'Open requests that use it move to the Default SLA.'],
@@ -15005,7 +15441,7 @@ const rLvl=(p,path)=>path===''?p:p.conds[+path];
 const CURCODE={'£':'GBP','$':'USD','€':'EUR','₹':'INR','S$':'SGD'};
 const chev=`<span class="rt-cv">${ic('chev',14,1.7)}</span>`;
 function rCond(c,path,lead){const f=RFD(c.f);const t=f?f.t:'one';
- let val;if(SEL(t)){val=`<button class="sl-sel rt-v" data-e="rv" data-path="${path}"><span${c.v&&c.v.length?'':' class="sl-mu"'}>${c.v&&c.v.length?E(c.v.join(', ')):'Choose…'}</span>${chev}</button>`}
+ let val;if(SEL(t)){val=`<button class="sl-sel rt-v" data-e="rv" data-path="${path}"><span${c.v&&c.v.length?'':' class="sl-mu"'}>${c.v&&c.v.length?lkList(c.v,f&&f.id):'Choose…'}</span>${chev}</button>`}
  else{const money=t==='cur';const shown=money&&c.v&&!isNaN(+String(c.v).replace(/,/g,''))?(+String(c.v).replace(/,/g,'')).toLocaleString('en-GB'):(c.v||'');
   val=money?`<span class="sl-sp rt-v rt-money"><input data-e="rtx" data-path="${path}" value="${E(shown)}" placeholder="Amount" inputmode="numeric" aria-label="${E(f?f.n:'Value')}"><button class="sl-spu" data-e="rcur" data-path="${path}" aria-haspopup="menu" aria-label="Currency"><span>${E(CURCODE[c.cur||'£']||'GBP')}</span>${chv()}</button></span>`
    :`<label class="rt-v rt-in"><input data-e="rtx" data-path="${path}" value="${E(shown)}" placeholder="${t==='text'?'Text':'Amount'}" ${t==='text'?'':'inputmode="numeric"'} aria-label="${E(f?f.n:'Value')}"></label>`}
@@ -15021,7 +15457,7 @@ function rClick(k,x,p,H){if(k==='rcur'){const c=rAt(p,x.dataset.path);const CUR=
 const path=x.dataset.path;
  if(k==='rf'){const c=rAt(p,path);H.menu(x,RFL().map(f=>H.row(`data-f="${f.id}"`,'',E(f.n),'',f.id===c.f?'on':'')).join(''),(ev)=>{const b=ev.target.closest('[data-f]');if(!b)return;H.closeMenu();const f=RFD(b.dataset.f);c.f=f.id;c.op=OPS[f.t][0][0];c.v=SEL(f.t)?[]:'';H.rer()},{w:260});return 1}
  if(k==='ro'){const c=rAt(p,path);const f=RFD(c.f);if(!f)return 1;H.menu(x,OPS[f.t].map(o=>H.row(`data-o="${o[0]}"`,'',o[1],'',o[0]===c.op?'on':'')).join(''),(ev)=>{const b=ev.target.closest('[data-o]');if(!b)return;H.closeMenu();c.op=b.dataset.o;H.rer()},{w:180});return 1}
- if(k==='rv'){const c=rAt(p,path);const f=RFD(c.f);if(!f)return 1;const draw=()=>f.opts.map(o=>H.ckrow(`data-o="${E(o)}"`,o,c.v.includes(o))).join('');
+ if(k==='rv'){const c=rAt(p,path);const f=RFD(c.f);if(!f)return 1;const draw=()=>f.opts.map(o=>H.ckrow(`data-o="${E(o)}"`,o,c.v.includes(o),f.id)).join('');
   H.menu(x,`<div class="cf-ml">${draw()}</div>`,(ev,m)=>{const b=ev.target.closest('[data-o]');if(!b)return;const s=new Set(c.v);s.has(b.dataset.o)?s.delete(b.dataset.o):s.add(b.dataset.o);c.v=f.opts.filter(o=>s.has(o));m.querySelector('.cf-ml').innerHTML=draw();H.rer()},{w:Math.max(240,x.offsetWidth)});return 1}
  if(k==='rj'){const o=rLvl(p,path);o.cj=o.cj==='or'?'and':'or';H.rer();return 1}
  if(k==='rx'){const s=String(path);if(s.includes('.')){const [i,j]=s.split('.').map(Number);p.conds[i].items.splice(j,1);if(!p.conds[i].items.length)p.conds.splice(i,1)}else p.conds.splice(+s,1);H.rer();return 1}
@@ -15730,7 +16166,7 @@ const obsPrio=x=>x.risk||(x.type?obsType(x.type).risk:'low');
 const obsDoc=c=>/Master Subscription|Master Services/.test(c.short)?'Master services agreement (MSA)':/Data Processing/.test(c.short)?'Data processing agreement (DPA)':/One-way NDA/i.test(c.short)?'One-way Non-disclosure agreement (One-way NDA)':/NDA/.test(c.short)?'Mutual Non-disclosure agreement (Mutual NDA)':/Statement of Work|SOW/.test(c.short)?'Statement of work (SOW)':/Order Form/i.test(c.short)?'Order form':/Reseller/.test(c.short)?'Reseller agreement':'Vendor agreement';
 const obsVal=c=>Number(String(c.value||'').replace(/[^\d]/g,''))||0;
 const OBS_F={
- doc:{label:'Document type',kind:'pick',ops:['is','not'],options:()=>['Master services agreement (MSA)','Mutual Non-disclosure agreement (Mutual NDA)','One-way Non-disclosure agreement (One-way NDA)','Statement of work (SOW)','Order form','Data processing agreement (DPA)','Amendment / addendum','SaaS agreement','Vendor agreement','Notice of non-renewal','Employment agreement','Sales agreement','Reseller agreement','Service level agreement'],fact:c=>obsDoc(c)},
+ doc:{label:'Document type',kind:'pick',ops:['is','not'],options:()=>['Master services agreement (MSA)','Mutual Non-disclosure agreement (Mutual NDA)','One-way Non-disclosure agreement (One-way NDA)','Statement of work (SOW)','Order form','Data processing agreement (DPA)','Amendment / addendum','SaaS agreement','Software services agreement','Vendor agreement','Notice of non-renewal','Employment agreement','Sales agreement','Reseller agreement','Service level agreement'],fact:c=>obsDoc(c)},
  kind:{label:'Contract kind',kind:'pick',ops:['is','not'],options:()=>['Customer agreement','Supplier agreement','Partner agreement','NDA','Lease'],fact:c=>c.kind},
  value:{label:'Contract value',kind:'num',ops:['gt','lt'],fact:c=>obsVal(c)},
  cp:{label:'Counterparty',kind:'text',ops:['has','nothas'],fact:c=>c.cp.toLowerCase()},
@@ -16121,7 +16557,7 @@ function propDlg(p0,done){const isNew=!p0;const p=p0?JSON.parse(JSON.stringify(p
 
 /* ── routing ── */
 let host=null;
-const which=()=>{const m=location.hash.match(/^#settings\/ob-(rules|props)(?:\/([\w-]+))?/);return m?{p:m[1],id:m[2]}:null};
+const which=()=>{const m=location.hash.match(/^#settings\/ob-(rules)(?:\/([\w-]+))?/);return m?{p:m[1],id:m[2]}:null};/* 9 Dec: #settings/ob-props is the Intake-style Obligation properties page in cf.js; this copy only routes Obligation rules */
 function nav(k){location.hash='#settings/'+k}
 function go(){if(!host)return;const w=which();if(!w)return;closeMenu();
  const y=document.querySelector('.main')?.scrollTop||0;const nsc=host.querySelector('.cf-nl')?.scrollTop||0;
@@ -16174,14 +16610,14 @@ const AP_ANY='Anyone in Legal';/* D40: was 'Any lawyer' */
 const AP_ROLE={'Grace Coleman':'General Counsel','Roger Bennett':'Head of Legal Ops','Matt Rivera':'Commercial Counsel','Elena Petrova':'Senior Counsel','Tom Fisher':'CFO','Arjun Rao':'Counsel, India','Ana Mehta':'Privacy Counsel','Anyone in Legal':'Legal team'};
 const AP_F={
  'Companies signing':{ops:['is','is not'],vals:['Lumen Ltd','Lumen Inc','Lumen India Pvt Ltd','Lumen GmbH']},
- 'Request type':{ops:['is','is not'],vals:['Draft a contract','Review their paper','Amend or renew','Terminate','Ask a question']},
+ 'Request type':{ops:['is','is not'],vals:['Contract review','Ask a question','Draft a contract','Amend or renew','End a contract']},
  'Start date':{ops:['is before','is after'],text:'1 Jan 2027'},
  'End date':{ops:['is before','is after'],text:'31 Dec 2027'},
  'Yearly value':{ops:['is more than','is less than'],text:'250,000',money:1},
  'Governing law':{ops:['is','is not'],vals:['England and Wales','New York','Delaware','India','Singapore']},
  'Budget holder':{ops:['is','is not'],vals:['Sales','Finance','Procurement','Marketing','People']},
  'Counterparty':{ops:['is','is not'],text:'Brightwell'},
- 'Document type':{ops:['is','is not'],vals:['Master services agreement (MSA)','Mutual Non-disclosure agreement (Mutual NDA)','One-way Non-disclosure agreement (One-way NDA)','Statement of work (SOW)','Order form','Data processing agreement (DPA)','Amendment / addendum','SaaS agreement','Vendor agreement','Notice of non-renewal','Employment agreement','Sales agreement','Reseller agreement','Service level agreement']},
+ 'Document type':{ops:['is','is not'],vals:['Master services agreement (MSA)','Mutual Non-disclosure agreement (Mutual NDA)','One-way Non-disclosure agreement (One-way NDA)','Statement of work (SOW)','Order form','Data processing agreement (DPA)','Amendment / addendum','SaaS agreement','Software services agreement','Vendor agreement','Notice of non-renewal','Employment agreement','Sales agreement','Reseller agreement','Service level agreement']},
  'Intake channel':{ops:['is','is not'],vals:['Slack','Microsoft Teams','Gmail','Outlook','Word']},
  'Paper':{ops:['is'],vals:['Ours','Theirs']},
  'Counterparty country':{ops:['is','is not'],vals:['United Kingdom','United States','India','Germany','Singapore']},
@@ -16231,6 +16667,12 @@ const apPeople=r=>apCh(r).flatMap(n=>n.g?n.items:[n.p]);
 const apChain=r=>apCh(r).map((n,i)=>(i?(n.j==='then'?', then ':` ${n.j} `):'')+(n.g?`(${n.items.join(` ${n.gj} `)})`:n.p)).join('');
 const apC=([f,o,v])=>`${f} ${o} ${v}`;
 const apWhen=r=>r.cs.map(c=>c.g?(c.items.length>1?'(':'')+c.items.map(apC).join(` ${c.j} `)+(c.items.length>1?')':''):apC(c)).join(` ${r.cj||'and'} `);
+/* 10 Dec: when a condition's field is a library field (same name, answer among its options), its answer shows its look (icon or dot) before the text; Approvals' own lists stay plain */
+const apLk=(f,v)=>{try{const C=window.CF;if(!C||!C.look||!C.fields||!v)return '';const n=String(f).toLowerCase();for(const x of C.fields()){if(String(x.n).toLowerCase()!==n||!(x.opts||[]).includes(v))continue;const h=C.look(x.id,v,13);if(h)return h}return ''}catch(x){return ''}};
+/* 11 Dec: the full answer — coloured = tag, icon only = grey icon + text (CF.tag), else text */
+const apTg=(f,v)=>{try{const C=window.CF;if(!C||!C.tag||!C.fields||!v)return e(v);const n=String(f).toLowerCase();for(const x of C.fields()){if(String(x.n).toLowerCase()!==n||!(x.opts||[]).includes(v))continue;const h=C.tag(x.id,v);if(h)return h}return e(v)}catch(x){return e(v)}};
+const apCH=([f,o,v])=>{const k=apTg(f,v);return `${e(f)} ${e(o)} ${k!==e(v)?`<span class="ap-lkv">${k}</span>`:k}`};
+const apWhenH=r=>r.cs.map(c=>c.g?(c.items.length>1?'(':'')+c.items.map(apCH).join(` ${e(c.j)} `)+(c.items.length>1?')':''):apCH(c)).join(` ${e(r.cj||'and')} `);
 const apAt=path=>{const [a,b]=String(path).split('.');return b==null?apEd.r.cs[+a]:apEd.r.cs[+a].items[+b]};
 const apNewC=(r,used)=>{const u=new Set(used||[]);const f=Object.keys(AP_F).find(k=>!u.has(k))||'Document type',F=AP_F[f];return [f,F.ops[0],F.text?'':F.vals[0]]};
 const apFlat=r=>r.cs.flatMap(c=>c.g?c.items:[c]);
@@ -16258,16 +16700,16 @@ function apClose(){apEd=null;render();const m=document.querySelector('.main');if
 const apIsFall=()=>apEd&&apEd.i==='fall';
 const apDirty=()=>!!apEd&&JSON.stringify(apEd.r)!==apEd.orig;
 const apDirtySync=()=>{const b=document.querySelector('.ap-ed [data-ap-save]');if(b)b.disabled=!apDirty()};
-function apDd(key,cur,opts,ph,cls,ic){const open=apEd.dd===key;
- return `<div class="ap-dd${cls?' '+cls:''}"><button type="button" class="ap-ddb${cur?'':' is-ph'}${ic?' has-ic':''}" data-ap-dd="${key}" aria-haspopup="listbox" aria-expanded="${open}">${ic?ic(cur):''}<span>${e(cur||ph)}</span>${SV.down}</button>${open?`<div class="ap-menu${key==='p'?'':' ap-tk'}" role="listbox">${/^(p|pg\d+|rp\d+)$/.test(key)?`<div class="ap-mq">${SV.search||''}<input data-ap-q placeholder="Search people" aria-label="Search people" autocomplete="off"></div>`:''}${opts.map(o=>typeof o==='object'?`<div class="ap-mh" role="presentation">${e(o.h)}</div>`:`<button type="button" class="ap-mi${o===cur?' cur':''}" role="option" aria-selected="${o===cur}" data-ap-pick="${key}" data-v="${e(o)}">${key==='p'?apAv(o):`<span class="ap-tkc">${o===cur?AP_TICK:''}</span>`}${ic&&key[1]==='p'?ic(o):''}${e(o)}</button>`).join('')}</div>`:''}</div>`}
-function apPv(r){const why=apIsFall()?'This contract matches none of the approval rules.':`It matches “${r.n||'this rule'}”${r.cs.length?': '+apWhen(r):''}.`;
- return `<p class="ap-pv-l"><span>Why you’re asked</span>${e(why)}</p><p class="ap-pv-l"><span>What to look at</span>${r.ins&&r.ins.trim()?e(r.ins):'<em>No instructions yet. Approvers will only see why they were asked.</em>'}</p>`}
+function apDd(key,cur,opts,ph,cls,ic,lk){const open=apEd.dd===key;
+ return `<div class="ap-dd${cls?' '+cls:''}"><button type="button" class="ap-ddb${cur?'':' is-ph'}${ic?' has-ic':''}" data-ap-dd="${key}" aria-haspopup="listbox" aria-expanded="${open}">${ic?ic(cur):''}<span>${lk&&cur?lk(cur):e(cur||ph)}</span>${SV.down}</button>${open?`<div class="ap-menu${key==='p'?'':' ap-tk'}" role="listbox">${/^(p|pg\d+|rp\d+)$/.test(key)?`<div class="ap-mq">${SV.search||''}<input data-ap-q placeholder="Search people" aria-label="Search people" autocomplete="off"></div>`:''}${opts.map(o=>typeof o==='object'?`<div class="ap-mh" role="presentation">${e(o.h)}</div>`:`<button type="button" class="ap-mi${o===cur?' cur':''}" role="option" aria-selected="${o===cur}" data-ap-pick="${key}" data-v="${e(o)}">${key==='p'?apAv(o):`<span class="ap-tkc">${o===cur?AP_TICK:''}</span>`}${ic&&key[1]==='p'?ic(o):''}${lk?lk(o):e(o)}</button>`).join('')}</div>`:''}</div>`}
+function apPv(r){const why=apIsFall()?'This contract matches none of the approval rules.':`It matches “${e(r.n||'this rule')}”${r.cs.length?': '+apWhenH(r):''}.`;
+ return `<p class="ap-pv-l"><span>Why you’re asked</span><i class="ap-pvt">${why}</i></p><p class="ap-pv-l"><span>What to look at</span>${r.ins&&r.ins.trim()?e(r.ins):'<em>No instructions yet. Approvers will only see why they were asked.</em>'}</p>`}
 const apPvPaint=()=>{const v=document.querySelector('.ap-ed .ap-pv');if(v&&apEd)v.innerHTML='<div class="ap-pv-h">What approvers see in the request</div>'+apPv(apEd.r)};
 function apPaint(){if(!apEd)return;render();requestAnimationFrame(()=>{const m=document.querySelector('.ap-ed .ap-dd .ap-menu');if(m)m.scrollIntoView({block:'nearest'})})}
 function apEdPage(){const r=apEd.r;
  const jt=(j,g)=>`<button type="button" class="ap-cj" data-ap-cj="${g}" title="Switch between and / or">${j==='or'?'or':'and'}</button>`;
  const lab=(k,j,g)=>k?jt(j,g):'<span class="ap-wh">Where</span>';
- const cond=(c,path,label)=>{const [f,o,v]=c,F=AP_F[f];return `<div class="ap-cr"><span class="ap-cl">${label}</span>${apDd('f'+path,f,AP_FG,'','ap-fdd')}${apDd('o'+path,o,F.ops)}${F.money?`<div class="ap-tsp ap-money"><input class="ap-mn" data-ap-val="${path}" value="${e(apNumOf(v))}" placeholder="${F.text}" aria-label="${e(f)}" inputmode="numeric"><span class="ap-tsep"></span>${apDd('cur'+path,apCurOf(v),AP_CUR,'','ap-ru ap-curdd')}</div>`:F.text?`<input class="st-in ap-vi" data-ap-val="${path}" value="${e(v)}" placeholder="${F.text}" aria-label="${e(f)}">`:apDd('v'+path,v,F.vals,'Choose')}<button type="button" class="ap-x" data-ap-cx="${path}" aria-label="Remove condition">${SV.x}</button></div>`};
+ const cond=(c,path,label)=>{const [f,o,v]=c,F=AP_F[f];return `<div class="ap-cr"><span class="ap-cl">${label}</span>${apDd('f'+path,f,AP_FG,'','ap-fdd')}${apDd('o'+path,o,F.ops)}${F.money?`<div class="ap-tsp ap-money"><input class="ap-mn" data-ap-val="${path}" value="${e(apNumOf(v))}" placeholder="${F.text}" aria-label="${e(f)}" inputmode="numeric"><span class="ap-tsep"></span>${apDd('cur'+path,apCurOf(v),AP_CUR,'','ap-ru ap-curdd')}</div>`:F.text?`<input class="st-in ap-vi" data-ap-val="${path}" value="${e(v)}" placeholder="${F.text}" aria-label="${e(f)}">`:apDd('v'+path,v,F.vals,'Choose','',null,x=>apTg(f,x))}<button type="button" class="ap-x" data-ap-cx="${path}" aria-label="Remove condition">${SV.x}</button></div>`};
  const conds=r.cs.map((c,i)=>c.g?`<div class="ap-cr ap-gr"><span class="ap-cl">${lab(i,r.cj,'')}</span><div class="ap-g">${c.items.map((x,j)=>cond(x,i+'.'+j,lab(j,c.j,i))).join('')}<div class="ap-ga"><button type="button" class="ap-add" data-ap-gadd="${i}">${SV.plus}Add condition</button><button type="button" class="ap-gx" data-ap-gdel="${i}" aria-label="Remove group" title="Remove group">${SV.x}</button></div></div></div>`:cond(c,String(i),lab(i,r.cj,''))).join('');
  const ch=apCh(r);const left0=AP_PEOPLE.concat(AP_ANY).filter(p=>!apPeople(r).includes(p));
  const who=(x,path)=>`<span class="ap-pn"><b>${e(x)}</b></span><button type="button" class="ap-x" data-ap-px="${path}" aria-label="Remove ${e(x)}">${SV.x}</button>`;
