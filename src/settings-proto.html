@@ -5891,6 +5891,14 @@ button.cf-pv:hover{background:#e9e9e8}
 .cf-gcb.lock.on{background:#a3a29e;box-shadow:none}
 .cf-gcb.lock:hover{box-shadow:none}
 
+/* 9 Dec: admin-managed sections on properties pages — ⋯ menu on each heading, inline rename, empty hint */
+.cf-g.cf-gsec{gap:8px}
+.cf-gsec .cf-gsecn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cf-gsec .cf-gsecm{width:26px;height:26px;margin:0 -4px -5px auto;opacity:0;transition:opacity .12s}
+.cf-gsec:hover .cf-gsecm,.cf-gsec .cf-gsecm.open,.cf-gsec .cf-gsecm:focus-visible{opacity:1}
+.cf-gsec .cf-ren{height:26px;width:240px;margin-bottom:-5px;font-size:13px;font-weight:500}
+.cf-gsece{padding:10px 10px 10px 40px;border-bottom:.5px solid #ebeae7;font-size:13px;color:var(--ink-3,#676767)}
+
 /* ---------- Settings › Intake › SLA ---------- */
 .sl-main{}
 .sl-sub{margin-top:4px;font-size:13px;color:var(--ink-3)}
@@ -13726,7 +13734,13 @@ let CURF='ik',MODE='lib';
 const form=()=>S.forms[CURF]||S.forms.ik;
 /* 7 Dec: Intake + Obligation properties — what shows in each item's Details section. Same editor as the Request Form (order, locks, display rules); no Required column. */
 window.CF_OBPROPS=()=>{const out=[];const w=items=>items.forEach(n=>{if(n.k==='f'){const x=S.lib.find(y=>y.id===n.f);if(x&&!out.some(o=>o.k===x.id))out.push({k:x.id,label:x.n,svg:ic(x.t,16)});(n.ifs||[]).forEach(b=>w(b.items))}else w(n.items||[])});w(S.forms.op||[]);return out.filter(o=>o.k!=='ot')};  /* 7 Dec: obligation rules pick from Obligation properties */
-const PROPS={ip:{title:'Intake properties',asset:'ik',nav:'iprops',lock:['ist','ias','rqt','idue','isla','isb','ison'],dt:1},op:{title:'Obligation properties',asset:'ob',nav:'obprops',lock:['ot','dd','rsp','trg'],dt:0}};
+/* 9 Dec: Template + Repository properties, built like Intake properties. dtAfter = the row Document type sits after (null = top of the first section) */
+const PROPS={ip:{title:'Intake properties',asset:'ik',nav:'iprops',lock:['ist','ias','rqt','idue','isla','isb','ison'],dt:1,dtAfter:'rqt'},
+ tp:{title:'Template properties',asset:'tp',nav:'tprops',lock:['town','tst','tver','tcr','lupd'],dt:1,dtAfter:null},
+ rp:{title:'Repository properties',asset:'rp',nav:'rprops',lock:['cp','rst','red','rsd','lupd','rsrc'],dt:1,dtAfter:'cp'},
+ op:{title:'Obligation properties',asset:'ob',nav:'obprops',lock:['ot','dd','rsp','trg'],dt:0}};
+/* 9 Dec Q65: a field locked on the Request Form or any properties page (built-ins Clavia fills) can be edited, never deleted */
+const noDel=fid=>NODEL.includes(fid)||Object.values(PROPS).some(p=>p.lock.includes(fid));
 {const addL=o=>{if(!S.lib.some(x=>x.id===o.id))S.lib.push(o)};
  addL({id:'ist',n:'Status',t:'one',d:'Where the request is now.',opts:['New','In review','Waiting on requester','Done'],use:['ik']});
  addL({id:'ias',n:'Assignee',t:'person',d:'Who in Legal is handling it.',use:['ik']});
@@ -13762,7 +13776,26 @@ const PROPS={ip:{title:'Intake properties',asset:'ik',nav:'iprops',lock:['ist','
   s('Deal',f('dnm'),f('dvl'),f('dst'),f('dec'),f('dow')),
   s('Paper',f('psf'),f('ptp'))];
  if(false)S.forms.ip=[f('ist'),f('ias'),f('rqt'),dc(['Mutual Non-disclosure agreement (Mutual NDA)','One-way Non-disclosure agreement (One-way NDA)'],f('pu')),dc(['Master services agreement (MSA)'],f('cv'),f('pt')),dc(['Data processing agreement (DPA)'],f('dc')),f('ipr'),f('nb'),f('cp'),f('ibu')];
- if(!S.forms.op)S.forms.op=[f('ot',br(['Payment'],f('am')),br(['Renewal'],f('np')),br(['Data protection'],f('dc'))),f('dd'),f('rsp'),f('trg'),f('opr')];}
+ if(!S.forms.op)S.forms.op=[f('ot',br(['Payment'],f('am')),br(['Renewal'],f('np')),br(['Data protection'],f('dc'))),f('dd'),f('rsp'),f('trg'),f('opr')];
+ /* 9 Dec: Template properties = today's template Details tab; Repository properties = today's document Details tab */
+ addL({id:'tjur',n:'Jurisdiction',t:'one',d:'Where the template is meant to be used.',opts:['England and Wales','Ireland','New York','Delaware','India','Singapore'],use:['tp']});
+ addL({id:'tlang',n:'Language',t:'one',d:'The language the template is written in.',opts:['English','French','German','Spanish'],use:['tp']});
+ addL({id:'town',n:'Owner',t:'person',d:'Who looks after the template.',use:['tp']});
+ addL({id:'tst',n:'Status',t:'one',d:'Where the template is in its approval. Set by Clavia.',opts:['Draft','In approval','Published'],use:['tp']});
+ addL({id:'tver',n:'Version',t:'text',d:'The template’s current version. Set by Clavia.',use:['tp']});
+ addL({id:'tcr',n:'Created',t:'date',d:'When the template was made. Set by Clavia.',use:['tp']});
+ addL({id:'lupd',n:'Last updated',t:'date',d:'When it last changed. Set by Clavia.',use:['tp','rp']});
+ addL({id:'rst',n:'Status',t:'one',d:'Whether the agreement is still in force. Set by Clavia.',opts:['Active','Expired','Terminated'],use:['rp']});
+ addL({id:'red',n:'End date',t:'date',d:'When the agreement ends. Read from the document by Clavia.',use:['rp']});
+ addL({id:'rren',n:'Renewal',t:'one',d:'How the agreement renews.',opts:['Manual','Auto-renews'],use:['rp']});
+ addL({id:'rsd',n:'Signed date',t:'date',d:'When the last party signed. Read from the document by Clavia.',use:['rp']});
+ addL({id:'rlr',n:'Last renewal',t:'date',d:'When the agreement last renewed.',use:['rp']});
+ addL({id:'rsrc',n:'Source',t:'one',d:'Where the document came from. Set by Clavia.',opts:['Upload','SharePoint','Google Drive','OneDrive','Dropbox','iManage'],use:['rp']});
+ addL({id:'reff',n:'Effective date',t:'date',d:'When the agreement takes effect.',use:['rp']});
+ addL({id:'rlc',n:'Liability cap',t:'text',d:'The most either party can be liable for.',use:['rp']});
+ ['cp','np','pt','gl'].forEach(id=>{const x=S.lib.find(y=>y.id===id);if(x&&!(x.use||[]).includes('rp'))x.use=[...(x.use||[]),'rp']});
+ if(!S.forms.tp)S.forms.tp=[s('Details',f('tjur'),f('tlang'),f('town'),f('tst'),f('tver'),f('tcr'),f('lupd'))];
+ if(!S.forms.rp)S.forms.rp=[s('Document Fields',f('cp'),f('rst'),f('red'),f('rren'),f('rsd'),f('rlr'),f('lupd'),f('rsrc')),s('Custom Fields',f('reff'),f('np'),f('pt'),f('rlc'),f('gl'))];}
 const uid=p=>p+Math.random().toString(36).slice(2,8);
 const money=n=>'£'+Number(n||0).toLocaleString('en-GB');
 
@@ -13810,14 +13843,15 @@ let flash=null;
 function addMenu(anchor,cid,{secs=true,align='left',after}={}){let q='';const here=new Set(kids(cid).filter(n=>n.k==='f').map(n=>n.f));const inForm=variant==='a'?new Set():fieldsIn(form());const own=cid!=='root'&&find(cid)&&find(cid).isBr?find(cid).parent.f:null;
  const drawA=()=>{const ql=q.trim().toLowerCase();const PR=PROPS[CURF];const LK=PR?PR.lock:FLOCK;const dtOn=!S.dtRemoved&&(!PR||PR.dt);const AS=PR?PR.asset:'ik';let ord=[];(function w(items){items.forEach(n=>{if(n.k==='s')w(n.items);else if(n.k==='f')ord.push(n.f)})})(form());
   if(!PR)ord=[...ord.filter(id=>LK.includes(id)),...ord.filter(id=>!LK.includes(id))];/* same order as the page: locked rows first */
-  const dtAt=PR?ord.indexOf('rqt'):0;/* Document type sits after Request title on the form, after Request type on properties */
-  const onL=[];ord.forEach((id,i)=>{const x=L(id);if(!x)return;onL.push({n:x.n,t:x.t,lk:LK.includes(id)});if(i===dtAt&&dtOn)onL.push({n:DTN(),t:'one',lk:1})});if((!ord.length||dtAt<0)&&dtOn)onL.push({n:DTN(),t:'one',lk:1});
+  const dtAt=PR?(PR.dtAfter?ord.indexOf(PR.dtAfter):-2):0;/* Document type sits after Request title on the form; on properties pages after PR.dtAfter (-2 = first) */
+  const onL=[];if(dtAt===-2&&dtOn)onL.push({n:DTN(),t:'one',lk:1});ord.forEach((id,i)=>{const x=L(id);if(!x)return;onL.push({n:x.n,t:x.t,lk:LK.includes(id)});if(i===dtAt&&dtOn)onL.push({n:DTN(),t:'one',lk:1})});if((!ord.length||dtAt===-1)&&dtOn&&dtAt!==-2)onL.push({n:DTN(),t:'one',lk:1});
   /* 8 Dec D7: only fields whose Used in includes this feature can be added */
   const on=onL.filter(x=>!ql||x.n.toLowerCase().includes(ql));const inF=new Set(ord);const add=S.lib.filter(x=>x.id!==own&&!inF.has(x.id)&&(x.use||[]).includes(AS)&&(!ql||x.n.toLowerCase().includes(ql)));
   const row=x=>`<div class="cf-afr is-on" aria-disabled="true">${x.lk?`<span class="cf-afi lk">${ic('lock',12,1.25)}</span>`:`<span class="cf-afi">${ic('grip',13,1.6)}</span>`}<span class="cf-aft">${E(x.n)}</span></div>`;
   return `<button class="cf-afr cf-afnew" data-new="1"><span class="cf-afi">${ic('plus',14,1.8)}</span><span class="cf-aft">${q.trim()?`Create “${E(q.trim())}”`:(PR?'Create a new property':'Create a new field')}</span></button><div class="cf-msep"></div>`
    +(on.length?'<div class="cf-afh">'+(PR?'Already added':'On the form')+'</div>'+on.map(row).join('')+'<div class="cf-msep"></div>':'')+`<div class="cf-afh">${PR?'Add a property':'Add a field'}</div>`
-   +(add.length?add.map(x=>`<button class="cf-afr" data-f="${x.id}"><span class="cf-afi">${ic('plus',14,1.6)}</span><span class="cf-aft">${E(x.n)}</span></button>`).join(''):`<div class="cf-afe">${ql?'No fields match':(PR?'Every property is added':'Every field is on the form')}</div>`)};
+   +(add.length?add.map(x=>`<button class="cf-afr" data-f="${x.id}"><span class="cf-afi">${ic('plus',14,1.6)}</span><span class="cf-aft">${E(x.n)}</span></button>`).join(''):`<div class="cf-afe">${ql?'No fields match':(PR?'Every property is added':'Every field is on the form')}</div>`)
+   +(PR&&cid==='root'&&!ql?`<div class="cf-msep"></div><button class="cf-afr cf-afsec" data-sec="1"><span class="cf-afi">${ic('sec',14,1.6)}</span><span class="cf-aft">Add section</span></button>`:'')};/* 9 Dec: sections are admin-managed on properties pages */
  const draw=()=>{if(variant==='a')return drawA();const ql=q.trim().toLowerCase();const Lb=S.lib.filter(x=>x.id!==own&&(!ql||x.n.toLowerCase().includes(ql)));
   return (variant==='a'?mrow('data-new="1"','plus',q.trim()?`New field “${E(q.trim())}”`:'New field')+'<div class="cf-msep"></div>':'')+(Lb.length?Lb.map(x=>mrow(`data-f="${x.id}" ${here.has(x.id)?'disabled':''}`,x.t,E(x.n),undefined,here.has(x.id)?'Here':(inForm.has(x.id)?'In form':''))).join(''):'<div class="cf-mh">No fields match</div>')
    +(variant==='a'?'':'<div class="cf-msep"></div>'+mrow('data-new="1"','plus',q.trim()?`New field “${E(q.trim())}”`:'New field'))+(secs?mrow('data-sec="1"','sec','Section')+mrow('data-dt="1"','doc','Condition on Document type'):'')};
@@ -13826,6 +13860,7 @@ function addMenu(anchor,cid,{secs=true,align='left',after}={}){let q='';const he
   if(e.type==='keydown'){const b=m.querySelector('.cf-ml [data-f]:not([disabled])');if(q.trim()&&!b){closeMenu();newField(cid,q.trim(),after)}else if(b)b.click();return}
   const b=e.target.closest('[data-f],[data-new],[data-sec],[data-dt]');if(!b||b.disabled)return;if(b.dataset.dt){dtMenu(anchor,cid,{align});return}closeMenu();
   if(b.dataset.new){newField(cid,q.trim(),after);return}
+  if(b.dataset.sec&&PROPS[CURF]&&MODE==='form'){addSec();return}
   const node=b.dataset.sec?s('New section'):f(b.dataset.f);insertNode(cid,node,after);
   if(b.dataset.sec){renameAfter=node.id}},{w:280,align})}
 let renameAfter=null;
@@ -13922,11 +13957,11 @@ const main=document.querySelector('.main');let st=document.getElementById('st');
 let libQ='';
 const NI={shield:'<path d="M12 3l8 3v6c0 4.6-3.3 8-8 9-4.7-1-8-4.4-8-9V6z"/><path d="M8.5 12l2.4 2.4 4.6-4.8"/>',obr:'<rect x="8.5" y="3" width="7" height="3.5" rx="1"/><path d="M15.5 4.8h1.7A1.8 1.8 0 0 1 19 6.6v12.1a1.8 1.8 0 0 1-1.8 1.8H6.8A1.8 1.8 0 0 1 5 18.7V6.6a1.8 1.8 0 0 1 1.8-1.8h1.7"/><path d="m9.3 13.2 2 2 3.6-3.7"/>',list:'<path d="M9.5 7h10M9.5 12h10M9.5 17h10"/><path d="M5 7h.01M5 12h.01M5 17h.01" stroke-width="2.2"/>',user:'<circle cx="12" cy="8.5" r="3.5"/><path d="M5.5 19.5c1.2-3.2 3.6-4.8 6.5-4.8s5.3 1.6 6.5 4.8"/>',bell:'<path d="M6.5 16.5V11a5.5 5.5 0 0 1 11 0v5.5l1.5 1.5H5Z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 3.5v2.2M12 18.3v2.2M3.5 12h2.2M18.3 12h2.2M6 6l1.6 1.6M16.4 16.4 18 18M6 18l1.6-1.6M16.4 7.6 18 6"/>',fields:'<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>',layers:'<path d="m12 4 8 4-8 4-8-4Z"/><path d="m4 12 8 4 8-4M4 16l8 4 8-4"/>',bank:'<path d="M4 9.5 12 5l8 4.5M5.5 10v7M10 10v7M14 10v7M18.5 10v7M4 19.5h16"/>',sign:'<path d="M4 17c2-3 3.5-6 5-6s.5 5 2 5 2.5-3 4-3 1 2 2.5 2H20"/><path d="M4 20.5h16"/>',spark:'<path d="M12 4.5 13.6 10l5.4 2-5.4 2L12 19.5 10.4 14 5 12l5.4-2Z"/>',form:'<rect x="5" y="4" width="14" height="16" rx="2"/><path d="M8.5 9h7M8.5 12.5h7M8.5 16h4"/>',route:'<circle cx="6.5" cy="6.5" r="2"/><circle cx="17.5" cy="17.5" r="2"/><path d="M8.5 6.5h6a3 3 0 0 1 0 6h-5a3 3 0 0 0 0 6h6"/>',users:'<circle cx="9" cy="9" r="3"/><path d="M3.5 18.5c.9-2.7 3-4.1 5.5-4.1s4.6 1.4 5.5 4.1"/><path d="M15.5 6.2a3 3 0 0 1 0 5.6M17 14.6c1.6.5 2.8 1.8 3.5 3.9"/>',bars:'<path d="M6 19.5v-5M10 19.5V8M14 19.5v-8M18 19.5V5"/>',weight:'<path d="M7.5 9h9l2.5 10.5h-14Z"/><circle cx="12" cy="6" r="2"/>',swap:'<path d="M5 8.5h13l-3-3M19 15.5H6l3 3"/>',chat:'<path d="M5 6.5A2.5 2.5 0 0 1 7.5 4h9A2.5 2.5 0 0 1 19 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 3.5V16A2.5 2.5 0 0 1 5 13.5Z"/>',clock:'<circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/>',shield:'<path d="M12 3.5 19 6v5.5c0 4.2-3 7.4-7 9-4-1.6-7-4.8-7-9V6Z"/><path d="m9 12 2.2 2.2L15.5 10"/>',up:'<path d="M12 19.5V5M6.5 10.5 12 5l5.5 5.5"/>',link:'<path d="M5 8.5h11l-3-3M19 15.5H8l3 3"/>',brush:'<path d="M14.5 4.5 19.5 9.5 11 18l-5-5Z"/><path d="M6 13 4.5 19.5 11 18"/>',table:'<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 10h16M10 10v9"/>',check:'<circle cx="12" cy="12" r="8"/><path d="m8.5 12.2 2.4 2.3 4.6-4.8"/>',tag:'<path d="M4.5 5.5v6l8 8 7-7-8-8h-6Z"/><circle cx="8.5" cy="9" r="1.2"/>',plug:'<path d="M9 4v4M15 4v4M7 8h10v3a5 5 0 0 1-10 0ZM12 16v4.5"/>',key:'<circle cx="8.5" cy="14.5" r="3.5"/><path d="m11 12 8-8M16 7l2.5 2.5M14 9l2 2"/>',hook:'<circle cx="7" cy="16" r="2.5"/><circle cx="17" cy="16" r="2.5"/><circle cx="12" cy="7" r="2.5"/><path d="M10.8 9.2 8.2 13.8M13.2 9.2l2.6 4.6M9.5 16h5"/>',lock:'<rect x="5.5" y="10.5" width="13" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>',scroll:'<path d="M7 4.5h10a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H7Z"/><path d="M7 4.5a2 2 0 0 0-2 2v1.5h2M10 9h6M10 12.5h6M10 16h4"/>',back:'<path d="m14.5 6-6 6 6 6"/>',out:'<path d="M14 5H7.5A2.5 2.5 0 0 0 5 7.5v9A2.5 2.5 0 0 0 7.5 19H14M10.5 12H20M16.5 8.5 20 12l-3.5 3.5"/>',find:'<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/>'};
 const ni=(k)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${NI[k]||''}</svg>`;
-const SNAV=[[null,[['user','Profile'],['bell','Notifications']]],['Workspace',[['gear','General'],['fields','Fields','fields','#settings/fields/ik']]],['Intake',[['users','Legal capacity','lawyers','#settings/intake/lawyers'],['scroll','Request Form','forms','#settings/intake/forms'],['list','Intake properties','iprops','#settings/intake/props'],['route','Routing rules','rules','#settings/intake/rules'],['weight','Request size','complexity','#settings/intake/complexity'],['clock','SLA','sla','#settings/intake/sla'],['shield','Approvals','approvals','#settings/approvals']]],['Obligations',[['obr','Obligation Rules','obrules','#settings/ob-rules'],['list','Obligation properties','obprops','#settings/ob-props']]]];
+const SNAV=[[null,[['user','Profile'],['bell','Notifications']]],['Workspace',[['gear','General'],['fields','Fields','fields','#settings/fields/ik']]],['Intake',[['users','Legal capacity','lawyers','#settings/intake/lawyers'],['scroll','Request Form','forms','#settings/intake/forms'],['list','Intake properties','iprops','#settings/intake/props'],['route','Routing rules','rules','#settings/intake/rules'],['weight','Request size','complexity','#settings/intake/complexity'],['clock','SLA','sla','#settings/intake/sla'],['shield','Approvals','approvals','#settings/approvals']]],['Templates',[['list','Template properties','tprops','#settings/templates/props']]],['Repository',[['list','Repository properties','rprops','#settings/repository/props']]],['Obligations',[['obr','Obligation Rules','obrules','#settings/ob-rules'],['list','Obligation properties','obprops','#settings/ob-props']]]];
 let navQ='';
 const navList=(act)=>{const q=navQ.trim().toLowerCase();const out=SNAV.map(([g,its])=>{const f=its.filter(i=>!q||i[1].toLowerCase().includes(q)||(g||'').toLowerCase().includes(q));if(!f.length)return'';return `${g?`<div class="cf-ng">${g}</div>`:''}${f.map(i=>`<button class="cf-ni${i[2]===act?' on':''}" ${i[3]?`data-nav="${i[3]}"`:'data-soon="1"'}>${ni(i[0])}<span>${i[1]}</span></button>`).join('')}`}).join('');return out||'<div class="cf-nnone">No settings match</div>'};
 const navH=(act='fields')=>`<aside class="cf-nav"><div class="cf-ntop"><button class="cf-nback" data-back="1">${ni('back')}<span>Back to app</span></button><label class="cf-nfind">${ni('find')}<input type="search" placeholder="Search settings" value="${E(navQ)}" data-navq="1" aria-label="Search settings"></label></div><div class="cf-nl" data-act="${act}">${navList(act)}</div><div class="cf-nme"><span class="av">R</span><span>Roger Bennett</span></div></aside>`;
-function render(){if(!st)return;closeMenu();{if(/^#settings\/(intake\/props|ob-props)\b/.test(location.hash)){CURF=/ob-props/.test(location.hash)?'op':'ip';MODE='form';renderProps();return}}{if(/^#settings\/ob-(rules|props)/.test(location.hash)&&window.OBX){window.OBX.render(st);return}}{if(/^#settings\/approvals/.test(location.hash)&&window.APX){window.APX.render(st);return}}{const fm=location.hash.match(/^#settings\/intake\/forms(?:\/(\w+))?/);if(fm){{const d=(S.fm||[]).find(x=>x.def);const id=fm[1]&&S.forms[fm[1]]?fm[1]:(d&&S.forms[d.id]?d.id:'ik');CURF=id;MODE='form';renderForm()}return}CURF='ik';MODE='lib'}{if(/^#settings\/intake\/queue/.test(location.hash)){location.replace('#settings/intake/lawyers');return}const mm=location.hash.match(/^#settings\/intake\/(sla|rules|complexity|lawyers)/);if(mm){const mod=mm[1]==='sla'?window.SLA:mm[1]==='rules'?window.RULES:mm[1]==='complexity'?window.SIZES:window.WL;if(mod){mod.render(st);return}}}const sY=main.scrollTop;const lib=asset==='lib';
+function render(){if(!st)return;closeMenu();{const pm=location.hash.match(/^#settings\/(intake\/props|templates\/props|repository\/props|ob-props)\b/);if(pm){CURF={'intake/props':'ip','templates/props':'tp','repository/props':'rp','ob-props':'op'}[pm[1]];MODE='form';renderProps();return}}{if(/^#settings\/ob-(rules|props)/.test(location.hash)&&window.OBX){window.OBX.render(st);return}}{if(/^#settings\/approvals/.test(location.hash)&&window.APX){window.APX.render(st);return}}{const fm=location.hash.match(/^#settings\/intake\/forms(?:\/(\w+))?/);if(fm){{const d=(S.fm||[]).find(x=>x.def);const id=fm[1]&&S.forms[fm[1]]?fm[1]:(d&&S.forms[d.id]?d.id:'ik');CURF=id;MODE='form';renderForm()}return}CURF='ik';MODE='lib'}{if(/^#settings\/intake\/queue/.test(location.hash)){location.replace('#settings/intake/lawyers');return}const mm=location.hash.match(/^#settings\/intake\/(sla|rules|complexity|lawyers)/);if(mm){const mod=mm[1]==='sla'?window.SLA:mm[1]==='rules'?window.RULES:mm[1]==='complexity'?window.SIZES:window.WL;if(mod){mod.render(st);return}}}const sY=main.scrollTop;const lib=asset==='lib';
  const qOn=!!(window.MQ||window.MQON);const FUl=window.CF_FU||[],FTl=window.CF_FT||[];const flab=(l,arr,nm)=>arr.length?`${l}: <b>${E(nm(arr[0]))}</b>${arr.length>1?` <i class="cf-more">+${arr.length-1}</i>`:''}`:l;
  const tabs=`<div class="tools cf-ftools"><button class="flt${FUl.length?' set':''}" data-x="fused">${flab('Used in',FUl,k=>SHORT[k])}${ic('chev',14,1.8)}</button><button class="flt${FTl.length?' set':''}" data-x="ftype">${flab('Type',FTl,k=>TN[k])}${ic('chev',14,1.8)}</button><span class="sp"></span><div class="sbox${qOn?' on':''}" id="cf-sbox">${ic('search',16)}<input id="cf-q" data-x="mq" type="text" placeholder="Search fields" aria-label="Search fields" autocomplete="off" value="${E(window.MQ||'')}"></div><div class="icons"><button class="icb${qOn?' open':''}" id="cf-sbtn" data-x="sbtn" aria-label="Search">${ic('search',16)}</button></div></div>`;
  let body='';
@@ -14094,13 +14129,20 @@ function openReqForm(opts){opts=opts||{};closePanel();rfCloseMenu();PV='ik';PRV=
  document.body.appendChild(PANEL);const host=PANEL.querySelector('#cf-pform');const V=PRV;V.__docs=[];
  const LK=window.CF_LOCKF||[];
  const types=()=>[...new Set(V.__docs.filter(d=>d.k==='tp').map(d=>d.t))];
- const sync=()=>{const t=types();V.dt=t.length?t:undefined};
+ const sync=()=>{const t=types();if(typeof V.dt==='string')V.__pdt=V.dt;V.dt=t.length?t:undefined};
+ /* 9 Dec Q49: only their paper → just the four base fields, no conditional ones. Q50: several of our templates → every field of every type, each once (tItems' seen set) */
+ const BASE=['rtl','rqt','cp'];const theirs=()=>V.__docs.length>0&&!V.__docs.some(d=>d.k==='tp');
+ const bare=fid=>{let n0=null;const w=items=>items.forEach(n=>{if(n0)return;if(n.k==='f'){if(n.f===fid){n0=n;return}n.ifs.forEach(b=>w(b.items))}else w(n.items||[])});w(S.forms.ik||form());return n0};
  const draw=()=>{sync();const seen=new Set();const all=S.forms.ik||form();const top=all.filter(n=>n.k==='f'&&LK.includes(n.f));const rest=all.filter(n=>!(n.k==='f'&&LK.includes(n.f)));
   const one=f=>tItems(top.filter(n=>n.f===f),V,0,seen,tShown,tNeed);
   const bad=tNeed&&tNeed.has('dt');
   const card=(k,ico,t,d)=>`<button class="cf-pvd" data-p="${k}"><span class="cf-pvdi">${ico}</span><span class="cf-pvdt"><b>${t}</b><em>${d}</em></span><span class="cf-pvdp">${ic('plus',14,1.6)}</span></button>`;
   const rows=V.__docs.map((d,i)=>`<div class="cf-rfrow"><span class="cf-rfri">${d.k==='tp'?ic('doc',14,1.5):UPI}</span><span class="cf-pvdt"><b>${E(d.n)}</b><em>${d.k==='tp'?'Our paper · '+E(d.t):'Their paper'}</em></span><button class="icb" data-p="rm" data-i="${i}" aria-label="Remove ${E(d.n)}">${ic('x',14,1.6)}</button></div>`).join('');
   const docs=`<div class="cf-fi cf-pvdocs${bad?' cf-pvbad':''}"><label>Documents</label>${V.__docs.length?`<div class="cf-rflist">${rows}</div><button class="cf-rfadd" data-p="add">${ic('plus',14,1.6)}Add</button>`:`<div class="cf-pvdg">${card('ours',ic('doc',15,1.5),'Our templates',`${rfTpls().length} approved, ready to fill`)}${card('theirs',UPI,'Their paper','Upload a Word .docx')}</div>`}${bad?'<div class="cf-pverr">Add at least one document</div>':''}</div>`;
+  if(theirs()){const b1=fid=>{const n=bare(fid);return n&&fid!=='rtl'?tItems([{...n,ifs:[]}],V,0,seen,tShown,tNeed):''};
+   const dtc=`<div class="cf-fi${tShown&&!tShown.has('dt')?' rise':''}"><label for="cft-pvdt">${E(DTN())} <span>· optional</span></label>${ctrl({id:'pvdt',f:'dt',ifs:[]},DTF,{dt:V.__pdt},'t',false)}</div>`;
+   host.innerHTML=one('rtl')+docs+dtc+b1('rqt')+b1('cp');seen.add('dt');tShown=seen;
+   const tst=PANEL.querySelector('#cf-tst');if(tst)tst.textContent='Their paper: only the basic fields are asked';return}
   host.innerHTML=one('rtl')+docs+one('cp')+one('cad')+(V.dt?tItems(rest,V,0,seen,tShown,tNeed):'');tShown=seen;
   const t=types();const n=seen.size+1;const tst=PANEL.querySelector('#cf-tst');
   if(tst)tst.textContent=!V.__docs.length?'Add a document to see its questions':!t.length?'Add one of our templates to see its questions':`${n} fields for ${t.length===1?t[0]:t.length+' document types'}`};
@@ -14131,7 +14173,7 @@ function openReqForm(opts){opts=opts||{};closePanel();rfCloseMenu();PV='ik';PRV=
   if(p==='theirs'){rfCloseMenu();up.click();return}
   if(p==='add'){RFM?rfCloseMenu():openAdd(b);return}
   if(p==='rm'){V.__docs.splice(+b.dataset.i,1);draw();return}
-  if(p==='psub'){sync();let m=visibleReq(V);if(!V.dt)m=m.filter(f=>f==='dt'||LK.includes(f));m=m.filter(f=>f!=='dt');if(!V.__docs.length)m.push('dt');
+  if(p==='psub'){sync();let m=visibleReq(V);if(theirs())m=m.filter(f=>BASE.includes(f));else if(!V.dt)m=m.filter(f=>f==='dt'||LK.includes(f));m=m.filter(f=>f!=='dt');if(!V.__docs.length)m.push('dt');
    if(m.length){tNeed=new Set(m);draw();tNeed=null;say(`${m.length} required field${m.length>1?'s':''} missing`);return}
    if(!opts.app){say('Looks good — this is only a preview');return}
    const data={title:String(V.rtl||'').trim(),cp:String(V.cp||'').trim(),cad:String(V.cad||'').trim(),docs:V.__docs.slice(),types:types(),values:Object.assign({},V)};close();const nid=opts.onSubmit&&opts.onSubmit(data);say(nid?`${nid} created`:'Request created')}})}
@@ -14192,7 +14234,7 @@ function openField(fid,nodeId,opts={}){closePanel();const fd=fid==='dt'?{id:'dt'
  if(P.isNew)setTimeout(()=>{const i=PANEL&&PANEL.querySelector('[data-p="n"]');i&&(i.focus(),i.setSelectionRange(i.value.length,i.value.length))},60)}
 const useSum=u=>{const n=ASSETS.filter(a=>u.includes(a[0])).map(a=>E(a[1]));return !n.length?'<span class="cf_ph">Not used</span>':n.length===ASSETS.length?'All':n.length<=3?n.join(', '):n.slice(0,3).join(', ')+` <i class="cf-more">+${n.length-3}</i>`};
 /* 8 Dec: a field locked on the Request Form or a properties page keeps that feature ticked */
-function useLock(fid){const out={};if(fid==='dt'||FLOCK.includes(fid)||PROPS.ip.lock.includes(fid))out.ik=fid==='dt'||FLOCK.includes(fid)?'Always on the Request Form':'Always on Intake properties';if(PROPS.op.lock.includes(fid))out.ob='Always on Obligation properties';return out}
+function useLock(fid){const out={};Object.values(PROPS).forEach(p=>{if(p.lock.includes(fid))out[p.asset]='Always on '+p.title});if(fid==='dt'||FLOCK.includes(fid))out.ik='Always on the Request Form';return out}
 function useDD(b,get,set,lk={}){const draw=()=>{const u=get();const all=u.length===ASSETS.length;return `<button class="cf-mr cf-mrck${all?' on':''}" data-all="1" role="checkbox" aria-checked="${all}"><span class="cf-cb">${ic('check',11,2.2)}</span><span class="cf_t">Select all</span></button><div class="cf-msep"></div>`+ASSETS.map(a=>{const on=u.includes(a[0]);const l=lk[a[0]];return `<button class="cf-mr cf-mrck${on?' on':''}${l?' cf-tk':''}" data-a="${a[0]}" role="checkbox" aria-checked="${on}" ${l?'disabled':''}><span class="cf-cb">${ic('check',11,2.2)}</span><span class="cf_t">${E(a[1])}</span>${l?`<em>${E(l)}</em>`:''}</button>`}).join('')};
  menu(b,draw(),(ev,m)=>{const x=ev.target.closest('[data-a],[data-all]');if(!x||x.disabled)return;let u=get();if(x.dataset.all)u=u.length===ASSETS.length?Object.keys(lk):ASSETS.map(a=>a[0]);else{const k=x.dataset.a;u=u.includes(k)?u.filter(y=>y!==k):[...u,k]}u=ASSETS.map(a=>a[0]).filter(k=>u.includes(k));set(u);m.innerHTML=draw();b.querySelector('.cf_t').innerHTML=useSum(u)},{w:Math.max(240,b.offsetWidth)})}
 function condCount(fid){return brsOf(fid).length}
@@ -14223,13 +14265,19 @@ function onP(e){const b=e.target.closest('[data-p]');if(!b)return;const p=b.data
 function commit(){const d=P.d;if(d.id==='dt')return commitDT();const nm=d.n.trim();const inp=PANEL.querySelector('[data-p="n"]');
  const err=m=>{inp.classList.add('need');inp.focus();let er=PANEL.querySelector('.cf-err');if(!er){er=document.createElement('div');er.className='cf-err';inp.after(er)}er.innerHTML=m};
  if(!nm){err('Give the field a name.');return}
- const dup=S.lib.find(x=>x.id!==d.id&&x.n.trim().toLowerCase()===nm.toLowerCase());if(dup){err(`${E(dup.n)} already exists.`);return}
+ const dup=S.lib.find(x=>x.id!==d.id&&x.n.trim().toLowerCase()===nm.toLowerCase()&&(!(x.use||[]).length||!d.use.length||(x.use||[]).some(k=>d.use.includes(k))));/* 9 Dec: the same name may live in different features (Status on Intake, Templates, Repository) */if(dup){err(`${E(dup.n)} already exists.`);return}
  if(SEL(d.t)&&d.opts.filter(o=>o.v.trim()).length<2){const a=PANEL.querySelector('[data-p="opt"]');a&&a.classList.add('need');say('A select field needs at least two options');return}
  const ren={};const opts=[];d.opts.forEach(o=>{const v=o.v.trim();if(!v)return;opts.push(v);if(o.o&&o.o!==v)ren[o.o]=v});
  const prev0=L(d.id);
+ /* 9 Dec Q66 + Q70: a field in use warns before its type changes or a select loses answers */
+ const usedAt=!P.isNew&&prev0?placesOf(d.id,Object.keys(S.forms)):[];
+ if(usedAt.length&&prev0.t!==d.t&&!P.okType){confirmBox(`Change ${nm} to ${TN[d.t]}?`,'Answers already saved stay as they are and show as plain text until someone changes them.','Change',()=>{if(P){P.okType=1;commit()}});return}
+ const gone=usedAt.length&&SEL(prev0.t)&&SEL(d.t)?(prev0.opts||[]).filter(o=>!d.opts.some(x=>x.o===o&&x.v.trim())):[];
+ if(gone.length&&!P.okOpts){const who=[...new Set(usedAt.map(k=>k==='tp'?'Templates':k==='rp'?'Documents':k==='op'?'Obligations':'Requests'))];const wl=who.map((w,i)=>i?w.toLowerCase():w);const whoT=wl.length<2?wl[0]:wl.slice(0,-1).join(', ')+' and '+wl[wl.length-1];
+  confirmBox(`Remove ${gone.length} answer${gone.length>1?'s':''}?`,`${whoT} that hold ${gone.map(o=>`“${o}”`).join(' or ')} lose that answer.`,'Remove',()=>{if(P){P.okOpts=1;commit()}});return}
  Object.keys(useLock(d.id)).forEach(k=>{if(!d.use.includes(k))d.use=ASSETS.map(a=>a[0]).filter(y=>y===k||d.use.includes(y))});
  /* 8 Dec D7: unticking Intake / Obligations on a field that is on those pages asks first, then takes it off them */
- const lost=[];if(!P.isNew&&prev0)[['ik','Intake',intakeForms()],['ob','Obligations',['op']]].forEach(([k,lab,keys])=>{if((prev0.use||[]).includes(k)&&!d.use.includes(k)){const pl=placesOf(d.id,keys);if(pl.length)lost.push({lab,pl})}});
+ const lost=[];if(!P.isNew&&prev0)[['ik','Intake',intakeForms()],['tp','Templates',['tp']],['rp','Repository',['rp']],['ob','Obligations',['op']]].forEach(([k,lab,keys])=>{if((prev0.use||[]).includes(k)&&!d.use.includes(k)){const pl=placesOf(d.id,keys);if(pl.length)lost.push({lab,pl})}});
  const lostPl=[...new Set(lost.flatMap(x=>x.pl))];const lostLab=lost.map(x=>x.lab).join(' and ');
  if(lost.length&&!P.okLost){confirmBox(`Remove ${lostLab} from ${nm}?`,`${nm} is used on ${plTxt(lostPl)}. Removing ${lostLab} takes it off there too.`,'Remove',()=>{if(P){P.okLost=1;commit()}});return}
  const undoLost=lost.length?snapUndo(`${nm} removed from ${plTxt(lostPl)}`):null;
@@ -14245,7 +14293,7 @@ function commit(){const d=P.d;if(d.id==='dt')return commitDT();const nm=d.n.trim
 /* where a field sits: form keys of S.forms, and their names */
 const intakeForms=()=>[...new Set(['ik','ip',...(S.fm||[]).map(m=>m.id)])];
 function placesOf(fid,keys){return keys.filter(k=>S.forms[k]&&fieldsIn(S.forms[k]).has(fid))}
-const plName=k=>k==='ip'?'Intake properties':k==='op'?'Obligation properties':(fmOf(k)||{n:'Request Form'}).n;
+const plName=k=>PROPS[k]?PROPS[k].title:(fmOf(k)||{n:'Request Form'}).n;
 const plTxt=ks=>{const n=ks.map(plName);return n.length<2?n.join(''):n.slice(0,-1).join(', ')+' and '+n[n.length-1]};
 function stripF(items,fid){if(!items)return;for(let i=items.length-1;i>=0;i--){const n=items[i];if(n.k==='f'&&n.f===fid){items.splice(i,1);continue}if(n.k==='f')n.ifs.forEach(b=>stripF(b.items,fid));else stripF(n.items||[],fid)}}
 function commitDT(){const d=P.d;const nm=d.n.trim();const inp=PANEL.querySelector('[data-p="n"]');
@@ -14294,7 +14342,8 @@ function formRowsH({req:req0,chev,blk,ex,dts}){const PR=PROPS[CURF];const req=PR
  /* 6 Dec: locked order is Request title, Document type, Counterparty name, Counterparty address */
  const secs=PR?form().filter(n=>n.k==='s'):[];
  if(PR&&secs.length){/* 8 Dec: Intake properties keep the Details tab's sections; Document type sits after Request type */
-  form().forEach(n=>{if(n.k==='s'){h+=`<div class="cf-g cf-gsec" data-sec="${n.id}"><span>${E(n.n)}</span></div>`;n.items.filter(x=>x.k==='f').forEach(x=>{h+=rowH(x);if(x.f==='rqt')h+=dtH})}else if(n.k==='f'){h+=rowH(n)}});
+  /* 9 Dec: each section header has a ⋯ menu (Rename, Move up, Move down, Remove section) */
+  let first=true;const dA=PR.dtAfter;form().forEach(n=>{if(n.k==='s'){const fs=n.items.filter(x=>x.k==='f');h+=`<div class="cf-g cf-gsec" data-sec="${n.id}"><span class="cf-gsecn" data-ren="${n.id}">${E(n.n)}</span><button class="icb cf-gsecm" data-x="secmore" data-id="${n.id}" aria-label="Section menu for ${E(n.n)}">${ic('dots',16)}</button></div>`;if(first&&!dA)h+=dtH;fs.forEach(x=>{h+=rowH(x);if(dA&&x.f===dA)h+=dtH});if(!fs.length&&!(first&&!dA))h+=`<div class="cf-gsece">No properties in this section yet</div>`;first=false}else if(n.k==='f'){h+=rowH(n);if(dA&&n.f===dA)h+=dtH}});
   return head+h}
  const lkR=tops.filter(isL);if(PR){lkR.forEach(n=>{h+=rowH(n)});h+=dtH}else{lkR.slice(0,1).forEach(n=>{h+=rowH(n)});h+=dtH;lkR.slice(1).forEach(n=>{h+=rowH(n)})}tops.filter(n=>!isL(n)).forEach(n=>{h+=rowH(n)});
  if(!tops.filter(n=>!isL(n)).length&&!LK.length)h+=`<div class="cf-fempty"><span class="cf-fei">${ic('doc',20)}</span><b>No fields yet</b><span>Add the questions requesters answer. Then add conditions to show some only when they apply.</span><button class="cf-btn cf_ghost" data-x="addq" data-c="root">${ic('plus',14,1.6)}Add field</button></div>`;
@@ -14304,11 +14353,21 @@ function renderForms(){const nsc=st.querySelector('.cf-nl')?.scrollTop||0;
  <div class="cf-flist" role="table"><div class="cf-fl cf-flh" role="row"><span>Name</span><span>Used in</span><span>Questions</span><span>Updated</span><span></span></div>
  ${S.fm.map(m=>`<div class="cf-fl" role="row" data-x="fopen" data-id="${m.id}" tabindex="0"><span class="cf-fln"><span class="cf-flt">${E(m.n)}</span>${m.def?'<span class="cf-btag">Default</span>':''}</span><span class="cf-flu">${usedTxt(m)}</span><span class="cf-flq">${fieldsIn(S.forms[m.id]).size+(S.dtRemoved?0:1)}</span><span class="cf-flu">${E(m.upd||'')}</span><span class="cf-fla"><button class="icb" data-x="fmore" data-id="${m.id}" aria-label="More">${ic('dots',16)}</button></span></div>`).join('')}</div></div></div>`;
  const nl_=st.querySelector('.cf-nl');nl_&&(nl_.scrollTop=nsc);main.scrollTop=0}
-function renderProps(){const PR=PROPS[CURF];const sY=main.scrollTop;const nsc=st.querySelector('.cf-nl')?.scrollTop||0;
+function renderProps(){const PR=PROPS[CURF];if(!S.forms[CURF])S.forms[CURF]=[];const sY=main.scrollTop;const nsc=st.querySelector('.cf-nl')?.scrollTop||0;
  let ch=false;fieldsIn(form()).forEach(id=>{const x=L(id);if(x&&!(x.use||[]).includes(PR.asset)){x.use=[...(x.use||[]),PR.asset];ch=true}});if(ch)save();
  st.innerHTML=`<div class="cf-wrap">${navH(PR.nav)}<div class="cf-main cf-fp cf-props"><div class="pb-top"><h2>${PR.title}</h2><div class="cf-act"><button class="cf-btn dark cf-hadd" data-x="addq" data-c="root">${ic('plus',14,1.6)}Add property</button></div></div><div class="cf-body solo"><div class="cf-ed">${listH2()}</div></div></div></div>`;
  const nl_=st.querySelector('.cf-nl');nl_&&(nl_.scrollTop=nsc);main.scrollTop=sY;
- if(flash){let el=st.querySelector(`[data-id="${flash}"],[data-key="${flash}"]`);if(el){el.classList.add('cf-flash')}flash=null}}
+ if(flash){let el=st.querySelector(`[data-id="${flash}"],[data-key="${flash}"],[data-sec="${flash}"]`);if(el){el.classList.add('cf-flash');const rr=el.getBoundingClientRect();if(rr.top<60||rr.bottom>innerHeight-60)el.scrollIntoView({block:'center',behavior:'smooth'})}flash=null}
+ if(renameAfter){const id=renameAfter;renameAfter=null;startRename(id)}}
+/* 9 Dec: sections on properties pages — add, rename, move, remove */
+function addSec(){const node=s('New section');form().push(node);save();renameAfter=node.id;flash=node.id;render()}
+function secMenu(anchor,id){const arr=form();const secs=arr.filter(n=>n.k==='s');const sec=secs.find(n=>n.id===id);if(!sec)return;const si=secs.indexOf(sec);
+ menu(anchor,mrow('data-k="ren"','pen','Rename')+mrow(`data-k="up"${si===0?' disabled':''}`,'up','Move up')+mrow(`data-k="down"${si===secs.length-1?' disabled':''}`,'down','Move down')+'<div class="cf-msep"></div>'+mrow('data-k="rm"','trash','Remove section',undefined,'','red'),ev=>{const b=ev.target.closest('[data-k]');if(!b||b.disabled)return;closeMenu();const k=b.dataset.k;
+  if(k==='ren'){startRename(id);return}
+  if(k==='up'||k==='down'){const o=secs[si+(k==='up'?-1:1)];if(!o)return;const a=arr.indexOf(sec),c=arr.indexOf(o);arr[a]=o;arr[c]=sec;save();flash=id;render();return}
+  if(k==='rm'){const fs=sec.items.filter(n=>n.k==='f');const to=si>0?secs[si-1]:secs[si+1]||null;
+   const go=()=>{const u=snapUndo(`${sec.n} removed`);const i=arr.indexOf(sec);arr.splice(i,1);if(sec.items.length){if(!to)arr.splice(i,0,...sec.items);else if(si>0)to.items.push(...sec.items);else to.items.unshift(...sec.items)}save();render();u()};
+   if(!fs.length){go();return}confirmBox(`Remove ${sec.n}?`,`Its properties move to ${!to?'the top of the list':si>0?'the section above':'the section below'}.`,'Remove',go)}},{w:200,align:'right'})}
 function renderForm(){const sY=main.scrollTop;const nsc=st.querySelector('.cf-nl')?.scrollTop||0;const m=fmOf(CURF);
  let ch=false;fieldsIn(form()).forEach(id=>{const x=L(id);if(x&&!(x.use||[]).includes('ik')){x.use=[...(x.use||[]),'ik'];ch=true}});if(ch)save();
  const chips=(()=>{const ks=chOf(m);const a=ks.length===CH.length&&m.def?['<span class="cf-chp">All channels</span>']:ks.map(k=>`<span class="cf-chp">${E(CHN[k])}</span>`);if(m.link)a.push('<span class="cf-chp">Shareable link</span>');return a.length?a.join(''):'<span class="cf-uno">Not used yet</span>'})();
@@ -14357,6 +14416,7 @@ function startFRen(){const h=st.querySelector('.cf-fren');if(!h)return;const m=f
  const fin=ok=>{if(done)return;done=true;const v=inp.value.trim();if(ok&&v&&v!==m.n){if(S.fm.some(x=>x!==m&&x.n.toLowerCase()===v.toLowerCase())){say(`${v} already exists`)}else{m.n=v;touch();save();say('Renamed')}}render()};
  inp.addEventListener('keydown',e=>{if(e.key==='Enter')fin(true);if(e.key==='Escape'){e.stopPropagation();fin(false)}});inp.addEventListener('blur',()=>fin(true))}
 function formsClick(x,k,id,e){
+ if(k==='secmore'){e.stopPropagation();secMenu(x,id);return true}
  if(k==='fopen'){if(e.target.closest('button'))return true;location.hash='#settings/intake/forms/'+id;return true}
  if(k==='fnew'){newFormModal();return true}
  if(k==='fmore'){e.stopPropagation();formMenu(x,id);return true}
@@ -14499,7 +14559,7 @@ function bind(){
   if(k==='fused'||k==='ftype'){const isU=k==='fused';const key=isU?'CF_FU':'CF_FT';const opts=isU?ASSETS.map(a=>[a[0],a[1],S.lib.filter(f2=>usedIn(f2.id).includes(a[0])).length]):TYPES.map(t=>[t[0],t[1],S.lib.filter(f2=>f2.t===t[0]).length]).filter(o=>o[2]);
    const draw=()=>{const sel=window[key]||[];return opts.map(o=>`<button class="cf-mr cf-mrck${sel.includes(o[0])?' on':''}" data-o="${o[0]}" role="checkbox" aria-checked="${sel.includes(o[0])}"><span class="cf-cb">${ic('check',11,2.2)}</span><span class="cf_t">${E(o[1])}</span><em>${o[2]}</em></button>`).join('')+(sel.length?`<div class="cf-msep"></div><button class="cf-mr" data-clr="1"><span class="cf_t">Clear</span></button>`:'')};
    menu(x,draw(),(ev,m)=>{if(ev.target.closest('[data-clr]')){window[key]=[];closeMenu();render();return}const b=ev.target.closest('[data-o]');if(!b)return;const sel=new Set(window[key]||[]);sel.has(b.dataset.o)?sel.delete(b.dataset.o):sel.add(b.dataset.o);window[key]=[...sel];const y=main.scrollTop;const keep=M;M=null;render();M=keep;const nb=st.querySelector(`[data-x="${k}"]`);if(nb){M.anchor=nb;nb.classList.add('open')}m.innerHTML=draw();main.scrollTop=y},{w:240});return}
-  if(k==='rowmore'){const fid=x.dataset.f;const isDT=fid==='DT';const fixed=isDT||NODEL.includes(fid);menu(x,mrow('data-k="edit"','pen','Edit')+(fixed?'':'<div class="cf-msep"></div>'+mrow('data-k="del"','trash','Remove',undefined,'','red')),(ev)=>{const b=ev.target.closest('[data-k]');if(!b)return;closeMenu();
+  if(k==='rowmore'){const fid=x.dataset.f;const isDT=fid==='DT';const fixed=isDT||noDel(fid);menu(x,mrow('data-k="edit"','pen','Edit')+(fixed?'':'<div class="cf-msep"></div>'+mrow('data-k="del"','trash','Remove',undefined,'','red')),(ev)=>{const b=ev.target.closest('[data-k]');if(!b)return;closeMenu();
     if(b.dataset.k==='edit'){isDT?openField('dt'):openField(fid);return}
     if(isDT){const u=snapUndo('Document type removed');S.dtRemoved=1;Object.keys(S.forms).forEach(a=>{const strip=items=>{for(let i2=items.length-1;i2>=0;i2--){const n=items[i2];if(n.k==='c'){items.splice(i2,1);continue}if(n.k==='f')n.ifs.forEach(b2=>strip(b2.items));else strip(n.items||[])}};strip(S.forms[a])});window.EX.delete('DT');save();render();u();return}
     const fd=L(fid);const go=()=>{const u=snapUndo(`${fd.n} deleted`);S.lib=S.lib.filter(x2=>x2.id!==fid);Object.keys(S.forms).forEach(a=>stripF(S.forms[a],fid));window.EX.delete(fid);save();render();u()};
@@ -14576,7 +14636,9 @@ document.addEventListener('click',e=>{const r=e.target.closest('[data-ex]');if(!
   const row=st.querySelector(`.cf-gl[data-key="${key}"]`);if(!row)return;
   const tops=[...row.parentElement.children].filter(x=>x.matches('.cf-gl[data-key]'));
   flip(tops,()=>{st.querySelectorAll('.cf-gx').forEach(x=>x.style.display='none');st.querySelectorAll('.cf-gl .cf-gchev.on').forEach(c=>c.classList.add('cf-chevoff'))});
-  const rows=tops.filter(x=>(x.dataset.key!=='DT'||!st.querySelector('.cf-fp'))&&!x.classList.contains('cf-glock'));
+  let rows=tops.filter(x=>(x.dataset.key!=='DT'||!st.querySelector('.cf-fp'))&&!x.classList.contains('cf-glock'));
+  /* 9 Dec: on a properties page a section header is a drop target too, so a property can move into an empty section */
+  if(st.querySelector('.cf-props')){const kids=[...row.parentElement.children];const s0=kids.find(x=>x.matches('.cf-gsec'));const lead=s0&&kids.slice(0,kids.indexOf(s0)).some(x=>x.matches('.cf-gl[data-key]'));rows=kids.filter(x=>rows.includes(x)||(x.matches('.cf-gsec')&&(x!==s0||lead)))}
   const r=row.getBoundingClientRect();const ghost=row.cloneNode(true);ghost.classList.add('cf-ghost');ghost.style.cssText=`position:fixed;left:${r.left}px;top:${e.clientY-r.height/2}px;width:${r.width}px;z-index:90;pointer-events:none`;(row.closest('.cf-fp')||document.body).appendChild(ghost);
   const slot=document.createElement('div');slot.className='cf-slot';slot.style.height=r.height+'px';row.after(slot);row.style.display='none';
   D={key,ghost,slot,row,dy:r.height/2,rows:rows.filter(x=>x!==row),at:null};document.body.classList.add('cf-dragging')});
@@ -14910,7 +14972,7 @@ const rulesSeed=()=>({alert:{on:1,after:'4h',who:'lead'},pol:[
  rr('r3','Privacy',1,'or',[{f:'dt',op:'is',v:['Data processing agreement (DPA)']},{f:'pd',op:'is',v:['Yes']}],['aisha','owen']),
  rr('r4','Deal desk',1,'and',[{f:'src',op:'is',v:['Salesforce']},{f:'dt',op:'is',v:['Order form','Master services agreement (MSA)']}],['matt']),
  rr('r5','Brightline',0,'or',[{f:'cp',op:'has',v:'Brightline'}],['elena'])
-],def:rr('def','Everything else',1,'or',[],'all')});
+],def:rr('def','Default rule',1,'or',[],'all')});
 window.CF_LAW=LAW;window.CF_MENU={menu:(...a)=>menu(...a),close:()=>closeMenu()};
 const AL_AFTER=[['2h','2 working hours'],['4h','4 working hours'],['1d','1 working day']];
 const AL_WHO=[['lead','the Legal lead'],['admins','Legal admins'],['gc','General counsel']];
@@ -14974,7 +15036,10 @@ const RULES=mk({key:'rules',base:'#settings/intake/rules',LS:'clavia-rules-v3',s
  cellsH:p=>{const d=RBY[p.id]||[];const by=p.by||d[0]||'Roger Bennett';return `<div class="sl-ap">${thenTxt(p)}</div><span class="cf-gby"><span class="cf-ini">${E(by.split(' ').map(w=>w[0]).join('').slice(0,2))}</span><span>${E(by)}</span></span><span class="sl-upd">${E(p.upd||d[1]||'Today')}</span>`},
  onSave:(p,isNew)=>{const d=new Date();p.upd=d.getDate()+' '+d.toLocaleString('en-GB',{month:'short'});if(isNew||!p.by)p.by='Roger Bennett'},
  builderH:p=>rBuilder(p),
- fixDef:d=>{d.name='Everything else';d.to='all';d.on=1},
+ /* Q52: the fixed last row is "Default rule"; old saved copies are renamed too */
+ fixDef:d=>{d.name='Default rule';d.to='all';d.on=1},
+ /* Q22: removing a rule always asks first */
+ warnDel:p=>[`Remove ${p.name}?`,'Requests waiting on this rule are routed again.'],
  input:(k,x,p)=>{if(k==='rtx'){const c=rAt(p,x.dataset.path);const f=RFD(c.f);c.v=f&&f.t!=='text'?x.value.replace(/[^0-9.]/g,''):x.value}},
  sclick:(k,s,X)=>{if(k!=='ualert')return;alertPop(s,X.H,()=>X.D.alert,A=>{const old=X.D.alert;X.D.alert=A;X.save();X.redraw();X.H.say('Alert saved',()=>{X.D.alert=old;X.save();X.redraw()})})},
  extra:[{id:'src',n:'Came in through',t:'one',opts:SOURCES}],
@@ -14985,7 +15050,7 @@ const RULES=mk({key:'rules',base:'#settings/intake/rules',LS:'clavia-rules-v3',s
  rowsH:p=>{
   const chips=p.to==='all'?`<span class="rt-tc">${allAv()}<span>Anyone in Legal</span></span>`
    :p.to.map((id,i)=>`<span class="rt-tc">${av(id)}<span>${E(LP[id][1])}</span><button class="icb" data-e="todel" data-path="${i}" aria-label="Remove ${E(LP[id][1])}">${ic('x',12,1.6)}</button></span>`).join('');
-  let h=p.id==='def'?lrow('Assign to','',`<div class="rt-tobox rt-fixed" data-tip="Everything else always goes to Anyone in Legal">${chips}</div>`)
+  let h=p.id==='def'?lrow('Assign to','',`<div class="rt-tobox rt-fixed" data-tip="The default rule always goes to Anyone in Legal">${chips}</div>`)
    :lrow('Assign to','',`<div class="rt-tobox" data-e="toadd" role="button" tabindex="0" aria-label="Choose lawyers">${chips}<span class="rt-tph">${p.to==='all'?'Choose lawyers':`${ic('plus',13,1.6)}Add`}</span><span class="rt-tcv">${ic('chev',14,1.6)}</span></div>`);
   if(isPool(p)){const o=PICK.find(o=>o[0]===p.pick)||PICK[0];h+=lrow('Assign by','',`<button class="sl-sel rt-pk" data-e="pickm" aria-haspopup="menu"><span>${o[1]}</span>${ic('chev',14,1.7)}</button>`)}
   return h},
@@ -15016,7 +15081,7 @@ const sizeSeed=()=>({pol:[
  sr('c2','Big contracts',1,'or',[{f:'cv',op:'over',v:'250000'},{f:'dt',op:'is',v:['Master services agreement (MSA)','Vendor agreement']}],4),
  sr('c3','Privacy',1,'or',[{f:'dt',op:'is',v:['Data processing agreement (DPA)']}],2),
  sr('c4','Their paper',1,'or',[{f:'paper',op:'is',v:['Theirs']}],3)
-],def:sr('def','Everything else',1,'or',[],1)});
+],def:sr('def','Default rule',1,'or',[],1)});
 const CBY={c1:['Grace Coleman','1 Dec'],c2:['Roger Bennett','29 Nov'],c3:['Aisha Rahman','26 Nov'],c4:['Roger Bennett','20 Nov'],def:['Clavia','2 Oct']};
 const ptTxt=n=>`${n} ${n===1?'point':'points'}`;
 const ptsCell=p=>`<span class="cx-pts${p.pts>=4?' hi':p.pts>=2?' md':''}">${ptTxt(p.pts||1)}</span>`;
@@ -15025,7 +15090,10 @@ const SIZES=mk({key:'complexity',base:'#settings/intake/complexity',LS:'clavia-s
  cellsH:p=>{const d=CBY[p.id]||[];const by=p.by||d[0]||'Roger Bennett';return `<div class="sl-ap"><span class="cx-pt2">${ptTxt(p.pts||1)}</span></div><span class="cf-gby"><span class="cf-ini">${E(by.split(' ').map(w=>w[0]).join('').slice(0,2))}</span><span>${E(by)}</span></span><span class="sl-upd">${E(p.upd||d[1]||'Today')}</span>`},
  onSave:(p,isNew)=>{const d=new Date();p.upd=d.getDate()+' '+d.toLocaleString('en-GB',{month:'short'});if(isNew||!p.by)p.by='Roger Bennett'},
  builderH:p=>{RFS=CX_FL;try{return rBuilder(p)}finally{RFS=null}},
- fixDef:d=>{d.name='Everything else';d.pts=1;d.on=1},
+ fixDef:d=>{d.name='Default rule';d.pts=1;d.on=1},
+ /* Q22 + Q57: removing or editing a size rule asks first */
+ warnDel:p=>[`Remove ${p.name}?`,'Open requests are sized again with the rules that are left.'],
+ warnEdit:p=>[`Update ${p.name}?`,'Open requests are sized again with the new rules.'],
  input:(k,x,p)=>{if(k==='rtx'){const c=rAt(p,x.dataset.path);const f=RFD(c.f);c.v=f&&f.t!=='text'?x.value.replace(/[^0-9.]/g,''):x.value}
   if(k==='cpts'&&p.id!=='def'){const v=parseInt(x.value,10);if(v>0&&v<100)p.pts=v}},
  extra:[{id:'src',n:'Came in through',t:'one',opts:SOURCES},{id:'paper',n:'Paper',t:'one',opts:['Ours','Theirs']}],
@@ -15033,7 +15101,7 @@ const SIZES=mk({key:'complexity',base:'#settings/intake/complexity',LS:'clavia-s
  nameHint:'',namePh:'e.g. Big contracts',whenL:'When it applies',whenHint:'',
  thenCell:p=>ptsCell(p),
  newObj:id=>sr(id,'',1,'or',[{f:'dt',op:'is',v:[]}],2),
- rowsH:p=>p.id==='def'?lrow('Counts as','',`<div class="cx-step cx-fixed" data-tip="Everything else always counts as 1 point"><span class="sl-onl">1 point</span></div>`):lrow('Counts as','',`<div class="cx-step"><button class="cx-sb" data-e="cdec" aria-label="One point fewer">−</button><input class="cf-in cx-n" data-e="cpts" inputmode="numeric" value="${p.pts||1}" aria-label="Points"><button class="cx-sb" data-e="cinc" aria-label="One point more">+</button><span class="sl-onl">${(p.pts||1)===1?'point':'points'}</span></div>`),
+ rowsH:p=>p.id==='def'?lrow('Counts as','',`<div class="cx-step cx-fixed" data-tip="The default rule always counts as 1 point"><span class="sl-onl">1 point</span></div>`):lrow('Counts as','',`<div class="cx-step"><button class="cx-sb" data-e="cdec" aria-label="One point fewer">−</button><input class="cf-in cx-n" data-e="cpts" inputmode="numeric" value="${p.pts||1}" aria-label="Points"><button class="cx-sb" data-e="cinc" aria-label="One point more">+</button><span class="sl-onl">${(p.pts||1)===1?'point':'points'}</span></div>`),
  click:(k,x,p,ED,H)=>{RFS=CX_FL;let done;try{done=rClick(k,x,p,H)}finally{RFS=null}if(done)return;if(p.id==='def'&&(k==='cdec'||k==='cinc'))return;if(k==='cdec'){p.pts=Math.max(1,(p.pts||1)-1);H.rer();return}if(k==='cinc'){p.pts=Math.min(99,(p.pts||1)+1);H.rer();return}},
  change:()=>{}
 });
@@ -15249,8 +15317,9 @@ window.CF_WHY=(name,r)=>{const L=law();
  if(name==='Unassigned'){const w=r&&WAIT.find(x=>x[0]===r.id);const p=w&&ruleOf(w[2]);
   return ['could not assign it',p&&p.to!=='all'?`Rule ${ruleNo(p.id)} · ${p.name}. ${p.to.map(id=>`${nm(id)} is ${whyNot(id,wPts(w))||'free'}`).join(', ')}, and none of their backups is free. Assign it by hand.`:'Nobody could take it. Assign it by hand.']}
  const me=L.find(l=>l[1]===name);if(!me||!window.RULES)return ['assigned it to '+name,''];
- const ww=r&&WAIT.find(x=>x[0]===r.id);if(ww){const p=ruleOf(ww[2]);const t=resolve(ww);if(t&&t[2]==='manual')return [`assigned it to ${name}`,'Assigned by hand.'];if(p&&t)return [`assigned it to ${name}`,t[1]?`Rule ${ruleNo(p.id)} · ${p.name}. ${nm(t[1])} is ${whyNot(t[1],wPts(ww))}, so ${first(name)} has it as backup.`:`Rule ${ruleNo(p.id)} · ${p.name}. ${first(name)} freed up first.`]}
- if(r){const k=KW.find(x=>x[0].test(r.t||''));const p=k&&ruleOf(k[1]);if(p&&p.on&&p.to!=='all'&&!p.to.includes(me[0])){const h=p.to.find(id=>D.cover[id]===me[0]&&!free(id));if(h)return [`assigned it to ${name}`,`Rule ${ruleNo(p.id)} · ${p.name}. ${nm(h)} is ${whyNot(h)}, so ${first(name)} has it as backup.`]}}
+ const RM=['assigned it to '+name,'Rule removed, so Clavia routed it again.'];/* Q53/Q22: its rule was removed or switched off */
+ const ww=r&&WAIT.find(x=>x[0]===r.id);if(ww){const p=ruleOf(ww[2]);const t=resolve(ww);if(t&&t[2]==='manual')return [`assigned it to ${name}`,'Assigned by hand.'];if(ww[2]!=='def'&&(!p||!p.on))return RM;if(p&&t)return [`assigned it to ${name}`,t[1]?`Rule ${ruleNo(p.id)} · ${p.name}. ${nm(t[1])} is ${whyNot(t[1],wPts(ww))}, so ${first(name)} has it as backup.`:`Rule ${ruleNo(p.id)} · ${p.name}. ${first(name)} freed up first.`]}
+ if(r){const k=KW.find(x=>x[0].test(r.t||''));const p=k&&ruleOf(k[1]);if(k&&(!p||!p.on))return RM;if(p&&p.on&&p.to!=='all'&&!p.to.includes(me[0])){const h=p.to.find(id=>D.cover[id]===me[0]&&!free(id));if(h)return [`assigned it to ${name}`,`Rule ${ruleNo(p.id)} · ${p.name}. ${nm(h)} is ${whyNot(h)}, so ${first(name)} has it as backup.`]}}
  const R=window.RULES.D();const rules=[...R.pol.filter(p=>p.on),R.def];let n=0,hit=null;
  for(const p of rules){n=p.id==='def'?0:R.pol.filter(q=>q.on).indexOf(p)+1;if(p.to==='all'||p.to.includes(me[0])){hit=p;break}}
  if(!hit)return ['assigned it to '+name,''];
@@ -16143,10 +16212,10 @@ let AP=[
  {n:'Changed NDAs',ins:'Review only what changed in this version: what counts as confidential, how long it lasts, and any non-solicit.',on:1,cs:[['Document type','is','Mutual Non-disclosure agreement (Mutual NDA)'],['Version changes','is','Version upgraded']],ppl:['Ana Mehta'],jn:[''],rem:'1 working day'},
  {n:'Their paper at signing',ins:'Compare their paper with our playbook on liability, indemnities and termination before it goes out for signature.',on:0,cs:[['Paper','is','Theirs'],['Stage of document','is','Out for signature']],ppl:['Grace Coleman'],jn:[''],rem:'2 working days'}
 ];
-let AP_FALL={n:'Everything else',ins:'',cs:[],ppl:[],jn:[],rem:'Never',rems:[]};/* D36: fixed, no approval */
+let AP_FALL={n:'Default rule',ins:'',cs:[],ppl:[],jn:[],rem:'Never',rems:[]};/* D36: fixed, no approval */
 const AP_FALL_TXT='No approval needed. Contracts that match no other rule go for signature without approval.';
 const AP_SR_OLD={'In review':'Drafting','Waiting on the business':'Waiting','Ready to sign':'Signature'};
-function apNorm(){/* tidy copies saved before the 7 Dec answers */AP_FALL={n:'Everything else',ins:'',cs:[],ppl:[],jn:[],rem:'Never',rems:[],ch:[]};
+function apNorm(){/* tidy copies saved before the 7 Dec answers; Q52: old "Everything else" copies become "Default rule" */AP_FALL={n:'Default rule',ins:'',cs:[],ppl:[],jn:[],rem:'Never',rems:[],ch:[]};
  const fx=p=>p==='Any lawyer'?AP_ANY:p;AP.forEach(r=>{r.ppl=(r.ppl||[]).map(fx);if(r.ch)r.ch.forEach(n=>{if(n.g)n.items=n.items.map(fx);else n.p=fx(n.p)});
   (r.cs||[]).flatMap(c=>c.g?c.items:[c]).forEach(c=>{if(c[0]==='Stage of request'&&AP_SR_OLD[c[2]])c[2]=AP_SR_OLD[c[2]]})})}
 let apMenu=null,apEd=null;
@@ -16180,7 +16249,7 @@ function apPage(){apNorm();if(apEd)return apEdPage();
  return `<div class="st-pg ap-pg"><div class="st-top"><h2>Approvals</h2><button class="primary" data-ap-new>${SV.plus}New rule</button></div>
  <div class="ap-tbl" role="table"><div class="ap-th" role="row"><div>Active</div><div>Rule</div><div>Created by</div><div>Last updated</div><div></div></div>
  ${rows||'<div class="ap-empty">No approval rules yet.</div>'}
- <div class="ap-tr ap-fall" role="row" tabindex="0" data-ap-row="fall"><div class="ap-on" data-tip="Always on"><button class="st-sw on ap-lock" disabled aria-label="Always on"><i></i></button></div><div class="ap-nm"><b>Everything else</b><span class="ap-fall-tag">No approval needed</span></div><div class="ap-by">${byH('Clavia')}</div><div class="ap-upd">2 Oct</div><div class="ap-mw"><button class="ap-kb" data-ap-kb="fall" aria-label="More for Everything else" aria-haspopup="menu" aria-expanded="${apMenu==='fall'}">${AP_MORE}</button>${apMenu==='fall'?`<div class="ap-menu" role="menu"><button class="ap-mi" role="menuitem" data-ap-mi="edit" data-i="fall">View</button></div>`:''}</div></div>
+ <div class="ap-tr ap-fall" role="row" tabindex="0" data-ap-row="fall"><div class="ap-on" data-tip="Always on"><button class="st-sw on ap-lock" disabled aria-label="Always on"><i></i></button></div><div class="ap-nm"><b>Default rule</b><span class="ap-fall-tag">No approval needed</span></div><div class="ap-by">${byH('Clavia')}</div><div class="ap-upd">2 Oct</div><div class="ap-mw"><button class="ap-kb" data-ap-kb="fall" aria-label="More for Default rule" aria-haspopup="menu" aria-expanded="${apMenu==='fall'}">${AP_MORE}</button>${apMenu==='fall'?`<div class="ap-menu" role="menu"><button class="ap-mi" role="menuitem" data-ap-mi="edit" data-i="fall">View</button></div>`:''}</div></div>
  </div></div>`;
 }
 function apOpen(i){const src=i==='fall'?AP_FALL:i==null?{n:'',ins:'',on:1,cj:'and',cs:[['Document type','is','Mutual Non-disclosure agreement (Mutual NDA)']],ppl:[],jn:[],rem:'2 working days'}:AP[i];
@@ -16206,10 +16275,10 @@ function apEdPage(){const r=apEd.r;
  const chain=ch.map((n,i)=>(i?`<div class="ap-lk"><span class="ap-ln"></span><button type="button" class="ap-cj" data-ap-tj="${i}" title="Switch between then, and, or">${n.j}</button></div>`:'')+(n.g?`<div class="ap-st grp"><span class="ap-mk"></span><div class="ap-og">${n.items.map((x,k)=>(k?`<div class="ap-oj"><button type="button" class="ap-cj" data-ap-gj="${i}" title="Switch between or, and, then">${n.gj}</button></div>`:'')+`<div class="ap-oi">${who(x,i+'.'+k)}</div>`).join('')}<div class="ap-ga2">${left0.length?apDd('pg'+i,'',left0,n.items.length?'Add approver':'Choose an approver','ap-padd'):''}<button type="button" class="ap-gx" data-ap-pgdel="${i}" aria-label="Remove group" title="Remove group">${SV.x}</button></div></div></div>`:`<div class="ap-st"><span class="ap-mk"></span>${who(n.p,String(i))}</div>`)).join('');
  const left=left0;
  const fall=apIsFall();
- const title=fall?'Everything else':(r.n||'');
+ const title=fall?'Default rule':(r.n||'');
  return `<div class="ap-ed"><div class="ap-edin">
   <button type="button" class="ap-crumb" data-ap-cancel>${SV.chev}Approvals</button>
-  ${fall?'<h1 class="ap-tt ap-tt-fix">Everything else</h1>':`<input class="ap-tt" id="ap-name" data-ap-name value="${e(r.n)}" placeholder="Untitled rule" aria-label="Rule name" autocomplete="off">`}
+  ${fall?'<h1 class="ap-tt ap-tt-fix">Default rule</h1>':`<input class="ap-tt" id="ap-name" data-ap-name value="${e(r.n)}" placeholder="Untitled rule" aria-label="Rule name" autocomplete="off">`}
   ${fall?`<section class="ap-sec"><div class="ap-sl"><h3>When it applies</h3><p>Contracts that match none of your rules.</p></div><div class="ap-sr"><p class="ap-fl-lead ap-fl-fix">${e(AP_FALL_TXT)}</p></div></section>`:`<section class="ap-sec"><div class="ap-sl"><h3>When it applies</h3><p>Which contracts need this approval.</p></div><div class="ap-sr"><div class="ap-cbox"><div class="ap-cs">${conds}</div><div class="ap-cft"><div class="ap-addw"><button type="button" class="ap-add" data-ap-dd="addm" aria-haspopup="menu" aria-expanded="${apEd.dd==='addm'}">${SV.plus}Add</button>${apEd.dd==='addm'?`<div class="ap-menu ap-addm" role="menu"><button type="button" class="ap-mi" role="menuitem" data-ap-cadd>Condition</button><button type="button" class="ap-mi" role="menuitem" data-ap-gnew>Group</button></div>`:''}</div></div></div></div></section>`}
   ${fall?'':`<section class="ap-sec"><div class="ap-sl"><h3>Approval chain</h3><p>Who says OK, and in what order.</p></div><div class="ap-sr"><div class="ap-path${ch.length?'':' empty'}">${chain}${ch.length?'<div class="ap-lk"><span class="ap-ln dash"></span></div>':''}<div class="ap-st ap-st-add"><span class="ap-mk add">${SV.plus}</span><div class="ap-adds2">${left.length?apDd('p','',left,ch.length?'Add approver':'Choose an approver','ap-padd'):''}<button type="button" class="ap-add" data-ap-pgnew>${SV.plus}Add group</button></div></div></div></div></section>
   <section class="ap-sec"><div class="ap-sl"><h3>Instructions for approvers</h3><p>What to check before saying OK.</p></div><div class="ap-sr"><textarea class="st-in ap-ins" id="ap-ins" data-ap-ins rows="3" placeholder="What should they check before they say OK? e.g. Check the liability cap and the payment terms against our playbook.">${e(r.ins||'')}</textarea></div></section>
@@ -16218,7 +16287,10 @@ function apEdPage(){const r=apEd.r;
  </div>
  ${fall?'':`<div class="ap-foot"><div class="ap-fin"><span class="sp"></span>${apEd.err?`<span class="ap-err" role="alert">${e(apEd.err)}</span>`:''}<button type="button" class="st-btn" data-ap-cancel>Cancel</button><button type="button" class="st-btn pri" data-ap-save${apDirty()?'':' disabled'}>${apEd.i==null?'Create rule':'Save'}</button></div></div>`}</div>`;
 }
-function apDelete(i){const r=AP[i];AP.splice(i,1);render();toast(`${r.n} deleted`,{label:'Undo',run:()=>{AP.splice(i,0,r);render()}})}
+/* Q4: editing, switching off or deleting a rule asks first (same look as the Settings confirm window) */
+const AP_WARN='Approvals already waiting keep what they started with. The next version uses the rule as it is then.';
+function apConfirm(title,text,ok,onOk,danger){const sc=document.createElement('div');sc.className='cf-scrim cf-scrim2';const el=document.createElement('aside');el.className='cf-sp cf-modal cf-cfm';el.setAttribute('role','alertdialog');el.setAttribute('aria-label',title);el.innerHTML=`<div class="cf-sph"><h4>${e(title)}</h4></div><div class="cf-spb"><p>${e(text)}</p></div><div class="cf-spf"><span class="sp"></span><button class="cf-btn cf_ghost" data-c="no">Cancel</button><button class="cf-btn ${danger?'cf-red':'dark'}" data-c="ok">${e(ok)}</button></div>`;const close=()=>{sc.remove();el.remove();document.removeEventListener('keydown',kd,true)};const kd=ev=>{if(ev.key==='Escape'){ev.stopPropagation();close()}};document.addEventListener('keydown',kd,true);sc.onclick=ev=>{ev.stopPropagation();close()};el.onclick=ev=>{ev.stopPropagation();const b=ev.target.closest('[data-c]');if(!b)return;close();if(b.dataset.c==='ok')onOk()};document.body.append(sc,el);setTimeout(()=>el.querySelector('[data-c=ok]').focus(),50)}
+function apDelete(i,after){const r0=AP[i];apConfirm(`Delete ${r0.n}?`,AP_WARN,'Delete',()=>{after&&after();const j=AP.indexOf(r0);if(j<0)return;AP.splice(j,1);render();toast(`${r0.n} deleted`,{label:'Undo',run:()=>{AP.splice(j,0,r0);render()}})},1)}
 document.addEventListener('input',ev=>{if(!apEd)return;queueMicrotask(apDirtySync);const t=ev.target;
  if(t.matches('[data-ap-rn]')){const m=apEd.r.rems[+t.dataset.apRn];const q=apRP(m.w);const n=Math.max(1,parseInt(t.value.replace(/[^0-9]/g,''),10)||1);m.w=apRW(n,q.u);const b=t.parentElement.querySelector('.ap-ru .ap-ddb span');if(b)b.textContent=apUL(n,q.u);return}
  if(t.matches('[data-ap-q]')){const q=t.value.trim().toLowerCase();const m=t.closest('.ap-menu');m.querySelectorAll('.ap-mi').forEach(b=>{b.hidden=!!q&&!b.textContent.toLowerCase().includes(q)});m.querySelectorAll('.ap-mh').forEach(h=>{h.hidden=!!q});return}
@@ -16253,18 +16325,19 @@ document.addEventListener('click',ev=>{const t=ev.target;
   const tj=t.closest('[data-ap-tj]');if(tj){const n=apCh(r)[+tj.dataset.apTj],o=['then','and','or'];n.j=o[(o.indexOf(n.j)+1)%3];apPaint();return}
   const gj=t.closest('[data-ap-gj]');if(gj){const n=apCh(r)[+gj.dataset.apGj],o=['or','and','then'];n.gj=o[(o.indexOf(n.gj)+1)%3];apPaint();return}
   const jn=t.closest('[data-ap-jn]');if(jn){const k=+jn.dataset.apJn,o=['then','and','or'];r.jn[k]=o[(o.indexOf(r.jn[k]||'then')+1)%3];apPaint();return}
-  if(t.closest('[data-ap-del]')){const i=apEd.i;apEd=null;apDelete(i);return}
+  if(t.closest('[data-ap-del]')){const i=apEd.i;apDelete(i,()=>{apEd=null});return}
   if(t.closest('[data-ap-save]')&&!apDirty())return;
-  if(t.closest('[data-ap-save]')&&apIsFall())return;/* D36: Everything else is fixed */
+  if(t.closest('[data-ap-save]')&&apIsFall())return;/* D36: the Default rule is fixed */
   if(t.closest('[data-ap-save]')){r.n=r.n.trim();
    const err=!r.n?'Give the rule a name.':!r.cs.length?'Add at least one condition.':apFlat(r).some(c=>!String(c[2]).trim())?'Finish or remove the empty condition':!apPeople(r).length?'Add at least one approver.':'';
    if(!err)r.ch=apCh(r).filter(n=>!n.g||n.items.length).map(n=>n.g&&n.items.length===1?{p:n.items[0],j:n.j}:n);
    if(err){apEd.err=err;apPaint();return}
-   const i=apEd.i;if(i==null)AP.push(r);else AP[i]=r;apClose();toast(i==null?`${r.n} added`:`${r.n} saved`);return}
+   const i=apEd.i;const go=()=>{if(i==null)AP.push(r);else AP[i]=r;apClose();toast(i==null?`${r.n} added`:`${r.n} saved`)};
+   if(i==null)go();else apConfirm(`Update ${r.n}?`,AP_WARN,'Save',go);return}
   return}
  if(!APX_on()||!APH||!APH.contains(t)){if(apMenu!==null&&APX_on()){apMenu=null;render()}return}
  if(t.closest('[data-ap-new]')){apOpen(null);return}
- const s=t.closest('[data-ap-sw]');if(s){const r=AP[+s.dataset.apSw];r.on=r.on?0:1;render();toast(`${r.n} is ${r.on?'on':'off'}`);return}
+ const s=t.closest('[data-ap-sw]');if(s){const r=AP[+s.dataset.apSw];const flip=()=>{r.on=r.on?0:1;render();toast(`${r.n} is ${r.on?'on':'off'}`)};if(r.on)apConfirm(`Switch off ${r.n}?`,AP_WARN,'Switch off',flip);else flip();return}
  const kb=t.closest('[data-ap-kb]');if(kb){const i=kb.dataset.apKb==='fall'?'fall':+kb.dataset.apKb;apMenu=apMenu===i?null:i;render();return}
  const mi=t.closest('[data-ap-mi]');if(mi){const i=mi.dataset.i==='fall'?'fall':+mi.dataset.i,a=mi.dataset.apMi;apMenu=null;
   if(a==='edit'){render();apOpen(i)}else if(a==='dup'){const c=JSON.parse(JSON.stringify(AP[i]));c.n=AP[i].n+' (copy)';AP.splice(i+1,0,c);render();toast(`${c.n} added`)}else apDelete(i);return}
