@@ -5886,6 +5886,11 @@ button.cf-pv:hover{background:#e9e9e8}
 .cf-g.cf-gsec{display:flex;align-items:flex-end;height:44px;padding:0 10px 8px;border-bottom:.5px solid #ebeae7;font-size:12px;font-weight:500;color:var(--ink-3,#676767)}
 .cf-gh + .cf-gsec{height:36px}
 
+/* 8 Dec: always-required box (Request title, Request type, Document type) — ticked and locked, tip "Always required" */
+.cf-gcb.lock{opacity:1;cursor:default}
+.cf-gcb.lock.on{background:#a3a29e;box-shadow:none}
+.cf-gcb.lock:hover{box-shadow:none}
+
 /* ---------- Settings › Intake › SLA ---------- */
 .sl-main{}
 .sl-sub{margin-top:4px;font-size:13px;color:var(--ink-3)}
@@ -6422,6 +6427,13 @@ table.sl-grid tr:nth-child(2) td{border-top:0}
 .rt-cond .sl-sp.rt-money .sl-spu{flex:0 0 auto;padding:0 10px}
 .rt-cond .sl-sp.rt-money input{border-right:.5px solid #d9d8d4;font-size:13px}
 .rt-cond .sl-sp.rt-money .sl-spu{font-size:13px}
+/* 7 Dec (PM answers): empty condition marked on Save (D24); Everything else name, Assign to and points fixed */
+.rt-cond .need,.rt-cond .sl-sp.need{box-shadow:inset 0 0 0 .5px #d2503c,0 0 0 3px rgba(210,80,60,.08)!important}
+.sl-title.sl-fixnm{cursor:default;pointer-events:auto}
+.sl-title.sl-fixnm:focus{outline:none;box-shadow:none}
+.rt-tobox.rt-fixed{cursor:default}
+.rt-tobox.rt-fixed:hover{background:inherit}
+.cx-step.cx-fixed{min-height:34px;align-items:center}
 /* routing session (3 Dec 2026): Send to / Pick on Routing rules, Complexity, Workload */
 :root{--wl-green:#3e9a62;--wl-amber:#e0a03a;--wl-red:#d2503c}
 /* design skill: weight never above 500 (bare <b> in rule summaries defaulted to 700) */
@@ -7049,6 +7061,8 @@ body.cf-opdragging,body.cf-opdragging *{cursor:grabbing!important;user-select:no
 .lw-am .lw-amcap span{font-size:13.5px;color:#8a8a86}
 .lw-am .cf-in.need{box-shadow:0 0 0 1px #b5644f}
 .lw-am .cf-btn.dark:disabled{opacity:.4;cursor:default;pointer-events:none}
+/* 7 Dec (PM D22): quiet note under a lawyer whose calendar is not connected */
+.lw-nm2 .lw-nc{font-size:12px;line-height:16px;color:var(--ink-3,#8a8a86);font-weight:400}
 .obx{--rail-bg:#0D1F16;--rail-bg-active-solid:#16301F;--bg-sunk:#F4F2EF;--line-strong:#D8D3CC;--pb-hover:#FAF9F6;--radius:8px;--rf-hover:#F0F0F0;--rf-ink:#191919;--rf-ink2:#474747;--rf-ink3:#676767;--rf-line:#E9E9E9;--rf-ph:#959595;--rf-s1:68px;--rf-s2:132px;--sand:#E3D8C2;--cream:#E3D8C2;--gold:#847347;--font:"Instrument Sans",ui-sans-serif,-apple-system,"Segoe UI",system-ui,sans-serif;--serif:"Spectral",ui-serif,Georgia,serif;--base:220ms;--ease:cubic-bezier(.2,0,0,1);--ease-out:cubic-bezier(.16,1,.3,1);--fast:120ms;--line:#E8E4DF;--line-soft:#F0EDE7;--o-2:#5a5a57;--o-3:#8a8a86;--o-ink:#191919;--o-line:#e1e0dc;--o-navy:#0D1F16;--o-navy-h:#16301F;--o-ph:#b9b8b4;--o-row:#ebeae7;--surface:#FFFFFF;--text:#1A1A18;--text-faint:#9A968E;--text-soft:#6B6862;--tint:#F4F2EF}
 .obx .view-title{font-family: var(--serif); font-weight: 400;
   font-size: 26px; letter-spacing: -0.01em;
@@ -9435,6 +9449,9 @@ body.cf-opdragging,body.cf-opdragging *{cursor:grabbing!important;user-select:no
 .apx .ap-ed .ap-cr .ap-tsp.ap-money{height:34px}
 .apx .ap-ed .ap-cr .ap-tsp.ap-money .ap-ddb{height:34px!important}
 .apx .ap-ed .ap-cr .ap-tsp.ap-money .ap-mn{font-size:13.5px}
+.apx .ap-tr.ap-fall>.ap-nm{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.apx .ap-nm .ap-fall-tag{display:inline-flex;margin:0;align-items:center;height:20px;padding:0 7px;border-radius:5px;background:#f0efec;color:#6b6b67;font-size:12px;font-weight:500;white-space:nowrap}
+.apx .ap-fl-lead.ap-fl-fix{margin:0;font-size:13.5px;line-height:1.5;color:#3d3d3a}
 </style>
 </head>
 <body><script id="clavia-embed">/* Inside Clavia (account menu > Settings): only the settings pages show.
@@ -13687,19 +13704,23 @@ let S;try{S=JSON.parse(localStorage.getItem(LS))}catch(e){}
 if(!S||!S.forms||!S.lib)S=seed();
 if(S.dtOpts&&S.dtOpts.length)DT.splice(0,DT.length,...S.dtOpts);
 if(!S.rq2){const mg=items=>items.forEach(n=>{if(n.k==='f'){const x=S.lib.find(y=>y.id===n.f);n.req=(n.req||(x&&x.req))?1:0;n.ifs.forEach(b=>mg(b.items))}else mg(n.items||[])});Object.values(S.forms).forEach(mg);S.rq2=1}
-const LOCKF=['rtl','cp','cad'];window.CF_LOCKF=['rtl'];/* 6 Dec: all three always on the form; only Request title is locked */
+const LOCKF=S.cpOrd?['rtl']:['rtl','cp','cad'];window.CF_LOCKF=['rtl'];/* 8 Dec D1: counterparty fields are free once the one-time order step ran *//* 6 Dec: all three always on the form; only Request title is locked */
 {const at=S.lib.findIndex(x=>x.id==='cp');if(!S.lib.some(x=>x.id==='rtl'))S.lib.splice(Math.max(0,at),0,{id:'rtl',n:'Request title',t:'text',d:'A short name for the request.'});
  const cp=S.lib.find(x=>x.id==='cp');if(cp&&cp.n==='Counterparty')cp.n='Counterparty name';
  if(!S.lib.some(x=>x.id==='cad')){const a2=S.lib.findIndex(x=>x.id==='cp');S.lib.splice(a2+1,0,{id:'cad',n:'Counterparty address',t:'text',d:'Where the other party is based.'})}
  LOCKF.forEach(id=>{const x=S.lib.find(y=>y.id===id);if(x&&!(x.use||[]).includes('ik'))x.use=[...(x.use||[]),'ik']});const fx=S.forms&&S.forms.ik;if(fx){const strip=items=>{for(let i=items.length-1;i>=0;i--){const n=items[i];if(n.k==='f'&&LOCKF.includes(n.f)&&items!==fx){items.splice(i,1);continue}if(n.k==='f')n.ifs.forEach(b=>strip(b.items));else strip(n.items||[])}};strip(fx);
-  const top=['rtl'].map(id=>{const i=fx.findIndex(n=>n.k==='f'&&n.f===id);return i>=0?fx.splice(i,1)[0]:{k:'f',id:nid(),f:id,req:1,ifs:[]}});fx.unshift(...top);['cp','cad'].forEach((id,k)=>{let i=fx.findIndex(n=>n.k==='f'&&n.f===id);const node=i>=0?(S.cpOrd?null:fx.splice(i,1)[0]):{k:'f',id:nid(),f:id,req:id==='cad'?0:1,ifs:[]};if(node)fx.splice(1+k,0,node)});S.cpOrd=1}}
-if(!S.fm)S.fm=[{id:'ik',n:'Request Form',def:1,used:[],link:0,upd:'2 Dec'}];S.fm.forEach(x=>{if(x.n==='Intake request')x.n='Request Form'});
+  const top=['rtl'].map(id=>{const i=fx.findIndex(n=>n.k==='f'&&n.f===id);return i>=0?fx.splice(i,1)[0]:{k:'f',id:nid(),f:id,req:1,ifs:[]}});fx.unshift(...top);if(!S.cpOrd)['cp','cad'].forEach((id,k)=>{let i=fx.findIndex(n=>n.k==='f'&&n.f===id);const node=i>=0?(S.cpOrd?null:fx.splice(i,1)[0]):{k:'f',id:nid(),f:id,req:id==='cad'?0:1,ifs:[]};if(node)fx.splice(1+k,0,node)});S.cpOrd=1}}
+if(!S.fm)S.fm=[{id:'ik',n:'Request Form',def:1,used:[],link:0,upd:'2 Dec'}];S.fm.forEach(x=>{if(x.n==='Intake request'||x.id==='ik')x.n='Request Form'});/* 8 Dec D11: the name is fixed */
+/* 8 Dec (D2, D3): Request title and Request type are locked rows on the Request Form and always required; Document type is always required too. Neither built-in can be deleted from Fields. */
+const FLOCK=['rtl','rqt'],AREQ=['rtl','rqt'],NODEL=['rtl','rqt'];if(S.dtReq===0)S.dtReq=1;
+if(S.forms.ik&&S.lib.some(x=>x.id==='rqt')&&!fieldsIn(S.forms.ik).has('rqt'))S.forms.ik.splice(1,0,{k:'f',id:nid(),f:'rqt',req:1,ifs:[]});/* a locked row is always on the form */
+const CURS={GBP:'£',USD:'$',EUR:'€',INR:'₹',SGD:'S$'};
 if(!S.lib.some(x=>x.id==='rqt')){S.lib.unshift({id:'rqt',n:'Request type',t:'one',d:'What the requester needs Legal to do.',opts:['Draft a contract','Review their paper','Amend or renew','Terminate','Ask a question'],use:['ik'],req:1});const r=S.forms.ik;const sec=r.find(n=>n.k==='s');(sec?sec.items:r).unshift({k:'f',id:'nrqt',f:'rqt',req:1,ifs:[]})}
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
 let V0='a';try{V0=localStorage.getItem(LSV)||'a'}catch(e){}
 let asset='ik',variant='a';
 const L=id=>S.lib.find(x=>x.id===id);
-const RQ=n=>n.f==='dt'?S.dtReq!==0:!!n.req;
+const RQ=n=>n.f==='dt'||AREQ.includes(n.f)?true:!!n.req;
 const UI=fid=>(L(fid)?.use)||[];
 let CURF='ik',MODE='lib';
 const form=()=>S.forms[CURF]||S.forms.ik;
@@ -13787,9 +13808,12 @@ function snapUndo(label){const snap=clone(S);return ()=>say(label,()=>{S=snap;sa
 /* ---- shared actions ---- */
 let flash=null;
 function addMenu(anchor,cid,{secs=true,align='left',after}={}){let q='';const here=new Set(kids(cid).filter(n=>n.k==='f').map(n=>n.f));const inForm=variant==='a'?new Set():fieldsIn(form());const own=cid!=='root'&&find(cid)&&find(cid).isBr?find(cid).parent.f:null;
- const drawA=()=>{const ql=q.trim().toLowerCase();const PR=PROPS[CURF];const LK=PR?PR.lock:(window.CF_LOCKF||[]);const dtOn=!S.dtRemoved&&(!PR||PR.dt);const dtAt=PR?PR.lock.length-1:0;const ord=[];(function w(items){items.forEach(n=>{if(n.k==='s')w(n.items);else if(n.k==='f')ord.push(n.f)})})(form());
-  const onL=[];ord.forEach((id,i)=>{const x=L(id);if(!x)return;onL.push({n:x.n,t:x.t,lk:LK.includes(id)});if(i===dtAt&&dtOn)onL.push({n:DTN(),t:'one',lk:1})});if(!ord.length&&dtOn)onL.push({n:DTN(),t:'one',lk:1});
-  const on=onL.filter(x=>!ql||x.n.toLowerCase().includes(ql));const inF=new Set(ord);const add=S.lib.filter(x=>x.id!==own&&!inF.has(x.id)&&(!ql||x.n.toLowerCase().includes(ql)));
+ const drawA=()=>{const ql=q.trim().toLowerCase();const PR=PROPS[CURF];const LK=PR?PR.lock:FLOCK;const dtOn=!S.dtRemoved&&(!PR||PR.dt);const AS=PR?PR.asset:'ik';let ord=[];(function w(items){items.forEach(n=>{if(n.k==='s')w(n.items);else if(n.k==='f')ord.push(n.f)})})(form());
+  if(!PR)ord=[...ord.filter(id=>LK.includes(id)),...ord.filter(id=>!LK.includes(id))];/* same order as the page: locked rows first */
+  const dtAt=PR?ord.indexOf('rqt'):0;/* Document type sits after Request title on the form, after Request type on properties */
+  const onL=[];ord.forEach((id,i)=>{const x=L(id);if(!x)return;onL.push({n:x.n,t:x.t,lk:LK.includes(id)});if(i===dtAt&&dtOn)onL.push({n:DTN(),t:'one',lk:1})});if((!ord.length||dtAt<0)&&dtOn)onL.push({n:DTN(),t:'one',lk:1});
+  /* 8 Dec D7: only fields whose Used in includes this feature can be added */
+  const on=onL.filter(x=>!ql||x.n.toLowerCase().includes(ql));const inF=new Set(ord);const add=S.lib.filter(x=>x.id!==own&&!inF.has(x.id)&&(x.use||[]).includes(AS)&&(!ql||x.n.toLowerCase().includes(ql)));
   const row=x=>`<div class="cf-afr is-on" aria-disabled="true">${x.lk?`<span class="cf-afi lk">${ic('lock',12,1.25)}</span>`:`<span class="cf-afi">${ic('grip',13,1.6)}</span>`}<span class="cf-aft">${E(x.n)}</span></div>`;
   return `<button class="cf-afr cf-afnew" data-new="1"><span class="cf-afi">${ic('plus',14,1.8)}</span><span class="cf-aft">${q.trim()?`Create “${E(q.trim())}”`:(PR?'Create a new property':'Create a new field')}</span></button><div class="cf-msep"></div>`
    +(on.length?'<div class="cf-afh">'+(PR?'Already added':'On the form')+'</div>'+on.map(row).join('')+'<div class="cf-msep"></div>':'')+`<div class="cf-afh">${PR?'Add a property':'Add a field'}</div>`
@@ -13808,7 +13832,9 @@ let renameAfter=null;
 function dtMenu(anchor,cid,{align='left'}={}){const sib=()=>kids(cid).filter(n=>n.k==='c');
  menu(anchor,`<div class="cf-mh">Show fields when Document type is…</div>`+DT.map(o=>{const c=sib().find(x=>x.v.includes(o));const k=c?countF(c.items):0;return mrow(`data-o="${E(o)}"`,'',E(o),undefined,c?`${k} field${k===1?'':'s'}`:'')}).join(''),(e)=>{const x=e.target.closest('[data-o]');if(!x)return;closeMenu();const o=x.dataset.o;
   let c=sib().find(y=>y.v.includes(o));if(!c){c=dc([o]);kids(cid).push(c);save()}flash=c.id;render();afterBranch(c)},{w:280,align})}
-function insertNode(cid,node,after){const arr=kids(cid);if(after){const r=find(after);const i=r?r.arr.indexOf(r.n):-1;if(r&&r.arr===arr&&i>=0){arr.splice(i+1,0,node)}else arr.push(node)}else arr.push(node);save();flash=node.id;render();
+function insertNode(cid,node,after){let arr=kids(cid);
+ /* 8 Dec D13: on a properties page with sections, a new property goes to the end of the last section */
+ if(cid==='root'&&MODE==='form'&&PROPS[CURF]&&!after){const secs=form().filter(n=>n.k==='s');if(secs.length)arr=secs[secs.length-1].items}if(after){const r=find(after);const i=r?r.arr.indexOf(r.n):-1;if(r&&r.arr===arr&&i>=0){arr.splice(i+1,0,node)}else arr.push(node)}else arr.push(node);save();flash=node.id;render();
  if(node.k==='f')say(`${L(node.f).n} added`)}
 function branchMenu(anchor,fnode,{align='left',then}={}){const fd=L(fnode.f);
  if(SEL(fd.t)){const has=o=>fnode.ifs.find(b=>b.v.includes(o));
@@ -13912,7 +13938,7 @@ function render(){if(!st)return;closeMenu();{if(/^#settings\/(intake\/props|ob-p
  {const sw=document.getElementById('cf-sw');if(sw)sw.remove()}
  main.scrollTop=sY;
  if(!lib&&variant==='c'){const c=st.querySelector('.cf-cols');if(c&&c.scrollWidth>c.clientWidth+2)c.scrollLeft=c.scrollWidth}
- if(flash){let el=st.querySelector(`[data-id="${flash}"]`);el=el&&(el.closest('.cf-g')||el);if(el){el.classList.add('cf-flash');const rr=el.getBoundingClientRect();if(rr.top<60||rr.bottom>innerHeight-60)el.scrollIntoView({block:'center',behavior:'smooth'})}flash=null}
+ if(flash){let el=st.querySelector(`[data-id="${flash}"]`)||st.querySelector(`.cf-gl[data-key="${flash}"]`);el=el&&(el.closest('.cf-g')||el);if(el){el.classList.add('cf-flash');const rr=el.getBoundingClientRect();if(rr.top<60||rr.bottom>innerHeight-60)el.scrollIntoView({block:'center',behavior:'smooth'})}flash=null}
  if(renameAfter){const id=renameAfter;renameAfter=null;startRename(id)}}
 function softRender(){const y=main.scrollTop;const mm=M;M=null;render();M=mm;if(M){const a=st.querySelector(`[data-id="${M.anchor.dataset.id}"][data-x="${M.anchor.dataset.x}"]`)||M.anchor;M.anchor=a;a.classList.add('open')}main.scrollTop=y}
 const swH=()=>`<div class="cf-sw" role="group" aria-label="Design"><span>Design</span><div class="cf_seg">${[['a','A','Outline'],['c','B','Columns']].map(v=>`<button data-var="${v[0]}" class="${variant===v[0]?'on':''}"><b>${v[1]}</b>${v[2]}</button>`).join('')}</div></div>`;
@@ -13945,7 +13971,7 @@ function fMeta(id){if(id==='DT')return {by:S.dtBy||'Clavia',d:S.dtUpd||'2026-10-
  return {by:x.by,d:x.upd}}
 const fmtD=d=>{if(!d)return '';const x=new Date(d+'T00:00');return x.getDate()+' '+MON3[x.getMonth()]};
 function c2H(b,lv,shut){const own=ownOfBr(b.id);const okey=own==='DT'?'DT':(own&&own.id)||'';const ch=b.op==='over'?`<span class="cf-chp">over ${E(money(b.v))}</span>`:b.v.length?b.v.map(v=>`<span class="cf-chp">${E(v)}</span>`).join('<em class="cf-or">or</em>'):'<span class="cf-gph2">Choose an answer</span>';const k=directFields(b.items).length;
- return `<div class="cf-g cf-gc cf-gcl cf-c2${shut?' cf_shut':''}" data-x="crow" data-id="${b.id}" aria-expanded="${!shut}" style="--lv:${lv}"><span class="cf-gn cf-c2l"><span class="cf-c2i">${ic('branch',14)}</span>${(()=>{const tg=b.op==='over'?'span':'button';const at=b.op==='over'?'':` data-x="cedit" data-id="${b.id}"`;const av=b.op==='over'?[`over ${money(b.v)}`]:b.v;const ans=!av.length?'<span class="cf-pph">Choose an answer</span>':av.length<=2?av.map(E).join(' <em>or</em> '):`${E(av[0])} <em>+${av.length-1}</em>`;const fn=directFields(b.items).filter(n=>L(n.f));const nm=fn.map(n=>L(n.f).n+(n.req?' (required)':' (optional)'));const rq=n=>n.req?'<i class="cf-preq" aria-label="required">*</i>':'';const fl=!fn.length?'<span class="cf-pph">Choose fields</span>':`${E(L(fn[0].f).n)}${rq(fn[0])}${fn.length>1?`<b class="cf-pcnt" data-cfl="${b.id}">+${fn.length-1}</b>`:''}`;return `<span class="cf-pill"><span class="cf-ps cf-pk">If</span><${tg} class="cf-ps cf-pv"${at} title="${E(av.join(' or '))}">${ans}</${tg}><span class="cf-ps cf-pk">then show</span><${tg} class="cf-ps cf-pv"${at}>${fl}</${tg}></span>`})()}</span><span class="cf-gt cf-c2ty">Display rule</span><span class="cf-gu"></span><span class="cf-gr"></span><span class="cf-ga cf-c2a"><button class="icb" data-x="cdel" data-id="${b.id}" data-tip="Remove condition" aria-label="Remove condition">${ic('trash',15)}</button>${k?`<button class="icb cf-c2t" data-x="cfold" data-id="${b.id}" aria-label="${shut?'Show':'Hide'} fields">${ic('chev',14,1.7)}</button>`:'<span class="cf-c2t0"></span>'}</span></div>`}
+ return `<div class="cf-g cf-gc cf-gcl cf-c2${shut?' cf_shut':''}" data-x="crow" data-id="${b.id}" aria-expanded="${!shut}" style="--lv:${lv}"><span class="cf-gn cf-c2l"><span class="cf-c2i">${ic('branch',14)}</span>${(()=>{const tg=b.op==='over'?'span':'button';const at=b.op==='over'?'':` data-x="cedit" data-id="${b.id}"`;const av=b.op==='over'?[`over ${money(b.v)}`]:b.v;const ans=!av.length?'<span class="cf-pph">Choose an answer</span>':av.length<=2?av.map(E).join(' <em>or</em> '):`${E(av[0])} <em>+${av.length-1}</em>`;const fn=directFields(b.items).filter(n=>L(n.f));const noRq=!!PROPS[CURF];const rq=n=>n.req&&!noRq?'<i class="cf-preq" aria-label="required">*</i>':'';const fl=!fn.length?'<span class="cf-pph">Choose fields</span>':`${E(L(fn[0].f).n)}${rq(fn[0])}${fn.length>1?`<b class="cf-pcnt" data-cfl="${b.id}">+${fn.length-1}</b>`:''}`;return `<span class="cf-pill"><span class="cf-ps cf-pk">If</span><${tg} class="cf-ps cf-pv"${at} title="${E(av.join(' or '))}">${ans}</${tg}><span class="cf-ps cf-pk">then show</span><${tg} class="cf-ps cf-pv"${at}>${fl}</${tg}></span>`})()}</span><span class="cf-gt cf-c2ty">Display rule</span><span class="cf-gu"></span><span class="cf-gr"></span><span class="cf-ga cf-c2a"><button class="icb" data-x="cdel" data-id="${b.id}" data-tip="Remove condition" aria-label="Remove condition">${ic('trash',15)}</button>${k?`<button class="icb cf-c2t" data-x="cfold" data-id="${b.id}" aria-label="${shut?'Show':'Hide'} fields">${ic('chev',14,1.7)}</button>`:'<span class="cf-c2t0"></span>'}</span></div>`}
 (()=>{let tt=null;const hide=()=>{if(tt){tt.remove();tt=null}};
  document.addEventListener('mouseover',e=>{const g=e.target.closest&&e.target.closest('.cf-pcnt[data-cfl]');if(!g){hide();return}if(tt&&tt._for===g)return;hide();const r=find(g.dataset.cfl);if(!r)return;const fs=directFields(r.n.items).filter(n=>L(n.f));
   tt=document.createElement('div');tt.className='cf-ftt';tt.setAttribute('role','tooltip');tt._for=g;tt.innerHTML=`<div class="cf-ftth">${fs.length} fields shown</div>`+fs.map(n=>`<div class="cf-fttr"><span>${E(L(n.f).n)}${n.req?'<i>*</i>':''}</span><em>${E(TN[L(n.f).t]||'')}</em></div>`).join('');document.body.appendChild(tt);
@@ -13956,7 +13982,7 @@ function listH2(){const ex=window.EX;
  const head=`<div class="cf-g cf-g6 cf-gh"><span>${sh('n','Name')}</span><span>${sh('t','Type')}</span><span>${sh('u','Used in')}</span><span>${sh('by','Created by')}</span><span>${sh('d','Last updated')}</span><span></span></div>`;
  const used=fid=>usedFmt(usedIn(fid));
  const usedFmt=list=>{const u=ASSETS.map(a=>a[0]).filter(k=>list.includes(k)).map(k=>SHORT[k]);if(!u.length)return '<i>Not used</i>';return `<span title="${E(u.join(', '))}">${u.slice(0,3).join(', ')}${u.length>3?` <i class="cf-more">+${u.length-3}</i>`:''}</span>`};
- const req=(r,lock,fid)=>`<button class="cf-gcb${r?' on':''}${lock?' lock':''}" ${fid&&!lock?`data-x="req" data-f="${fid}"`:''} role="checkbox" aria-checked="${!!r}" aria-label="Required" ${lock?'disabled':''}>${ic('check',11,2.2)}</button>`;
+ const req=(r,lock,fid)=>`<button class="cf-gcb${r?' on':''}${lock?' lock':''}" ${fid&&!lock?`data-x="req" data-f="${fid}"`:''} role="checkbox" aria-checked="${!!r}" aria-label="Required" ${lock?'aria-disabled="true" data-tip="Always required"':''}>${ic('check',11,2.2)}</button>`;
  const chev=on=>`<span class="cf-gchev${on?' on':''}">${ic('chev',14,1.7)}</span>`;
  const acts=(id,add,cond,tail)=>`<span class="cf-ga">${cond?`<button class="icb" ${cond} data-tip="Add condition" aria-label="Add condition">${ic('plus',15,1.6)}</button>`:''}<button class="icb" data-x="more" data-id="${id}" aria-label="More">${ic('dots',16)}</button>${tail===undefined?'<span class="cf-gchev"></span>':tail}</span>`;
  const cond=(b,lv,src)=>{const lst=b.v.map(x=>`<span class="cf-chp">${E(x)}</span>`);const v=!lst.length&&b.op!=='over'?'<span class="cf-gph2">Choose an answer</span>':b.op==='over'?`over ${E(money(b.v))}`:lst.length<=3?lst.join('<em class="cf-or">or</em>'):lst.slice(0,2).join('<em class="cf-or">or</em>')+`<em class="cf-or">or</em><span class="cf-chp">${lst.length-2} more</span>`;const verb=src&&src.t==='many'?'includes':'is';
@@ -13965,7 +13991,7 @@ function listH2(){const ex=window.EX;
  const rows=(items,lv)=>items.map(n=>{
   if(n.k==='s')return rows(n.items,lv);
   if(n.k==='c')return n.items.length?blk(n,lv+1,DTF):'';
-  const fd=L(n.f);return `<div class="cf-g cf-gf" style="--lv:${lv}"><span class="cf-gn">${ic(fd.t)}<button class="cf-gname" data-x="open" data-id="${n.id}">${E(fd.n)}</button></span><span class="cf-gt">${TN[fd.t]}</span><span class="cf-gu">${used(fd.id)}</span><span class="cf-gr">${req(RQ(n),0,'n:'+n.id)}</span>${acts(n.id,0,fd.t==='one'?`data-x="branch" data-id="${n.id}"`:'')}</div>`
+  const fd=L(n.f);return `<div class="cf-g cf-gf" style="--lv:${lv}"><span class="cf-gn">${ic(fd.t)}<button class="cf-gname" data-x="open" data-id="${n.id}">${E(fd.n)}</button></span><span class="cf-gt">${TN[fd.t]}</span><span class="cf-gu">${used(fd.id)}</span><span class="cf-gr">${PROPS[CURF]&&MODE==='form'?'':req(RQ(n),AREQ.includes(n.f),'n:'+n.id)}</span>${acts(n.id,0,fd.t==='one'?`data-x="branch" data-id="${n.id}"`:'')}</div>`
    +n.ifs.map(b=>blk(b,lv+1,fd)).join('')+(MODE==='form'&&fd.t==='one'&&n.ifs.some(b=>!b.draft)?addcH(n.id,lv+1,cwFree(n).length):'')}).join('');
  const top=(key,icon,name,type,u,r,kids)=>{const on=kids&&ex.has(key);const mt=fMeta(key);return `<div class="cf-g cf-g6 cf-gl${on?' cf_open':''}"${kids?` data-ex="${key}"`:''} data-key="${key}" style="--lv:0"><button class="cf-drag" data-drag="${key}" aria-label="Drag to reorder" data-tip="Drag to reorder">${ic('grip',14,1.6)}</button><span class="cf-gn">${ic(icon)}${key==='DT'?`<button class="cf-gname" data-x="opendt">${name}</button>`:`<button class="cf-gname" data-x="openlib" data-f="${key}">${name}</button>`}</span><span class="cf-gt">${type}</span><span class="cf-gu">${u}</span><span class="cf-gby"><span class="cf-ini">${E(mt.by.split(' ').map(w=>w[0]).join('').slice(0,2))}</span><span>${E(mt.by)}</span></span><span class="cf-gwhen">${fmtD(mt.d)}</span><span class="cf-ga cf-gk">${false&&type.includes('Single select')?`<button class="icb cf-gac" ${key==='DT'?'data-x="adddt" data-c="root"':nodeOf(key)?`data-x="branch" data-id="${nodeOf(key).id}"`:`data-x="branchf" data-f="${key}"`} data-tip="Add condition" aria-label="Add condition">${ic('plus',15,1.6)}</button>`:''}<button class="icb cf-gmore" data-x="rowmore" data-f="${key}" aria-label="More">${ic('dots',16)}</button>${kids?chev(on):'<span class="cf-gchev"></span>'}</span></div>`+(on?`<div class="cf-gx">${kids()}</div>`:'')};
  const dts=dtsAll();
@@ -13978,7 +14004,7 @@ function listH2(){const ex=window.EX;
  if(SO.k==='by'||SO.k==='d'){const key=fd=>SO.k==='by'?fMeta(fd.id).by+fd.n.toLowerCase():fMeta(fd.id).d;L3=[...L3].sort((a,b)=>key(a)<key(b)?-SO.d:key(a)>key(b)?SO.d:0)}
  else if(SO.k){const key=fd=>SO.k==='n'?fd.n.toLowerCase():SO.k==='t'?TN[fd.t]+fd.n.toLowerCase():(usedIn(fd.id).map(k=>SHORT[k]).join(', ')||'~')+fd.n.toLowerCase();L3=[...L3].sort((a,b)=>key(a)<key(b)?-SO.d:key(a)>key(b)?SO.d:0)}
  if(!L3.length&&!dtRow)h=`<div class="cf-gempty">No fields match. <button data-x="clearf">Clear filters</button></div>`;
- const parts=L3.map(fd=>top(fd.id,fd.t,E(fd.n),`${TN[fd.t]}`,used(fd.id),req(reqOf(fd.id),0,fd.id),null));
+ const parts=L3.map(fd=>top(fd.id,fd.t,E(fd.n),`${TN[fd.t]}${fd.t==='num'&&fd.u?` · ${E(fd.u)}`:''}${fd.t==='cur'&&fd.cur?` · ${E(fd.cur)}`:''}`,used(fd.id),req(reqOf(fd.id),0,fd.id),null));
  /* 6 Dec: Document type can be reordered; it sits before S.dtBefore (undefined = first, null = last); a sort puts it first, as before */
  let dtAt=0;if(!SO.k&&S.dtBefore!==undefined){if(S.dtBefore===null)dtAt=L3.length;else{const li=S.lib.findIndex(f=>f.id===S.dtBefore);dtAt=li<0?L3.length:L3.findIndex(f=>S.lib.indexOf(f)>=li);if(dtAt<0)dtAt=L3.length}}
  parts.splice(dtAt,0,dtRow);h+=parts.join('');
@@ -14123,7 +14149,7 @@ function ctrl(n,fd,V,pre,chipsForOne,need){const id=`cf${pre}-${n.id}`;const val
  if(fd.t==='one'&&chipsForOne&&fd.opts.length<=8)return `<div class="cf-bopt" role="radiogroup" aria-label="${E(fd.n)}">${fd.opts.map(o=>`<button type="button" class="cf-bo${val===o?' on':''}" data-v="${n.f}" data-o="${E(o)}" data-one="1">${E(o)}${hasBr(o)?ic('branch',12,1.6):''}</button>`).join('')}</div>`;
  if(fd.t==='one')return `<select class="cf-in cf-sel${val?'':' cf_empty'}${nd}" id="${id}" data-v="${n.f}"><option value="">Choose</option>${fd.opts.map(o=>`<option${o===val?' selected':''}>${E(o)}</option>`).join('')}</select>`;
  if(fd.t==='many'){const a=val||[];return `<div class="cf-chips${nd}" role="group" aria-label="${E(fd.n)}">${fd.opts.map(o=>`<button type="button" class="cf-chip${a.includes(o)?' on':''}" data-v="${n.f}" data-o="${E(o)}">${E(o)}</button>`).join('')}</div>`}
- if(fd.t==='cur')return `<div class="cf-pre"><i>£</i><input class="cf-in${nd}" id="${id}" data-v="${n.f}" inputmode="numeric" value="${val?Number(val).toLocaleString('en-GB'):''}" placeholder="0"></div>`;
+ if(fd.t==='cur')return `<div class="cf-pre"><i>${E(CURS[fd.cur]||'£')}</i><input class="cf-in${nd}" id="${id}" data-v="${n.f}" inputmode="numeric" value="${val?Number(val).toLocaleString('en-GB'):''}" placeholder="0"></div>`;
  if(fd.t==='num')return `<div class="cf-sfx"><input class="cf-in${nd}" id="${id}" data-v="${n.f}" inputmode="numeric" value="${E(val||'')}">${fd.u?`<i>${E(fd.u)}</i>`:''}</div>`;
  if(fd.t==='date')return `<input type="date" class="cf-in${nd}" id="${id}" data-v="${n.f}" value="${E(val||'')}">`;
  if(fd.t==='clause')return `<textarea class="cf-in${nd}" id="${id}" data-v="${n.f}" rows="2">${E(val||'')}</textarea>`;
@@ -14147,7 +14173,7 @@ function libH(){const ql=libQ.trim().toLowerCase();const Lb=S.lib.filter(x=>!ql|
 let P=null,PANEL=null,SCRIM=null;
 function closePanel(){closeMenu();PANEL&&PANEL.remove();SCRIM&&SCRIM.remove();PANEL=SCRIM=null;P=null}
 function openField(fid,nodeId,opts={}){closePanel();const fd=fid==='dt'?{id:'dt',n:DTN(),t:'one',d:S.dtDesc||'',opts:[...DT],use:[...(S.dtUse||ASSETS.map(a=>a[0]))],req:S.dtReq!==0?1:0}:fid?L(fid):{id:uid('f'),n:opts.name||'',t:'text',d:'',opts:[]};const d=clone(fd);d.opts=(d.opts||[]).map(o=>({o,v:o}));
- const node=nodeId?find(nodeId)?.n:null;if(!fid){d.use=['ik'];d.req=0}d.use=[...(d.use||[])];P={isNew:!fid,d,node,req:!!d.req,cid:opts.cid,after:opts.after,dirty:false,t0:fd.t};
+ const node=nodeId?find(nodeId)?.n:null;if(!fid){d.use=[MODE==='form'&&PROPS[CURF]?PROPS[CURF].asset:'ik'];d.req=0}d.use=[...(d.use||[])];P={isNew:!fid,d,node,req:!!d.req,cid:opts.cid,after:opts.after,dirty:false,t0:fd.t};
  SCRIM=document.createElement('div');SCRIM.className='cf-scrim'+(P.isNew?' cf-scrim2':'');document.body.appendChild(SCRIM);SCRIM.onclick=tryClose;
  PANEL=document.createElement('aside');PANEL.className='cf-sp cf-modal';PANEL.setAttribute('role','dialog');PANEL.setAttribute('aria-label',P.isNew?'New field':d.n);
  PANEL.innerHTML=`<div class="cf-sph"><h4>${P.isNew?'New field':E(d.n)}</h4><button class="icb" data-p="close" aria-label="Close">${ic('x',16,1.6)}</button></div><div class="cf-spb"></div><div class="cf-spf"></div>`;document.body.appendChild(PANEL);paint();
@@ -14165,14 +14191,16 @@ function openField(fid,nodeId,opts={}){closePanel();const fd=fid==='dt'?{id:'dt'
  PANEL.addEventListener('click',onP);PANEL.addEventListener('input',onPI);PANEL.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.p==='opt'){e.preventDefault();P.d.opts.push({o:null,v:''});P.dirty=true;paint(`[data-p="opt"][data-i="${P.d.opts.length-1}"]`)}});
  if(P.isNew)setTimeout(()=>{const i=PANEL&&PANEL.querySelector('[data-p="n"]');i&&(i.focus(),i.setSelectionRange(i.value.length,i.value.length))},60)}
 const useSum=u=>{const n=ASSETS.filter(a=>u.includes(a[0])).map(a=>E(a[1]));return !n.length?'<span class="cf_ph">Not used</span>':n.length===ASSETS.length?'All':n.length<=3?n.join(', '):n.slice(0,3).join(', ')+` <i class="cf-more">+${n.length-3}</i>`};
-function useDD(b,get,set){const draw=()=>{const u=get();const all=u.length===ASSETS.length;return `<button class="cf-mr cf-mrck${all?' on':''}" data-all="1" role="checkbox" aria-checked="${all}"><span class="cf-cb">${ic('check',11,2.2)}</span><span class="cf_t">Select all</span></button><div class="cf-msep"></div>`+ASSETS.map(a=>{const on=u.includes(a[0]);return `<button class="cf-mr cf-mrck${on?' on':''}" data-a="${a[0]}" role="checkbox" aria-checked="${on}"><span class="cf-cb">${ic('check',11,2.2)}</span><span class="cf_t">${E(a[1])}</span></button>`}).join('')};
- menu(b,draw(),(ev,m)=>{const x=ev.target.closest('[data-a],[data-all]');if(!x)return;let u=get();if(x.dataset.all)u=u.length===ASSETS.length?[]:ASSETS.map(a=>a[0]);else{const k=x.dataset.a;u=u.includes(k)?u.filter(y=>y!==k):[...u,k]}u=ASSETS.map(a=>a[0]).filter(k=>u.includes(k));set(u);m.innerHTML=draw();b.querySelector('.cf_t').innerHTML=useSum(u)},{w:Math.max(240,b.offsetWidth)})}
+/* 8 Dec: a field locked on the Request Form or a properties page keeps that feature ticked */
+function useLock(fid){const out={};if(fid==='dt'||FLOCK.includes(fid)||PROPS.ip.lock.includes(fid))out.ik=fid==='dt'||FLOCK.includes(fid)?'Always on the Request Form':'Always on Intake properties';if(PROPS.op.lock.includes(fid))out.ob='Always on Obligation properties';return out}
+function useDD(b,get,set,lk={}){const draw=()=>{const u=get();const all=u.length===ASSETS.length;return `<button class="cf-mr cf-mrck${all?' on':''}" data-all="1" role="checkbox" aria-checked="${all}"><span class="cf-cb">${ic('check',11,2.2)}</span><span class="cf_t">Select all</span></button><div class="cf-msep"></div>`+ASSETS.map(a=>{const on=u.includes(a[0]);const l=lk[a[0]];return `<button class="cf-mr cf-mrck${on?' on':''}${l?' cf-tk':''}" data-a="${a[0]}" role="checkbox" aria-checked="${on}" ${l?'disabled':''}><span class="cf-cb">${ic('check',11,2.2)}</span><span class="cf_t">${E(a[1])}</span>${l?`<em>${E(l)}</em>`:''}</button>`}).join('')};
+ menu(b,draw(),(ev,m)=>{const x=ev.target.closest('[data-a],[data-all]');if(!x||x.disabled)return;let u=get();if(x.dataset.all)u=u.length===ASSETS.length?Object.keys(lk):ASSETS.map(a=>a[0]);else{const k=x.dataset.a;u=u.includes(k)?u.filter(y=>y!==k):[...u,k]}u=ASSETS.map(a=>a[0]).filter(k=>u.includes(k));set(u);m.innerHTML=draw();b.querySelector('.cf_t').innerHTML=useSum(u)},{w:Math.max(240,b.offsetWidth)})}
 function condCount(fid){return brsOf(fid).length}
 function brCount(fid,o){let k=0;const walk=items=>items.forEach(n=>{if(n.k!=='f')return walk(n.items);if(n.f===fid)n.ifs.forEach(b=>{if(b.op==='is'&&b.v.includes(o))k+=countF(b.items)});n.ifs.forEach(b=>walk(b.items))});walk(form());return k}
 function paint(focusSel){const d=P.d;const hasBr=!P.isNew&&ASSETS.some(a=>{const keep=asset;asset=a[0];let r=false;const walk=items=>items.forEach(n=>{if(n.k!=='f')return walk(n.items);if(n.f===d.id&&n.ifs.length)r=true;n.ifs.forEach(b=>walk(b.items))});walk(form());asset=keep;return r});const lockT=d.sys||d.id==='dt';const nConds=hasBr?condCount(d.id):0;const warnT=!P.isNew&&nConds&&d.t!=='one'&&P.t0==='one';
  const typeBtn=lockT?`<div class="cf-in ro" title="${d.sys?'Set by Clavia':d.id==='dt'?'Document type is always a single select':'Conditions use its answers, so its type stays fixed'}">${ic(d.t,15)}<span>${TN[d.t]}</span><span class="lk">${ic('lock',13)}</span></div>`:`<button class="cf-in" data-p="type">${ic(d.t,15)}<span class="cf_t">${TN[d.t]}</span>${ic('chev',14,1.8).replace('<svg','<svg class="cf_cv"')}</button>`;
  let h=`<div class="cf-f"><div class="cf-l">Name</div><input class="cf-in" data-p="n" value="${E(d.n)}" placeholder="e.g. Contract value" ${d.sys?'readonly':''} aria-label="Name"></div>
- <div class="cf-f"><div class="cf-l">Type</div>${typeBtn}</div>${warnT?`<div class="cf-warn">Only single selects can have conditions. Its ${nConds} condition${nConds>1?'s':''} will be removed when you save.</div>`:''}`;
+ <div class="cf-f"><div class="cf-l">Type</div>${typeBtn}</div>${d.t==='num'?`<div class="cf-f"><div class="cf-l">Unit</div><input class="cf-in" data-p="u" value="${E(d.u||'')}" placeholder="Optional, e.g. months or days" aria-label="Unit"></div>`:''}${d.t==='cur'?`<div class="cf-f"><div class="cf-l">Default currency</div><select class="cf-in cf-sel" data-p="cur" aria-label="Default currency">${Object.keys(CURS).map(k=>`<option value="${k}"${(d.cur||'GBP')===k?' selected':''}>${k}</option>`).join('')}</select></div>`:''}${warnT?`<div class="cf-warn">Only single selects can have conditions. Its ${nConds} condition${nConds>1?'s':''} will be removed when you save.</div>`:''}`;
  if(SEL(d.t))h+=`<div class="cf-f"><div class="cf-l">Options</div><div class="cf-ops">${d.sys?d.opts.map(o=>`<div class="cf-op ro">${E(o.v)}</div>`).join(''):d.opts.map((o,i)=>{const k=o.o?brCount(d.id,o.o):0;return `<div class="cf-op" data-oi="${i}"><span class="cf-oph" title="Drag to reorder" aria-label="Drag to reorder option ${i+1}"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="6" cy="4" r="1.1"/><circle cx="10" cy="4" r="1.1"/><circle cx="6" cy="8" r="1.1"/><circle cx="10" cy="8" r="1.1"/><circle cx="6" cy="12" r="1.1"/><circle cx="10" cy="12" r="1.1"/></svg></span><input data-p="opt" data-i="${i}" value="${E(o.v)}" placeholder="Option ${i+1}" aria-label="Option ${i+1}">${k?`<button class="cf-optgo" data-p="optgo" data-o="${E(o.o)}">Shows ${k}</button>`:''}<button class="icb" data-p="optdel" data-i="${i}" aria-label="Remove option">${ic('x',13,1.6)}</button></div>`}).join('')}${d.sys?'':`<button class="cf-plus cf-opadd" data-p="optadd">${ic('plus',14,1.6)}Add option</button>`}</div></div>`;
  h+=`<div class="cf-f"><div class="cf-l">Description</div><textarea class="cf-in" data-p="d" rows="2" placeholder="What it is and where it usually appears" aria-label="Description">${E(d.d||'')}</textarea></div>`;
  
@@ -14181,14 +14209,14 @@ function paint(focusSel){const d=P.d;const hasBr=!P.isNew&&ASSETS.some(a=>{const
  PANEL.querySelector('.cf-spf').innerHTML=`<span class="sp"></span><button class="cf-btn cf_ghost" data-p="close">Cancel</button><button class="cf-btn dark" data-p="save">${P.isNew?(P.cid?'Create and add':'Create field'):'Save'}</button>`;
  if(focusSel){const el=PANEL.querySelector(focusSel);el&&el.focus()}}
 function tryClose(){if(P&&P.dirty){closePanel();say('Changes discarded')}else closePanel()}
-function onPI(e){const p=e.target.dataset.p;if(!p)return;P.dirty=true;if(p==='n'){P.d.n=e.target.value;e.target.classList.remove('need');const er=PANEL.querySelector('.cf-err');er&&er.remove()}if(p==='u')P.d.u=e.target.value;if(p==='d')P.d.d=e.target.value;if(p==='opt')P.d.opts[+e.target.dataset.i].v=e.target.value}
+function onPI(e){const p=e.target.dataset.p;if(!p)return;P.dirty=true;if(p==='n'){P.d.n=e.target.value;e.target.classList.remove('need');const er=PANEL.querySelector('.cf-err');er&&er.remove()}if(p==='u')P.d.u=e.target.value;if(p==='cur')P.d.cur=e.target.value;if(p==='d')P.d.d=e.target.value;if(p==='opt')P.d.opts[+e.target.dataset.i].v=e.target.value}
 function onP(e){const b=e.target.closest('[data-p]');if(!b)return;const p=b.dataset.p;const d=P.d;
  if(p==='close'){tryClose();return}
  if(p==='type'){menu(b,TYPES.map(t=>mrow(`data-t="${t[0]}"`,t[0],t[1],d.t===t[0])).join(''),(ev)=>{const x=ev.target.closest('[data-t]');if(!x)return;closeMenu();d.t=x.dataset.t;if(SEL(d.t)&&!d.opts.length)d.opts=[{o:null,v:''},{o:null,v:''}];P.dirty=true;paint()},{w:b.offsetWidth});return}
  if(p==='optadd'){d.opts.push({o:null,v:''});P.dirty=true;paint(`[data-p="opt"][data-i="${d.opts.length-1}"]`);return}
  if(p==='optdel'){d.opts.splice(+b.dataset.i,1);P.dirty=true;paint();return}
  if(p==='req'){P.req=!P.req;P.dirty=true;b.classList.toggle('on');return}
- if(p==='usedd'){useDD(b,()=>d.use,u=>{d.use=u;P.dirty=true});return}
+ if(p==='usedd'){useDD(b,()=>d.use,u=>{d.use=u;P.dirty=true},useLock(d.id));return}
  if(p==='use'){const k=b.dataset.a;const u=new Set(d.use);u.has(k)?u.delete(k):u.add(k);d.use=ASSETS.map(a=>a[0]).filter(y=>u.has(y));P.dirty=true;b.classList.toggle('on');return}
  if(p==='optgo'){const o=b.dataset.o;let bid=null;const walk=items=>items.forEach(n=>{if(bid)return;if(n.k!=='f')return walk(n.items);if(n.f===d.id){const br=n.ifs.find(x=>x.v.includes(o));if(br){bid=br.id;return}}n.ifs.forEach(x=>walk(x.items))});walk(form());closePanel();window.EX.add(d.id);if(bid){fold.delete(bid);flash=bid}render();return}
  if(p==='save')commit()}
@@ -14198,20 +14226,34 @@ function commit(){const d=P.d;if(d.id==='dt')return commitDT();const nm=d.n.trim
  const dup=S.lib.find(x=>x.id!==d.id&&x.n.trim().toLowerCase()===nm.toLowerCase());if(dup){err(`${E(dup.n)} already exists.`);return}
  if(SEL(d.t)&&d.opts.filter(o=>o.v.trim()).length<2){const a=PANEL.querySelector('[data-p="opt"]');a&&a.classList.add('need');say('A select field needs at least two options');return}
  const ren={};const opts=[];d.opts.forEach(o=>{const v=o.v.trim();if(!v)return;opts.push(v);if(o.o&&o.o!==v)ren[o.o]=v});
- const prev0=L(d.id);const fd={id:d.id,n:nm,t:d.t,d:(d.d||'').trim(),use:d.use,req:P.req?1:0,by:(prev0&&prev0.by)||'Roger Bennett',upd:TODAY_ISO};if(d.sys)fd.sys=1;if(SEL(d.t))fd.opts=opts;if(d.t==='num'&&d.u)fd.u=d.u.trim();
+ const prev0=L(d.id);
+ Object.keys(useLock(d.id)).forEach(k=>{if(!d.use.includes(k))d.use=ASSETS.map(a=>a[0]).filter(y=>y===k||d.use.includes(y))});
+ /* 8 Dec D7: unticking Intake / Obligations on a field that is on those pages asks first, then takes it off them */
+ const lost=[];if(!P.isNew&&prev0)[['ik','Intake',intakeForms()],['ob','Obligations',['op']]].forEach(([k,lab,keys])=>{if((prev0.use||[]).includes(k)&&!d.use.includes(k)){const pl=placesOf(d.id,keys);if(pl.length)lost.push({lab,pl})}});
+ const lostPl=[...new Set(lost.flatMap(x=>x.pl))];const lostLab=lost.map(x=>x.lab).join(' and ');
+ if(lost.length&&!P.okLost){confirmBox(`Remove ${lostLab} from ${nm}?`,`${nm} is used on ${plTxt(lostPl)}. Removing ${lostLab} takes it off there too.`,'Remove',()=>{if(P){P.okLost=1;commit()}});return}
+ const undoLost=lost.length?snapUndo(`${nm} removed from ${plTxt(lostPl)}`):null;
+ const fd={id:d.id,n:nm,t:d.t,d:(d.d||'').trim(),use:d.use,req:P.req?1:0,by:(prev0&&prev0.by)||'Roger Bennett',upd:TODAY_ISO};if(d.sys)fd.sys=1;if(SEL(d.t))fd.opts=opts;if(d.t==='num'&&d.u&&d.u.trim())fd.u=d.u.trim();if(d.t==='cur')fd.cur=d.cur||'GBP';
  const i=S.lib.findIndex(x=>x.id===d.id);if(i>=0)S.lib[i]=fd;else S.lib.push(fd);
+ if(lost.length)lostPl.forEach(k=>stripF(S.forms[k],fd.id));
  // carry renamed / removed options into every form's conditions
- const keep=asset;ASSETS.forEach(a=>{asset=a[0];const walk=items=>items.forEach(n=>{if(n.k!=='f')return walk(n.items);if(n.f===fd.id){if(fd.t!=='one')n.ifs=[];else{n.ifs.forEach(b=>{if(b.op==='is')b.v=b.v.map(v=>ren[v]||v).filter(v=>opts.includes(v))});n.ifs=n.ifs.filter(b=>b.op!=='is'||b.v.length)}}n.ifs.forEach(b=>walk(b.items))});walk(form())});asset=keep;
+ Object.keys(S.forms).forEach(fk=>{const walk=items=>items.forEach(n=>{if(n.k!=='f')return walk(n.items||[]);if(n.f===fd.id){if(fd.t!=='one')n.ifs=[];else{n.ifs.forEach(b=>{if(b.op==='is')b.v=b.v.map(v=>ren[v]||v).filter(v=>opts.includes(v))});n.ifs=n.ifs.filter(b=>b.op!=='is'||b.v.length)}}n.ifs.forEach(b=>walk(b.items))});walk(S.forms[fk])});
   const wasNew=P.isNew,cid=P.cid,after=P.after,req=P.req;closePanel();
  if(wasNew&&cid){const node=f(fd.id);insertNode(cid,node,after);return}
- if(wasNew)form().push(f(fd.id));
- save();flash=wasNew?'lib'+fd.id:null;render();say(wasNew?`${fd.n} created`:'Saved')}
+ /* 8 Dec D6: a field made on the Fields page goes to the library only */
+ save();flash=wasNew?fd.id:null;render();if(undoLost){undoLost();return}say(wasNew?`${fd.n} created`:'Saved')}
+/* where a field sits: form keys of S.forms, and their names */
+const intakeForms=()=>[...new Set(['ik','ip',...(S.fm||[]).map(m=>m.id)])];
+function placesOf(fid,keys){return keys.filter(k=>S.forms[k]&&fieldsIn(S.forms[k]).has(fid))}
+const plName=k=>k==='ip'?'Intake properties':k==='op'?'Obligation properties':(fmOf(k)||{n:'Request Form'}).n;
+const plTxt=ks=>{const n=ks.map(plName);return n.length<2?n.join(''):n.slice(0,-1).join(', ')+' and '+n[n.length-1]};
+function stripF(items,fid){if(!items)return;for(let i=items.length-1;i>=0;i--){const n=items[i];if(n.k==='f'&&n.f===fid){items.splice(i,1);continue}if(n.k==='f')n.ifs.forEach(b=>stripF(b.items,fid));else stripF(n.items||[],fid)}}
 function commitDT(){const d=P.d;const nm=d.n.trim();const inp=PANEL.querySelector('[data-p="n"]');
  if(!nm){inp.classList.add('need');inp.focus();return}
  if(S.lib.some(x=>x.n.trim().toLowerCase()===nm.toLowerCase())){inp.classList.add('need');say(`${nm} already exists`);return}
  const ren={};const opts=[];d.opts.forEach(o=>{const v=o.v.trim();if(!v||opts.includes(v))return;opts.push(v);if(o.o&&o.o!==v)ren[o.o]=v});
  if(opts.length<2){say('Document type needs at least two options');return}
- DT.splice(0,DT.length,...opts);S.dtOpts=[...opts];S.dtName=nm==='Document type'?undefined:nm;S.dtDesc=(d.d||'').trim();S.dtUse=d.use;S.dtReq=P.req?1:0;S.dtUpd=TODAY_ISO;
+ DT.splice(0,DT.length,...opts);S.dtOpts=[...opts];S.dtName=nm==='Document type'?undefined:nm;S.dtDesc=(d.d||'').trim();S.dtUse=d.use.includes('ik')?d.use:ASSETS.map(x=>x[0]).filter(k=>k==='ik'||d.use.includes(k));S.dtReq=1;S.dtUpd=TODAY_ISO;
  const walk=items=>{for(let i=items.length-1;i>=0;i--){const n=items[i];if(n.k==='c'){n.v=n.v.map(v=>ren[v]||v).filter(v=>opts.includes(v));if(!n.v.length){items.splice(i,1);continue}walk(n.items)}else if(n.k==='f')n.ifs.forEach(b=>walk(b.items));else walk(n.items||[])}};Object.keys(S.forms).forEach(k=>walk(S.forms[k]));
  closePanel();save();render();say('Saved')}
 function openDT(){closePanel();let req=S.dtReq!==0;let use=[...(S.dtUse||ASSETS.map(a=>a[0]))];
@@ -14241,14 +14283,14 @@ const chOf=m=>m.def?CH.map(c=>c[0]).filter(k=>!S.fm.some(o=>!o.def&&o.used.inclu
 const ownerOf=k=>S.fm.find(o=>!o.def&&o.used.includes(k))||defForm();
 function usedTxt(m){const ks=chOf(m);const parts=ks.length===CH.length?['All channels']:ks.map(k=>CHN[k]);if(m.link)parts.push('Shareable link');return parts.length?parts.join(', '):'<i>Not used yet</i>'}
 function touch(){const m=fmOf(CURF);if(m)m.upd='Today'}
-function formRowsH({req:req0,chev,blk,ex,dts}){const PR=PROPS[CURF];const req=PR?()=>'':req0;
+function formRowsH({req:req0,chev,blk,ex,dts}){const PR=PROPS[CURF];const req=PR?()=>'':req0;const LTIP=PR?'Always shown. Can’t be removed or moved.':'Always on the form. Can’t be removed or moved.';
  const head=`<div class="cf-g cf-gh"><span>${PR?'Property':'Field'}</span><span>Type</span><span></span><span>${PR?'':'Required'}</span><span></span></div>`;
  const dton=dts.length>0&&ex.has('DT');
- let h=S.dtRemoved||(PR&&!PR.dt)?'':`<div class="cf-g cf-gl${dton?' cf_open':''}"${dts.length?' data-ex="DT"':''} data-key="DT" style="--lv:0"><span class="cf-drag cf-lkl" data-tip="Always on the form. Can’t be removed or moved." aria-label="Locked">${ic('lock',11,1.25)}</span><span class="cf-gn">${ic('one')}<button class="cf-gname" data-x="opendt">${E(DTN())}</button></span><span class="cf-gt">Single select</span><span class="cf-gu"></span><span class="cf-gr">${req(S.dtReq!==0,0,'dt')}</span><span class="cf-ga cf-gk"><button class="icb cf-gac" data-x="adddt" data-c="root" data-tip="Add condition" aria-label="Add condition">${ic('plus',15,1.6)}</button><span class="cf-gmore0"></span>${dts.length?chev(dton):'<span class="cf-gchev"></span>'}</span></div>`+(dton?`<div class="cf-gx">${dts.map(c=>blk(c,1)).join('')}${addcH('DT',1,cwFree('DT').length)}</div>`:'');
+ let h=S.dtRemoved||(PR&&!PR.dt)?'':`<div class="cf-g cf-gl${dton?' cf_open':''}"${dts.length?' data-ex="DT"':''} data-key="DT" style="--lv:0"><span class="cf-drag cf-lkl" data-tip="${LTIP}" aria-label="Locked">${ic('lock',11,1.25)}</span><span class="cf-gn">${ic('one')}<button class="cf-gname" data-x="opendt">${E(DTN())}</button></span><span class="cf-gt">Single select</span><span class="cf-gu"></span><span class="cf-gr">${req(true,1,'dt')}</span><span class="cf-ga cf-gk"><button class="icb cf-gac" data-x="adddt" data-c="root" data-tip="Add condition" aria-label="Add condition">${ic('plus',15,1.6)}</button><span class="cf-gmore0"></span>${dts.length?chev(dton):'<span class="cf-gchev"></span>'}</span></div>`+(dton?`<div class="cf-gx">${dts.map(c=>blk(c,1)).join('')}${addcH('DT',1,cwFree('DT').length)}</div>`:'');
  const tops=[];const w=items=>items.forEach(n=>{if(n.k==='s')w(n.items);else if(n.k==='f')tops.push(n)});w(form());
- const LK=PR?PR.lock:CURF==='ik'?(window.CF_LOCKF||[]):[];const LKH=`<span class="cf-glk" data-tip="Always on the form. Can’t be removed or moved.">${ic('lock',13,1.7)}</span>`;const isL=n=>LK.includes(n.f);const dtH=h;h='';let dtDone=!LK.length;
+ const LK=PR?PR.lock:CURF==='ik'?FLOCK:[];const isL=n=>LK.includes(n.f);const dtH=h;h='';let dtDone=!LK.length;
  const rowH=n=>{const fd=L(n.f);if(!fd)return '';const lk=isL(n);const has=n.ifs.filter(b=>!b.draft).length>0;const on=has&&ex.has(fd.id);
-  return `<div class="cf-g cf-gl${on?' cf_open':''}${lk?' cf-glock':''}"${has?` data-ex="${fd.id}"`:''} data-key="${fd.id}" style="--lv:0">${lk?`<span class="cf-drag cf-lkl" data-tip="Always on the form. Can’t be removed or moved." aria-label="Locked">${ic('lock',11,1.25)}</span>`:`<button class="cf-drag" data-drag="${fd.id}" aria-label="Drag to reorder" data-tip="Drag to reorder">${ic('grip',14,1.6)}</button>`}<span class="cf-gn">${ic(fd.t)}<button class="cf-gname" data-x="openlib" data-f="${fd.id}">${E(fd.n)}</button></span><span class="cf-gt">${TN[fd.t]}</span><span class="cf-gu"></span><span class="cf-gr">${req(RQ(n),0,'n:'+n.id)}</span><span class="cf-ga cf-gk">${fd.t==='one'?`<button class="icb cf-gac" data-x="branch" data-id="${n.id}" data-tip="Add condition" aria-label="Add condition">${ic('plus',15,1.6)}</button>`:''}${lk?'<span class="cf-gmore0"></span>':`<button class="icb cf-gmore" data-x="qmore" data-id="${n.id}" aria-label="More">${ic('dots',16)}</button>`}${has?chev(on):'<span class="cf-gchev"></span>'}</span></div>`+(on?`<div class="cf-gx">${n.ifs.map(b=>blk(b,1)).join('')}${addcH(n.id,1,cwFree(n).length)}</div>`:'')};
+  return `<div class="cf-g cf-gl${on?' cf_open':''}${lk?' cf-glock':''}"${has?` data-ex="${fd.id}"`:''} data-key="${fd.id}" style="--lv:0">${lk?`<span class="cf-drag cf-lkl" data-tip="${LTIP}" aria-label="Locked">${ic('lock',11,1.25)}</span>`:`<button class="cf-drag" data-drag="${fd.id}" aria-label="Drag to reorder" data-tip="Drag to reorder">${ic('grip',14,1.6)}</button>`}<span class="cf-gn">${ic(fd.t)}<button class="cf-gname" data-x="openlib" data-f="${fd.id}">${E(fd.n)}</button></span><span class="cf-gt">${TN[fd.t]}</span><span class="cf-gu"></span><span class="cf-gr">${req(RQ(n),!PR&&CURF==='ik'&&AREQ.includes(n.f),'n:'+n.id)}</span><span class="cf-ga cf-gk">${fd.t==='one'?`<button class="icb cf-gac" data-x="branch" data-id="${n.id}" data-tip="Add condition" aria-label="Add condition">${ic('plus',15,1.6)}</button>`:''}${lk?'<span class="cf-gmore0"></span>':`<button class="icb cf-gmore" data-x="qmore" data-id="${n.id}" aria-label="More">${ic('dots',16)}</button>`}${has?chev(on):'<span class="cf-gchev"></span>'}</span></div>`+(on?`<div class="cf-gx">${n.ifs.map(b=>blk(b,1)).join('')}${addcH(n.id,1,cwFree(n).length)}</div>`:'')};
  /* 6 Dec: locked order is Request title, Document type, Counterparty name, Counterparty address */
  const secs=PR?form().filter(n=>n.k==='s'):[];
  if(PR&&secs.length){/* 8 Dec: Intake properties keep the Details tab's sections; Document type sits after Request type */
@@ -14271,7 +14313,7 @@ function renderForm(){const sY=main.scrollTop;const nsc=st.querySelector('.cf-nl
  let ch=false;fieldsIn(form()).forEach(id=>{const x=L(id);if(x&&!(x.use||[]).includes('ik')){x.use=[...(x.use||[]),'ik'];ch=true}});if(ch)save();
  const chips=(()=>{const ks=chOf(m);const a=ks.length===CH.length&&m.def?['<span class="cf-chp">All channels</span>']:ks.map(k=>`<span class="cf-chp">${E(CHN[k])}</span>`);if(m.link)a.push('<span class="cf-chp">Shareable link</span>');return a.length?a.join(''):'<span class="cf-uno">Not used yet</span>'})();
  st.innerHTML=`<div class="cf-wrap">${navH('forms')}<div class="cf-main cf-fp">
- <div class="pb-top"><h2 class="cf-fh"><button class="cf-fren" data-x="fren" data-tip="Rename">${E(m.n)}</button></h2><div class="cf-act"><button class="cf-btn cf-prvb" data-x="fprev">${ic('eye',15,1.5)}Preview</button><button class="cf-btn dark cf-hadd" data-x="addq" data-c="root">${ic('plus',14,1.6)}Add field</button></div></div>
+ <div class="pb-top"><h2 class="cf-fh">${E(m.n)}</h2><div class="cf-act"><button class="cf-btn cf-prvb" data-x="fprev">${ic('eye',15,1.5)}Preview</button><button class="cf-btn dark cf-hadd" data-x="addq" data-c="root">${ic('plus',14,1.6)}Add field</button></div></div>
  <div class="cf-body solo"><div class="cf-ed">${listH2()}</div></div></div></div>`;
  const nl_=st.querySelector('.cf-nl');nl_&&(nl_.scrollTop=nsc);main.scrollTop=sY;
  if(flash){let el=st.querySelector(`[data-id="${flash}"],[data-key="${flash}"]`);if(el){el.classList.add('cf-flash')}flash=null}}
@@ -14304,11 +14346,11 @@ function formMenu(anchor,id){const m=fmOf(id);
   if(k==='dup'){const nid2=uid('fm');let n='Copy of '+m.n;let i=2;while(S.fm.some(x=>x.n===n))n=`Copy of ${m.n} (${i++})`;S.forms[nid2]=reid(clone(S.forms[id]));S.fm.splice(S.fm.indexOf(m)+1,0,{id:nid2,n,def:0,used:[],link:0,upd:'Today'});save();render();say(`${n} created`);return}
   if(k==='def'){const u=snapUndo(`${m.n} is now the default`);S.fm.forEach(x=>{x.def=x===m?1:0});m.used=[];m.link=0;save();render();u();return}
   if(k==='del'){const u=snapUndo(m.used.length?`${m.n} deleted. Its channels now use ${defForm().n}`:`${m.n} deleted`);S.fm=S.fm.filter(x=>x!==m);delete S.forms[id];save();render();u()}},{w:200,align:'right'})}
-function qMenu(anchor,id){const r=find(id);if(!r)return;const n=r.n;const fd=L(n.f);
- const lk=(window.CF_LOCKF||[]).includes(n.f)&&CURF==='ik';menu(anchor,mrow('data-k="edit"','pen','Edit field')+(fd.t==='one'?mrow('data-k="cond"','plus','Add condition'):'')+(lk?'':'<div class="cf-msep"></div>'+mrow('data-k="rm"','trash','Remove from form',undefined,'','red')),ev=>{const b=ev.target.closest('[data-k]');if(!b)return;closeMenu();const k=b.dataset.k;
+function qMenu(anchor,id){const r=find(id);if(!r)return;const n=r.n;const fd=L(n.f);const PR=PROPS[CURF];
+ const lk=PR?PR.lock.includes(n.f):CURF==='ik'&&FLOCK.includes(n.f);menu(anchor,mrow('data-k="edit"','pen','Edit field')+(fd.t==='one'?mrow('data-k="cond"','plus','Add condition'):'')+(lk?'':'<div class="cf-msep"></div>'+mrow('data-k="rm"','trash',PR?'Remove':'Remove from form',undefined,'','red')),ev=>{const b=ev.target.closest('[data-k]');if(!b)return;closeMenu();const k=b.dataset.k;
   if(k==='edit'){openField(n.f,id);return}
-  if(k==='cond'){startCond(n);return}
-  if(k==='rm'){const go=()=>{const u=snapUndo(`${fd.n} removed from ${fmOf(CURF).n}`);r.arr.splice(r.i,1);touch();save();render();u()};const nc=countConds(n.ifs);if(!nc){go();return}const nf=n.ifs.reduce((a,b)=>a+countF(b.items),0);confirmBox(`Remove ${fd.n}?`,`It has ${nc} condition${nc>1?'s':''} with ${nf} field${nf>1?'s':''} under ${nc>1?'them':'it'}. They are removed too.`,'Remove',go)}},{w:210,align:'right'})}
+  if(k==='cond'){cwOpen({own:n});return}/* 8 Dec D9: same window as the row's + */
+  if(k==='rm'){const where=PR?PR.title:(fmOf(CURF)||{n:'Request Form'}).n;const go=()=>{const u=snapUndo(`${fd.n} removed from ${where}`);r.arr.splice(r.i,1);touch();save();render();u()};const nc=countConds(n.ifs);if(!nc){go();return}const nf=n.ifs.reduce((a,b)=>a+countF(b.items),0);confirmBox(`Remove ${fd.n}?`,`It has ${nc} condition${nc>1?'s':''} with ${nf} field${nf>1?'s':''} under ${nc>1?'them':'it'}. They are removed too.`,'Remove',go)}},{w:210,align:'right'})}
 function countConds(ifs){let k=0;ifs.forEach(b=>{if(b.draft)return;k++;directFields(b.items).forEach(n=>k+=countConds(n.ifs))});return k}
 function confirmBox(title,text,ok,onOk){cwClose();const sc=document.createElement('div');sc.className='cf-scrim cf-scrim2';const el=document.createElement('aside');el.className='cf-sp cf-modal cf-cfm';el.setAttribute('role','alertdialog');el.innerHTML=`<div class="cf-sph"><h4>${E(title)}</h4></div><div class="cf-spb"><p>${E(text)}</p></div><div class="cf-spf"><span class="sp"></span><button class="cf-btn cf_ghost" data-c="no">Cancel</button><button class="cf-btn cf-red" data-c="ok">${E(ok)}</button></div>`;const close=()=>{sc.remove();el.remove();document.removeEventListener('keydown',kd,true)};const kd=e=>{if(e.key==='Escape'){e.stopPropagation();close()}};document.addEventListener('keydown',kd,true);sc.onclick=close;el.onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;close();if(b.dataset.c==='ok')onOk()};document.body.append(sc,el);setTimeout(()=>el.querySelector('[data-c=ok]').focus(),50)}
 function startFRen(){const h=st.querySelector('.cf-fren');if(!h)return;const m=fmOf(CURF);const inp=document.createElement('input');inp.className='cf-ren cf-fren-in';inp.value=m.n;inp.setAttribute('aria-label','Form name');h.replaceWith(inp);inp.focus();inp.select();let done=false;
@@ -14319,7 +14361,6 @@ function formsClick(x,k,id,e){
  if(k==='fnew'){newFormModal();return true}
  if(k==='fmore'){e.stopPropagation();formMenu(x,id);return true}
  if(k==='fused2'){usedPop(x);return true}
- if(k==='fren'){startFRen();return true}
  if(k==='fprev'){openPrev();return true}
  if(k==='ftry'){PV='ik';openTry();PANEL&&PANEL.classList.add('cf_nopv');return true}
  if(k==='qmore'){qMenu(x,id);return true}
@@ -14351,10 +14392,10 @@ function cwFree(own){const t=cwTaken(own,null);return (cwSrc(own).opts||[]).filt
 function cwPaint(focus){const c=CW;const src=cwSrc(c.own);const ps=cwParents();
  const ownSel=`<select class="cf-in cf-sel" data-k="own" ${c.bid?'disabled':''} aria-label="When filling out">${ps.map(p=>`<option value="${p.key}"${(p.own===c.own)?' selected':''}>${E(p.fd.n)}${p.ctx?` · inside “${E(p.ctx)}”`:''}</option>`).join('')}</select>`;
  const vals=c.v.length?c.v.map(v=>`<span class="cf-chp">${E(v)}</span>`).join(''):'<span class="cf-cwph">Choose answers</span>';
- const rowsH=c.picked.map((p,i)=>{const fd=L(p.f);return `<div class="cf-cwr">${ic(fd.t,15)}<span class="cf_t">${E(fd.n)}</span><button class="cf-cwreq${p.req?' on':''}" data-k="req" data-i="${i}" aria-pressed="${p.req}" data-tip="${p.req?'Make optional':'Make required'}">${p.req?'Required':'Optional'}</button><button class="icb" data-k="rm" data-i="${i}" aria-label="Remove ${E(fd.n)}">${ic('x',13,1.6)}</button></div>`}).join('');
+ const PRc=PROPS[CURF];const rowsH=c.picked.map((p,i)=>{const fd=L(p.f);return `<div class="cf-cwr">${ic(fd.t,15)}<span class="cf_t">${E(fd.n)}</span>${PRc?'':`<button class="cf-cwreq${p.req?' on':''}" data-k="req" data-i="${i}" aria-pressed="${p.req}" data-tip="${p.req?'Make optional':'Make required'}">${p.req?'Required':'Optional'}</button>`}<button class="icb" data-k="rm" data-i="${i}" aria-label="Remove ${E(fd.n)}">${ic('x',13,1.6)}</button></div>`}).join('');
  const ql=c.q.trim().toLowerCase();const have=new Set(c.picked.map(p=>p.f));const ownF=c.own==='DT'?'':c.own.f;
  const sib=new Set(cwBrs(c.own));const onForm=new Set();const wk=(items,inSib)=>items.forEach(n=>{if(n.k==='f'){if(!inSib)onForm.add(n.f);n.ifs.forEach(b=>wk(b.items,inSib||sib.has(b)))}else wk(n.items||[],inSib||sib.has(n))});wk(form(),false);
- const opts=S.lib.filter(x=>x.id!==ownF&&!have.has(x.id)&&(!ql||x.n.toLowerCase().includes(ql))).sort((a,b2)=>(onForm.has(a.id)?1:0)-(onForm.has(b2.id)?1:0));
+ const AS=PRc?PRc.asset:'ik';const opts=S.lib.filter(x=>x.id!==ownF&&!have.has(x.id)&&(x.use||[]).includes(AS)&&(!ql||x.n.toLowerCase().includes(ql))).sort((a,b2)=>(onForm.has(a.id)?1:0)-(onForm.has(b2.id)?1:0));
  const dd=c.dd?`<div class="cf-cwdd"><button class="cf-cwo cf-cwnew" data-k="new">${ic('plus',15,1.6)}<span>${c.q.trim()?`Create field “${E(c.q.trim())}”`:'Create new field'}</span></button>${opts.slice(0,40).map(x=>onForm.has(x.id)?`<div class="cf-cwo cf-cwoff" aria-disabled="true">${ic(x.t,15)}<span>${E(x.n)}</span><em>Already on the form</em></div>`:`<button class="cf-cwo" data-f="${x.id}">${ic(x.t,15)}<span>${E(x.n)}</span><em>${TN[x.t]}</em></button>`).join('')||'<div class="cf-cpnone">No fields match</div>'}</div>`:'';
  const ok=c.v.length&&c.picked.length;
  CWEL.innerHTML=`<div class="cf-sph"><h4>${c.bid?'Edit condition':'New condition'}</h4><button class="icb" data-k="close" aria-label="Close">${ic('x',16,1.6)}</button></div>
@@ -14458,10 +14499,12 @@ function bind(){
   if(k==='fused'||k==='ftype'){const isU=k==='fused';const key=isU?'CF_FU':'CF_FT';const opts=isU?ASSETS.map(a=>[a[0],a[1],S.lib.filter(f2=>usedIn(f2.id).includes(a[0])).length]):TYPES.map(t=>[t[0],t[1],S.lib.filter(f2=>f2.t===t[0]).length]).filter(o=>o[2]);
    const draw=()=>{const sel=window[key]||[];return opts.map(o=>`<button class="cf-mr cf-mrck${sel.includes(o[0])?' on':''}" data-o="${o[0]}" role="checkbox" aria-checked="${sel.includes(o[0])}"><span class="cf-cb">${ic('check',11,2.2)}</span><span class="cf_t">${E(o[1])}</span><em>${o[2]}</em></button>`).join('')+(sel.length?`<div class="cf-msep"></div><button class="cf-mr" data-clr="1"><span class="cf_t">Clear</span></button>`:'')};
    menu(x,draw(),(ev,m)=>{if(ev.target.closest('[data-clr]')){window[key]=[];closeMenu();render();return}const b=ev.target.closest('[data-o]');if(!b)return;const sel=new Set(window[key]||[]);sel.has(b.dataset.o)?sel.delete(b.dataset.o):sel.add(b.dataset.o);window[key]=[...sel];const y=main.scrollTop;const keep=M;M=null;render();M=keep;const nb=st.querySelector(`[data-x="${k}"]`);if(nb){M.anchor=nb;nb.classList.add('open')}m.innerHTML=draw();main.scrollTop=y},{w:240});return}
-  if(k==='rowmore'){const fid=x.dataset.f;const isDT=fid==='DT';const fixed=isDT||(window.CF_LOCKF||[]).includes(fid);menu(x,mrow('data-k="edit"','pen','Edit')+(fixed?'':'<div class="cf-msep"></div>'+mrow('data-k="del"','trash','Remove',undefined,'','red')),(ev)=>{const b=ev.target.closest('[data-k]');if(!b)return;closeMenu();
+  if(k==='rowmore'){const fid=x.dataset.f;const isDT=fid==='DT';const fixed=isDT||NODEL.includes(fid);menu(x,mrow('data-k="edit"','pen','Edit')+(fixed?'':'<div class="cf-msep"></div>'+mrow('data-k="del"','trash','Remove',undefined,'','red')),(ev)=>{const b=ev.target.closest('[data-k]');if(!b)return;closeMenu();
     if(b.dataset.k==='edit'){isDT?openField('dt'):openField(fid);return}
     if(isDT){const u=snapUndo('Document type removed');S.dtRemoved=1;Object.keys(S.forms).forEach(a=>{const strip=items=>{for(let i2=items.length-1;i2>=0;i2--){const n=items[i2];if(n.k==='c'){items.splice(i2,1);continue}if(n.k==='f')n.ifs.forEach(b2=>strip(b2.items));else strip(n.items||[])}};strip(S.forms[a])});window.EX.delete('DT');save();render();u();return}
-    const fd=L(fid);const u=snapUndo(`${fd.n} deleted`);S.lib=S.lib.filter(x2=>x2.id!==fid);const strip=items=>{for(let i=items.length-1;i>=0;i--){const n=items[i];if(n.k==='f'&&n.f===fid){items.splice(i,1);continue}if(n.k==='f')n.ifs.forEach(b2=>strip(b2.items));else strip(n.items)}};Object.keys(S.forms).forEach(a=>strip(S.forms[a]));window.EX.delete(fid);save();render();u()},{w:200,align:'right'});return}
+    const fd=L(fid);const go=()=>{const u=snapUndo(`${fd.n} deleted`);S.lib=S.lib.filter(x2=>x2.id!==fid);Object.keys(S.forms).forEach(a=>stripF(S.forms[a],fid));window.EX.delete(fid);save();render();u()};
+    /* 8 Dec D5: a field in use asks first */
+    const pl=placesOf(fid,Object.keys(S.forms));if(!pl.length){go();return}confirmBox(`Delete ${fd.n}?`,`It is used on ${plTxt(pl)}. Deleting it removes it from there too.`,'Delete',go)},{w:200,align:'right'});return}
   if(k==='openlib'){openField(x.dataset.f);return}
   if(k==='newlib'){openField(null);return}
   if(k==='ans'){e.stopPropagation();const bn=find(id).n;ansMenu(x,bn,bn.draft?{done:true}:undefined);return}
@@ -14495,7 +14538,7 @@ afterBranch=(b,fn)=>{if(variant==='a'){const own=b.k==='c'?'DT':(fn||brOwner(b.i
  if(variant==='b'){const V=bv();const fd=L(fn.f);V[fn.f]=b.op==='over'?b.v+1:(fd.t==='many'?[b.v[0]]:b.v[0]);render();const a=st.querySelector(`[data-c="${b.id}"][data-x="add"]`);if(a){a.scrollIntoView({block:'center'});a.classList.add('cf-flash');setTimeout(()=>addMenu(a,b.id,{secs:true}),30)}}
  if(variant==='c'){const P_=path();let lvl=P_.findIndex(x=>x.f===fn.id);if(lvl<0){lvl=P_.length}P_.length=lvl;P_.push(b.op==='over'?{f:fn.id,b:b.id}:{f:fn.id,o:b.v[0]});render();const a=st.querySelector(`[data-c="${b.id}"][data-x="add"]`);a&&setTimeout(()=>addMenu(a,b.id,{secs:true}),30)}};
 
-document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(M){closeMenu();e.stopPropagation();return}if(PANEL){tryClose();e.stopPropagation()}},true);
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(document.querySelector('.cf-cfm'))return;if(M){closeMenu();e.stopPropagation();return}if(PANEL){tryClose();e.stopPropagation()}},true);
 
 /* ---- rail + routing ---- */
 const nav=document.getElementById('nav');
@@ -14507,7 +14550,12 @@ if(!st){st=document.createElement('section');st.className='view';st.dataset.view
 bind();
 const sync=()=>{const h=location.hash;const inS=/^#settings/.test(h);document.body.classList.toggle('cf-st',inS);if(inS)window.__cfLast=h;else window.__cfBack=h||'#';if(inS){const m=h.match(/fields\/(\w+)/);if(m)asset=m[1]==='lib'?'lib':'ik';render()}else{closePanel();const sw=document.getElementById('cf-sw');sw&&(sw.hidden=true)}};
 addEventListener('hashchange',sync);sync();
-window.CF={reorderForm(order){const arr=form();const fs=arr.filter(n=>n.k==='f');const rest=arr.filter(n=>n.k!=='f');const by=Object.fromEntries(fs.map(n=>[n.f,n]));const out=order.map(k=>by[k]).filter(Boolean);fs.forEach(n=>{if(!out.includes(n))out.push(n)});arr.splice(0,arr.length,...out,...rest);touch();save()},nav:a=>navH(a),ic:(k,s,w)=>ic(k,s,w),fields:()=>[...(S.dtRemoved?[]:[{id:'dt',n:'Document type',t:'one',opts:DT}]),...S.lib],save:()=>save(),S:()=>S,reset(){S=seed();save();Object.keys(BV).forEach(k=>delete BV[k]);Object.keys(PATH).forEach(k=>delete PATH[k]);Object.keys(TV).forEach(k=>delete TV[k]);render()},set(v){variant=v;render()}};
+window.CF={/* 8 Dec D13: properties pages save the order inside and between sections. seq = [[sectionId|null, fieldId], …] in page order */
+ reorderSecs(seq){const arr=form();const secs=arr.filter(n=>n.k==='s');const by={};const w=items=>items.forEach(n=>{if(n.k==='f')by[n.f]=n;else if(n.k==='s')w(n.items)});w(arr);
+  const moved=new Set(seq.map(x=>x[1]).filter(k=>by[k]));const bk=new Map([[null,[]],...secs.map(x=>[x.id,[]])]);seq.forEach(([sid,k])=>{if(by[k])(bk.get(bk.has(sid)?sid:null)).push(by[k])});
+  secs.forEach(x=>{const rest=x.items.filter(n=>!(n.k==='f'&&moved.has(n.f)));x.items.splice(0,x.items.length,...bk.get(x.id),...rest)});
+  const rest=arr.filter(n=>!(n.k==='f'&&moved.has(n.f)));arr.splice(0,arr.length,...bk.get(null),...rest);touch();save()},
+ reorderForm(order){const arr=form();const fs=arr.filter(n=>n.k==='f');const rest=arr.filter(n=>n.k!=='f');const by=Object.fromEntries(fs.map(n=>[n.f,n]));const out=order.map(k=>by[k]).filter(Boolean);fs.forEach(n=>{if(!out.includes(n))out.push(n)});arr.splice(0,arr.length,...out,...rest);touch();save()},nav:a=>navH(a),ic:(k,s,w)=>ic(k,s,w),fields:()=>[...(S.dtRemoved?[]:[{id:'dt',n:'Document type',t:'one',opts:DT}]),...S.lib],save:()=>save(),S:()=>S,reset(){S=seed();save();Object.keys(BV).forEach(k=>delete BV[k]);Object.keys(PATH).forEach(k=>delete PATH[k]);Object.keys(TV).forEach(k=>delete TV[k]);render()},set(v){variant=v;render()}};
 })();
 
 document.addEventListener('click',e=>{const r=e.target.closest('[data-ex]');if(!r||e.target.closest('button'))return;const k=r.dataset.ex;window.EX.has(k)?window.EX.delete(k):window.EX.add(k);CF.set('a')});
@@ -14539,6 +14587,7 @@ document.addEventListener('click',e=>{const r=e.target.closest('[data-ex]');if(!
   const order=[];[...d.slot.parentElement.children].forEach(x=>{if(x===d.slot)order.push(d.key);else if(x.matches('.cf-gl[data-key]')&&x!==d.row)order.push(x.dataset.key)});
   const sr=d.slot.getBoundingClientRect();const a=d.ghost.animate([{top:d.ghost.style.top},{top:sr.top+'px'}],{duration:140,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'});
   let done=false;const fin=()=>{if(done)return;done=true;d.ghost.remove();document.body.classList.remove('cf-dragging');
+   if(st.querySelector('.cf-props')){const seq=[];let sec=null;[...d.slot.parentElement.children].forEach(x=>{if(x.matches('.cf-gsec[data-sec]'))sec=x.dataset.sec;else if(x===d.slot)seq.push([sec,d.key]);else if(x.matches('.cf-gl[data-key]')&&x!==d.row&&x.dataset.key!=='DT')seq.push([sec,x.dataset.key])});CF.reorderSecs(seq);CF.set('a');const nr1=st.querySelector(`.cf-gl[data-key="${d.key}"]`);nr1&&nr1.classList.add('cf-flash');return}
    if(st.querySelector('.cf-fp')){CF.reorderForm(order.filter(k=>k!=='DT'));CF.set('a');const nr0=st.querySelector(`.cf-gl[data-key="${d.key}"]`);nr0&&nr0.classList.add('cf-flash');return}
    const S=CF.S();const dI=order.indexOf('DT');if(dI>=0)S.dtBefore=dI+1<order.length?order[dI+1]:null;const vis=order.filter(k=>k!=='DT');const byId=Object.fromEntries(S.lib.map(f=>[f.id,f]));
    const out=[];let vi=0;S.lib.forEach(f=>{if(vis.includes(f.id))out.push(byId[vis[vi++]]);else out.push(f)});S.lib.splice(0,S.lib.length,...out);
@@ -14572,9 +14621,14 @@ const SDESC={'When it applies':'Which requests this rule picks up.','Applies to'
 const lrow=(label,hint,ctl,cls='')=>{const d=hint||SDESC[label]||'';return `<section class="sl-row sl-sec${cls?' '+cls:''}"><div class="sl-lb"><h3>${label}</h3>${d?`<p>${d}</p>`:''}</div><div class="sl-ctl">${ctl}</div></section>`};
 const tog=(attrs,on,label)=>`<button class="sl-tog${on?' on':''}" ${attrs} role="switch" aria-checked="${!!on}" aria-label="${label}"></button>`;
 
+/* 7 Dec (PM D32): warning window, same look as the Fields page confirm (cf-scrim2 + cf-modal cf-cfm) */
+function confirmBox(title,text,ok,onOk,danger){const sc=document.createElement('div');sc.className='cf-scrim cf-scrim2';const el=document.createElement('aside');el.className='cf-sp cf-modal cf-cfm';el.setAttribute('role','alertdialog');el.setAttribute('aria-label',title);el.innerHTML=`<div class="cf-sph"><h4>${E(title)}</h4></div><div class="cf-spb"><p>${E(text)}</p></div><div class="cf-spf"><span class="sp"></span><button class="cf-btn cf_ghost" data-c="no">Cancel</button><button class="cf-btn ${danger?'cf-red':'dark'}" data-c="ok">${E(ok)}</button></div>`;const close=()=>{sc.remove();el.remove();document.removeEventListener('keydown',kd,true)};const kd=e=>{if(e.key==='Escape'){e.stopPropagation();close()}};document.addEventListener('keydown',kd,true);sc.onclick=close;el.onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;close();if(b.dataset.c==='ok')onOk()};document.body.append(sc,el);setTimeout(()=>el.querySelector('[data-c=ok]').focus(),50)}
+/* 7 Dec (PM D24): a condition with no field or no value blocks Save; returns the paths of the empty ones */
+const emptyConds=p=>{const out=[];const bad=c=>!c.f||(Array.isArray(c.v)?!c.v.length:!String(c.v??'').trim());(p.conds||[]).forEach((c,i)=>{if(c.g)(c.items||[]).forEach((x,j)=>{if(bad(x))out.push(i+'.'+j)});else if(bad(c))out.push(''+i)});return out};
 function mk(C){
  let D;try{D=JSON.parse(localStorage.getItem(C.LS))}catch(e){}
  if(!D||!D.pol)D=C.seed();
+ C.fixDef&&C.fixDef(D.def);
  const save=()=>{try{localStorage.setItem(C.LS,JSON.stringify(D))}catch(e){}};
  const FL=()=>[...window.CF.fields(),...(C.extra||[])];
  const FD=id=>FL().find(f=>f.id===id);
@@ -14585,8 +14639,8 @@ function mk(C){
  function applies(p){if(p.id==='def')return `<span class="sl-mu">${C.defWhen}</span>`;if(!p.conds.length)return '<span class="sl-mu">No conditions yet</span>';const first=p.conds[0];const txt=first.g?`${first.items.length} grouped conditions`:condTxt(first);const more=p.conds.length-1;return `${txt}${more?` <span class="sl-mu">${p.cj} ${more} more</span>`:''}`}
 
  /* list */
- function listH(){const rows=D.pol.map((p,i)=>`<div class="sl-r ${C.key}${flash===p.id?' cf-flash':''}${p.on?'':' off'}" data-p="${p.id}"><button class="sl-drag" data-sdrag="${p.id}" aria-label="Drag to reorder" data-tip="Drag to reorder">${ic('grip',14,1.6)}</button><span class="sl-on">${tog(`data-s="tog" data-id="${p.id}"`,p.on,'On')}</span><button class="sl-nm" data-s="open" data-id="${p.id}"><span>${E(p.name)}</span>${p.desc?`<small>${E(p.desc)}</small>`:''}</button>${C.cellsH?C.cellsH(p):`<div class="sl-ap">${applies(p)}</div>${C.thenCell?`<div class="sl-ap">${C.thenCell(p)}</div>`:''}`}<span class="sl-ac"><button class="icb" data-s="more" data-id="${p.id}" aria-label="More">${ic('dots',16)}</button></span></div>`).join('');
-  const d=D.def;const dr=`<div class="sl-r ${C.key} sl-def${flash==='def'?' cf-flash':''}"><span></span><span class="sl-on" data-tip="Always on"><button class="sl-tog on sl-lock" disabled aria-label="Always on"></button></span><button class="sl-nm" data-s="open" data-id="def"><span>${E(d.name)}</span>${d.desc?`<small>${E(d.desc)}</small>`:''}</button>${C.cellsH?C.cellsH(d):`<div class="sl-ap">${applies(d)}</div>${C.thenCell?`<div class="sl-ap">${C.thenCell(d)}</div>`:''}`}<span class="sl-ac"><button class="icb" data-s="more" data-id="def" aria-label="More">${ic('dots',16)}</button></span></div>`;
+ function listH(){const rows=D.pol.map((p,i)=>`<div class="sl-r ${C.key}${flash===p.id?' cf-flash':''}${p.on?'':' off'}" data-p="${p.id}"><button class="sl-drag" data-sdrag="${p.id}" aria-label="Drag to reorder" data-tip="Drag to reorder">${ic('grip',14,1.6)}</button><span class="sl-on">${tog(`data-s="tog" data-id="${p.id}"`,p.on,'On')}</span><button class="sl-nm" data-s="open" data-id="${p.id}"><span>${E(p.name)}</span></button>${C.cellsH?C.cellsH(p):`<div class="sl-ap">${applies(p)}</div>${C.thenCell?`<div class="sl-ap">${C.thenCell(p)}</div>`:''}`}<span class="sl-ac"><button class="icb" data-s="more" data-id="${p.id}" aria-label="More">${ic('dots',16)}</button></span></div>`).join('');
+  const d=D.def;const dr=`<div class="sl-r ${C.key} sl-def${flash==='def'?' cf-flash':''}"><span></span><span class="sl-on" data-tip="Always on"><button class="sl-tog on sl-lock" disabled aria-label="Always on"></button></span><button class="sl-nm" data-s="open" data-id="def"><span>${E(d.name)}</span></button>${C.cellsH?C.cellsH(d):`<div class="sl-ap">${applies(d)}</div>${C.thenCell?`<div class="sl-ap">${C.thenCell(d)}</div>`:''}`}<span class="sl-ac"><button class="icb" data-s="more" data-id="def" aria-label="More">${ic('dots',16)}</button></span></div>`;
   return `<div class="pb-top"><h2>${C.title}</h2><div class="cf-act"><button class="cf-dark" data-s="new">${ic('plus',16,1.8)}${C.newLabel}</button></div></div>${C.sub?`<div class="sl-sub">${C.sub}</div>`:''}${C.subH?C.subH(D):''}
   <div class="sl-list"><div class="sl-r ${C.key} sl-h"><span></span><span>Active</span>${C.cols.map(c=>`<span>${c}</span>`).join('')}<span></span></div>${rows}${dr}</div>`}
 
@@ -14603,7 +14657,7 @@ function mk(C){
  /* editor */
  function editH(){const p=ED.p;const isDef=p.id==='def';
   return `<div class="sl-edin"><button class="sl-back" data-nav="${C.base}">${ic('chev',14,1.7)}${C.title}</button>
-  <input class="sl-title" data-e="name" value="${E(p.name)}" placeholder="${E(C.newName)}" aria-label="Name" autocomplete="off">
+  ${isDef&&C.fixDef?`<input class="sl-title sl-fixnm" value="${E(p.name)}" aria-label="Name" readonly aria-readonly="true" data-tip="This name can’t be changed" tabindex="-1">`:`<input class="sl-title" data-e="name" value="${E(p.name)}" placeholder="${E(C.newName)}" aria-label="Name" autocomplete="off">`}
   <div class="sl-rows">
   ${C.desc?lrow('Description','',`<input class="cf-in" data-e="desc" value="${E(p.desc)}" placeholder="What this ${C.noun} is for" aria-label="Description">`):''}
   ${lrow(C.whenL,isDef?'':C.whenHint,isDef?`<div class="sl-sd">${C.defWhenLong}</div>`:(C.builderH?C.builderH(p):builderH(p)))}
@@ -14631,12 +14685,16 @@ function mk(C){
     if(k==='more'){const isDef=id==='def';menu(s,row('data-k="edit"','pen','Edit')+(isDef?'':row('data-k="dup"','copy','Duplicate')+'<div class="cf-msep"></div>'+row('data-k="del"','trash','Remove','','red')),(ev)=>{const b=ev.target.closest('[data-k]');if(!b)return;closeMenu();if(b.dataset.k==='edit'){location.hash=C.base+'/'+id;return}
       const i=D.pol.findIndex(q=>q.id===id);const old=D.pol[i];
       if(b.dataset.k==='dup'){const cp=clone(old);cp.id=uid();cp.name=old.name+' copy';D.pol.splice(i+1,0,cp);save();flash=cp.id;render(host);say(`${cp.name} added`);return}
-      D.pol.splice(i,1);save();render(host);say(`${old.name} removed`,()=>{D.pol.splice(i,0,old);save();render(host)})},{w:200,align:'right'});return}
+      const rm=()=>{const j=D.pol.findIndex(q=>q.id===id);if(j<0)return;D.pol.splice(j,1);save();render(host);say(`${old.name} removed`,()=>{D.pol.splice(j,0,old);save();render(host)})};
+      if(C.warnDel){const w=C.warnDel(old);confirmBox(w[0],w[1],'Remove',rm,1)}else rm()},{w:200,align:'right'});return}
     if(k==='cancel'){ED=null;location.hash=C.base;return}
     if(k==='save'){const p=ED.p;p.name=(p.name||'').trim();if(!p.name){const n=st.querySelector('[data-e="name"]');n.classList.add('need');n.focus();say(`Give the ${C.noun} a name`);return}
+      if(p.id!=='def'){const em=emptyConds(p);if(em.length){em.forEach(pa=>{const v=st.querySelector(`[data-e="rv"][data-path="${pa}"],[data-e="rtx"][data-path="${pa}"],[data-e="rf"][data-path="${pa}"]`);const box=v&&(v.closest('.rt-v')||v);box&&box.classList.add('need')});say('Finish or remove the empty condition');return}}
       {const er=C.check&&C.check(p);if(er){say(er);return}}
-     C.onSave&&C.onSave(p,ED.isNew);
-     if(p.id==='def')D.def=p;else if(ED.isNew){D.pol.push(p)}else{const i=D.pol.findIndex(q=>q.id===p.id);D.pol[i]=p}save();flash=p.id;const nm=p.name;ED=null;location.hash=C.base;say(`${nm} saved`);return}
+     const isNew=ED.isNew;
+     const go=()=>{const note=C.beforeSave&&C.beforeSave(p);C.onSave&&C.onSave(p,isNew);
+      if(p.id==='def')D.def=p;else if(isNew){D.pol.push(p)}else{const i=D.pol.findIndex(q=>q.id===p.id);D.pol[i]=p}save();flash=p.id;const nm=p.name;ED=null;location.hash=C.base;say(note?`${nm} saved. ${note}`:`${nm} saved`)};
+     if(!isNew&&C.warnEdit){const w=C.warnEdit(p);confirmBox(w[0],w[1],'Save',go)}else go();return}
     C.sclick&&C.sclick(k,s,{D,save,redraw:()=>render(host),H});
     return}
    if(!x||!ED)return;const p=ED.p;const k=x.dataset.e,path=x.dataset.path;
@@ -14655,6 +14713,7 @@ function mk(C){
    if(k==='name'){p.name=x.value;x.classList.remove('need');syncSave();return}
    if(k==='desc'){p.desc=x.value;return}
    if(k==='txt'){at(p,path).v=x.value;return}
+   if(k==='rtx'){const bx=x.closest('.rt-v');bx&&bx.classList.remove('need')}
    C.input&&C.input(k,x,p,ED,H)});
   host.addEventListener('change',e=>{if(!on())return;const x=e.target.closest('select[data-e]');if(!x||!ED)return;C.change&&C.change(x.dataset.e,x,ED.p,ED,H)});
   /* drag to reorder */
@@ -14691,10 +14750,10 @@ const tg=(fr,er,res)=>({fr,er,res,hrs:'b'});
 const R=(t,n,u,when='before')=>({t,n,u,when}),X=(t,to,n=0,u='h')=>({t,to,n,u});
 const rmd=(esc)=>({rm:{on:1,list:[R('fr',2,'h'),R('res',1,'d')]},esc:{on:1,list:esc||[X('res',['admins'])]}});
 const slaSeed=()=>({pause:{rq:1,ot:1,sg:1},pol:[
- {id:'p1',name:'Urgent questions',desc:'Quick answers for sales deals',by:'Matt Rivera',upd:'28 Nov',on:1,cj:'or',conds:[{f:'rqt',op:'is',v:['Ask a question']}],one:tg([4,'h'],[1,'d'],[2,'d']),...rmd([X('fr',['admins']),X('res',['admins'])])},
- {id:'p2',name:'NDAs',desc:'Standard and mutual NDAs',by:'Grace Coleman',upd:'2 Dec',on:1,cj:'or',conds:[{f:'dt',op:'is',v:['Mutual Non-disclosure agreement (Mutual NDA)','One-way Non-disclosure agreement (One-way NDA)']}],one:tg([1,'d'],[1,'d'],[3,'d']),...rmd([X('res',['admins']),X('res',['grace'],1,'d')])},
- {id:'p3',name:'Their paper, EMEA',desc:'Third-party paper for our EMEA entities',by:'Roger Bennett',upd:'19 Nov',on:0,cj:'and',conds:[{f:'rqt',op:'is',v:['Review their paper']},{g:1,cj:'or',items:[{f:'oe',op:'is',v:['Lumen Analytics Ltd']},{f:'oe',op:'is',v:['Lumen Analytics GmbH']}]}],one:tg([2,'d'],[0,'d'],[10,'d']),...rmd()}
-],def:{id:'def',name:'Default SLA',desc:'Applies to every request no other SLA matches',by:'Clavia',upd:'2 Oct',on:1,cj:'or',conds:[],one:tg([2,'d'],[0,'d'],[7,'d']),...rmd()}});
+ {id:'p1',name:'Urgent questions',desc:'',by:'Matt Rivera',upd:'28 Nov',on:1,cj:'or',conds:[{f:'rqt',op:'is',v:['Ask a question']}],one:tg([4,'h'],[1,'d'],[2,'d']),...rmd([X('fr',['admins']),X('res',['admins'])])},
+ {id:'p2',name:'NDAs',desc:'',by:'Grace Coleman',upd:'2 Dec',on:1,cj:'or',conds:[{f:'dt',op:'is',v:['Mutual Non-disclosure agreement (Mutual NDA)','One-way Non-disclosure agreement (One-way NDA)']}],one:tg([1,'d'],[1,'d'],[3,'d']),...rmd([X('res',['admins']),X('res',['grace'],1,'d')])},
+ {id:'p3',name:'Their paper, EMEA',desc:'',by:'Roger Bennett',upd:'19 Nov',on:0,cj:'and',conds:[{f:'rqt',op:'is',v:['Review their paper']},{g:1,cj:'or',items:[{f:'oe',op:'is',v:['Lumen Analytics Ltd']},{f:'oe',op:'is',v:['Lumen Analytics GmbH']}]}],one:tg([2,'d'],[0,'d'],[10,'d']),...rmd()}
+],def:{id:'def',name:'Default SLA',desc:'',by:'Clavia',upd:'2 Oct',on:1,cj:'or',conds:[],one:tg([2,'d'],[0,'d'],[7,'d']),...rmd()}});
 const fmtN=n=>n?String(n):'';
 const unitTxt=(n,u)=>u==='h'?(n==1?'hour':'hours'):(n==1?'day':'days');
 const WHN={before:'before it’s due',after:'after it’s missed'};
@@ -14783,6 +14842,11 @@ const SLA=mk({key:'sla',base:'#settings/intake/sla',LS:'clavia-sla-v10',seed:sla
  cellsH:p=>{const by=p.by||'Roger Bennett';const tv=k=>{const q=(p.one||{})[k];return q&&q[0]?`<span class="sl-tgv">${fmtN(q[0])} ${unitTxt(q[0],q[1])}</span>`:'<span class="sl-tgv sl-mu">–</span>'};return `${tv('fr')}${tv('er')}${tv('res')}<span class="cf-gby"><span class="cf-ini">${E(by.split(' ').map(w=>w[0]).join('').slice(0,2))}</span><span>${E(by)}</span></span><span class="sl-upd">${E(p.upd||'Today')}</span>`},
  onSave:(p,isNew)=>{const d=new Date();p.upd=d.getDate()+' '+d.toLocaleString('en-GB',{month:'short'});if(isNew||!p.by)p.by='Roger Bennett'},
  check:p=>tgList(p).length?'':'Set at least one target: first response, next response or resolution',
+ /* 7 Dec (PM D32): warn before an edit or a removal reaches open requests */
+ warnEdit:p=>['Update this SLA?',`Open requests that use ${p.name} will follow the new targets and timer.`],
+ warnDel:p=>[`Remove ${p.name}?`,'Open requests that use it move to the Default SLA.'],
+ /* 7 Dec (PM D35): a cleared target takes its reminders and escalations with it */
+ beforeSave:p=>{let n=0;[p.rm,p.esc].forEach(o=>{if(!o||!o.list)return;const keep=o.list.filter(q=>tgOn(p,q.t));n+=o.list.length-keep.length;o.list=keep;if(!keep.length)o.on=0});return n?(n===1?'1 reminder or escalation removed with the cleared target':`${n} reminders or escalations removed with the cleared target`):''},
  sclick:(k,s,X)=>{if(k!=='pause')return;pausePop(s,X.H,()=>X.D.pause,P=>{const old=X.D.pause;X.D.pause=P;X.save();X.redraw();X.H.say('Pause rules saved',()=>{X.D.pause=old;X.save();X.redraw()})})},
  defWhen:'All other requests',defWhenLong:'Every request that no other SLA matches.',emptyConds:'No conditions yet. Add one to choose which requests get this SLA.',
  nameHint:'',namePh:'e.g. NDAs',whenL:'Applies to',whenHint:'',
@@ -14868,9 +14932,11 @@ const RBY={r1:['Grace Coleman','2 Dec'],r2:['Roger Bennett','28 Nov'],r3:['Aisha
    When / and|or (one switch per level) / Where inside a group; × per row; + Condition and + Group links; one level of groups;
    picked answers shown as comma text; new condition = Document type · is · Choose…; no conditions = every request. */
 let RFS=null; /* a page may set its own field list (SLA does) */
-const RFL=()=>(RFS?RFS():[...window.CF.fields(),{id:'src',n:'Came in through',t:'one',opts:SOURCES}]).filter(f=>OK(f.t));
+/* 7 Dec (PM D25): routing and size conditions offer only library fields whose Used in includes Intake, plus Document type and Came in through */
+const IKF=()=>window.CF.fields().filter(f=>f.id==='dt'||(f.use||[]).includes('ik'));
+const RFL=()=>(RFS?RFS():[...IKF(),{id:'src',n:'Came in through',t:'one',opts:SOURCES}]).filter(f=>OK(f.t));
 const CX_PAPER={id:'paper',n:'Paper',t:'one',opts:['Ours','Theirs']};
-const CX_FL=()=>[...window.CF.fields(),{id:'src',n:'Came in through',t:'one',opts:SOURCES},CX_PAPER];
+const CX_FL=()=>[...IKF(),{id:'src',n:'Came in through',t:'one',opts:SOURCES},CX_PAPER];
 const RFD=id=>[...RFL(),...window.CF.fields(),{id:'src',n:'Came in through',t:'one',opts:SOURCES},...SLA_X,CX_PAPER].find(f=>f.id===id);
 const rNew=()=>({f:'dt',op:'is',v:[]});
 const rAt=(p,path)=>{const [i,j]=String(path).split('.').map(Number);return isNaN(j)?p.conds[i]:p.conds[i].items[j]};
@@ -14888,8 +14954,8 @@ function rBuilder(p){
  const rows=p.conds.map((c,i)=>{const lead=i===0?'<span class="rt-j0">Where</span>':rJoin(p.cj,'');
   if(!c.g)return rCond(c,''+i,lead);
   const inner=c.items.map((x,j)=>rCond(x,i+'.'+j,j===0?'<span class="rt-j0">Where</span>':rJoin(c.cj,''+i))).join('');
-  return `<div class="rt-line">${lead}<div class="rt-grp">${inner}<div class="rt-acts"><button class="rt-a" data-e="radd" data-path="${i}">${ic('plus',14,1.5)}Add rule</button><button class="rt-gx" data-e="rgdel" data-path="${i}" aria-label="Remove group" title="Remove group">${ic('x',14,1.6)}</button></div></div></div>`}).join('');
- return `<div class="rt-bld rt-box"><div class="rt-cs">${rows||'<div class="rt-none">No conditions: every request.</div>'}</div><div class="rt-acts rt-top"><button class="rt-a" data-e="raddm">${ic('plus',14,1.5)}Add rule<span class="rt-cv2">${ic('chev',13,1.6)}</span></button></div></div>`}
+  return `<div class="rt-line">${lead}<div class="rt-grp">${inner}<div class="rt-acts"><button class="rt-a" data-e="radd" data-path="${i}">${ic('plus',14,1.5)}Add condition</button><button class="rt-gx" data-e="rgdel" data-path="${i}" aria-label="Remove group" title="Remove group">${ic('x',14,1.6)}</button></div></div></div>`}).join('');
+ return `<div class="rt-bld rt-box"><div class="rt-cs">${rows||'<div class="rt-none">No conditions: every request.</div>'}</div><div class="rt-acts rt-top"><button class="rt-a" data-e="raddm" aria-haspopup="menu">${ic('plus',14,1.5)}Add<span class="rt-cv2">${ic('chev',13,1.6)}</span></button></div></div>`}
 function rClick(k,x,p,H){if(k==='rcur'){const c=rAt(p,x.dataset.path);const CUR=[['£','GBP'],['$','USD'],['€','EUR'],['₹','INR'],['S$','SGD']];H.menu(x,CUR.map(([sy,cd])=>`<button class="cf-mr" data-v="${sy}"><span class="sl-tk">${(c.cur||'£')===sy?ic('check',14,2):''}</span><span class="cf_t">${cd}</span><span class="sl-mu" style="margin-left:auto">${sy}</span></button>`).join(''),(ev)=>{const b=ev.target.closest('[data-v]');if(!b)return;H.closeMenu();c.cur=b.dataset.v;H.rer()},{w:150});return 1}
 const path=x.dataset.path;
  if(k==='rf'){const c=rAt(p,path);H.menu(x,RFL().map(f=>H.row(`data-f="${f.id}"`,'',E(f.n),'',f.id===c.f?'on':'')).join(''),(ev)=>{const b=ev.target.closest('[data-f]');if(!b)return;H.closeMenu();const f=RFD(b.dataset.f);c.f=f.id;c.op=OPS[f.t][0][0];c.v=SEL(f.t)?[]:'';H.rer()},{w:260});return 1}
@@ -14899,7 +14965,7 @@ const path=x.dataset.path;
  if(k==='rj'){const o=rLvl(p,path);o.cj=o.cj==='or'?'and':'or';H.rer();return 1}
  if(k==='rx'){const s=String(path);if(s.includes('.')){const [i,j]=s.split('.').map(Number);p.conds[i].items.splice(j,1);if(!p.conds[i].items.length)p.conds.splice(i,1)}else p.conds.splice(+s,1);H.rer();return 1}
  if(k==='radd'){if(path==='')p.conds.push(rNew());else p.conds[+path].items.push(rNew());H.rer();return 1}
- if(k==='raddm'){H.menu(x,`<button class="cf-mr" data-v="r"><span class="cf_t">Rule</span></button><button class="cf-mr" data-v="g"><span class="cf_t">Group</span></button>`,(ev)=>{const b=ev.target.closest('[data-v]');if(!b)return;H.closeMenu();if(b.dataset.v==='r')p.conds.push(rNew());else p.conds.push({g:1,cj:'and',items:[rNew()]});H.rer()},{w:160});return 1}
+ if(k==='raddm'){H.menu(x,`<button class="cf-mr" data-v="r"><span class="cf_t">Condition</span></button><button class="cf-mr" data-v="g"><span class="cf_t">Group</span></button>`,(ev)=>{const b=ev.target.closest('[data-v]');if(!b)return;H.closeMenu();if(b.dataset.v==='r')p.conds.push(rNew());else p.conds.push({g:1,cj:'and',items:[rNew()]});H.rer()},{w:160});return 1}
  if(k==='rgadd'){p.conds.push({g:1,cj:'and',items:[rNew()]});H.rer();return 1}
  if(k==='rgdel'){p.conds.splice(+path,1);H.rer();return 1}
  return 0}
@@ -14908,6 +14974,7 @@ const RULES=mk({key:'rules',base:'#settings/intake/rules',LS:'clavia-rules-v3',s
  cellsH:p=>{const d=RBY[p.id]||[];const by=p.by||d[0]||'Roger Bennett';return `<div class="sl-ap">${thenTxt(p)}</div><span class="cf-gby"><span class="cf-ini">${E(by.split(' ').map(w=>w[0]).join('').slice(0,2))}</span><span>${E(by)}</span></span><span class="sl-upd">${E(p.upd||d[1]||'Today')}</span>`},
  onSave:(p,isNew)=>{const d=new Date();p.upd=d.getDate()+' '+d.toLocaleString('en-GB',{month:'short'});if(isNew||!p.by)p.by='Roger Bennett'},
  builderH:p=>rBuilder(p),
+ fixDef:d=>{d.name='Everything else';d.to='all';d.on=1},
  input:(k,x,p)=>{if(k==='rtx'){const c=rAt(p,x.dataset.path);const f=RFD(c.f);c.v=f&&f.t!=='text'?x.value.replace(/[^0-9.]/g,''):x.value}},
  sclick:(k,s,X)=>{if(k!=='ualert')return;alertPop(s,X.H,()=>X.D.alert,A=>{const old=X.D.alert;X.D.alert=A;X.save();X.redraw();X.H.say('Alert saved',()=>{X.D.alert=old;X.save();X.redraw()})})},
  extra:[{id:'src',n:'Came in through',t:'one',opts:SOURCES}],
@@ -14918,12 +14985,13 @@ const RULES=mk({key:'rules',base:'#settings/intake/rules',LS:'clavia-rules-v3',s
  rowsH:p=>{
   const chips=p.to==='all'?`<span class="rt-tc">${allAv()}<span>Anyone in Legal</span></span>`
    :p.to.map((id,i)=>`<span class="rt-tc">${av(id)}<span>${E(LP[id][1])}</span><button class="icb" data-e="todel" data-path="${i}" aria-label="Remove ${E(LP[id][1])}">${ic('x',12,1.6)}</button></span>`).join('');
-  let h=lrow('Assign to','',`<div class="rt-tobox" data-e="toadd" role="button" tabindex="0" aria-label="Choose lawyers">${chips}<span class="rt-tph">${p.to==='all'?'Choose lawyers':`${ic('plus',13,1.6)}Add`}</span><span class="rt-tcv">${ic('chev',14,1.6)}</span></div>`);
+  let h=p.id==='def'?lrow('Assign to','',`<div class="rt-tobox rt-fixed" data-tip="Everything else always goes to Anyone in Legal">${chips}</div>`)
+   :lrow('Assign to','',`<div class="rt-tobox" data-e="toadd" role="button" tabindex="0" aria-label="Choose lawyers">${chips}<span class="rt-tph">${p.to==='all'?'Choose lawyers':`${ic('plus',13,1.6)}Add`}</span><span class="rt-tcv">${ic('chev',14,1.6)}</span></div>`);
   if(isPool(p)){const o=PICK.find(o=>o[0]===p.pick)||PICK[0];h+=lrow('Assign by','',`<button class="sl-sel rt-pk" data-e="pickm" aria-haspopup="menu"><span>${o[1]}</span>${ic('chev',14,1.7)}</button>`)}
   return h},
  click:(k,x,p,ED,H)=>{
   if(rClick(k,x,p,H))return;
-  if(k==='toadd'){
+  if(k==='toadd'){if(p.id==='def')return;
    const on=id=>p.to!=='all'&&p.to.includes(id);
    const it=l=>`<button class="cf-mr lw-p" data-w="${l[0]}" role="checkbox" aria-checked="${on(l[0])}">${av(l[0])}<span class="cf_t">${E(l[1])}</span><span class="lw-tk">${on(l[0])?ic('check',14,2):''}</span></button>`;
    const draw=()=>`<button class="cf-mr lw-p" data-w="all" role="checkbox" aria-checked="${p.to==='all'}">${allAv()}<span class="cf_t">Anyone in Legal</span><span class="lw-tk">${p.to==='all'?ic('check',14,2):''}</span></button><div class="cf-msep"></div>`+LAW.map(it).join('');
@@ -14957,15 +15025,16 @@ const SIZES=mk({key:'complexity',base:'#settings/intake/complexity',LS:'clavia-s
  cellsH:p=>{const d=CBY[p.id]||[];const by=p.by||d[0]||'Roger Bennett';return `<div class="sl-ap"><span class="cx-pt2">${ptTxt(p.pts||1)}</span></div><span class="cf-gby"><span class="cf-ini">${E(by.split(' ').map(w=>w[0]).join('').slice(0,2))}</span><span>${E(by)}</span></span><span class="sl-upd">${E(p.upd||d[1]||'Today')}</span>`},
  onSave:(p,isNew)=>{const d=new Date();p.upd=d.getDate()+' '+d.toLocaleString('en-GB',{month:'short'});if(isNew||!p.by)p.by='Roger Bennett'},
  builderH:p=>{RFS=CX_FL;try{return rBuilder(p)}finally{RFS=null}},
+ fixDef:d=>{d.name='Everything else';d.pts=1;d.on=1},
  input:(k,x,p)=>{if(k==='rtx'){const c=rAt(p,x.dataset.path);const f=RFD(c.f);c.v=f&&f.t!=='text'?x.value.replace(/[^0-9.]/g,''):x.value}
-  if(k==='cpts'){const v=parseInt(x.value,10);if(v>0&&v<100)p.pts=v}},
+  if(k==='cpts'&&p.id!=='def'){const v=parseInt(x.value,10);if(v>0&&v<100)p.pts=v}},
  extra:[{id:'src',n:'Came in through',t:'one',opts:SOURCES},{id:'paper',n:'Paper',t:'one',opts:['Ours','Theirs']}],
  defWhen:'No rule above fits',defWhenLong:'Every request that no rule above matches.',emptyConds:'No conditions yet.',
  nameHint:'',namePh:'e.g. Big contracts',whenL:'When it applies',whenHint:'',
  thenCell:p=>ptsCell(p),
  newObj:id=>sr(id,'',1,'or',[{f:'dt',op:'is',v:[]}],2),
- rowsH:p=>lrow('Counts as','',`<div class="cx-step"><button class="cx-sb" data-e="cdec" aria-label="One point fewer">−</button><input class="cf-in cx-n" data-e="cpts" inputmode="numeric" value="${p.pts||1}" aria-label="Points"><button class="cx-sb" data-e="cinc" aria-label="One point more">+</button><span class="sl-onl">${(p.pts||1)===1?'point':'points'}</span></div>`),
- click:(k,x,p,ED,H)=>{RFS=CX_FL;let done;try{done=rClick(k,x,p,H)}finally{RFS=null}if(done)return;if(k==='cdec'){p.pts=Math.max(1,(p.pts||1)-1);H.rer();return}if(k==='cinc'){p.pts=Math.min(99,(p.pts||1)+1);H.rer();return}},
+ rowsH:p=>p.id==='def'?lrow('Counts as','',`<div class="cx-step cx-fixed" data-tip="Everything else always counts as 1 point"><span class="sl-onl">1 point</span></div>`):lrow('Counts as','',`<div class="cx-step"><button class="cx-sb" data-e="cdec" aria-label="One point fewer">−</button><input class="cf-in cx-n" data-e="cpts" inputmode="numeric" value="${p.pts||1}" aria-label="Points"><button class="cx-sb" data-e="cinc" aria-label="One point more">+</button><span class="sl-onl">${(p.pts||1)===1?'point':'points'}</span></div>`),
+ click:(k,x,p,ED,H)=>{RFS=CX_FL;let done;try{done=rClick(k,x,p,H)}finally{RFS=null}if(done)return;if(p.id==='def'&&(k==='cdec'||k==='cinc'))return;if(k==='cdec'){p.pts=Math.max(1,(p.pts||1)-1);H.rer();return}if(k==='cinc'){p.pts=Math.min(99,(p.pts||1)+1);H.rer();return}},
  change:()=>{}
 });
 window.SIZES=SIZES;
@@ -15000,10 +15069,15 @@ const CAL={owen:['off','Out of office until Mon','Outlook'],matt:['off','Out of 
 const WAIT=[['RQ-1059','Northwind Logistics master agreement, £1.2m','r1','2026-11-28','2026-11-27','Daniel Okafor'],['RQ-1058','Kestrel Data order form, 400 seats','r4','2026-11-27','2026-11-27','Priya Shah'],['RQ-1057','Calder Analytics DPA with EU transfer clauses','r3','2026-12-01','2026-11-27','Sofia Marin'],['RQ-1056','Pinecrest renewal: £640k services agreement','r1','2026-12-03','2026-11-26','Hannah Lee','grace'],['RQ-1055','Helix order form, two-year term','r4','2026-11-30','2026-11-26','Tom Becker'],['RQ-1054','Lumen Analytics data sharing addendum','r3','2026-12-04','2026-11-25','Priya Shah'],['RQ-1053','Harbor Retail DPA: new sub-processor list','r3','2026-11-28','2026-11-26','Priya Shah'],['RQ-1052','Privacy check on the Trellis pilot data sharing','r3','2026-12-02','2026-11-26','Daniel Okafor']];
 const isOff=id=>!!(CAL[id]&&CAL[id][0]==='off');const isFull=id=>(OPEN[id]||0)>=lim(id);
 const free=id=>!isOff(id)&&!isFull(id);
-const whyNot=id=>isOff(id)?'out of office':isFull(id)?'full':'';
+/* 7 Dec (PM D17): a lawyer has room for a request when their open work plus its points fits within capacity */
+const fits=(id,n=0)=>!isOff(id)&&(OPEN[id]||0)+n<=lim(id);
+const wPts=w=>pts(guess(w[1]||''));
+/* 7 Dec (PM D22): no calendar connected = never Away, with a note on their row */
+const noCal=id=>!!(CAL[id]&&CAL[id][0]==='none');
+const whyNot=(id,n=0)=>isOff(id)?'out of office':isFull(id)?'full':(OPEN[id]||0)+n>lim(id)?'too full for it':'';
 const nm=id=>(law().find(l=>l[0]===id)||[,id])[1];const first=id=>nm(id).split(' ')[0];
 /* who a waiting request goes to now: a free lawyer on its rule, else a free cover of one of them, else nobody */
-const resolve=w=>{if(D.manual&&D.manual[w[0]])return [D.manual[w[0]],null,'manual'];const p=ruleOf(w[2]);if(!p||p.to==='all')return null;const f=p.to.filter(free).sort((a,b)=>(OPEN[a]||0)-(OPEN[b]||0))[0];if(f)return [f,null];const c=p.to.map(id=>[D.cover[id],id]).filter(x=>x[0]&&free(x[0])).sort((a,b)=>(OPEN[a[0]]||0)-(OPEN[b[0]]||0))[0];return c?[c[0],c[1]]:null};
+const resolve=w=>{if(D.manual&&D.manual[w[0]])return [D.manual[w[0]],null,'manual'];const p=ruleOf(w[2]);if(!p||p.to==='all')return null;const n=wPts(w);const f=p.to.filter(id=>fits(id,n)).sort((a,b)=>(OPEN[a]||0)-(OPEN[b]||0))[0];if(f)return [f,null];const c=p.to.map(id=>[D.cover[id],id]).filter(x=>x[0]&&fits(x[0],n)).sort((a,b)=>(OPEN[a[0]]||0)-(OPEN[b[0]]||0))[0];return c?[c[0],c[1]]:null};
 const waiting=()=>WAIT.filter(w=>!resolve(w)).sort((a,b)=>a[3]<b[3]?-1:a[3]>b[3]?1:0);
 const rulesD=()=>window.RULES?window.RULES.D():{pol:[],def:{to:'all'}};
 const ruleOf=rid=>{const R=rulesD();return rid==='def'?R.def:R.pol.find(p=>p.id===rid)};
@@ -15062,7 +15136,7 @@ const lwRowH=l=>{const id=l[0];const used=OPEN[id]||0;const mx=lim(id);const pc=
   const stt=isOff(id)?`<span class="lw-st off"><i></i>${E((CAL[id][1]||'Away').replace(/^Out of office/,'Away'))}</span>`:used>=mx?'<span class="lw-st full"><i></i>Full</span>':'<span class="lw-st ok"><i></i>Available</span>';
   const cvSub=c=>isOff(c)?'Away too':isFull(c)?'Also full':`${lim(c)-(OPEN[c]||0)} points free`;
   const cvh=cvl?`<button class="sl-sel wl-cov" data-w="cov" data-id="${id}" aria-haspopup="menu" aria-label="Backup for ${E(l[1])}">${av(cvl)}<span>${E(cvl[1])}</span><span class="rt-cv">${ic('chev',14,1.6)}</span></button>`:`<button class="lw-addcv" data-w="cov" data-id="${id}" aria-haspopup="menu" aria-label="Add a backup for ${E(l[1])}">${ic('plus',13,1.6)}Add backup</button>`;
-  return `<div class="wl-tr lw-tr"><span class="wl-who">${av(l)}<span class="lw-nm2"><span>${E(l[1])}</span></span></span><span class="wl-load" data-tip="${used} of ${mx} points in use"><span class="wl-bar"><i style="width:${pc}%;background:${col}"></i></span><b>${used}</b><span>of ${mx}</span></span><span>${cvh}</span><span class="wl-lim"><input class="cf-in wl-num lw-lim" data-w="per" data-id="${id}" inputmode="numeric" value="${mx}" aria-label="Capacity for ${E(l[1])} in points"><span class="lw-unit">points</span></span></div>`.replace(/(<span class="wl-load"[\s\S]*?<\/span><\/span>)/,LCOL.load?'$1':'').replace(/<span>(<button class="(?:sl-sel wl-cov|lw-addcv)"[\s\S]*?<\/button>)<\/span>/,LCOL.cover?'<span>$1</span>':'').replace(/<span class="wl-lim">[\s\S]*?<span class="lw-unit">points<\/span><\/span>/,m=>LCOL.limit?m:'')};
+  return `<div class="wl-tr lw-tr"><span class="wl-who">${av(l)}<span class="lw-nm2"><span>${E(l[1])}</span>${noCal(id)?'<small class="lw-nc">Calendar not connected</small>':''}</span></span><span class="wl-load" data-tip="${used} of ${mx} points in use"><span class="wl-bar"><i style="width:${pc}%;background:${col}"></i></span><b>${used}</b><span>of ${mx}</span></span><span>${cvh}</span><span class="wl-lim"><input class="cf-in wl-num lw-lim" data-w="per" data-id="${id}" inputmode="numeric" value="${mx}" aria-label="Capacity for ${E(l[1])} in points"><span class="lw-unit">points</span></span></div>`.replace(/(<span class="wl-load"[\s\S]*?<\/span><\/span>)/,LCOL.load?'$1':'').replace(/<span>(<button class="(?:sl-sel wl-cov|lw-addcv)"[\s\S]*?<\/button>)<\/span>/,LCOL.cover?'<span>$1</span>':'').replace(/<span class="wl-lim">[\s\S]*?<span class="lw-unit">points<\/span><\/span>/,m=>LCOL.limit?m:'')};
 function lwH(){
  return `<div class="pb-top"><h2>Legal capacity</h2><div class="cf-act"><button class="cf-dark" data-w="lwnew" aria-haspopup="dialog">${ic('plus',16,1.8)}Add member</button></div></div>
  <div class="lw-bar"><div class="rf-left"><button class="rf-flt${LF.st!=='all'?' set':''}" data-w="lwv" aria-haspopup="menu"><span>${lab(LVW,LF.st,'Everyone')}</span><span class="rf-chev">${RFI.chev}</span></button>${LF.flt.map(f=>{const d=LFD.find(x=>x.key===f.key);return `<button class="rf-flt rf-afc" data-w="lwchip" data-chip="${f.key}" aria-haspopup="menu"><span class="rf-afc-l">${d.label}${f.vals.length?`<i>${E(f.vals.length>1?f.vals[0]+' +'+(f.vals.length-1):f.vals[0])}</i>`:''}</span><span class="rf-chev">${RFI.chev}</span></button>`}).join('')}<button class="rf-flt rf-add" data-w="lwadd" aria-haspopup="menu"><span class="rf-plus">${RFI.plus}</span>Add filter</button><button class="rf-flt rf-gb${LF.grp!=='none'?' set':''}" data-w="lwgrp" aria-haspopup="menu"><span class="rf-gb-ic">${RFI.grp}</span><span>${LF.grp==='none'?'Group':'Group by '+lab(LGR,LF.grp,'').toLowerCase()}</span></button></div><span class="rf-sp"></span><div class="rf-sbox${LF.so||LF.q?' on':''}"><span class="rf-sbox-ic">${RFI.srch}</span><input type="text" data-w="lwq" placeholder="Search lawyers" value="${E(LF.q)}" aria-label="Search lawyers" autocomplete="off"></div><div class="rf-icons"><button class="rf-icb${LF.so||LF.q?' open':''}" data-w="lwsrch" aria-label="Search" data-tip="Search">${RFI.srch}</button><button class="rf-icb" data-w="lwcols" aria-label="Columns" data-tip="Columns" aria-haspopup="menu">${RFI.cols}</button></div></div>
@@ -15173,9 +15247,9 @@ const KW=[[/\bNDA\b/i,'r2'],[/DPA|privacy|data shar/i,'r3'],[/order form/i,'r4']
 window.CF_TO=r=>r&&r.to;
 window.CF_WHY=(name,r)=>{const L=law();
  if(name==='Unassigned'){const w=r&&WAIT.find(x=>x[0]===r.id);const p=w&&ruleOf(w[2]);
-  return ['could not assign it',p&&p.to!=='all'?`Rule ${ruleNo(p.id)} · ${p.name}. ${p.to.map(id=>`${nm(id)} is ${whyNot(id)||'free'}`).join(', ')}, and none of their backups is free. Assign it by hand.`:'Nobody could take it. Assign it by hand.']}
+  return ['could not assign it',p&&p.to!=='all'?`Rule ${ruleNo(p.id)} · ${p.name}. ${p.to.map(id=>`${nm(id)} is ${whyNot(id,wPts(w))||'free'}`).join(', ')}, and none of their backups is free. Assign it by hand.`:'Nobody could take it. Assign it by hand.']}
  const me=L.find(l=>l[1]===name);if(!me||!window.RULES)return ['assigned it to '+name,''];
- const ww=r&&WAIT.find(x=>x[0]===r.id);if(ww){const p=ruleOf(ww[2]);const t=resolve(ww);if(t&&t[2]==='manual')return [`assigned it to ${name}`,'Assigned by hand.'];if(p&&t)return [`assigned it to ${name}`,t[1]?`Rule ${ruleNo(p.id)} · ${p.name}. ${nm(t[1])} is ${whyNot(t[1])}, so ${first(name)} has it as backup.`:`Rule ${ruleNo(p.id)} · ${p.name}. ${first(name)} freed up first.`]}
+ const ww=r&&WAIT.find(x=>x[0]===r.id);if(ww){const p=ruleOf(ww[2]);const t=resolve(ww);if(t&&t[2]==='manual')return [`assigned it to ${name}`,'Assigned by hand.'];if(p&&t)return [`assigned it to ${name}`,t[1]?`Rule ${ruleNo(p.id)} · ${p.name}. ${nm(t[1])} is ${whyNot(t[1],wPts(ww))}, so ${first(name)} has it as backup.`:`Rule ${ruleNo(p.id)} · ${p.name}. ${first(name)} freed up first.`]}
  if(r){const k=KW.find(x=>x[0].test(r.t||''));const p=k&&ruleOf(k[1]);if(p&&p.on&&p.to!=='all'&&!p.to.includes(me[0])){const h=p.to.find(id=>D.cover[id]===me[0]&&!free(id));if(h)return [`assigned it to ${name}`,`Rule ${ruleNo(p.id)} · ${p.name}. ${nm(h)} is ${whyNot(h)}, so ${first(name)} has it as backup.`]}}
  const R=window.RULES.D();const rules=[...R.pol.filter(p=>p.on),R.def];let n=0,hit=null;
  for(const p of rules){n=p.id==='def'?0:R.pol.filter(q=>q.on).indexOf(p)+1;if(p.to==='all'||p.to.includes(me[0])){hit=p;break}}
@@ -16028,8 +16102,8 @@ const APX_on=()=>/^#settings\/approvals/.test(location.hash);
 let APH=null;
 /* ── Approvals (admin): who must say OK before a contract goes to signing ── */
 const AP_PEOPLE=['Grace Coleman','Roger Bennett','Matt Rivera','Elena Petrova','Tom Fisher','Arjun Rao','Ana Mehta'];
-const AP_ANY='Any lawyer';
-const AP_ROLE={'Grace Coleman':'General Counsel','Roger Bennett':'Head of Legal Ops','Matt Rivera':'Commercial Counsel','Elena Petrova':'Senior Counsel','Tom Fisher':'CFO','Arjun Rao':'Counsel, India','Ana Mehta':'Privacy Counsel','Any lawyer':'Anyone in Legal'};
+const AP_ANY='Anyone in Legal';/* D40: was 'Any lawyer' */
+const AP_ROLE={'Grace Coleman':'General Counsel','Roger Bennett':'Head of Legal Ops','Matt Rivera':'Commercial Counsel','Elena Petrova':'Senior Counsel','Tom Fisher':'CFO','Arjun Rao':'Counsel, India','Ana Mehta':'Privacy Counsel','Anyone in Legal':'Legal team'};
 const AP_F={
  'Companies signing':{ops:['is','is not'],vals:['Lumen Ltd','Lumen Inc','Lumen India Pvt Ltd','Lumen GmbH']},
  'Request type':{ops:['is','is not'],vals:['Draft a contract','Review their paper','Amend or renew','Terminate','Ask a question']},
@@ -16043,7 +16117,7 @@ const AP_F={
  'Intake channel':{ops:['is','is not'],vals:['Slack','Microsoft Teams','Gmail','Outlook','Word']},
  'Paper':{ops:['is'],vals:['Ours','Theirs']},
  'Counterparty country':{ops:['is','is not'],vals:['United Kingdom','United States','India','Germany','Singapore']},
- 'Stage of request':{ops:['is','is not'],vals:['New','In review','Waiting on the business','Ready to sign']},
+ 'Stage of request':{ops:['is','is not'],vals:['New','Drafting','Negotiation','Waiting','Signature']},
  'Stage of document':{ops:['is'],vals:['Drafting','In negotiation','Out for signature']},
  'Version changes':{ops:['is'],vals:['Version upgraded','Any edit']}
 };
@@ -16069,7 +16143,12 @@ let AP=[
  {n:'Changed NDAs',ins:'Review only what changed in this version: what counts as confidential, how long it lasts, and any non-solicit.',on:1,cs:[['Document type','is','Mutual Non-disclosure agreement (Mutual NDA)'],['Version changes','is','Version upgraded']],ppl:['Ana Mehta'],jn:[''],rem:'1 working day'},
  {n:'Their paper at signing',ins:'Compare their paper with our playbook on liability, indemnities and termination before it goes out for signature.',on:0,cs:[['Paper','is','Theirs'],['Stage of document','is','Out for signature']],ppl:['Grace Coleman'],jn:[''],rem:'2 working days'}
 ];
-let AP_FALL={n:'Everything else',ins:'',cs:[],ppl:[],jn:[],rem:'2 working days'};
+let AP_FALL={n:'Everything else',ins:'',cs:[],ppl:[],jn:[],rem:'Never',rems:[]};/* D36: fixed, no approval */
+const AP_FALL_TXT='No approval needed. Contracts that match no other rule go for signature without approval.';
+const AP_SR_OLD={'In review':'Drafting','Waiting on the business':'Waiting','Ready to sign':'Signature'};
+function apNorm(){/* tidy copies saved before the 7 Dec answers */AP_FALL={n:'Everything else',ins:'',cs:[],ppl:[],jn:[],rem:'Never',rems:[],ch:[]};
+ const fx=p=>p==='Any lawyer'?AP_ANY:p;AP.forEach(r=>{r.ppl=(r.ppl||[]).map(fx);if(r.ch)r.ch.forEach(n=>{if(n.g)n.items=n.items.map(fx);else n.p=fx(n.p)});
+  (r.cs||[]).flatMap(c=>c.g?c.items:[c]).forEach(c=>{if(c[0]==='Stage of request'&&AP_SR_OLD[c[2]])c[2]=AP_SR_OLD[c[2]]})})}
 let apMenu=null,apEd=null;
 const AP_MORE='<svg viewBox="0 0 16 16" fill="currentColor"><circle cx="3.5" cy="8" r="1.1"/><circle cx="8" cy="8" r="1.1"/><circle cx="12.5" cy="8" r="1.1"/></svg>';
 const apIni=p=>p===AP_ANY?'AL':ini(p);
@@ -16088,7 +16167,7 @@ const apAt=path=>{const [a,b]=String(path).split('.');return b==null?apEd.r.cs[+
 const apNewC=(r,used)=>{const u=new Set(used||[]);const f=Object.keys(AP_F).find(k=>!u.has(k))||'Document type',F=AP_F[f];return [f,F.ops[0],F.text?'':F.vals[0]]};
 const apFlat=r=>r.cs.flatMap(c=>c.g?c.items:[c]);
 const apStk=r=>{const J=(j,c)=>`<span class="ap-jw">${c?(j==='then'?', then':' '+e(j)):' '+e(j)}</span> `;return `<span class="ap-avs">${apPeople(r).map(apAv).join('')}</span><span class="ap-seq">${apCh(r).map((n,i)=>(i?J(n.j,1):'')+(n.g?`<span class="ap-jw">(</span>${n.items.map((x,k)=>(k?J(n.gj):'')+`<span class="ap-who">${e(x)}</span>`).join('')}<span class="ap-jw">)</span>`:`<span class="ap-who">${e(n.p)}</span>`)).join('')}</span>`};
-function apPage(){if(apEd)return apEdPage();
+function apPage(){apNorm();if(apEd)return apEdPage();
  const AP_BY=[['Grace Coleman','2 Dec'],['Roger Bennett','28 Nov'],['Grace Coleman','26 Nov'],['Ana Mehta','21 Nov'],['Roger Bennett','19 Nov'],['Grace Coleman','12 Nov']];
  const AP_WAIT=[4,2,1,3,0,0];const waitH=(r,i)=>{const n=r.on?(r.wait!=null?r.wait:(AP_WAIT[i]||0)):0;return n?`<span class="ap-wn">${n} waiting</span>`:'<span class="ap-wn0">–</span>'};
  const byH=(n)=>`<span class="cf-gby"><span class="cf-ini">${e(n.split(' ').map(w=>w[0]).join('').slice(0,2))}</span><span>${e(n)}</span></span>`;
@@ -16101,7 +16180,7 @@ function apPage(){if(apEd)return apEdPage();
  return `<div class="st-pg ap-pg"><div class="st-top"><h2>Approvals</h2><button class="primary" data-ap-new>${SV.plus}New rule</button></div>
  <div class="ap-tbl" role="table"><div class="ap-th" role="row"><div>Active</div><div>Rule</div><div>Created by</div><div>Last updated</div><div></div></div>
  ${rows||'<div class="ap-empty">No approval rules yet.</div>'}
- <div class="ap-tr ap-fall${apPeople(AP_FALL).length?' has':''}" role="row" tabindex="0" data-ap-row="fall"><div class="ap-on" data-tip="Always on"><button class="st-sw on ap-lock" disabled aria-label="Always on"><i></i></button></div><div class="ap-nm"><b>Everything else</b></div><div class="ap-by">${byH('Clavia')}</div><div class="ap-upd">2 Oct</div><div class="ap-mw"><button class="ap-kb" data-ap-kb="fall" aria-label="More for Everything else" aria-haspopup="menu" aria-expanded="${apMenu==='fall'}">${AP_MORE}</button>${apMenu==='fall'?`<div class="ap-menu" role="menu"><button class="ap-mi" role="menuitem" data-ap-mi="edit" data-i="fall">Edit</button></div>`:''}</div></div>
+ <div class="ap-tr ap-fall" role="row" tabindex="0" data-ap-row="fall"><div class="ap-on" data-tip="Always on"><button class="st-sw on ap-lock" disabled aria-label="Always on"><i></i></button></div><div class="ap-nm"><b>Everything else</b><span class="ap-fall-tag">No approval needed</span></div><div class="ap-by">${byH('Clavia')}</div><div class="ap-upd">2 Oct</div><div class="ap-mw"><button class="ap-kb" data-ap-kb="fall" aria-label="More for Everything else" aria-haspopup="menu" aria-expanded="${apMenu==='fall'}">${AP_MORE}</button>${apMenu==='fall'?`<div class="ap-menu" role="menu"><button class="ap-mi" role="menuitem" data-ap-mi="edit" data-i="fall">View</button></div>`:''}</div></div>
  </div></div>`;
 }
 function apOpen(i){const src=i==='fall'?AP_FALL:i==null?{n:'',ins:'',on:1,cj:'and',cs:[['Document type','is','Mutual Non-disclosure agreement (Mutual NDA)']],ppl:[],jn:[],rem:'2 working days'}:AP[i];
@@ -16121,7 +16200,7 @@ function apEdPage(){const r=apEd.r;
  const jt=(j,g)=>`<button type="button" class="ap-cj" data-ap-cj="${g}" title="Switch between and / or">${j==='or'?'or':'and'}</button>`;
  const lab=(k,j,g)=>k?jt(j,g):'<span class="ap-wh">Where</span>';
  const cond=(c,path,label)=>{const [f,o,v]=c,F=AP_F[f];return `<div class="ap-cr"><span class="ap-cl">${label}</span>${apDd('f'+path,f,AP_FG,'','ap-fdd')}${apDd('o'+path,o,F.ops)}${F.money?`<div class="ap-tsp ap-money"><input class="ap-mn" data-ap-val="${path}" value="${e(apNumOf(v))}" placeholder="${F.text}" aria-label="${e(f)}" inputmode="numeric"><span class="ap-tsep"></span>${apDd('cur'+path,apCurOf(v),AP_CUR,'','ap-ru ap-curdd')}</div>`:F.text?`<input class="st-in ap-vi" data-ap-val="${path}" value="${e(v)}" placeholder="${F.text}" aria-label="${e(f)}">`:apDd('v'+path,v,F.vals,'Choose')}<button type="button" class="ap-x" data-ap-cx="${path}" aria-label="Remove condition">${SV.x}</button></div>`};
- const conds=r.cs.map((c,i)=>c.g?`<div class="ap-cr ap-gr"><span class="ap-cl">${lab(i,r.cj,'')}</span><div class="ap-g">${c.items.map((x,j)=>cond(x,i+'.'+j,lab(j,c.j,i))).join('')}<div class="ap-ga"><button type="button" class="ap-add" data-ap-gadd="${i}">${SV.plus}Add rule</button><button type="button" class="ap-gx" data-ap-gdel="${i}" aria-label="Remove group" title="Remove group">${SV.x}</button></div></div></div>`:cond(c,String(i),lab(i,r.cj,''))).join('');
+ const conds=r.cs.map((c,i)=>c.g?`<div class="ap-cr ap-gr"><span class="ap-cl">${lab(i,r.cj,'')}</span><div class="ap-g">${c.items.map((x,j)=>cond(x,i+'.'+j,lab(j,c.j,i))).join('')}<div class="ap-ga"><button type="button" class="ap-add" data-ap-gadd="${i}">${SV.plus}Add condition</button><button type="button" class="ap-gx" data-ap-gdel="${i}" aria-label="Remove group" title="Remove group">${SV.x}</button></div></div></div>`:cond(c,String(i),lab(i,r.cj,''))).join('');
  const ch=apCh(r);const left0=AP_PEOPLE.concat(AP_ANY).filter(p=>!apPeople(r).includes(p));
  const who=(x,path)=>`<span class="ap-pn"><b>${e(x)}</b></span><button type="button" class="ap-x" data-ap-px="${path}" aria-label="Remove ${e(x)}">${SV.x}</button>`;
  const chain=ch.map((n,i)=>(i?`<div class="ap-lk"><span class="ap-ln"></span><button type="button" class="ap-cj" data-ap-tj="${i}" title="Switch between then, and, or">${n.j}</button></div>`:'')+(n.g?`<div class="ap-st grp"><span class="ap-mk"></span><div class="ap-og">${n.items.map((x,k)=>(k?`<div class="ap-oj"><button type="button" class="ap-cj" data-ap-gj="${i}" title="Switch between or, and, then">${n.gj}</button></div>`:'')+`<div class="ap-oi">${who(x,i+'.'+k)}</div>`).join('')}<div class="ap-ga2">${left0.length?apDd('pg'+i,'',left0,n.items.length?'Add approver':'Choose an approver','ap-padd'):''}<button type="button" class="ap-gx" data-ap-pgdel="${i}" aria-label="Remove group" title="Remove group">${SV.x}</button></div></div></div>`:`<div class="ap-st"><span class="ap-mk"></span>${who(n.p,String(i))}</div>`)).join('');
@@ -16131,13 +16210,13 @@ function apEdPage(){const r=apEd.r;
  return `<div class="ap-ed"><div class="ap-edin">
   <button type="button" class="ap-crumb" data-ap-cancel>${SV.chev}Approvals</button>
   ${fall?'<h1 class="ap-tt ap-tt-fix">Everything else</h1>':`<input class="ap-tt" id="ap-name" data-ap-name value="${e(r.n)}" placeholder="Untitled rule" aria-label="Rule name" autocomplete="off">`}
-  ${fall?`<section class="ap-sec"><div class="ap-sl"><h3>When it applies</h3><p>Contracts that match none of your rules.</p></div><div class="ap-sr"><p class="ap-fl-lead">Leave the chain empty and these contracts go straight to signing.</p></div></section>`:`<section class="ap-sec"><div class="ap-sl"><h3>When it applies</h3><p>Which contracts need this approval.</p></div><div class="ap-sr"><div class="ap-cbox"><div class="ap-cs">${conds}</div><div class="ap-cft"><div class="ap-addw"><button type="button" class="ap-add" data-ap-dd="addm" aria-haspopup="menu" aria-expanded="${apEd.dd==='addm'}">${SV.plus}Add rule<span class="ap-cv2">${SV.down}</span></button>${apEd.dd==='addm'?`<div class="ap-menu ap-addm" role="menu"><button type="button" class="ap-mi" role="menuitem" data-ap-cadd>Rule</button><button type="button" class="ap-mi" role="menuitem" data-ap-gnew>Group</button></div>`:''}</div></div></div></div></section>`}
-  <section class="ap-sec"><div class="ap-sl"><h3>Approval chain</h3><p>Who says OK, and in what order.</p></div><div class="ap-sr"><div class="ap-path${ch.length?'':' empty'}">${chain}${ch.length?'<div class="ap-lk"><span class="ap-ln dash"></span></div>':''}<div class="ap-st ap-st-add"><span class="ap-mk add">${SV.plus}</span><div class="ap-adds2">${left.length?apDd('p','',left,ch.length?'Add approver':fall?'No approval needed · Add approver':'Choose an approver','ap-padd'):''}<button type="button" class="ap-add" data-ap-pgnew>${SV.plus}Add group</button></div></div></div></div></section>
+  ${fall?`<section class="ap-sec"><div class="ap-sl"><h3>When it applies</h3><p>Contracts that match none of your rules.</p></div><div class="ap-sr"><p class="ap-fl-lead ap-fl-fix">${e(AP_FALL_TXT)}</p></div></section>`:`<section class="ap-sec"><div class="ap-sl"><h3>When it applies</h3><p>Which contracts need this approval.</p></div><div class="ap-sr"><div class="ap-cbox"><div class="ap-cs">${conds}</div><div class="ap-cft"><div class="ap-addw"><button type="button" class="ap-add" data-ap-dd="addm" aria-haspopup="menu" aria-expanded="${apEd.dd==='addm'}">${SV.plus}Add</button>${apEd.dd==='addm'?`<div class="ap-menu ap-addm" role="menu"><button type="button" class="ap-mi" role="menuitem" data-ap-cadd>Condition</button><button type="button" class="ap-mi" role="menuitem" data-ap-gnew>Group</button></div>`:''}</div></div></div></div></section>`}
+  ${fall?'':`<section class="ap-sec"><div class="ap-sl"><h3>Approval chain</h3><p>Who says OK, and in what order.</p></div><div class="ap-sr"><div class="ap-path${ch.length?'':' empty'}">${chain}${ch.length?'<div class="ap-lk"><span class="ap-ln dash"></span></div>':''}<div class="ap-st ap-st-add"><span class="ap-mk add">${SV.plus}</span><div class="ap-adds2">${left.length?apDd('p','',left,ch.length?'Add approver':'Choose an approver','ap-padd'):''}<button type="button" class="ap-add" data-ap-pgnew>${SV.plus}Add group</button></div></div></div></div></section>
   <section class="ap-sec"><div class="ap-sl"><h3>Instructions for approvers</h3><p>What to check before saying OK.</p></div><div class="ap-sr"><textarea class="st-in ap-ins" id="ap-ins" data-ap-ins rows="3" placeholder="What should they check before they say OK? e.g. Check the liability cap and the payment terms against our playbook.">${e(r.ins||'')}</textarea></div></section>
-  <section class="ap-sec"><div class="ap-sl"><h3>Reminders</h3><p>Who is nudged, and when, if an approval is still waiting.</p></div><div class="ap-sr">${r.rems.length?`<div class="ap-rl">${r.rems.map((m,k)=>`<div class="ap-rr">${(()=>{const q=apRP(m.w);return `<div class="ap-tsp"><input class="ap-rn" data-ap-rn="${k}" inputmode="numeric" value="${q.n}" aria-label="How long"><span class="ap-tsep"></span>${apDd('ru'+k,apUL(q.n,q.u),AP_UNITS.map(x=>apUL(q.n,x[0])),'','ap-up ap-ru')}</div>`})()}${apDd('rp'+k,m.p,AP_RWHO,'','ap-up',apWhoIc)}<div class="ap-mw"><button type="button" class="ap-kb" data-ap-rkb="${k}" aria-label="More for this reminder" aria-expanded="${apEd.rm===k}">${AP_MORE}</button>${apEd.rm===k?`<div class="ap-menu ap-up-m" role="menu"><button type="button" class="ap-mi dng" role="menuitem" data-ap-rdel="${k}">Remove reminder</button></div>`:''}</div></div>`).join('')}</div>`:'<p class="ap-rnone">No reminders. Approvers are asked once.</p>'}<button type="button" class="ap-add ap-radd2" data-ap-radd>${SV.plus}Add reminder</button></div></section>
+  <section class="ap-sec"><div class="ap-sl"><h3>Reminders</h3><p>Who is nudged, and when, if an approval is still waiting.</p></div><div class="ap-sr">${r.rems.length?`<div class="ap-rl">${r.rems.map((m,k)=>`<div class="ap-rr">${(()=>{const q=apRP(m.w);return `<div class="ap-tsp"><input class="ap-rn" data-ap-rn="${k}" inputmode="numeric" value="${q.n}" aria-label="How long"><span class="ap-tsep"></span>${apDd('ru'+k,apUL(q.n,q.u),AP_UNITS.map(x=>apUL(q.n,x[0])),'','ap-up ap-ru')}</div>`})()}${apDd('rp'+k,m.p,AP_RWHO,'','ap-up',apWhoIc)}<div class="ap-mw"><button type="button" class="ap-kb" data-ap-rkb="${k}" aria-label="More for this reminder" aria-expanded="${apEd.rm===k}">${AP_MORE}</button>${apEd.rm===k?`<div class="ap-menu ap-up-m" role="menu"><button type="button" class="ap-mi dng" role="menuitem" data-ap-rdel="${k}">Remove reminder</button></div>`:''}</div></div>`).join('')}</div>`:'<p class="ap-rnone">No reminders. Approvers are asked once.</p>'}<button type="button" class="ap-add ap-radd2" data-ap-radd>${SV.plus}Add reminder</button></div></section>`}
   
  </div>
- <div class="ap-foot"><div class="ap-fin"><span class="sp"></span>${apEd.err?`<span class="ap-err" role="alert">${e(apEd.err)}</span>`:''}<button type="button" class="st-btn" data-ap-cancel>Cancel</button><button type="button" class="st-btn pri" data-ap-save${apDirty()?'':' disabled'}>${apEd.i==null?'Create rule':'Save'}</button></div></div></div>`;
+ ${fall?'':`<div class="ap-foot"><div class="ap-fin"><span class="sp"></span>${apEd.err?`<span class="ap-err" role="alert">${e(apEd.err)}</span>`:''}<button type="button" class="st-btn" data-ap-cancel>Cancel</button><button type="button" class="st-btn pri" data-ap-save${apDirty()?'':' disabled'}>${apEd.i==null?'Create rule':'Save'}</button></div></div>`}</div>`;
 }
 function apDelete(i){const r=AP[i];AP.splice(i,1);render();toast(`${r.n} deleted`,{label:'Undo',run:()=>{AP.splice(i,0,r);render()}})}
 document.addEventListener('input',ev=>{if(!apEd)return;queueMicrotask(apDirtySync);const t=ev.target;
@@ -16176,9 +16255,9 @@ document.addEventListener('click',ev=>{const t=ev.target;
   const jn=t.closest('[data-ap-jn]');if(jn){const k=+jn.dataset.apJn,o=['then','and','or'];r.jn[k]=o[(o.indexOf(r.jn[k]||'then')+1)%3];apPaint();return}
   if(t.closest('[data-ap-del]')){const i=apEd.i;apEd=null;apDelete(i);return}
   if(t.closest('[data-ap-save]')&&!apDirty())return;
-  if(t.closest('[data-ap-save]')&&apIsFall()){AP_FALL=r;apClose();r.ch=apCh(r).filter(n=>!n.g||n.items.length).map(n=>n.g&&n.items.length===1?{p:n.items[0],j:n.j}:n);toast(apPeople(r).length?'Everything else now needs an approval':'Everything else goes straight to signing');return}
+  if(t.closest('[data-ap-save]')&&apIsFall())return;/* D36: Everything else is fixed */
   if(t.closest('[data-ap-save]')){r.n=r.n.trim();
-   const err=!r.n?'Give the rule a name.':!r.cs.length?'Add at least one condition.':apFlat(r).some(c=>!String(c[2]).trim())?'Fill in every condition.':!apPeople(r).length?'Add at least one approver.':'';
+   const err=!r.n?'Give the rule a name.':!r.cs.length?'Add at least one condition.':apFlat(r).some(c=>!String(c[2]).trim())?'Finish or remove the empty condition':!apPeople(r).length?'Add at least one approver.':'';
    if(!err)r.ch=apCh(r).filter(n=>!n.g||n.items.length).map(n=>n.g&&n.items.length===1?{p:n.items[0],j:n.j}:n);
    if(err){apEd.err=err;apPaint();return}
    const i=apEd.i;if(i==null)AP.push(r);else AP[i]=r;apClose();toast(i==null?`${r.n} added`:`${r.n} saved`);return}
