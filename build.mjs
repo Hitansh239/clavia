@@ -198,6 +198,18 @@ if (existsSync(spxSrc)) {
   console.log(`dist/settings-proto.html ${(Buffer.byteLength(spx) / 1024).toFixed(1)} KB`);
 }
 
-const kb = s => (Buffer.byteLength(s) / 1024).toFixed(1) + ' KB';
+/* ---- Saved chats ----------------------------------------------------
+   The three saved chats in History (shared-chats.js) open the shared
+   Clavia prototype's journeys page in a frame. One self-contained page,
+   copied as it is. */
+const jrSrc = join(src, 'proto', 'journeys.html');
+if (existsSync(jrSrc)) {
+  mkdirSync(join(dist, 'proto'), { recursive: true });
+  const jr = readFileSync(jrSrc, 'utf8');
+  writeFileSync(join(dist, 'proto', 'journeys.html'), jr);
+  console.log(`dist/proto/journeys.html ${(Buffer.byteLength(jr) / 1024).toFixed(1)} KB`);
+}
+
+const kb = s =>(Buffer.byteLength(s) / 1024).toFixed(1) + ' KB';
 console.log(`dist/app.html       ${kb(html)}   (also index, welcome, access-email, request-access, not-found)`);
 console.log(`dist/artifact.html  ${kb(named + body)}`);
