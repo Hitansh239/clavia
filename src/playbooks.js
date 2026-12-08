@@ -191,6 +191,10 @@ const PB_STATUS = {
   draft:    { label: 'Draft',
     svg: '<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.9" fill="none" stroke="currentColor" '
       + 'stroke-width="1.5"/><path d="M8 4.6a3.4 3.4 0 0 1 0 6.8z" fill="currentColor"/></svg>' },
+  /* templates (16 Nov): sent for sign-off, not yet in use; the ring three-quarters full */
+  approval: { label: 'In Approval',
+    svg: '<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.9" fill="none" stroke="currentColor" '
+      + 'stroke-width="1.5"/><path d="M8 4.6a3.4 3.4 0 1 1-3.4 3.4H8z" fill="currentColor"/></svg>' },
   archived: { label: 'Archived',
     svg: '<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="currentColor"/>'
       + '<path d="M5.3 8h5.4" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg>' },
@@ -226,7 +230,166 @@ const pbSortVal = (pb, key) => key === 'updated' ? pb.updated
   : key === 'version' ? pb.version
   : (pb[key] || '').toLowerCase();
 
+/* The list's filter bar as Templates has it (20 Nov): All Status as a dropdown, Owner, + Add, Group By,
+   Columns, search. PB_LIST_MX = false goes back to the word tabs below (playbookIndexTabs). */
+const PB_LIST_MX = true;
+PB.list = { tab: 'all', find: '', sort: { key: 'updated', dir: -1 } };
+const PB_ST_ORDER = ['live', 'draft', 'archived'];
+
+/* The list as the reference prototype draws it (4 Dec): grid of covers or the table, the reference's bar,
+   Type and Clauses to filter by, Group by status, type or owner. PB_MATCH = false brings back the list above it. */
+const PB_MATCH = true;
+const PB_TYPE = { saas: 'Commercial', dpa: 'Privacy', nda: 'Confidentiality', services: 'Services', supplier: 'Procurement' };
+const pbType = (pb) => pb.type || PB_TYPE[pb.id] || 'Commercial';
+const PB_CL_SIZES = ['10 or fewer', '11 to 20', 'More than 20'];
+const pbClSize = (pb) => pb.clauses.length <= 10 ? PB_CL_SIZES[0] : pb.clauses.length <= 20 ? PB_CL_SIZES[1] : PB_CL_SIZES[2];
+/* a card's cover: the playbook's first page, scaled down — its name, what it covers, the first clause
+   and its starting position, then the next clauses with a dot for each position that is set */
+function pbCover(pb) {
+  const cl = pb.clauses || [], first = cl[0] || {};
+  const PC = { s: '#4f8a63', f: '#c49a4a', n: '#b5644f' };
+  const dots = (c) => !c.preferred?.trim() ? [] : [h('i', { style: `background:${PC.s}` }),
+    ...Array.from({ length: Math.min(3, (c.fallbacks || []).filter(f => f.text?.trim()).length) }, () => h('i', { style: `background:${PC.f}` })),
+    c.walkaway?.trim() ? h('i', { style: `background:${PC.n}` }) : null];
+  return rfSheet('',
+    h('h5', { class: 'rf-sh-h' }, pb.name || 'Untitled playbook'),
+    h('p', { class: 'rf-sh-p' }, pb.description || ''),
+    h('div', { class: 'rf-sh-sec' }, h('span', {}, '1.'), first.section || 'Clauses'),
+    h('div', { class: 'rf-sh-cl1' }, h('span', {}, '1.1'), first.topic || 'Untitled clause'),
+    h('div', { class: 'rf-sh-pos' }, first.preferred || ''),
+    ...cl.slice(1, 7).map((c, i) => h('div', { class: 'rf-sh-row' + (c.preferred?.trim() ? '' : ' un') },
+      h('span', {}, '1.' + (i + 2)), h('b', {}, c.topic || 'Untitled clause'), h('em', {}, ...dots(c)))));
+}
+
+function playbookIndexMatch() {
+  const kept = pbList().filter(pb => !pbEmpty(pb));
+  if (kept.length !== pbList().length) { state.playbooks = kept; save(); }
+  PB.list.filters ||= {};
+  const stMark = (k) => h('span', { class: 'pb-st', 'data-st': k }, h('span', { class: 'pb-st-ic', html: PB_STATUS[k]?.svg || '' }));
+  const t = mxTable({
+    label: 'Playbooks', st: PB.list, empty: 'No playbooks yet.',
+    columnsKey: 'playbooks-rf', views: 'grid',
+    columns: [
+      { key: 'name', label: 'Name', track: 'minmax(240px, 1.5fr)', cell: (pb) => [rfBook(), h('span', { class: 'pb-row-name' }, pb.name || 'Untitled playbook')] },
+      { key: 'status', label: 'Status', track: 'minmax(108px, .8fr)', cell: (pb) => pbStatus(pb.status) },
+      { key: 'type', label: 'Type', track: 'minmax(110px, .8fr)', cell: (pb) => h('span', { class: 'rf-c-ty' }, pbType(pb)) },
+      { key: 'clauses', label: 'Clauses', num: true, track: 'minmax(64px, .5fr)', cell: (pb) => String(pb.clauses.length) },
+      { key: 'version', label: 'Version', num: true, track: 'minmax(56px, .45fr)', cls: 'rf-c-ver', cell: (pb) => 'v' + pb.version },
+      { key: 'owner', label: 'Owner', track: 'minmax(160px, 1fr)', cls: 'pb-td-owner', cell: (pb) => [mxFace(pb.owner, 'pb-av'), h('span', { class: 'pb-owner-n' }, pb.owner)] },
+      { key: 'updated', label: 'Last updated', desc: true, cls: 'pb-td-when', track: 'minmax(88px, .7fr)', cell: (pb) => rfDay(pb.updated) },
+    ],
+    tabs: () => PB_ST_ORDER.map(k => ({ k, label: PB_STATUS[k].label, mark: () => stMark(k) })),
+    tabOf: (pb) => pb.status, allLabel: 'All status',
+    drops: ['owner'],
+    filters: [
+      { key: 'owner', label: 'Owner', find: true, of: (pb) => pb.owner || '',
+        mark: (v) => mxFace(v, 'pb-av mx-fpop-av'), label_of: (v) => v && v === USER.name ? `${v} (You)` : v,
+        order: (v) => v === USER.name ? -1 : 0 },
+      { key: 'type', label: 'Type', of: (pb) => pbType(pb) },
+      { key: 'clauses', label: 'Clauses', of: pbClSize, fixed: PB_CL_SIZES },
+      mxWhenFilter('updated', 'Last updated'),
+    ],
+    groups: [
+      { key: 'status', label: 'Status', of: (pb) => pb.status, label_of: (k) => PB_STATUS[k]?.label, order: (k) => PB_ST_ORDER.indexOf(k), mark: stMark },
+      { key: 'type', label: 'Type', of: (pb) => pbType(pb) },
+      { key: 'owner', label: 'Owner', of: (pb) => pb.owner || '', mark: (v) => mxFace(v, 'pb-av mx-fpop-av') },
+    ],
+    items: () => pbList(),
+    text: (pb) => [pb.name, pb.owner, pbType(pb), pb.description || ''].join(' '),
+    val: (pb, k) => k === 'type' ? pbType(pb).toLowerCase() : pbSortVal(pb, k),
+    rowCls: (pb) => pb.status === 'archived' ? 'is-dim' : '',
+    card: (pb) => ({ cover: pbCover(pb), name: pb.name || 'Untitled playbook', dim: pb.status === 'archived',
+      meta: [pbStatus(pb.status), mxPlural(pb.clauses.length, 'clause'), 'v' + pb.version], owner: pb.owner, when: rfDay(pb.updated) }),
+    open: (pb) => openPlaybook(pb.id, 'view'),
+    menu: (pb, row) => {
+      GLYPHS.retitle ||= '<path d="M5.5 7V5.5h13V7"/><path d="M12 5.5v13"/><path d="M9.5 18.5h5"/>';
+      return [
+        { label: 'View', icon: 'look', run: () => openPlaybook(pb.id, 'view') },
+        { label: 'Edit with Chat', icon: 'rename', run: () => openPlaybook(pb.id, 'edit') },
+        { label: 'Rename', icon: 'retitle', run: () => renamePlaybook(pb) },
+        { label: 'Share', icon: 'share', run: () => sharePlaybook(pb) },
+        { label: 'Duplicate', icon: 'copy', run: () => duplicatePlaybook(pb) },
+        { rule: true },
+        { label: 'Delete', icon: 'trash', danger: true, run: () => deletePlaybook(pb, row) },
+      ];
+    },
+  });
+  PB.repaintList = () => { if (PB.flash) { MX.flash = PB.flash; PB.flash = null; } t.paint(); };
+  if (PB.flash) PB.repaintList();
+  return h('div', { class: 'pb mx rf-page' },
+    h('header', { class: 'lib-head pb-head rf-top' },
+      h('h1', { class: 'view-title' }, 'Playbooks'),
+      h('button', { class: 'btn btn--primary pb-new rf-primary', type: 'button', 'aria-haspopup': 'menu',
+        'aria-expanded': 'false',
+        onclick: (e) => { e.stopPropagation(); newPlaybookMenu(e.currentTarget, { keyboard: e.detail === 0 }); } },
+        icon('plus', 'ico ico-14'), 'New playbook')),
+    t.el);
+}
+
 function playbookIndex() {
+  if (PB_MATCH && typeof MX_RF !== 'undefined' && MX_RF && typeof mxTable === 'function') return playbookIndexMatch();
+  if (!PB_LIST_MX || typeof mxTable !== 'function') return playbookIndexTabs();
+  /* a playbook started and never written in is not worth keeping */
+  const kept = pbList().filter(pb => !pbEmpty(pb));
+  if (kept.length !== pbList().length) { state.playbooks = kept; save(); }
+  const stMark = (k) => h('span', { class: 'pb-st mx-fpop-st', 'data-st': k }, h('span', { class: 'pb-st-ic', html: PB_STATUS[k]?.svg || '' }));
+  const t = mxTable({
+    label: 'Playbooks', st: PB.list, empty: 'No playbooks yet.',
+    columnsKey: 'playbooks',
+    columns: [
+      { key: 'name', label: 'Name', track: 'minmax(240px, 2.2fr)', cell: (pb) => [h('span', { class: 'pb-doc-ic', 'aria-hidden': 'true' }),
+        h('span', { class: 'pb-row-name' }, pb.name || 'Untitled playbook')] },
+      { key: 'status', label: 'Status', track: 'minmax(110px, 1fr)', cell: (pb) => pbStatus(pb.status) },
+      { key: 'clauses', label: 'Clauses', num: true, track: 'minmax(72px, 1fr)', cell: (pb) => String(pb.clauses.length) },
+      { key: 'version', label: 'Version', num: true, track: 'minmax(64px, 1fr)', cell: (pb) => 'v' + pb.version },
+      { key: 'owner', label: 'Owner', track: 'minmax(150px, 1fr)', cls: 'pb-td-owner', cell: (pb) => mxPerson(pb.owner) },
+      { key: 'updated', label: 'Last updated', desc: true, cls: 'pb-td-when', track: 'minmax(110px, 1fr)', cell: (pb) => pbWhen(pb.updated) },
+    ],
+    tabs: () => PB_ST_ORDER.map(k => ({ k, label: PB_STATUS[k].label, mark: () => stMark(k) })),
+    tabOf: (pb) => pb.status, allLabel: 'All Status', viewCount: false, viewFind: true,
+    drops: ['owner'],
+    filters: [
+      { key: 'owner', label: 'Owner', find: true, of: (pb) => pb.owner || '',
+        mark: (v) => mxFace(v, 'pb-av mx-fpop-av'), label_of: (v) => v && v === USER.name ? `${v} (You)` : v,
+        order: (v) => v === USER.name ? -1 : 0 },
+      mxWhenFilter('updated', 'Last updated'),
+    ],
+    more: ['updated'],
+    groups: [
+      { key: 'status', label: 'Status', of: (pb) => pb.status, label_of: (k) => PB_STATUS[k]?.label, order: (k) => PB_ST_ORDER.indexOf(k), mark: stMark },
+      { key: 'owner', label: 'Owner', of: (pb) => pb.owner || '', mark: (v) => mxFace(v, 'pb-av mx-fpop-av') },
+    ],
+    items: () => pbList(),
+    text: (pb) => [pb.name, pb.owner, pb.description || ''].join(' '),
+    val: (pb, k) => pbSortVal(pb, k),
+    open: (pb) => openPlaybook(pb.id, 'view'),
+    menu: (pb, row) => {
+      GLYPHS.retitle ||= '<path d="M5.5 7V5.5h13V7"/><path d="M12 5.5v13"/><path d="M9.5 18.5h5"/>';
+      return [
+        { label: 'View', icon: 'look', run: () => openPlaybook(pb.id, 'view') },
+        { label: 'Edit with Chat', icon: 'rename', run: () => openPlaybook(pb.id, 'edit') },
+        { label: 'Rename', icon: 'retitle', run: () => renamePlaybook(pb) },
+        { label: 'Share', icon: 'share', run: () => sharePlaybook(pb) },
+        { label: 'Duplicate', icon: 'copy', run: () => duplicatePlaybook(pb) },
+        { rule: true },
+        { label: 'Delete', icon: 'trash', danger: true, run: () => deletePlaybook(pb, row) },
+      ];
+    },
+  });
+  /* a row the playbook flows just touched (PB.flash) lights up as the shared list does it (MX.flash) */
+  PB.repaintList = () => { if (PB.flash) { MX.flash = PB.flash; PB.flash = null; } t.paint(); };
+  if (PB.flash) PB.repaintList();
+  return h('div', { class: 'pb mx' },
+    h('header', { class: 'lib-head pb-head' },
+      h('h1', { class: 'view-title' }, 'Playbooks'),
+      h('button', { class: 'btn btn--primary pb-new', type: 'button', 'aria-haspopup': 'menu',
+        'aria-expanded': 'false',
+        onclick: (e) => { e.stopPropagation(); newPlaybookMenu(e.currentTarget, { keyboard: e.detail === 0 }); } },
+        icon('plus', 'ico ico-14'), 'New Playbook')),
+    t.el);
+}
+
+function playbookIndexTabs() {
   /* a playbook started and never written in is not worth keeping */
   const kept = pbList().filter(pb => !pbEmpty(pb));
   if (kept.length !== pbList().length) { state.playbooks = kept; save(); }
@@ -458,7 +621,8 @@ function newPlaybookMenu(anchor, { keyboard = false } = {}) {
 function pbWaysMenu(anchor, id, ways, pick, { keyboard = false, small = false } = {}) {
   if (openMenu && openMenu.dataset.for === id) return closeMenu();
   closeMenu();
-  const el = h('div', { class: 'menu pb-ways' + (small ? ' pb-ways--sm' : ''), role: 'menu', 'data-for': id,
+  /* opened from a list page's button (4 Dec), it takes the reference's menu: Instrument Sans, boxed marks */
+  const el = h('div', { class: 'menu pb-ways' + (small ? ' pb-ways--sm' : '') + (anchor.classList?.contains('rf-primary') && !small ? ' rf-ways' : ''), role: 'menu', 'data-for': id,
     onkeydown: (e) => {
       const items = [...el.querySelectorAll('.pb-way')];
       const i = items.indexOf(document.activeElement);
@@ -595,12 +759,21 @@ function pbFit(table) {
   table.classList.remove('is-measuring');
   const cs = getComputedStyle(head);
   const avail = head.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-  let lead = 0; w.forEach((x, i) => { if (i < n - 1 && x > w[lead]) lead = i; });
-  const MIN = 24, sum = w.reduce((a, b) => a + b, 0);
+  const ths = [...head.children].filter(vis);
+  let lead = ths.findIndex(c => c.hasAttribute('data-fit-lead'));
+  if (lead < 0) { lead = 0; w.forEach((x, i) => { if (i < n - 1 && x > w[lead]) lead = i; }); }
+  const MIN = parseFloat(getComputedStyle(table).getPropertyValue('--pb-gap-min')) || 24, sum = w.reduce((a, b) => a + b, 0);
   let gap = (avail - sum) / (n - 1);
-  if (gap < MIN) { gap = MIN; w[lead] = Math.max(160, w[lead] - (sum + MIN * (n - 1) - avail)); }
+  if (gap < MIN) { gap = MIN;
+    let over = sum + MIN * (n - 1) - avail;
+    /* columns that may give way go first, down to their floor (1 Dec: "Obligation column should be bigger"); then the lead */
+    ths.forEach((c, i) => { const f = +c.dataset.fitMin; if (i === lead || !f || over <= 0) return; const cut = Math.min(over, Math.max(0, w[i] - f)); w[i] -= cut; over -= cut; });
+    const leadMin = +ths[lead]?.dataset.fitMin || 160;
+    if (over > 0) w[lead] = Math.max(leadMin, w[lead] - over); }
   table.style.setProperty('--pb-fit', w.map((x, i) => i === lead ? `minmax(0, ${x}px)` : `${x}px`).join(' '));
   table.style.setProperty('--pb-gap', gap.toFixed(1) + 'px');
+  /* the fitted row's full width, for a list that scrolls sideways when the columns cannot fit (1 Dec) */
+  table.style.setProperty('--pb-fitw', Math.ceil(w.reduce((a, b) => a + b, 0) + gap * (n - 1) + parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight)) + 'px');
   table.classList.add('is-fit');
   /* on a list page the title, the filters and the column names stick; each sits under the one above */
   const page = table.closest('.view > .pb'), lh = page?.querySelector(':scope > .lib-head'), card = table.closest('.pb-card');
@@ -694,10 +867,12 @@ function pbCreatePage() {
   /* wired once it is in the document, as the composer on Home is — it
      measures its own menu to decide which way it opens */
   queueMicrotask(() => {
+    if (typeof cxAdoptPrep === 'function') cxAdoptPrep(page);
     composer = initComposer(box, {
       noModel: true, noTokens: true, attach,
       onSend: (_, { pills }) => run(ta.value.trim() || PB.prompt.trim(), pills),
     });
+    if (typeof cxAdoptMount === 'function') cxAdoptMount(page, composer);
     syncSend();
     /* a demo arrives with its files already added, and starts on its own */
     if (PB.demo) {
@@ -714,8 +889,17 @@ function pbCreatePage() {
 
 /* A small picker for a connected source: its recent files, tick the ones
    you want, add them. */
+/* sources offered in one place only, so they stay out of every other attach menu:
+   DocuSign is where signed contracts live (Templates, 16 Nov) */
+const PB_MORE_SOURCES = {
+  docusign: { name: 'DocuSign', where: 'Completed envelopes', files: [
+    'Northwind Ltd – Master Services Agreement (completed).pdf', 'Harbor Retail – Order Form (completed).pdf',
+    'Trellis Health – Mutual NDA (completed).pdf', 'Brightwell – Reseller Agreement (completed).pdf',
+    'Sentinel Health – Data Processing Addendum (completed).pdf'] },
+};
+
 function sourcePicker(id, onPick) {
-  const src = PB_SOURCES[id];
+  const src = PB_SOURCES[id] || PB_MORE_SOURCES[id];
   const chosen = new Set();
   const dim = h('div', { class: 'pb-dim', onclick: (e) => { if (e.target === dim) close(); } });
   const onKey = (e) => { if (e.key === 'Escape') close(); };

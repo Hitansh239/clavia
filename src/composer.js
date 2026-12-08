@@ -14,7 +14,8 @@ function initComposer(askEl, opts = {}) {
   const $  = (s, r = askEl) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
-  const box  = $('textarea');
+  /* the home box is an editable field with a textarea's API (composer-x.js) */
+  const box  = $('textarea') || $('.cetx');
   const bar  = $('.askbar');
   const send = $('.send');
 
@@ -85,6 +86,20 @@ function initComposer(askEl, opts = {}) {
   };
   /* a fixed reading order, so the row does not reshuffle as you pick things */
   const ORDER = { what: 0, who: 1, skill: 2, where: 3, src: 4, file: 5 };
+
+  /* Upload file (30 Nov): a file rides in the box as a pill with its app's mark, Word or PDF,
+     from the + menu or dropped on the box. Its name goes with the message. */
+  const fileMark = (n) => /\.pdf$/i.test(n)
+    ? '<svg class="ic" viewBox="0 0 24 24"><path d="M6 2.5h8.5L20 8v12a1.5 1.5 0 0 1-1.5 1.5h-12A1.5 1.5 0 0 1 4.5 20V4A1.5 1.5 0 0 1 6 2.5z" fill="#E5484D"/><path d="M14.5 2.5V8H20" fill="#F7A5A7"/></svg>'
+    : `<img class="ic" src="assets/brand/${/\.xlsx?$/i.test(n) ? 'excel' : 'word'}.svg" alt="">`;
+  const addFiles = (list) => { for (const f of list) addPill({ kind: 'file', label: f.name, mark: fileMark(f.name) }); };
+  const filePick = Object.assign(document.createElement('input'), { type: 'file', multiple: true, hidden: true,
+    accept: '.docx,.doc,.pdf,.rtf,.txt,.xlsx' });
+  filePick.addEventListener('change', () => { addFiles([...filePick.files]); filePick.value = ''; });
+  askEl.append(filePick);
+  askEl.addEventListener('dragover', (e) => { if (e.dataTransfer?.types?.includes('Files')) { e.preventDefault(); askEl.classList.add('is-drop'); } });
+  askEl.addEventListener('dragleave', (e) => { if (!askEl.contains(e.relatedTarget)) askEl.classList.remove('is-drop'); });
+  askEl.addEventListener('drop', (e) => { if (!e.dataTransfer?.files?.length) return; e.preventDefault(); askEl.classList.remove('is-drop'); addFiles([...e.dataTransfer.files]); });
 
   const sync = () => { if (send) send.disabled = !box.value.trim() && !PILLS.length; };
 
@@ -324,7 +339,7 @@ function initComposer(askEl, opts = {}) {
     }));
     $$('button[data-a]', menu).forEach(b => b.addEventListener('click', e => {
       e.stopPropagation(); openPlus(false);
-      toast('File upload comes in the next pass.');
+      filePick.click();
     }));
     /* the chip names the verb, so the placeholder asks the rest of the question */
     const HINT = {
@@ -523,7 +538,9 @@ function initComposer(askEl, opts = {}) {
   function submit() {
     const t = box.value.trim();
     if (!t && !PILLS.length) return;
-    const m = PILLS.length ? PILLS.map(p => p.label).join(' · ') : null;
+    /* files are attachments, not part of what was said */
+    const said = PILLS.filter(p => p.kind !== 'file');
+    const m = said.length ? said.map(p => p.label).join(' · ') : null;
     onSend(m ? `${m} — ${t}` : t, { model: sel, pills: [...PILLS] });
     box.value = ''; PILLS = []; paintMode(); sync();
   }

@@ -1,0 +1,304 @@
+/* ================================================================
+   A template in the artifact pane, beside its chat (16 Nov)
+   The Templates page's own layout, fitted to the pane: the fields
+   down the side, the document beside them, no bar of its own.
+================================================================ */
+/* the field list is as wide as a playbook's clause list (280px, 19 Nov), and its edge drags like one */
+.mx-tpl.is-pane { position: relative; height: 100%; grid-template-columns: var(--tpl-side-w, 335px) minmax(0, 1fr); animation: none; }
+/* the list folded away: the document takes the whole pane */
+.mx-tpl.is-pane.is-side-hidden { grid-template-columns: 0px minmax(0, 1fr); }
+.mx-tpl.is-pane.is-side-hidden .mx-tpl-side { padding-left: 0; padding-right: 0; }
+.mx-tpl.is-pane .mx-tpl-side { padding: 22px 16px 40px 22px; --side-l: 22px; --side-r: 16px; }
+.mx-tpl.is-pane .mx-tpl-side:has(> .mx-blank-row) { padding-bottom: 0; }
+.mx-tpl.is-pane .mx-tpl-doc { padding: 22px 24px 72px; }
+.mx-tpl.is-pane .mx-doc { padding: 40px 44px 48px; }
+
+/* an older version reads only */
+.mx-f.is-ro { cursor: default; }
+.mx-f.is-ro:hover { background: none; }
+.mx-f-ro-eg { margin-top: 3px; font-size: 13.5px; color: var(--text-soft); }
+.mx-tpl.is-ro .mx-chip { cursor: default; }
+
+/* what the last change in the chat touched */
+.mx-tpl.is-pane .is-flash { animation: tplFlash 1.6s var(--ease); border-radius: 4px; }
+@keyframes tplFlash { 0%, 30% { background: #FFF3C4; } 100% { background: transparent; } }
+
+/* narrow pane: the fields go above the document */
+@container (max-width: 640px) {
+  .mx-tpl.is-pane { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .mx-tpl.is-pane .mx-tpl-side { border-right: 0; border-bottom: 1px solid var(--line); max-height: 220px; }
+  .mx-tpl.is-pane.is-side-hidden { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+  .mx-tpl.is-pane.is-side-hidden .mx-tpl-side { display: none; }
+}
+.deck-view[data-kind="template"] .artifact-shell { container-type: inline-size; }
+@container (max-width: 640px) { .mx-tpl-resize { display: none !important; } }
+
+/* opened from the list (19 Nov): the Playbooks header, with the template's own two actions.
+   Open in Word sits before Publish; Use Template is the one filled button, at the far end. */
+.deck-top .tpl-word img { width: 15px; height: 15px; display: block; flex: none; }
+.deck-top .tpl-word, .deck-top .tpl-use { margin-left: 6px; }
+.deck-top .tpl-use { padding: 5px 12px; background: var(--rail-bg); border-color: var(--rail-bg); color: #fff; }
+.deck-top .tpl-use:hover { background: var(--rail-bg-active-solid); border-color: var(--rail-bg-active-solid); }
+.deck-top .tpl-use + .icon-btn { margin-left: 6px; }
+/* the name in the header reads as a playbook's does */
+.deck-view[data-kind="template"] .deck-title-name {
+  font-family: var(--font); font-size: 14.5px; font-weight: 550; letter-spacing: -0.005em;
+}
+
+/* full screen and beside a chat, the template reads as a playbook does (19 Nov, measured against playbook-dpa):
+   the list's head 14px from the top, the label 20px in, a row's hover 10px in on the left and 22px on the right;
+   the sheet's text 56px in on both sides, the title at 27px, the canvas padded as the playbook's */
+.mx-tpl.is-pane .mx-tpl-side { padding: 14px 24px 0 18px; --side-l: 18px; --side-r: 24px; }
+.mx-tpl.is-pane .mx-fi { margin-right: -2px; }   /* a row's hover ends where a playbook's does, 22px from the edge */
+.mx-tpl.is-pane .mx-tpl-side-head { padding-bottom: 12px; }
+.mx-tpl.is-pane .mx-tpl-doc { padding: 18px 32px 96px; }
+.mx-tpl.is-pane .mx-doc { padding: 40px 56px 56px; }
+.mx-tpl.is-pane .mx-doc-title { font-size: 27px !important; letter-spacing: -0.012em; }   /* the base rule sets 30px !important */
+
+/* the sheet's bar (19 Nov): the playbook's own bar, across the top of the sheet; the title sits under it
+   where a playbook's does. The resize handle follows the list's width, and goes with the list. */
+.mx-tpl.is-pane.has-sbar .mx-doc { padding-top: 0; }
+.mx-tpl.is-pane .mx-tpl-sbar { margin: 0 -56px 30px; }
+::highlight(tpl-find-cur) { background-color: #F5C542; color: inherit; }
+.mx-tpl-resize { left: calc(var(--tpl-side-w, 335px) - 4px); }
+.mx-tpl.is-side-hidden .mx-tpl-resize { display: none; }
+.mx-tpl.is-resizing .mx-tpl-resize::after { opacity: 1; background: var(--text-faint); }
+.mx-tpl.is-resizing, .mx-tpl.is-resizing * { cursor: col-resize !important; user-select: none; transition: none !important; }
+/* the kind's mark in a header is an image now (19 Nov): a touch smaller than the drawn one, and 8px clear of
+   the name. The drawn mark was pulled in by -7px for its narrow sheet; the new art fills its box. */
+.pbv-kind:has(img) { margin-right: -4px; }   /* 8.5px from the icon to the first letter, measured */
+.pbv-kind img { width: 17px; height: 17px; display: block; }
+
+/* a placeholder, clicked in the template (19 Nov): it reads as something you can press, stays marked while its
+   popover is open, and the popover is the document's own (doc-pop): the field's name, and delete beside it */
+.mx-tpl:not(.is-use):not(.is-ro) .mx-doc .mx-chip { cursor: pointer; }
+.mx-doc .mx-chip.is-on { background: #E9E6DF; box-shadow: 0 0 0 1px var(--line-strong); }
+.mx-cp { display: flex; align-items: center; gap: 2px; padding: 3px 4px 3px 3px; }
+.mx-cp .mx-cp-in { width: 220px; padding: 5px 8px; font-size: 13px; }
+.mx-cp .mx-cp-del:hover { color: #B4432F; background: var(--tint); }
+.mx-cp .mx-cp-del svg { width: 15px; height: 15px; }
+
+/* the placeholder tip (19 Nov): outside the document, but anchored to it, a slim strip joined to the sheet's top
+   edge. Same width, the card's top corners, one shared hairline between them, so strip and sheet read as one unit.
+   Its words start where the document's do (56px); the x closes the strip's right end. */
+.mx-doc-hint { display: flex; align-items: center; flex-wrap: wrap; gap: 0 4px; box-sizing: border-box; max-width: 754px; min-height: 32px; margin: 0 auto;
+  padding: 4px 40px 4px 56px; position: relative; background: #FAF9F6; border: 1px solid var(--line); border-bottom: 0; border-radius: 14px 14px 0 0;
+  font-family: var(--font); font-size: 12.5px; line-height: 20px; color: var(--text-faint); }
+.mx-doc-hint[hidden] { display: none; }
+.mx-doc-hint:not([hidden]) + .mx-doc { border-top-left-radius: 0; border-top-right-radius: 0; }
+/* no box on the strip (19 Nov, "patchy"): the field, or the example, is just words in ink */
+.mx-hint-chip { padding: 0; line-height: 18px; background: none; color: var(--text); font-weight: 500; }
+.mx-hint-x { appearance: none; border: 0; background: none; cursor: pointer; position: absolute; right: 10px; top: 4px; width: 22px; height: 22px; border-radius: 6px;
+  display: grid; place-items: center; color: var(--text-faint); transition: background var(--fast) var(--ease), color var(--fast) var(--ease); }
+.mx-hint-x svg { width: 10px; height: 10px; display: block; }
+.mx-hint-x:hover, .mx-hint-x:focus-visible { background: var(--tint); color: var(--text); outline: 0; }
+@container (max-width: 640px) { .mx-doc-hint { padding-left: 22px; } }
+
+/* ── the side's tabs (19 Nov): Fields · Details · Activity ──────────────
+   Words only, no box, no border, no marks: the chosen one on a soft fill, the rest soft ink. The fill reaches
+   8px past the word, as a field row's hover does, so the words line up with the list below. The fold button
+   is a plain icon at the end of the row. */
+.mx-tpl.is-pane .mx-tpl-side.has-tabs { display: flex; flex-direction: column; overflow: hidden; padding-top: 0; padding-bottom: 0; }
+/* the tabs and the document start at the same height, 18px down (19 Nov) */
+.tpl-tabs { flex: none; display: flex; align-items: center; gap: 8px; padding: 18px 0 8px; }
+.tpl-seg { flex: 1 1 auto; min-width: 0; display: flex; gap: 2px; }
+.tpl-tab { appearance: none; border: 0; background: none; cursor: pointer; flex: none; display: inline-flex; align-items: center; gap: 6px;
+  height: 28px; padding: 0 8px; border-radius: 7px; font: inherit; font-size: 13px; font-weight: 500; color: var(--text-soft); white-space: nowrap;
+  transition: background var(--fast) var(--ease), color var(--fast) var(--ease), box-shadow var(--fast) var(--ease); }
+/* the counts on the tabs are off (19 Nov); drop `display: none` to bring them back */
+.tpl-tab-n { display: none; font-size: 11.5px; font-weight: 500; color: var(--text-faint); font-variant-numeric: tabular-nums; }
+.tpl-tab:hover { color: var(--text); }
+.tpl-tab[aria-selected="true"] { color: var(--text); }
+.tpl-tab[aria-selected="true"] .tpl-tab-n { color: var(--text-soft); }
+.tpl-tab:focus-visible { outline: 0; box-shadow: inset 0 0 0 1px var(--line-strong); }
+
+/* A · segmented: a soft track across the side, three equal parts, the chosen one a white pill with a crisp edge */
+/* a subtle grey track and a white pill (19 Nov): the track a shade off the side, no border; the chosen part a white
+   pill with a crisp edge, as a segmented control is */
+.tpl-tabs[data-style="seg"] .tpl-seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; padding: 3px; border-radius: 10px; background: #F3F2EE; }
+.tpl-tabs[data-style="seg"] .tpl-tab { justify-content: center; height: 28px; padding: 0 6px; }
+
+.tpl-tabs[data-style="seg"] .tpl-tab:hover { background: none; color: var(--text); }
+.tpl-tabs[data-style="seg"] .tpl-tab[aria-selected="true"] { background: var(--surface); color: var(--text);
+  box-shadow: 0 0 0 .5px rgba(20, 20, 19, .08), 0 1px 2px rgba(20, 20, 19, .09), 0 1px 1px rgba(20, 20, 19, .03); }
+
+/* B · underline: one hairline across the whole side, the chosen tab ruled in ink on it */
+.tpl-tabs[data-style="line"] { align-items: stretch; height: 46px; padding: 0; margin: 0 calc(-1 * var(--side-r)) 0 calc(-1 * var(--side-l)); padding: 0 calc(var(--side-r) - 13px) 0 var(--side-l); border-bottom: 1px solid var(--line); }
+.tpl-tabs[data-style="line"] .tpl-seg { gap: 18px; }
+.tpl-tabs[data-style="line"] .tpl-tab { height: auto; padding: 0; border-radius: 0; margin-bottom: -1px; }
+.tpl-tabs[data-style="line"] .tpl-tab[aria-selected="true"] { box-shadow: inset 0 -2px 0 var(--text); }
+.tpl-tabs[data-style="line"] > .pbv-icon { align-self: center; margin-right: 0; }
+
+/* C · soft pill: words on a soft fill, reaching 8px past the word so the words line up with the list */
+.tpl-tabs[data-style="pill"] .tpl-seg { margin-left: -8px; }
+.tpl-tabs[data-style="pill"] .tpl-tab:hover { background: #F6F5F2; }
+.tpl-tabs[data-style="pill"] .tpl-tab[aria-selected="true"] { background: #F1EFEA; }
+/* the drawn icon ends 18px from the side's inner edge, as "Fields" starts 18px from the outer one (19 Nov) */
+.tpl-tabs > .pbv-icon { flex: none; margin-left: auto; margin-right: -13px; }
+.mx-tpl-side.has-tabs > .mx-fs { padding-top: 8px; }
+.tpl-side-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; margin: 0 calc(-1 * var(--side-r)) 0 -10px; padding: 10px 14px 40px 10px; }
+
+/* ── Details: one property a row, its mark, its name, and its value as something you press ── */
+.tpl-props { display: flex; flex-direction: column; }
+.tpl-prop { display: grid; grid-template-columns: 92px minmax(0, 1fr); align-items: center; gap: 8px; min-height: 34px; }
+.tpl-prop-l { display: inline-flex; align-items: center; gap: 8px; min-width: 0; font-size: 12.5px; color: var(--text-soft); white-space: nowrap; }
+.tpl-prop-ic { display: grid; flex: none; color: var(--text-faint); }
+.tpl-prop-v { position: relative; display: flex; align-items: center; gap: 6px; min-width: 0; margin: 0 -6px; padding: 4px 6px; border: 0; border-radius: 7px;
+  background: none; font: inherit; font-size: 13px; color: var(--text); text-align: left; }
+.tpl-prop-v.is-act { cursor: pointer; transition: background var(--fast) var(--ease); }
+.tpl-prop-v.is-act:hover, .tpl-prop-v.is-act:focus-visible { background: #F1EFEB; outline: 0; }
+/* the chevron takes no room until hover, when it sits over the value's end on the hover fill */
+.tpl-prop-chev { position: absolute; right: 5px; top: 50%; display: grid; padding-left: 6px; color: var(--text-faint); background: #F1EFEB; opacity: 0; transform: translateY(-50%); transition: opacity var(--fast) var(--ease); }
+.tpl-prop-chev svg { width: 12px; height: 12px; display: block; transform: rotate(90deg); }
+.tpl-prop-v.is-act:hover .tpl-prop-chev, .tpl-prop-v.is-act:focus-visible .tpl-prop-chev { opacity: 1; }
+.tpl-prop-who { display: inline-flex; align-items: center; gap: 7px; min-width: 0; }
+.tpl-prop-n { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tpl-prop-faint { flex: none; color: var(--text-faint); }
+.tpl-prop-av { width: 18px !important; height: 18px !important; flex: none; font-size: 8px !important; }
+.tpl-prop.is-ro .tpl-prop-v { color: var(--text-soft); }
+.tpl-prop-rule { height: 1px; margin: 9px 0; background: var(--line-soft, #F0EDE7); }
+.tpl-prop-date { position: absolute; left: 0; bottom: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.tpl-flag { display: inline-grid; place-items: center; width: 16px; font-size: 14px; line-height: 1; flex: none; }
+/* a language is a code in the same small tile the fields use */
+.tpl-lang { display: inline-grid; place-items: center; box-sizing: border-box; min-width: 22px; height: 18px; padding: 0 3px; flex: none;
+  border: 1px solid var(--line); border-radius: 5px; background: var(--surface); font-size: 9.5px; font-weight: 600; letter-spacing: .04em; color: var(--text-soft); }
+.tpl-st { display: inline-grid; flex: none; }
+.tpl-st .pb-st-ic svg { width: 14px; height: 14px; display: block; }
+.menu .brand-ic .tpl-flag, .menu .brand-ic .tpl-lang, .menu .brand-ic .tpl-st { margin: 0; }
+
+/* ── Activity: the audit trail as one timeline (19 Nov) ──
+   A single thread from the first node to the last; each node a small white disc on it, its mark the kind of
+   event. Colour only where it means something: green for approved and published, blue for sent for approval. */
+.tpl-tl { position: relative; display: flex; flex-direction: column; padding: 2px 0 0; }
+.tpl-tl::before { content: ''; position: absolute; left: 11.5px; top: 16px; bottom: 30px; width: 1px; background: #E9E5DE; }
+.tpl-ev { position: relative; display: grid; grid-template-columns: 24px minmax(0, 1fr); column-gap: 11px; padding: 7px 0 9px; }
+.tpl-ev-node { position: relative; z-index: 1; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%;
+  background: #FCFCFB; box-shadow: inset 0 0 0 1px #E3DFD8; color: var(--text-soft); }
+.tpl-ev-mk { display: grid; }
+/* every node the same white disc and hairline (19 Nov); only the mark carries the meaning */
+.tpl-ev-node.is-approve, .tpl-ev-node.is-publish { color: #3A8457; }
+.tpl-ev-node.is-approval { color: #4C6A93; }
+.tpl-ev-node.is-unpublish { color: var(--text-faint); }
+.tpl-ev-node.is-field, .tpl-ev-node.is-detail, .tpl-ev-node.is-export { color: var(--text-faint); }
+.tpl-ev-q, .tpl-ev-q svg { width: 12px; height: 12px; display: block; }
+.tpl-ev-b { min-width: 0; padding-top: 2px; }
+.tpl-ev-line { font-size: 13px; line-height: 20px; color: var(--text-soft); }
+.tpl-ev-who { font-weight: 500; color: var(--text); }
+.tpl-ev-face { display: inline-block; width: 16px !important; height: 16px !important; margin-right: 6px; vertical-align: -3px; font-size: 7px !important; }
+.tpl-ev-to { white-space: nowrap; }
+/* a version, the same small tile a field mark is */
+.tpl-ev-v { display: inline-block; margin: 0 1px; padding: 0 4px; border: 1px solid var(--line); border-radius: 5px; background: var(--surface);
+  font-size: 11px; line-height: 16px; font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; vertical-align: 1px; }
+.tpl-ev-req { appearance: none; border: 0; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; max-width: 100%; height: 22px; margin-top: 3px; padding: 0 7px 0 6px;
+  border-radius: 6px; background: #F3F1ED; font: inherit; font-size: 12px; color: var(--text); vertical-align: middle; transition: background var(--fast) var(--ease); }
+.tpl-ev-req:hover { background: #EAE6DF; }
+.tpl-ev-req-ic { display: grid; color: var(--text-faint); flex: none; }
+.tpl-ev-req-s { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-soft); }
+.tpl-ev-req-s::before { content: '·'; margin: 0 5px 0 1px; color: var(--text-faint); }
+.tpl-ev-meta { margin-top: 1px; font-size: 12px; line-height: 18px; color: var(--text-faint); }
+.tpl-nowrap { white-space: nowrap; }
+
+/* the field list that opens on a bracket (19 Nov): the house menu, the field's own tile beside each name */
+.tpl-ac { min-width: 220px; max-width: 300px; max-height: 260px; overflow-y: auto; }
+.tpl-ac .menu-item { gap: 9px; }
+.tpl-ac .menu-item.is-at { background: var(--tint); }
+.tpl-ac .tpl-ac-ic { flex: none; }
+.tpl-ac .is-make .tpl-ac-ic { display: grid; place-items: center; width: 26px; height: 22px; color: var(--text-soft); }
+.tpl-ac .is-make .tpl-ac-ic svg { width: 13px; height: 13px; }
+.tpl-ac .menu-label b { font-weight: 500; color: var(--text); }
+
+/* the fold button in the header (19 Nov): beside the way back, the same size as it; the canvas's own show button
+   steps aside, since this one does both. The tabs run the side's width, 18px in on each side. */
+.tpl-side-tog { width: 30px; height: 30px; border-radius: 8px; color: var(--text-soft); }
+.tpl-side-tog svg { width: 16px; height: 16px; }
+.tpl-side-tog:hover { background: var(--tint); color: var(--text); }
+.mx-tpl.has-head-toggle .mx-show-side { display: none !important; }
+.mx-tpl.is-pane.is-side-hidden.has-head-toggle .mx-tpl-doc { padding-left: 46px; }   /* room for the fold handle at the left edge */
+.mx-tpl-side.has-tabs .tpl-tabs:not([data-style="line"]) { margin-right: calc(18px - var(--side-r)); }
+
+/* the fold handle on the side's edge (19 Nov): a white disc with a crisp edge, centred on the divider at the
+   height of the tabs. It shows while the side or its edge is under the pointer; folded, it stays, quietly, at
+   the canvas's left edge. It follows the edge as the side folds or is dragged. */
+.tpl-knob { position: absolute; z-index: 6; top: 23px; left: calc(var(--tpl-side-w, 335px) - 12px); width: 24px; height: 24px; padding: 0;
+  display: grid; place-items: center; border: 0; border-radius: 50%; cursor: pointer; background: var(--surface); color: var(--text-soft);
+  box-shadow: 0 0 0 1px rgba(20, 20, 19, .09), 0 1px 3px rgba(20, 20, 19, .10);
+  opacity: 0; pointer-events: none;
+  transition: opacity 160ms var(--ease), left 360ms cubic-bezier(.4, 0, .1, 1), color var(--fast) var(--ease), background var(--fast) var(--ease); }
+.tpl-knob svg { width: 13px; height: 13px; display: block; }
+.mx-tpl.is-pane:has(> .mx-tpl-side:hover, > .mx-tpl-resize:hover, > .tpl-knob:hover, > .tpl-knob:focus-visible) > .tpl-knob { opacity: 1; pointer-events: auto; }
+.tpl-knob:hover { color: var(--text); background: #FAF9F7; }
+.tpl-knob:focus-visible { outline: 0; box-shadow: 0 0 0 1px var(--line-strong), 0 1px 3px rgba(20, 20, 19, .10); }
+.mx-tpl.is-pane.is-side-hidden > .tpl-knob { left: 10px; opacity: 1; pointer-events: auto; }
+.mx-tpl.is-resizing > .tpl-knob { opacity: 0 !important; }
+/* a status ring in a menu keeps its own colour (19 Nov): the menu's icon slot paints svgs green otherwise */
+.menu-item .brand-ic .pb-st .pb-st-ic svg { color: inherit; }
+
+/* ── a field and its places (19 Nov) ──
+   Its placeholders lit in a soft find-yellow, the one you are on in a stronger yellow with an ink ring. The strip
+   above the sheet becomes the way through them and stays at the top while the document scrolls under it. */
+.mx-doc .mx-chip.is-lit { background: #FFF3C9; color: var(--text); }
+.mx-doc .mx-chip.is-cur { background: #FFE08A; color: var(--text); box-shadow: 0 0 0 1px rgba(20, 20, 19, .55); }
+/* pinned flush to the canvas's top edge: the canvas has 18px of padding, and a sticky box would otherwise stop inside it */
+.mx-doc-hint.is-nav { position: sticky; top: -18px; z-index: 3; padding-right: 10px; color: var(--text-soft); }
+/* pinned, it is the sheet's header: flush to the canvas top, square there, its own hairline below and one soft
+   edge shadow, so the words scrolling under it never show at its corners or merge into it */
+.mx-doc-hint.is-nav.is-stuck { border-radius: 0; border-top-color: transparent; border-bottom: 1px solid rgba(20, 20, 19, .06);
+  box-shadow: 0 8px 12px -12px rgba(20, 20, 19, .22); }
+.mx-hint-chip.is-field { color: var(--text); font-weight: 500; }
+.mx-nav-r { display: inline-flex; align-items: center; gap: 2px; margin-left: auto; padding-left: 10px; }
+.mx-nav-n { margin-right: 6px; font-size: 12px; color: var(--text-faint); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mx-nav-btn { width: 22px; height: 22px; color: var(--text-soft); }
+.mx-nav-btn svg { width: 13px; height: 13px; }
+.mx-nav-btn:hover:not(:disabled) { color: var(--text); background: var(--tint); }
+/* the right edge of the canvas: one mark per place, at its height in the whole document */
+.mx-tpl.is-pane .mx-tpl-main { position: relative; }
+.mx-tpl-rail { position: absolute; top: 10px; bottom: 10px; right: 3px; width: 9px; z-index: 4; pointer-events: none; }
+.mx-tpl-tick { position: absolute; left: 0; width: 9px; height: 3px; padding: 0; border: 0; border-radius: 2px; transform: translateY(-50%);
+  background: #E9C463; cursor: pointer; pointer-events: auto; animation: tplTickIn 220ms var(--ease-out) backwards; }
+.mx-tpl-tick.is-cur { background: var(--text); }
+.mx-tpl-tick:hover { transform: translateY(-50%) scaleY(1.6); }
+@keyframes tplTickIn { from { opacity: 0; transform: translateY(-50%) scaleX(.2); } }
+/* a field used more than once says how many times, quietly, at the end of its row */
+.mx-fi-n { flex: none; min-width: 16px; text-align: right; font-size: 11.5px; font-weight: 500; color: var(--text-faint); font-variant-numeric: tabular-nums; }
+.mx-fi.is-on .mx-fi-n { color: var(--text-soft); }
+
+/* the type picker (19 Nov): the person picker's panel, the types under quiet group names, each with its short form
+   in the small tile the Language row uses */
+.tpl-abbr { display: inline-grid; place-items: center; box-sizing: border-box; min-width: 34px; height: 18px; padding: 0 4px; flex: none;
+  border: 1px solid var(--line); border-radius: 5px; background: var(--surface); font-size: 9.5px; font-weight: 600; letter-spacing: .03em; color: var(--text-soft); }
+.tpl-tp { width: 300px; }
+.tpl-tp-g { padding: 10px 8px 4px; font-size: 11px; font-weight: 500; color: var(--text-faint); }
+.tpl-tp-g:first-child { padding-top: 4px; }
+.tpl-tp-row { gap: 10px; padding: 6px 8px; font-size: 13px; color: var(--text); }
+.tpl-tp-n { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tpl-tp-tick { display: grid; flex: none; color: var(--text-soft); }
+.tpl-tp-tick svg { width: 14px; height: 14px; }
+/* a person picker without roles is one line a row (19 Nov) */
+.mx-ap-r:empty { display: none; }
+
+/* the clone dialog (19 Nov): one field under the title, the house confirm's footer */
+.tpl-clone-l { display: flex; flex-direction: column; gap: 6px; margin-top: 16px; font-size: 12.5px; color: var(--text-soft); }
+.tpl-clone-in { box-sizing: border-box; width: 100%; height: 38px; padding: 0 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface);
+  font: inherit; font-size: 14px; color: var(--text); outline: 0; transition: border-color var(--fast) var(--ease), box-shadow var(--fast) var(--ease); }
+.tpl-clone-in:focus { border-color: var(--line-strong); box-shadow: 0 0 0 3px rgba(20, 20, 19, .05); }
+
+/* ── Comments (19 Nov): the icon left of Open in Word; the pane slides in from the right as a third column ── */
+.deck-top .tpl-cmt-btn { position: relative; gap: 5px; padding: 5px 8px; margin-left: 6px; color: var(--text-soft); }
+.deck-top .tpl-cmt-btn:hover, .deck-top .tpl-cmt-btn[aria-pressed="true"] { color: var(--text); }
+.deck-top .tpl-cmt-btn[aria-pressed="true"] { background: var(--tint); border-color: var(--line-strong); }
+.tpl-cmt-ic { display: grid; }
+.tpl-cmt-ic svg { width: 16px; height: 16px; display: block; }
+.tpl-cmt-n { font-size: 12px; font-variant-numeric: tabular-nums; color: var(--text); }
+.tpl-cmt-n[hidden] { display: none; }
+
+.mx-tpl.is-pane { grid-template-columns: var(--tpl-side-w, 335px) minmax(0, 1fr) var(--tpl-cmt-w, 0px); transition: grid-template-columns 320ms cubic-bezier(.2,0,0,1); }
+.mx-tpl.is-pane.is-side-hidden { grid-template-columns: 0px minmax(0, 1fr) var(--tpl-cmt-w, 0px); }
+.mx-tpl.is-pane.has-cmts { --tpl-cmt-w: 380px; }
+.mx-tpl.is-pane > .tpl-cpanel { display: flex; grid-column: 3; grid-row: 1 / -1; width: auto; min-width: 0; min-height: 0; overflow: hidden; border-left: 1px solid transparent; transition: border-color 320ms var(--ease); }
+.mx-tpl.is-pane.has-cmts > .tpl-cpanel { border-left-color: var(--line); }
+.tpl-cp-in { flex: none; width: 380px; height: 100%; display: flex; flex-direction: column; min-height: 0; opacity: 0; transform: translateX(16px); transition: opacity 220ms var(--ease), transform 320ms cubic-bezier(.2,0,0,1); }
+.mx-tpl.is-pane.has-cmts .tpl-cp-in { opacity: 1; transform: none; transition-delay: 60ms; }
+.tpl-cpanel .rqp-cp-head { gap: 4px; }
+.tpl-cpanel .tpl-cp-x { width: 28px; height: 28px; margin-left: 2px; }
+.tpl-cp-quote { margin: 2px 0 2px 36px; padding: 2px 0 2px 10px; border-left: 2px solid #F1D592; font-size: 12.5px; line-height: 1.5; color: var(--text-soft);
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }

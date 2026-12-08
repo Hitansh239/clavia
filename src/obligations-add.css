@@ -1,0 +1,288 @@
+/* Add Obligations, 7 Dec: Upload Signed Contracts (the Extract dialog) and Add Manually (the Intake form shell) */
+
+/* upload: reading in place */
+.oba-up .oba-list { overflow-y: auto; }
+.oba-f .mx-rqf-pick-t { display: flex; flex-direction: column; gap: 1px; }
+.oba-f .mx-rqf-pick-s { font-size: 12px; color: var(--text-faint); animation: obaIn 240ms cubic-bezier(.2,0,0,1) backwards; }
+.oba-st { display: inline-flex; align-items: center; gap: 6px; flex: none; margin-right: 6px; font-size: 12.5px; color: var(--text-faint); white-space: nowrap; }
+.oba-st.is-yes { color: var(--text); }
+.oba-st-ic { display: grid; width: 14px; height: 14px; color: #3e9a62; animation: obaPop 280ms cubic-bezier(.2,0,0,1) backwards; }
+.oba-st-ic svg { width: 14px; height: 14px; }
+.oba-spin { width: 12px; height: 12px; flex: none; border-radius: 50%; border: 1.5px solid #E6E3DE; border-top-color: var(--text-soft); animation: obaSpin .8s linear infinite; }
+.oba-spin.is-on-dark { border-color: rgba(255,255,255,.3); border-top-color: #fff; }
+.oba-busy { display: inline-flex; align-items: center; gap: 8px; }
+.oba-doc + .mx-rqf-item, .mx-rqf-item + .oba-doc, .oba-doc + .oba-doc { border-top: 1px solid #F0EDE8; }
+.oba-finds { display: flex; flex-direction: column; padding: 0 14px 10px 60px; margin-top: -4px; }
+.oba-find { display: flex; align-items: center; gap: 9px; min-height: 28px; font-size: 13px; color: var(--text); animation: obaIn 260ms cubic-bezier(.2,0,0,1) backwards; }
+.oba-find .ob-type-ic { display: grid; width: 14px; height: 14px; flex: none; color: var(--text-faint); }
+.oba-find .ob-type-ic svg { width: 14px; height: 14px; }
+.oba-find-n { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.oba-find-c { flex: none; font-size: 12px; color: var(--text-faint); font-variant-numeric: tabular-nums; }
+@keyframes obaSpin { to { transform: rotate(360deg); } }
+@keyframes obaIn { from { opacity: 0; transform: translateY(3px); } }
+@keyframes obaPop { from { opacity: 0; transform: scale(.6); } }
+
+/* manual: the Intake form, with menus drawn as inputs */
+.oba-man { width: min(600px, calc(100vw - 32px)); }
+.oba-body { gap: 16px; }
+.oba-ta { min-height: 64px; }
+.oba-pick { display: flex; align-items: center; gap: 8px; text-align: left; cursor: pointer; }
+.oba-pick:disabled { cursor: default; background: #FBFAF8; }
+.oba-pick-v { flex: 1; display: flex; align-items: center; gap: 8px; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.oba-pick-v .ob-type-ic { display: grid; width: 16px; height: 16px; flex: none; color: var(--text-soft); }
+.oba-pick-v .ob-type-ic svg { width: 16px; height: 16px; }
+.oba-pick-c { display: grid; flex: none; color: var(--text-faint); }
+.oba-pick-c svg { width: 14px; height: 14px; }
+.oba-faint { color: var(--text-faint); }
+.oba-date { color: var(--text); }
+.oba-date:invalid, .oba-date[value=""] { color: var(--text-faint); }
+.oba-cb .ob-cb-in { padding-left: 36px; padding-right: 120px; }
+.oba-cb .ob-cb-ic { left: 12px; }
+.oba-cb-sub { position: absolute; right: 12px; top: 50%; translate: 0 -50%; font-size: 12px; color: var(--text-faint); pointer-events: none; }
+.oba-cb .ob-cb-list { z-index: 6; }
+
+/* the picked clause, as the contract says it */
+.oba-quote { position: relative; padding: 10px 34px 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); animation: obaIn 220ms cubic-bezier(.2,0,0,1); }
+.oba-quote p { margin: 0; font-family: var(--serif, 'Spectral', Georgia, serif); font-size: 13.5px; line-height: 1.55; color: var(--text); }
+.oba-quote-x { position: absolute; top: 7px; right: 7px; display: grid; place-items: center; width: 22px; height: 22px; border: 0; border-radius: 6px; background: none; color: var(--text-faint); cursor: pointer; opacity: 0; transition: opacity var(--fast) var(--ease), background var(--fast) var(--ease); }
+.oba-quote:hover .oba-quote-x, .oba-quote-x:focus-visible { opacity: 1; }
+.oba-quote-x:hover { background: #F3F1ED; color: var(--text); }
+.oba-quote-x svg { width: 12px; height: 12px; }
+
+/* responsible party: the two answers, side by side */
+.oba-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.oba-seg-b { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--surface); font: inherit; font-size: 14px; color: var(--text); text-align: left; cursor: pointer; transition: border-color var(--fast) var(--ease), box-shadow var(--fast) var(--ease); }
+.oba-seg-b:hover { border-color: var(--text-faint); }
+.oba-seg-b[aria-checked="true"] { border-color: var(--rail-bg); box-shadow: inset 0 0 0 .5px var(--rail-bg); }
+.oba-seg-b .ob-cp { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.oba-seg-s { margin-left: auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; color: var(--text-faint); }
+
+.oba-man .mx-rqf-tiles .mx-rqf-tile-ic svg { width: 17px; height: 17px; }
+.oba-man .mx-rqf-stack.is-over .mx-rqf-tile:first-child { border-color: var(--text-faint); background: #FBFAF8; }
+.oba-mail { width: 22px; height: 22px; }
+.oba-man .mx-rqf-head { padding-bottom: 12px; border-bottom: 1px solid transparent; transition: border-color var(--fast) var(--ease); }
+.oba-man .mx-rqf-head.is-under { border-color: var(--line); }
+.oba-man .oba-body { padding-top: 10px; }
+
+/* upload, 2nd pass: reading note, then Review grouped under each contract */
+.oba-foot-note { font-size: 12.5px; color: var(--text-faint); }
+.oba-up .tpn-foot .btn:not(.btn--primary):not(.btn-quiet) { margin-right: 0; }
+.oba-rv-list { flex: 0 1 auto; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+.oba-rv-ct { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow: hidden; flex: none; }
+.oba-rv-ct > .mx-rqf-item { min-height: 54px; padding: 0 12px; border: 0; border-radius: 0; }
+.oba-rv-ct > .mx-rqf-item .mx-tile { transform: scale(.85); }
+.oba-rv-obs { display: flex; flex-direction: column; border-top: 1px solid #F0EDE8; padding: 4px 0; }
+.oba-rv-why { margin: 0; padding: 0 14px 14px 60px; font-size: 13px; color: var(--text-faint); }
+.oba-rv-h { display: flex; align-items: center; gap: 10px; padding: 8px 12px 8px 14px; cursor: pointer; transition: background var(--fast) var(--ease); }
+.oba-rv-h:hover { background: #FAF9F7; }
+.oba-rv-box { display: grid; place-items: center; width: 24px; height: 24px; flex: none; margin: 0 6px 0 0; padding: 0; border: 0; background: none; cursor: pointer; }
+.oba-rv-t { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.oba-rv-n { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 13.5px; color: var(--text); }
+.oba-rv-n .ob-type-ic { display: grid; width: 14px; height: 14px; flex: none; color: var(--text-faint); }
+.oba-rv-n .ob-type-ic svg { width: 14px; height: 14px; }
+.oba-rv-m { padding-left: 22px; font-size: 12px; color: var(--text-faint); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.oba-rv-c { display: grid; flex: none; color: var(--text-faint); transition: transform var(--fast) var(--ease); }
+.oba-rv-c svg { width: 14px; height: 14px; }
+.oba-rv.is-open .oba-rv-c { transform: rotate(180deg); }
+.oba-rv.is-off .oba-rv-n, .oba-rv.is-off .oba-rv-m { color: var(--text-faint); }
+.oba-rv-q { margin: 0 14px 10px 66px; padding-right: 12px; }
+.oba-rv-q mark { background: #FBF1C7; color: inherit; border-radius: 2px; }
+
+/* manual: the contract field, one tile and one picker */
+.oba-ct-tile { width: 100%; }
+.oba-docs.is-over .oba-ct-tile { border-color: var(--text-faint); background: #FBFAF8; }
+.oba-cpk { z-index: 210; max-height: min(400px, 60vh); }
+.oba-cpk-row { gap: 10px; }
+.oba-cpk-row .mx-rqf-pick-t { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.oba-cpk-row .mx-rqf-pick-n { font-size: 13.5px; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.oba-cpk-row .mx-rqf-pick-s { font-size: 12px; color: var(--text-faint); }
+.oba-cpk-ic { width: 18px; height: 18px; flex: none; }
+.oba-cpk-foot { padding: 8px 8px 8px 14px; }
+.oba-cpk-acts { display: inline-flex; gap: 6px; }
+.oba-docs .oba-f .mx-rqf-pick-t { display: flex; flex-direction: column; gap: 1px; }
+
+/* imports at scale (7 Dec): the progress row, the end groups, boxes on groups */
+.ob-verify:has(.ob-verify-n) { grid-template-columns: 20px minmax(0, 1fr) auto auto; }
+.ob-verify-n { font-size: 12px; color: #8A7440; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.obi-lead { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 12px; margin: 0 0 6px; border-radius: 10px; background: #FAF9F7; font-size: 13px; color: var(--text-soft); }
+.obi-lead b { font-weight: 500; color: var(--text); }
+.obi-lead .oba-st-ic { color: #3e9a62; }
+.obi-lead-t { flex: none; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.obi-bar { flex: 1; min-width: 60px; height: 3px; border-radius: 2px; background: #ECE9E4; overflow: hidden; }
+.obi-bar i { display: block; height: 100%; background: var(--rail-bg); border-radius: 2px; transition: width 400ms cubic-bezier(.2,0,0,1); }
+.obi-lead-s { flex: none; font-size: 12px; color: var(--text-faint); }
+.obi-lead:not(.is-run) .obi-lead-t { flex: 1; }
+.obi-lead-x { width: 26px; height: 26px; flex: none; }
+.obi-lead-x svg { width: 12px; height: 12px; }
+.obi-tail { display: flex; flex-direction: column; margin-top: 28px; }
+.obi-tail > .pb-grp + .pb-grp, .obi-tail > .obi-row + .pb-grp { margin-top: 20px; }
+.obi-row { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 12px 0 32px; border-bottom: 1px solid #F2EFEA; font-size: 13.5px; color: var(--text); }
+.obi-row:last-child { border-bottom: 0; }
+.obi-row-ic { width: 18px; height: 18px; flex: none; }
+.obi-row-n { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.obi-row-s { display: inline-flex; align-items: center; gap: 12px; flex: none; font-size: 12.5px; color: var(--text-faint); }
+.obi-retry { height: 28px; font-size: 12.5px; }
+.ob-grp-file { width: 16px; height: 16px; display: block; }
+.rf-list.is-selectable .pb-grp.has-sel { position: relative; padding-left: 32px; }
+.pb-grp:hover > .rf-sel, .pb-grp > .rf-sel[aria-checked="true"], .pb-grp > .rf-sel[aria-checked="mixed"] { opacity: 1; }
+.mx-pick-all { margin-right: auto; }
+.ob-list.obi-live .pb-row:not(.is-new), .ob-list.obi-live .pb-grp { animation: none !important; }
+/* a toast sits above the bulk bar while rows are chosen, never on top of it */
+body:has(.rf-bulk:not([hidden])) .toast.pb-toast { transform: translate(-50%, -56px); }
+
+/* ── an import's own page (7 Dec, second pass): contracts left, the picked one right, Add in the footer ── */
+.view:has(> .obi-page) { overflow: hidden; }
+.obi-page { height: 100%; display: flex; flex-direction: column; max-width: 1240px; margin: 0 auto; padding-bottom: 0; }
+.obi-page > * { flex: none; }
+.obi-title { font-family: var(--serif); font-size: 28px; font-weight: 400; margin: 0; }
+.obi-sub { gap: 0 10px; font-variant-numeric: tabular-nums; }
+.obi-sub .oba-spin { margin-right: -2px; }
+.obi-sub .obi-bar { flex: none; width: 160px; margin-left: 6px; }
+.obi-page > .obi-body { flex: 1; min-height: 0; display: grid; grid-template-columns: 300px minmax(0, 1fr); margin-top: 20px; border-top: 1px solid var(--line); }
+.obi-side { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--line); }
+.obi-find { display: flex; align-items: center; gap: 8px; margin: 14px 16px 4px 0; padding: 0 10px; height: 34px; border-radius: 8px; background: #FAF9F7; color: var(--text-faint); cursor: text; }
+.obi-find-ic { display: grid; flex: none; }
+.obi-find-ic svg { width: 14px; height: 14px; }
+.obi-find-in { flex: 1; min-width: 0; border: 0; outline: 0; background: none; font: inherit; font-size: 13px; color: var(--text); }
+.obi-find-in::placeholder { color: var(--text-faint); }
+.obi-side-list { flex: 1; min-height: 0; overflow-y: auto; padding: 0 16px 20px 0; }
+.obi-sec { display: flex; justify-content: space-between; padding: 16px 10px 6px; font-size: 12px; color: var(--text-faint); font-variant-numeric: tabular-nums; }
+.obi-ct { appearance: none; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 6px 10px; border: 0; border-radius: 8px; background: none; font: inherit; text-align: left; cursor: pointer; transition: background var(--fast) var(--ease); }
+.obi-ct:hover { background: #FAF9F7; }
+.obi-ct.is-on { background: var(--tint); }
+.obi-ct-ic { width: 18px; height: 18px; flex: none; }
+.obi-ct-t { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.obi-ct-n { font-size: 13.5px; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.obi-ct-s { font-size: 12px; color: var(--text-faint); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.obi-ct-r { flex: none; font-size: 12px; color: var(--text-faint); font-variant-numeric: tabular-nums; }
+.obi-ct-r.is-yes { display: grid; color: #3e9a62; }
+.obi-ct-r.is-yes svg { width: 14px; height: 14px; }
+.obi-none { margin: 16px 10px; font-size: 13px; color: var(--text-faint); }
+.obi-main { min-height: 0; overflow-y: auto; padding: 22px 0 32px 32px; }
+.obi-main-h { display: flex; align-items: center; gap: 12px; padding: 0 0 16px 14px; }
+.obi-main-ic { width: 26px; height: 26px; flex: none; }
+.obi-main-t { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.obi-main-t h2 { margin: 0; font-size: 16px; font-weight: 500; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.obi-main-t span { font-size: 12.5px; color: var(--text-faint); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.obi-all { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 12px 0 14px; font-size: 12.5px; color: var(--text-soft); border-bottom: 1px solid #F0EDE8; }
+.obi-all .oba-rv-box { margin-right: 6px; }
+.obi-all .oba-st-ic { margin: 0 6px 0 5px; }
+.obi-rv + .obi-rv { border-top: 1px solid #F2EFEA; }
+.obi-rv .oba-rv-h { padding-top: 11px; padding-bottom: 11px; border-radius: 8px; }
+.obi-open { display: grid; flex: none; color: var(--text-faint); opacity: 0; transition: opacity var(--fast) var(--ease); }
+.obi-open svg { width: 14px; height: 14px; }
+.obi-rv .oba-rv-h:hover .obi-open { opacity: 1; }
+.obi-edit { display: flex; gap: 8px; margin: -2px 14px 14px 66px; }
+.obi-chip { appearance: none; display: inline-flex; align-items: center; gap: 7px; height: 28px; padding: 0 8px 0 9px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); font: inherit; font-size: 12.5px; color: var(--text); cursor: pointer; transition: background var(--fast) var(--ease); }
+.obi-chip:hover { background: #FAF9F7; }
+.obi-chip .oba-pick-c { display: grid; color: var(--text-faint); }
+.obi-chip .oba-pick-c svg { width: 12px; height: 12px; }
+.obi-chip-av { width: 18px; height: 18px; }
+.obi-chip .ob-risk--mark svg { width: 12px; height: 10px; }
+.obi-note { display: flex; align-items: center; gap: 10px; margin: 6px 0 14px 14px; font-size: 13.5px; color: var(--text-soft); }
+.obi-main > .obi-retry { margin-left: 14px; }
+.obi-page > .obi-foot { display: flex; align-items: center; gap: 8px; padding: 14px 0 18px; border-top: 1px solid var(--line); }
+.obi-foot-l { flex: 1; font-size: 13px; color: var(--text-soft); font-variant-numeric: tabular-nums; }
+.mx-head-ctas .obi-head { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 13px; box-sizing: border-box; }
+.obi-rv .oba-rv-q { margin-left: 76px; }
+.obi-edit { margin-left: 76px; }
+
+/* ── the corner panel while contracts are read (8 Dec, after Google Drive's upload panel) ── */
+.obi-dock { position: fixed; right: 24px; bottom: 24px; z-index: 300; width: 360px; display: flex; flex-direction: column;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+  box-shadow: 0 2px 6px rgba(70,66,58,.07), 0 22px 44px -24px rgba(70,66,58,.32);
+  animation: obiDockIn 240ms cubic-bezier(.2,0,0,1) backwards; transition: opacity 160ms ease, transform 160ms ease; }
+.obi-dock.is-leaving { opacity: 0; transform: translateY(8px); }
+@keyframes obiDockIn { from { opacity: 0; transform: translateY(10px); } }
+.obi-dock-h { display: flex; align-items: center; gap: 2px; height: 46px; padding: 0 8px 0 16px; cursor: pointer; }
+.obi-dock-t { flex: 1; min-width: 0; font-size: 13.5px; font-weight: 500; color: var(--text); }
+.obi-dock-b { width: 28px; height: 28px; flex: none; }
+.obi-dock-b svg { width: 14px; height: 14px; transition: transform 200ms cubic-bezier(.2,0,0,1); }
+.obi-dock.is-min .obi-dock-b:first-of-type svg { transform: rotate(180deg); }
+.obi-dock-sum { display: flex; align-items: center; gap: 10px; padding: 0 12px 10px 16px; margin-top: -6px; }
+.obi-dock-sum-t { flex: 1; min-width: 0; font-size: 12.5px; color: var(--text-soft); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.obi-dock-go { appearance: none; flex: none; border: 0; background: none; padding: 4px 6px; margin: -4px -2px; border-radius: 6px; font: inherit; font-size: 12.5px; font-weight: 500; color: var(--text); cursor: pointer; }
+.obi-dock-go:hover { background: var(--tint); }
+.obi-dock-bar { display: block; flex: none; width: auto; height: 2px; margin: 0 16px 12px; }
+.obi-dock-list { max-height: 264px; overflow-y: auto; border-top: 1px solid var(--line); padding: 4px 0; }
+.obi-dock-f { appearance: none; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 40px; padding: 0 16px; border: 0; background: none; font: inherit; text-align: left; }
+.obi-dock-f.is-go { cursor: pointer; transition: background var(--fast) var(--ease); }
+.obi-dock-f.is-go:hover { background: #FAF9F7; }
+.obi-dock-f img { width: 16px; height: 16px; flex: none; }
+.obi-dock-n { flex: 1; min-width: 0; font-size: 13px; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.obi-dock-s { display: inline-flex; align-items: center; gap: 6px; flex: none; font-size: 12px; color: var(--text-faint); font-variant-numeric: tabular-nums; }
+.obi-dock-s.is-bad { color: #B4483C; }
+.obi-dock-tick { display: grid; color: #3e9a62; }
+.obi-dock-tick svg { width: 14px; height: 14px; }
+.obi-dock-wait { width: 12px; height: 12px; flex: none; border-radius: 50%; border: 1.5px solid #E6E3DE; }
+.obi-sub-run .oba-spin { margin-right: 2px; }
+/* a toast sits clear of the panel */
+body:has(.obi-dock) .toast.pb-toast { margin-left: -120px; }
+
+/* ── 8 Dec, "floating": the contracts, the review and the footer sit in one card ── */
+.obi-page { padding-bottom: 28px; }
+.obi-page > .obi-sub[hidden] { display: none; }
+.obi-page > .obi-card { flex: 1; min-height: 0; display: flex; flex-direction: column; margin-top: 22px; background: var(--surface); border: 1px solid #E8E4DF; border-radius: 12px; overflow: hidden; }
+.obi-card > .obi-body { flex: 1; min-height: 0; display: grid; grid-template-columns: 300px minmax(0, 1fr); margin: 0; border: 0; }
+.obi-card .obi-side { border-right: 1px solid #F0EDE7; }
+.obi-card .obi-find { flex: none; height: 52px; margin: 0; padding: 0 16px; border-radius: 0; background: none; border-bottom: 1px solid #F0EDE7; }
+.obi-card .obi-side-list { padding: 4px 8px 16px; }
+.obi-card .obi-sec { padding: 14px 10px 6px; }
+.obi-card .obi-main { display: flex; flex-direction: column; min-height: 0; overflow: hidden; padding: 0; }
+.obi-main-band { flex: none; border-bottom: 1px solid #F0EDE7; }
+.obi-card .obi-main-h { padding: 16px 20px 14px; }
+.obi-main-band .obi-all { min-height: 40px; padding: 0 20px 0 22px; border-top: 1px solid #F0EDE7; border-bottom: 0; }
+.obi-main-in { flex: 1; min-height: 0; overflow-y: auto; padding: 4px 8px 16px; }
+.obi-main-in > .obi-note { margin: 16px 0 12px 14px; }
+.obi-main-in > .obi-retry { margin-left: 14px; }
+.obi-card > .obi-foot { flex: none; display: flex; align-items: center; gap: 8px; padding: 12px 16px 12px 20px; border-top: 1px solid #F0EDE7; background: var(--surface); }
+.obi-main-in { padding: 0 0 16px; }
+.obi-main-in .obi-rv .oba-rv-h { padding: 11px 20px 11px 22px; border-radius: 0; }
+.obi-main-in .obi-rv .oba-rv-q, .obi-main-in .obi-edit { margin-left: 84px; margin-right: 20px; }
+.obi-main-in > .obi-note { margin: 16px 20px 12px 22px; }
+.obi-main-in > .obi-retry { margin-left: 22px; }
+/* a contract with nothing to review: the Obligations empty state, in the right column */
+.obi-main-in > .obi-empty { margin: 72px auto 40px; padding: 0 24px; }
+.obi-empty .ob-empty-ic svg { width: 18px; height: 18px; }
+.obi-empty .ob-empty-ic.is-spin .oba-spin { width: 16px; height: 16px; }
+.obi-empty .btn { height: 32px; padding: 0 13px; }
+
+/* ── an open row: the clause beside everything that was read (8 Dec) ── */
+.obi-rec { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; margin: 2px 20px 18px 84px; cursor: default; }
+.obi-rec-cl { min-width: 0; }
+.obi-rec-cl-h { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 28px; font-size: 12px; color: var(--text-faint); }
+.obi-rec-q { margin: 4px 0 0; padding: 12px 14px; border-radius: 8px; background: #FAF9F7; font-family: var(--serif); font-size: 14.5px; line-height: 1.6; color: var(--text-soft); }
+.obi-rec-q mark { background: #FBF1C7; color: var(--text); border-radius: 2px; padding: 1px 0; }
+.obi-rec-q.is-none { font-family: inherit; font-size: 13px; color: var(--text-faint); }
+.obi-link { appearance: none; border: 0; background: none; padding: 4px 6px; margin: -4px -6px; border-radius: 6px; font: inherit; font-size: 12.5px; font-weight: 500; color: var(--text); cursor: pointer; white-space: nowrap; }
+.obi-link:hover { background: var(--tint); }
+.obi-rec-f { display: flex; flex-direction: column; min-width: 0; padding-top: 28px; }
+.obi-rec-r { display: grid; grid-template-columns: 96px minmax(0, 1fr); align-items: start; gap: 12px; min-height: 34px; }
+.obi-rec-l { padding-top: 8px; font-size: 12.5px; color: var(--text-faint); }
+.obi-rec-c { min-width: 0; display: flex; flex-direction: column; }
+.obi-rec-u { padding: 0 8px 6px; margin-top: -2px; font-size: 12px; line-height: 1.45; color: var(--text-faint); }
+.obi-in { width: 100%; height: 32px; padding: 0 8px; margin: 0; border: 1px solid transparent; border-radius: 7px; background: none; font: inherit; font-size: 13px; color: var(--text); outline: 0; transition: background var(--fast) var(--ease), border-color var(--fast) var(--ease); }
+.obi-in:hover { background: #FAF9F7; }
+.obi-in:focus { background: var(--surface); border-color: #E2DDD6; }
+.obi-in-date { width: auto; min-width: 150px; font-variant-numeric: tabular-nums; }
+.obi-v { appearance: none; display: inline-flex; align-items: center; gap: 8px; max-width: 100%; height: 32px; padding: 0 8px; border: 0; border-radius: 7px; background: none; font: inherit; font-size: 13px; color: var(--text); text-align: left; cursor: pointer; transition: background var(--fast) var(--ease); }
+.obi-v:hover, .obi-v[aria-expanded="true"] { background: #FAF9F7; }
+.obi-v-t { display: inline-flex; align-items: center; gap: 8px; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.obi-v-t .ob-type-ic { display: grid; color: var(--text-faint); }
+.obi-v-t .ob-type-ic svg { width: 14px; height: 14px; }
+.obi-v-t .ob-risk--mark svg { width: 12px; height: 10px; }
+.obi-v-c { display: grid; flex: none; color: var(--text-faint); opacity: 0; transition: opacity var(--fast) var(--ease); }
+.obi-v-c svg { width: 12px; height: 12px; }
+.obi-v:hover .obi-v-c { opacity: 1; }
+.obi-v-av { width: 18px; height: 18px; }
+.obi-faint { color: var(--text-faint); }
+.obi-when { display: flex; align-items: center; gap: 12px; min-height: 32px; padding: 0 8px; font-size: 13px; color: var(--text); }
+.obi-when .obi-link { margin: -4px 0; }
+/* the contract in the right column */
+.obi-doc-bar { display: flex; align-items: center; gap: 12px; height: 52px; padding: 0 20px 0 14px; }
+.obi-doc-back { margin: 0; }
+.obi-doc-n { min-width: 0; font-size: 13px; color: var(--text-faint); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.obi-main-in.is-doc { background: #F7F6F3; padding: 28px 24px 40px; }
+.obi-doc { padding: 44px 52px 56px; }
+@media (max-width: 1280px) { .obi-rec { grid-template-columns: minmax(0, 1fr); gap: 4px; } .obi-rec-f { padding-top: 6px; } }
+.obi-in-t { display: block; height: auto; min-height: 32px; padding: 6px 8px; line-height: 1.45; resize: none; field-sizing: content; }

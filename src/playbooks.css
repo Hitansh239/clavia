@@ -135,6 +135,7 @@
 .pb-st-ic svg { width: 14px; height: 14px; display: block; }
 .pb-st[data-st="live"] .pb-st-ic { color: #3A8457; }
 .pb-st[data-st="draft"] .pb-st-ic { color: #C28A1E; }
+.pb-st[data-st="approval"] .pb-st-ic { color: #4F78C4; }
 .pb-st[data-st="archived"] { color: var(--text-soft); }
 .pb-st[data-st="archived"] .pb-st-ic { color: #B5B0A7; }
 
@@ -172,18 +173,18 @@
 .pb-way-ic {
   flex: none; width: 34px; height: 34px; border-radius: 9px;
   display: grid; place-items: center;
-  background: var(--bg-sunk); color: var(--text-soft);
-  transition: background var(--fast) var(--ease), color var(--fast) var(--ease), transform var(--base) var(--ease-out);
+  /* 17 Nov: white tile, a light grey hairline, the glyph in ink; no grey or green fills */
+  background: var(--surface); border: 1px solid var(--line); color: var(--text);
+  transition: border-color var(--fast) var(--ease), transform var(--base) var(--ease-out);
 }
 .pb-way-ic svg { width: 17px; height: 17px; display: block; }
 .pb-way-ic .ico { width: 17px; height: 17px; }
-.pb-way[data-way="ai"] .pb-way-ic { background: #E6EFE9; }
-.pb-way-quill { width: 24px; height: 24px; }
-.pb-way-quill svg { width: 24px; height: 24px; }
+/* the quill sits at the same size as every other glyph, in ink */
+.pb-way-ic .pb-way-quill { width: 18px; height: 18px; --q-f: var(--text); --q-s: var(--text); --q-n: var(--text); --q-i: var(--text); --q-bg: var(--surface); }
+.pb-way-ic .pb-way-quill svg { width: 18px; height: 18px; }
 /* the tile keeps its colour on hover and deepens a step with the row;
    only the glyph comes up to full ink */
-.pb-way:hover .pb-way-ic, .pb-way:focus-visible .pb-way-ic { background: #EAE6DF; color: var(--text); }
-.pb-way[data-way="ai"]:hover .pb-way-ic, .pb-way[data-way="ai"]:focus-visible .pb-way-ic { background: #DAE8DF; }
+.pb-way:hover .pb-way-ic, .pb-way:focus-visible .pb-way-ic { border-color: var(--line-strong); }
 .pb-way-t { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding-top: 1px; }
 .pb-way-n { font-size: 13.5px; font-weight: 550; }
 .pb-way-d { font-size: 12.5px; line-height: 1.45; color: var(--text-soft); }
@@ -192,7 +193,7 @@
 .pb-ways--sm .pb-way { align-items: center; gap: 9px; padding: 7px 12px 7px 9px; border-radius: 7px; }
 .pb-ways--sm .pb-way-ic,
 .pb-ways--sm .pb-way:hover .pb-way-ic, .pb-ways--sm .pb-way:focus-visible .pb-way-ic {
-  width: 16px; height: 16px; border-radius: 0; background: none;
+  width: 16px; height: 16px; border-radius: 0; background: none; border: 0;
 }
 .pb-ways--sm .pb-way-ic svg { width: 15px; height: 15px; }
 .pb-ways--sm .pb-way-t { gap: 0; padding-top: 0; }
@@ -399,13 +400,13 @@
 .artifact-shell > .pbv { min-height: 0; overflow: hidden; }
 .pbv {
   position: relative;
-  display: grid; grid-template-columns: var(--pbv-idx-w, 280px) minmax(0, 1fr);
+  display: grid; grid-template-columns: var(--pbv-idx-w, 280px) minmax(0, 1fr) var(--pbs-w, 0px);
   height: 100%; min-height: 0;
   background: #F6F5F2;
   /* the list's column closes and opens in one motion, the sheet riding along */
   transition: grid-template-columns 360ms cubic-bezier(.4, 0, .1, 1);
 }
-.pbv.is-idx-hidden { grid-template-columns: 0px minmax(0, 1fr); }
+.pbv.is-idx-hidden { grid-template-columns: 0px minmax(0, 1fr) var(--pbs-w, 0px); }
 .pbv.is-resizing { transition: none; }
 /* the list's right edge is a handle: a hairline that thickens under the
    pointer, wide enough to catch, and gone when the list is */
@@ -942,7 +943,7 @@ p.pbv-pos-t.is-empty { color: var(--text-faint); font-style: italic; }
 
 /* beside a chat the panel is narrow: the index folds away, the sheet widens */
 @container (max-width: 780px) {
-  .pbv, .pbv.is-idx-hidden { grid-template-columns: 0 minmax(0, 1fr); }
+  .pbv, .pbv.is-idx-hidden { grid-template-columns: 0 minmax(0, 1fr) 0; }
   .pbv-idx-wrap, .pbv-show-idx, .pbv-resize { display: none !important; }
   .pbv-scroll, .pbv.is-idx-hidden .pbv-scroll { padding: 14px 14px 80px; }
   .pbv-bar { padding-left: 22px; padding-right: 14px; top: -14px; }
@@ -1053,3 +1054,36 @@ p.pbv-pos-t.is-empty { color: var(--text-faint); font-style: italic; }
 .pbv-prop-t { margin: 4px 0 10px; font-size: 14px; line-height: 1.55; color: var(--text); }
 .pbv-prop-f { display: flex; align-items: center; gap: 6px; }
 .pbv-prop-from { font-size: 12px; color: var(--text-faint); }
+
+/* ── the side's tabs (19 Nov): Clauses · Details · Activity, as a template's ──
+   The tabs stay put at the top; what is under them scrolls. The outline keeps its own padding, so its rows
+   line up as they did; Details and Activity sit 16px in, where the tabs' words start. */
+.pbv-idx.has-tabs { display: flex; flex-direction: column; overflow: hidden; padding: 0; }
+.pbv-idx.has-tabs > .tpl-tabs { padding: 18px 18px 6px 16px; }
+.pbv-idx-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 10px 10px 32px; }
+.pbv-idx-scroll.is-pad { padding: 10px 18px 40px 20px; }
+.pbv-idx.has-tabs .pbv-idx-head { min-height: 28px; gap: 8px; padding: 0 2px 8px 10px; }
+.pbv-idx-ht { font-size: 13px; font-weight: 500; color: var(--text); }
+.pbv-idx-ct { font-size: 12px; color: var(--text-faint); font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* the fold handle rides the side's edge, at the height of the tabs */
+.pbv > .pbv-knob { left: calc(var(--pbv-idx-w, 280px) - 12px); top: 23px; }
+.pbv:has(> .pbv-idx-wrap:hover, > .pbv-resize:hover, > .pbv-knob:hover, > .pbv-knob:focus-visible) > .pbv-knob { opacity: 1; pointer-events: auto; }
+.pbv.is-idx-hidden > .pbv-knob { left: 10px; opacity: 1; pointer-events: auto; }
+.pbv.is-resizing > .pbv-knob { opacity: 0 !important; }
+@container (max-width: 780px) { .pbv > .pbv-knob { display: none; } }
+
+/* a playbook lands laid out (19 Nov): no column slide while the panel opens out around it */
+.pbv.is-settling, .pbv.is-settling .pbv-idx, .pbv.is-settling .pbv-idx-wrap { transition: none !important; }
+
+/* the New menus on list pages, as the reference draws them (4 Dec) */
+.menu.pb-ways.rf-ways { width: 320px; padding: 6px; border: 0; border-radius: 12px; background: #FFF;
+  box-shadow: 0 0 0 .5px rgba(24,24,24,.05), 0 2px 6px -2px rgba(24,24,24,.06), 0 16px 36px -12px rgba(24,24,24,.22);
+  font-family: "Instrument Sans", ui-sans-serif, -apple-system, system-ui, sans-serif; }
+.menu.pb-ways.rf-ways .pb-way { align-items: flex-start; gap: 12px; padding: 9px 10px; border-radius: 8px; }
+.menu.pb-ways.rf-ways .pb-way:hover, .menu.pb-ways.rf-ways .pb-way:focus-visible { background: #F0F0F0; }
+.menu.pb-ways.rf-ways .pb-way-ic { width: 28px; height: 28px; flex: none; border: 0; border-radius: 8px; background: #FFF; box-shadow: inset 0 0 0 .5px #DEDEDE; color: #474747; display: grid; place-items: center; }
+.menu.pb-ways.rf-ways .pb-way:hover .pb-way-ic { border: 0; }
+.menu.pb-ways.rf-ways .pb-way-ic svg, .menu.pb-ways.rf-ways .pb-way-ic .ico { width: 16px; height: 16px; }
+.menu.pb-ways.rf-ways .pb-way-t { gap: 2px; padding-top: 0; }
+.menu.pb-ways.rf-ways .pb-way-n { font-size: 13px; line-height: 18px; font-weight: 400; color: #191919; }
+.menu.pb-ways.rf-ways .pb-way-d { font-size: 12px; line-height: 16px; color: #676767; }

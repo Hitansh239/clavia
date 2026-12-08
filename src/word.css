@@ -1,0 +1,163 @@
+/* Word mode (word.js, 3 Dec): the request's document in Microsoft Word's window, with the Clavia add-in pane.
+   Everything inside is the live Intake page; this only restyles it and puts Word's chrome round it. */
+body[data-word="true"] {
+  --wd-top: 178px; --wd-status: 26px; --wd-pane: 460px;
+  --wd-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --wd-blue: #185ABD; --wd-chrome: #F3F3F3; --wd-canvas: #EBEBEB; --wd-line: #E1DFDD; --wd-ink: #242424; --wd-soft: #616161;
+  background: var(--wd-chrome);
+}
+.wdx { display: none; }
+body[data-word="true"] .wdx { display: block; }
+body[data-word="true"] .rail { display: none; }
+body[data-word="true"] .app { height: 100vh; box-sizing: border-box; padding: var(--wd-top) 0 var(--wd-status); background: var(--wd-chrome); }
+body[data-word="true"] .main { background: var(--wd-canvas); }
+
+/* ── the window's top: title bar, tabs, ribbon ── */
+.wdx-top { position: fixed; z-index: 40; top: 0; left: 0; right: 0; height: var(--wd-top); box-sizing: border-box; background: var(--wd-chrome); font-family: var(--wd-ui); color: var(--wd-ink); user-select: none; }
+.wdx-title { position: relative; display: flex; align-items: center; gap: 14px; height: 40px; padding: 0 12px 0 14px; }
+.wdx-tl { display: flex; gap: 8px; }
+.wdx-light { width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 0 .5px rgba(0, 0, 0, .12); }
+button.wdx-light { border: 0; padding: 0; cursor: pointer; }
+.wdx-light.is-r { background: #FF5F57; } .wdx-light.is-y { background: #FEBC2E; } .wdx-light.is-g { background: #28C840; }
+.wdx-qa { display: flex; align-items: center; gap: 2px; margin-left: 10px; }
+.wdx-auto { display: inline-flex; align-items: center; gap: 7px; margin-right: 8px; font-size: 12.5px; color: var(--wd-ink); }
+.wdx-sw { display: inline-flex; align-items: center; height: 16px; padding: 0 3px 0 6px; border-radius: 9px; background: var(--wd-blue); color: #fff; font-size: 10px; font-weight: 600; }
+.wdx-sw span { display: inline-flex; align-items: center; gap: 4px; } .wdx-sw span::after { content: ''; width: 11px; height: 11px; border-radius: 50%; background: #fff; }
+.wdx-name { position: absolute; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 7px; max-width: 46%; font-size: 13px; font-weight: 600; white-space: nowrap; }
+.wdx-name img { width: 16px; height: 16px; flex: none; }
+.wdx-file { overflow: hidden; text-overflow: ellipsis; }
+.wdx-saved { font-weight: 400; color: var(--wd-soft); }
+.wdx-name > span:last-child { display: grid; color: var(--wd-soft); }
+.wdx-tr { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+.wdx-search { display: flex; align-items: center; gap: 7px; width: 250px; height: 26px; padding: 0 10px; box-sizing: border-box; border-radius: 6px; background: #fff; box-shadow: inset 0 0 0 1px #D6D6D6; color: var(--wd-soft); }
+.wdx-search span { display: grid; }
+.wdx-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; font: inherit; font-size: 12px; color: var(--wd-ink); }
+.wdx-search input::placeholder { color: #8A8A8A; }
+.wdx-me { width: 26px !important; height: 26px !important; }
+
+.wdx-ib { appearance: none; display: inline-grid; place-items: center; width: 28px; height: 26px; padding: 0; border: 0; border-radius: 4px; background: none; color: var(--wd-ink); cursor: default; }
+.wdx-ib:hover { background: rgba(0, 0, 0, .06); }
+.wdx-ib.is-on { background: #D4E2F7; color: var(--wd-blue); }
+
+.wdx-tabs { display: flex; align-items: center; height: 36px; padding: 0 12px 0 10px; }
+.wdx-tabs-l { display: flex; align-items: stretch; height: 100%; }
+.wdx-tab { position: relative; appearance: none; border: 0; background: none; padding: 0 11px; font: inherit; font-size: 13px; color: var(--wd-ink); cursor: default; }
+.wdx-tab:hover { color: #000; }
+.wdx-tab.is-on { color: var(--wd-blue); font-weight: 600; }
+.wdx-tab.is-on::after { content: ''; position: absolute; left: 11px; right: 11px; bottom: 4px; height: 3px; border-radius: 2px; background: var(--wd-blue); }
+.wdx-tabs-r { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.wdx-pill { appearance: none; display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border: 0; border-radius: 6px; background: #fff; box-shadow: inset 0 0 0 1px #D6D6D6; font: inherit; font-size: 12.5px; color: var(--wd-ink); cursor: default; }
+.wdx-pill span { display: grid; }
+.wdx-pill:hover { background: #FAFAFA; }
+.wdx-share { appearance: none; display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border: 0; border-radius: 6px; background: var(--wd-blue); color: #fff; font: inherit; font-size: 12.5px; font-weight: 600; cursor: default; }
+.wdx-share span { display: grid; }
+
+/* the ribbon: one white band of groups */
+.wdx-ribbon { display: flex; align-items: stretch; gap: 6px; height: 94px; margin: 0 8px; padding: 6px 10px; box-sizing: border-box; border-radius: 8px; background: #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, .05), 0 1px 2px rgba(0, 0, 0, .08); overflow: hidden; }
+.wdx-grp { display: flex; flex-direction: column; }
+.wdx-grp-b { flex: 1; display: flex; align-items: center; gap: 4px; }
+.wdx-sep { flex: none; width: 1px; margin: 6px 4px; background: #E6E6E6; }
+.wdx-col { display: flex; flex-direction: column; gap: 2px; }
+.wdx-rows { display: flex; flex-direction: column; gap: 6px; }
+.wdx-row { display: flex; align-items: center; gap: 2px; }
+.wdx-big { appearance: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; min-width: 54px; height: 76px; padding: 0 6px; border: 0; border-radius: 6px; background: none; font: inherit; font-size: 11.5px; color: var(--wd-ink); cursor: default; }
+.wdx-big:hover { background: rgba(0, 0, 0, .05); }
+.wdx-big-i { display: grid; place-items: center; height: 30px; color: #424242; }
+.wdx-big.is-paste .wdx-big-i { color: #424242; }
+.wdx-dd { appearance: none; display: inline-flex; align-items: center; justify-content: space-between; height: 24px; padding: 0 6px 0 8px; box-sizing: border-box; border: 0; border-radius: 4px; background: #fff; box-shadow: inset 0 0 0 1px #D1D1D1; font: inherit; font-size: 12px; color: var(--wd-ink); cursor: default; margin-right: 4px; }
+.wdx-dd-c { display: grid; color: var(--wd-soft); }
+.wdx-sm { appearance: none; display: inline-grid; place-items: center; min-width: 26px; height: 24px; padding: 0 3px; border: 0; border-radius: 4px; background: none; color: var(--wd-ink); cursor: default; }
+.wdx-sm:hover { background: rgba(0, 0, 0, .06); }
+.wdx-t { font-family: var(--wd-ui); font-size: 14px; line-height: 1; color: var(--wd-ink); text-decoration-thickness: 1px; }
+.wdx-t sup, .wdx-t sub { font-size: 8px; }
+.wdx-it { font-family: Georgia, serif; }
+.wdx-clear { text-decoration: line-through; text-decoration-color: #C4314B; }
+.wdx-hl { background: linear-gradient(transparent 70%, #FFF100 70%); padding: 0 1px; }
+.wdx-fc { box-shadow: inset 0 -3px 0 #C4314B; padding: 0 2px 2px; }
+.wdx-styles { display: flex; gap: 4px; height: 76px; padding: 4px; box-sizing: border-box; border-radius: 6px; box-shadow: inset 0 0 0 1px #E3E3E3; }
+.wdx-style { appearance: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; width: 78px; border: 0; border-radius: 4px; background: none; font: inherit; cursor: default; }
+.wdx-style:hover { background: #F2F2F2; }
+.wdx-style.is-on { box-shadow: inset 0 0 0 1px #B5B5B5; background: #F5F5F5; }
+.wdx-style-s { font-size: 13px; color: var(--wd-ink); white-space: nowrap; }
+.wdx-st-h1 { font-size: 14px; color: #0F4761; } .wdx-st-h2 { font-size: 13px; color: #0F4761; } .wdx-st-t { font-size: 17px; letter-spacing: -.01em; }
+.wdx-style-n { font-size: 11px; color: var(--wd-soft); }
+
+/* the Clavia button on the ribbon, pressed while its pane is open */
+.wdx-claviab { min-width: 60px; }
+.wdx-claviai { width: 30px; height: 30px; border-radius: 8px; background: #E9F1EC; box-shadow: inset 0 0 0 1px #D3E3D8; }
+.wdx-claviai .wdx-q { width: 18px; height: 18px; }
+.wdx-claviai .wdx-q svg { width: 18px; height: 18px; }
+.wdx-claviab[aria-pressed="true"] { background: #E8EEF8; box-shadow: inset 0 0 0 1px #C7D6EE; }
+
+/* ── the add-in pane: Office's title over it, the Clavia pane under ── */
+.wdx-ph { position: fixed; z-index: 30; top: var(--wd-top); right: 0; width: var(--wd-pane); height: 44px; box-sizing: border-box; display: flex; align-items: center; gap: 4px; padding: 0 8px 0 16px;
+  background: #fff; border-left: 1px solid var(--wd-line); border-bottom: 1px solid #EDEBE9; font-family: var(--wd-ui); }
+.wdx-ph-n { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--wd-ink); }
+.wdx-ph-q { width: 16px; height: 16px; color: #0D1F16; } .wdx-ph-q svg { width: 16px; height: 16px; }
+body.wd-no-pane .wdx-ph, body.wd-pane-off .wdx-ph { display: none; }
+
+/* the request's own furniture steps aside: Word shows only the page and the pane */
+body[data-word="true"] .rqp { grid-template-columns: 0 minmax(0, 1fr) !important; }
+body[data-word="true"] .rqp-split, body[data-word="true"] .rqp-bar, body[data-word="true"] .jv-docbar { display: none !important; }
+body[data-word="true"] .rqp-left { visibility: hidden; overflow: hidden; min-width: 0; width: 0; padding: 0; border: 0; }   /* keeps its 0px track, so the document stays in the second */
+body[data-word="true"] .rqp-right.has-cmts { grid-template-columns: minmax(0, 1fr) var(--wd-pane); grid-template-rows: minmax(0, 1fr); }
+body[data-word="true"] .rqp-right.has-cmts .rqp-scroll { grid-row: 1; padding: 22px 24px 48px; }
+body[data-word="true"] .rqp-right.has-cmts .rqp-cpanel { grid-row: 1; }
+body[data-word="true"] .rqp-right.has-cmts .rqp-page { padding: 96px; }
+body[data-word="true"].wd-pane-off .rqp-right.has-cmts { grid-template-columns: minmax(0, 1fr) 0; }
+body[data-word="true"] .rqp-right { background: var(--wd-canvas); }
+body[data-word="true"] .rqp-scroll, body[data-word="true"] .jv-docpane { background: var(--wd-canvas); padding: 22px 24px 48px; }
+body[data-word="true"] .rqp-cpanel, body[data-word="true"] .jv-panel { width: var(--wd-pane); padding-top: 44px; box-sizing: border-box; border-left: 1px solid var(--wd-line); background: #fff; }
+body[data-word="true"] .jv-ws { grid-template-columns: minmax(0, 1fr) var(--wd-pane); }
+body[data-word="true"].wd-pane-off .rqp-cpanel, body[data-word="true"].wd-pane-off .jv-panel { display: none !important; }
+body[data-word="true"].wd-pane-off .jv-ws { grid-template-columns: minmax(0, 1fr) 0; }
+
+/* the page: a Letter sheet on Word's canvas, square, with Word's shadow and one-inch margins */
+body[data-word="true"] .rqp-page, body[data-word="true"] .jv-paper {
+  width: 816px; max-width: none; min-height: 1056px; box-sizing: border-box; margin: 0 auto; padding: 96px; border: 0; border-radius: 0; background: #fff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .05), 0 1px 3px rgba(0, 0, 0, .14), 0 4px 12px rgba(0, 0, 0, .05); }
+
+/* ── the status bar ── */
+.wdx-status { position: fixed; z-index: 40; left: 0; right: 0; bottom: 0; height: var(--wd-status); box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; padding: 0 14px;
+  background: var(--wd-chrome); border-top: 1px solid #E3E3E3; font-family: var(--wd-ui); font-size: 11.5px; color: var(--wd-soft); user-select: none; }
+.wdx-status-l { display: flex; gap: 18px; }
+.wdx-status-r { display: flex; align-items: center; gap: 8px; }
+.wdx-status-r > span { display: inline-flex; align-items: center; }
+.wdx-focus { margin-right: -3px; }
+.wdx-views { gap: 6px; margin: 0 8px; } .wdx-views span { display: grid; place-items: center; width: 22px; height: 18px; border-radius: 3px; } .wdx-views .is-on { background: #DCDCDC; color: var(--wd-ink); }
+.wdx-zoom { gap: 6px; } .wdx-zoom-t { position: relative; width: 96px; height: 2px; background: #BDBDBD; } .wdx-zoom-k { position: absolute; left: 50%; top: -4px; width: 3px; height: 10px; border-radius: 1px; background: #616161; }
+
+/* the Simplified ribbon: one line, so the page and the Clavia pane get the height */
+.wdx-ribbon-s { display: none; }
+body.wd-simple { --wd-top: 126px; }
+body.wd-simple .wdx-ribbon:not(.wdx-ribbon-s) { display: none; }
+body.wd-simple .wdx-ribbon-s { display: flex; align-items: center; gap: 2px; height: 42px; padding: 0 8px 0 10px; }
+.wdx-ribbon-s .wdx-sep { height: 22px; margin: 0 6px; align-self: center; }
+.wdx-ribbon-s .wdx-dd { margin-right: 4px; }
+.wdx-s-c { margin-left: -4px; margin-right: 2px; }
+.wdx-sbtn { appearance: none; display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 10px 0 5px; border: 0; border-radius: 6px; background: none; font: inherit; font-size: 12.5px; font-weight: 500; color: var(--wd-ink); cursor: default; }
+.wdx-sbtn:hover { background: rgba(0, 0, 0, .05); }
+.wdx-sbtn.wdx-claviab[aria-pressed="true"] { background: #E8EEF8; box-shadow: inset 0 0 0 1px #C7D6EE; }
+.wdx-claviai.is-s { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; }
+.wdx-claviai.is-s .wdx-q, .wdx-claviai.is-s .wdx-q svg { width: 14px; height: 14px; }
+.wdx-flip { appearance: none; display: grid; place-items: center; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 4px; background: none; color: var(--wd-soft); cursor: default; }
+.wdx-flip:hover { background: rgba(0, 0, 0, .06); color: var(--wd-ink); }
+.wdx-ribbon:not(.wdx-ribbon-s) .wdx-flip { align-self: flex-end; margin-bottom: 2px; }
+
+/* 7 Dec: the Playbook pane in Word opens on suggestion cards (review.js wsg*, switch WD_SUGGEST in word.js) */
+.jv-wsg-on .jv-wsg-head { padding-bottom: 6px; }
+.jv-plist.jv-wsg { padding: 2px 14px 20px; display: flex; flex-direction: column; gap: 10px; }
+.jv-wsg .jv-scard.jv-sg { margin-top: 0; }
+.jv-wsg .jv-sg-h { align-items: center; gap: 9px; padding: 10px 12px 0 14px; min-height: 0; }
+.jv-wsg .jv-sg-h .jv-ic, .jv-wsg .jv-wsg-done .jv-ic { flex: none; }
+.jv-wsg .jv-scard.jv-sg .jv-sg-t { padding: 0; font-weight: 500; font-size: 13.5px; }
+.jv-wsg .jv-wsg-why { margin: 4px 14px 2px 14px; font-size: 13px; line-height: 1.5; color: var(--jv-text, #191919); }
+.jv-wsg .jv-scard.jv-sg .jv-rl { padding: 8px 14px 12px; font-size: 13px; line-height: 1.55; }
+.jv-wsg .jv-scard.jv-sg .jv-pospick:not(.jv-compact) { margin: 8px 14px 0; width: calc(100% - 28px); }
+.jv-wsg .jv-wsg-card.jv-wsg-focus { box-shadow: 0 0 0 1px #c9c6bf, 0 1px 2px rgba(20, 20, 19, .04), 0 8px 18px -12px rgba(20, 20, 19, .14); }
+.jv-wsg .jv-wsg-done { display: flex; align-items: center; gap: 9px; min-height: 40px; padding: 0 6px 0 14px; border-radius: 10px; background: #f8f8f7; }
+.jv-wsg .jv-wsg-done .jv-sg-t { flex: 1; min-width: 0; font-size: 13px; font-weight: 500; }
+.jv-wsg .jv-wsg-done.jv-off .jv-sg-t { color: var(--text-soft, #5a5a57); }
+.jv-wsg .jv-wsg-done .jv-sg-state { font-size: 12.5px; color: var(--text-soft, #5a5a57); }
+.jv-wsg .jv-wsg-none { margin: 14px 4px; font-size: 13px; color: var(--text-soft, #5a5a57); }
+.jv-wsg .jv-wsg-done .jv-viewlink { margin: 0; height: 28px; display: inline-flex; align-items: center; padding: 0 8px; font-size: 12.5px; }

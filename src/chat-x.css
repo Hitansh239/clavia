@@ -1,0 +1,301 @@
+/* ==================================================================
+   chat-x.css — the conversation page in the shared prototype's look (4 Dec)
+
+   Values are copied from the prototype's chat view (#chat): the header, the
+   bubbles, the answer type, the working (chain of thought) block, citations,
+   the file and document cards, the clarifying-question card and the docked
+   composer. Every rule hangs off html.chx, which chat-x.js sets while
+   CHX_ON is true; set it to false and the page is what it was.
+   Brand green stays for primary actions. Nothing here changes behaviour.
+================================================================== */
+
+.chx .thread {
+  --x-ink: #191919; --x-ink2: #474747; --x-ink3: #676767; --x-ph: #959595;
+  --x-hover: #f0f0f0; --x-line: #e1e0dc; --x-line2: #ebeae7; --x-ok: #4f8a62;
+  --x-chev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6 6 6-6 6'/%3E%3C/svg%3E");
+  --x-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E");
+  --x-tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+  --x-open: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13.5 4.5h6v6M19.5 4.5 11 13M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10'/%3E%3C/svg%3E");
+  --x-pen: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.5 5.5l4 4L9 19H5v-4z'/%3E%3C/svg%3E");
+  --x-e: cubic-bezier(.22,1,.36,1);
+  /* the chat ground: grey-white, light from above (.main.chv) */
+  background: linear-gradient(180deg, #ffffff 0%, #f7f7f8 50%, #eff0f2 100%);
+  color: var(--x-ink);
+}
+
+/* ── header (.ch-top) ── */
+.chx .thread-head {
+  height: 52px; padding: 0 16px 0 20px; gap: 8px;
+  background: #fff; animation: none;
+}
+.chx .thread-title {
+  height: 30px; gap: 4px; padding: 0 6px 0 8px; margin-left: -8px; border-radius: 7px;
+  font-size: 14px; line-height: 20px; font-weight: 500; color: var(--x-ink); max-width: 52%;
+}
+.chx .thread-title:hover { background: var(--x-hover); }
+.chx .thread .caret {
+  width: 14px; height: 14px; flex: none; border: 0; transform: none; border-radius: 0;
+  background: currentColor; -webkit-mask: var(--x-down) center / 14px 14px no-repeat; mask: var(--x-down) center / 14px 14px no-repeat;
+}
+.chx .thread-title .caret { color: var(--x-ph); }
+.chx .thread-head .xp-btn {
+  height: 30px; padding: 0 10px; gap: 6px; border: 0; border-radius: 7px;
+  font-size: 13px; line-height: 21px; color: var(--x-ink2); background: none;
+}
+.chx .thread-head .xp-btn:hover { background: var(--x-hover); color: var(--x-ink); }
+.chx .thread-head .xp-lock svg { width: 15px; height: 15px; color: var(--x-ink3); }
+.chx .thread-head .icon-btn { width: 30px; height: 30px; border-radius: 7px; color: var(--x-ink2); }
+.chx .thread-head .icon-btn:hover { background: var(--x-hover); color: var(--x-ink); }
+.chx .thread-head .icon-btn svg { width: 15px; height: 15px; }
+
+/* ── the feed (.ch-feed): 680 wide, 24 in from each side ── */
+.chx .thread-inner { max-width: 680px; padding: 29px 24px 40px; gap: 0; }
+.chx .thread .msg { margin: 0 0 20px; }
+.chx .thread .msg-user, .chx .thread .msg-peer { margin: 8px 0 28px; }
+.chx .thread .msg-user:first-child { margin-top: 0; }
+
+/* ── your message (.msg.u .bub) ── */
+.chx .thread .bubble {
+  padding: 9px 14px; border-radius: 16px; background: #ececee;
+  font-size: 14.5px; line-height: 22px; color: var(--x-ink); overflow-wrap: anywhere;
+}
+.chx .thread .msg-user .msg-col { max-width: 78%; }
+/* files above the question (.fl-file) */
+.chx .thread .msg-files { gap: 8px; margin: 0 0 8px; }
+.chx .thread .msg-file {
+  height: 48px; max-width: 260px; padding: 0 14px 0 10px; gap: 10px; border: 0; border-radius: 12px;
+  background: #fff; box-shadow: 0 0 0 .5px rgba(0,0,0,.12), 0 1px 2px rgba(0,0,0,.04);
+}
+.chx .thread .msg-file img, .chx .thread .msg-file-pdf, .chx .thread .msg-file-pdf svg { width: 26px; height: 26px; }
+.chx .thread .msg-file-n { font-size: 13px; line-height: 17px; font-weight: 400; color: var(--x-ink); }
+.chx .thread .msg-file-m { font-size: 12px; line-height: 16px; color: var(--x-ink3); }
+
+/* ── the answer (.msg.a .tx) ── */
+.chx .thread .prose { font-size: 15px; line-height: 25px; color: var(--x-ink); max-width: none; }
+.chx .thread .trace-host + .prose,
+.chx .thread .trace-host:has(.trace[data-open="true"]) + .prose { margin-top: 0; }
+.chx .thread .prose-p { margin: 0 0 12px; }
+.chx .thread .prose-p:last-child, .chx .thread .prose-ul:last-child { margin-bottom: 0; }
+.chx .thread .prose-ul { display: block; margin: 4px 0 14px; }
+.chx .thread .prose-ul li { padding-left: 20px; margin: 0 0 8px; }
+.chx .thread .prose-ul li::before { left: 4px; top: 12px; width: 6px; height: 1px; border-radius: 0; background: #b4b4b4; }
+.chx .thread .prose b { font-weight: 500; color: var(--x-ink); }
+
+/* citations (.cite) */
+.chx .thread .cite {
+  height: 22px; padding: 0 8px 0 7px; margin: 0 2px; gap: 5px; border: 0; border-radius: 6px;
+  background: #f2f2f1; font-size: 12px; line-height: 22px; color: var(--x-ink2); vertical-align: 1px;
+  transition: background-color .18s var(--x-e), color .18s var(--x-e);
+}
+.chx .thread .cite:hover { background: #e9e9e8; color: var(--x-ink); }
+.chx .thread .cite-ic { width: 12px; height: 12px; color: var(--x-ink3); }
+
+/* message actions (.mact): in the flow under an answer, always on the last one */
+.chx .thread .msg-bot .msg-acts {
+  position: static; margin: 8px 0 0 -6px; gap: 2px; pointer-events: auto;
+  opacity: 0; transition: opacity .2s var(--x-e);
+}
+.chx .thread .msg-bot:hover .msg-acts, .chx .thread .msg-bot:focus-within .msg-acts,
+.chx .thread .msg-bot:last-child .msg-acts { opacity: 1; }
+.chx .thread .msg-user .msg-acts, .chx .thread .msg-peer .msg-acts { top: 100%; right: -6px; margin: 2px 0 0; }
+.chx .thread .msg-act { width: 28px; height: 28px; border-radius: 7px; color: var(--x-ph); }
+.chx .thread .msg-act:hover { background: var(--x-hover); color: var(--x-ink); }
+.chx .thread .msg-act svg { width: 15px; height: 15px; }
+.chx .thread .msg-acts .cost-chip { height: 28px; border: 0; border-radius: 7px; padding: 0 8px; background: none; font-size: 12px; color: var(--x-ph); }
+.chx .thread .msg-acts .cost-chip:hover { background: var(--x-hover); color: var(--x-ink); }
+
+/* ── the working: heading outside, steps in a white box (.fl-st) ── */
+.chx .thread .trace-host { margin: 0 0 10px; }
+.chx .thread .trace-host:has(.trace[data-open="true"]) { margin-bottom: 14px; }
+.chx .thread .trace-head {
+  height: 24px; padding: 0 6px; margin-left: -6px; gap: 4px; border-radius: 6px;
+  font-size: 13px; line-height: 18px; color: var(--x-ink3);
+  transition: background-color .18s var(--x-e), color .18s var(--x-e);
+}
+.chx .thread .trace-head:hover { background: var(--x-hover); color: var(--x-ink); }
+.chx .thread .trace-head .caret {
+  width: 13px; height: 13px; -webkit-mask-image: var(--x-chev); mask-image: var(--x-chev);
+  -webkit-mask-size: 13px 13px; mask-size: 13px 13px; transition: transform .3s var(--x-e);
+}
+.chx .thread .trace[data-open="true"] .trace-head .caret { transform: rotate(90deg); }
+.chx .thread .trace[data-open="false"] .trace-head .caret { transform: none; }
+/* while it works: the quill in the line, the words shimmering (.think) */
+.chx .thread .trace-head:has(.trace-load) { height: 28px; gap: 10px; }
+.chx .thread .trace-load {
+  position: static; transform: none; width: 28px; height: 28px; margin: -2px 0 0 -4px; flex: none;
+}
+.chx .thread .trace-head:has(.trace-load) {
+  background-image: linear-gradient(90deg, #9a9a9a 0%, #9a9a9a 40%, #1f1f1f 50%, #9a9a9a 60%, #9a9a9a 100%);
+  background-size: 240% 100%; -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; animation: chx-shim 1.8s linear infinite;
+}
+.chx .thread .trace-head:has(.trace-load) .caret { background: var(--x-ph); }
+@keyframes chx-shim { from { background-position: 120% 0; } to { background-position: -120% 0; } }
+
+.chx .thread .trace-body {
+  box-sizing: content-box; gap: 0; padding: 0; margin-top: 6px;
+  border: .5px solid transparent; border-radius: 12px; background: #fff;
+}
+.chx .thread .trace[data-open="true"] .trace-body { border-color: var(--x-line); }
+.chx .thread .trace[data-open="true"]:not(.chx-anim) .trace-body { height: auto !important; }
+.chx .thread .trace[data-open="false"] .trace-body { background: transparent; margin-top: 0; border-width: 0; }
+.chx .thread .step {
+  display: block; padding: 10px 14px; margin: 0;
+  animation: chx-fadein .3s var(--x-e) backwards;
+}
+.chx .thread .step + .step { border-top: .5px solid var(--x-line2); }
+.chx .thread .step::before { display: none; }
+.chx .thread .step-head {
+  display: grid; grid-template-columns: 14px minmax(0, 1fr) auto 14px; column-gap: 9px;
+  align-items: start; min-height: 0;
+}
+.chx .thread .step-mark { position: static; width: 14px; height: 14px; margin-top: 2px; display: grid; place-items: center; }
+.chx .thread .step-mark svg { display: none; }
+.chx .thread .step-mark::before {
+  content: ""; width: 14px; height: 14px; background: var(--x-ok);
+  -webkit-mask: var(--x-tick) center / 14px 14px no-repeat; mask: var(--x-tick) center / 14px 14px no-repeat;
+}
+.chx .thread .step-running .step-mark::before {
+  width: 12px; height: 12px; border-radius: 50%; box-sizing: border-box; background: none; -webkit-mask: none; mask: none;
+  box-shadow: inset 0 0 0 1.5px #d9d8d4; border-top: 1.5px solid var(--x-ink2); animation: chx-spin .8s linear infinite;
+}
+@keyframes chx-spin { to { transform: rotate(360deg); } }
+@keyframes chx-fadein { from { opacity: 0; transform: translateY(3px); } }
+.chx .thread .step-query, .chx .thread .step-line .step-query, .chx .thread .step-running .step-query {
+  grid-column: 2; font-size: 12.5px; line-height: 18px; color: var(--x-ink);
+  white-space: normal; overflow: visible;
+}
+.chx .thread .step-count {
+  grid-column: 3; grid-row: 1; padding: 0 2px 0 12px; font-size: 12px; line-height: 18px; color: var(--x-ink3); white-space: nowrap;
+}
+.chx .thread .step-line .step-count { grid-column: 3 / 5; padding-right: 0; }
+.chx .thread .step-link { grid-column: 4; grid-row: 1; height: 18px; margin: 0; }
+/* a step with results opens to show them (.fl-sx, .fl-sub) */
+.chx .thread .step:not(.step-line) { cursor: pointer; }
+.chx .thread .step:not(.step-line):hover { background: #fafaf9; }
+.chx .thread .step:not(.step-line) .step-head::after {
+  content: ""; grid-column: 4; grid-row: 1; width: 13px; height: 13px; margin: 2.5px 0 0 .5px; background: var(--x-ink3);
+  -webkit-mask: var(--x-chev) center / 13px 13px no-repeat; mask: var(--x-chev) center / 13px 13px no-repeat;
+  transition: transform .2s;
+}
+.chx .thread .step.chx-open .step-head::after { transform: rotate(90deg); }
+.chx .thread .step-rows, .chx .thread .step-one { display: none; }
+.chx .thread .step.chx-open .step-rows, .chx .thread .step.chx-open .step-one {
+  display: flex; flex-direction: column; margin: 2px 0 0 23px; padding: 0; border: 0; border-radius: 0;
+  background: none; max-height: none; overflow: visible; animation: none;
+}
+.chx .thread .step.chx-open .trow, .chx .thread .step.chx-open .step-one {
+  display: flex; align-items: center; gap: 6px; padding: 0; min-height: 17px;
+  font-size: 11.5px; line-height: 17px; color: var(--x-ink3);
+}
+.chx .thread .step.chx-open .step-rows .trow + .trow { margin-top: 2px; }
+.chx .thread .step .row-ico { width: 12px; height: 12px; color: var(--x-ink3); opacity: 1; }
+.chx .thread .step .trow-title { color: var(--x-ink3); flex: 0 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chx .thread .step .trow-meta { font-size: 11.5px; color: var(--x-ph); }
+.chx .thread .step .trow-meta::before { content: "·"; margin: 0 6px 0 0; color: #c4c3bf; }
+
+/* ── the document card (.fl-doc / .fl-docb) ── */
+.chx .thread .artifact {
+  max-width: 520px; margin-top: 14px; padding: 12px 14px 12px 12px; gap: 12px; border: 0; border-radius: 12px;
+  background: #fff; box-shadow: 0 0 0 .5px rgba(0,0,0,.12), 0 1px 2px rgba(0,0,0,.04);
+  transition: box-shadow .15s; transform: none;
+}
+.chx .thread .artifact:hover { transform: none; border: 0; box-shadow: 0 0 0 .5px rgba(0,0,0,.2), 0 6px 18px -8px rgba(20,22,26,.18); }
+.chx .thread .artifact-ico { width: 32px; height: 32px; }
+.chx .thread .artifact-text { gap: 0; }
+.chx .thread .artifact-name { font-size: 14px; line-height: 20px; font-weight: 400; color: var(--x-ink); }
+.chx .thread .artifact-sub { font-size: 12.5px; line-height: 18px; color: var(--x-ink3); }
+.chx .thread .artifact-open {
+  display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px; border: 0; border-radius: 8px;
+  box-shadow: 0 0 0 .5px rgba(0,0,0,.14); font-size: 13px; line-height: 21px; color: var(--x-ink); background: none;
+}
+.chx .thread .artifact-open::after {
+  content: ""; width: 13px; height: 13px; background: var(--x-ink3);
+  -webkit-mask: var(--x-open) center / 13px 13px no-repeat; mask: var(--x-open) center / 13px 13px no-repeat;
+}
+.chx .thread .artifact:hover .artifact-open { background: none; color: var(--x-ink); }
+
+/* ── a question before the work (.fl-q.fl-dock) ── */
+.chx .thread .agb-q {
+  margin: 0 0 12px; padding: 6px 8px 8px; border: 0; border-radius: 14px; background: #fff;
+  box-shadow: 0 0 0 .5px rgba(0,0,0,.12), 0 2px 4px rgba(0,0,0,.04), 0 16px 36px -14px rgba(20,22,26,.22);
+  max-height: min(460px, 52vh); overflow-y: auto; scrollbar-width: thin;
+}
+.chx .thread .agb-q-top { display: flex; align-items: center; gap: 10px; padding: 10px 6px 0 12px; margin: 0; }
+.chx .thread .agb-q-top b { flex: 1; min-width: 0; font-size: 15px; line-height: 22px; font-weight: 500; color: var(--x-ink); }
+.chx .thread .agb-q-steps { display: inline-flex; align-items: center; gap: 0; padding: 0 4px; font-size: 12.5px; color: var(--x-ink3); white-space: nowrap; }
+.chx .thread .agb-q-steps i { display: none; }
+.chx .thread .agb-q-steps::before { content: attr(aria-label); }
+.chx .thread .tpn-q-quote { margin: 2px 12px 8px; padding: 0; border: 0; font-size: 13px; line-height: 19px; color: var(--x-ink3); background: none; }
+.chx .thread .agb-q-top + .agb-opt { margin-top: 10px; }
+.chx .thread .agb-opt {
+  position: relative; display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; align-items: center; gap: 12px;
+  width: 100%; padding: 12px 10px; margin: 0; border: 0; border-radius: 9px; background: none;
+  text-align: left; color: var(--x-ink); font-size: 14px; line-height: 20px;
+}
+.chx .thread .agb-opt + .agb-opt::before { content: ""; position: absolute; left: 50px; right: 10px; top: 0; border-top: .5px solid #eeedea; }
+.chx .thread .agb-opt:hover::before, .chx .thread .agb-opt:hover + .agb-opt::before { border-color: transparent; }
+.chx .thread button.agb-opt:hover, .chx .thread button.agb-opt:focus-visible { background: #f3f3f2; outline: 0; }
+.chx .thread .agb-opt.is-on { background: none; }
+.chx .thread .agb-opt.is-on:hover { background: #f3f3f2; }
+.chx .thread .agb-radio { display: none; }
+.chx .thread .agb-opt-n {
+  grid-column: 1; grid-row: 1; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 7px;
+  background: #f1f1ef; font-size: 12.5px; line-height: 1; color: var(--x-ink2); margin: 0;
+}
+.chx .thread .agb-opt.is-on .agb-opt-n { background: var(--x-ink); color: #fff; }
+.chx .thread .agb-opt-l { grid-column: 2; grid-row: 1; display: block; min-width: 0; font-size: 14px; line-height: 20px; font-weight: 400; color: var(--x-ink); }
+.chx .thread .tpn-opt-sub { display: block; font-size: 12.5px; line-height: 18px; color: var(--x-ink3); margin: 0; }
+.chx .thread .tpn-rec { margin-left: 8px; font-size: 12px; color: var(--x-ink3); background: none; padding: 0; }
+.chx .thread .agb-opt-other { cursor: text; }
+.chx .thread .agb-opt-other::after {
+  content: ""; grid-column: 1; grid-row: 1; width: 28px; height: 28px; border-radius: 7px;
+  background: #f1f1ef url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23474747' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.5 5.5l4 4L9 19H5v-4z'/%3E%3C/svg%3E") center / 14px 14px no-repeat;
+}
+.chx .thread .agb-opt-other input { grid-column: 2 / -1; grid-row: 1; border: 0; outline: 0; background: none; padding: 1px 2px; font: inherit; font-size: 14px; color: var(--x-ink); min-width: 0; }
+.chx .thread .agb-opt-other input::placeholder { color: #a3a39f; }
+.chx .thread .agb-q-foot { display: flex; justify-content: flex-end; gap: 6px; padding: 6px 10px 2px; margin: 0; border: 0; }
+.chx .thread .agb-q-foot .btn { height: 28px; padding: 0 12px; border: 0; border-radius: 7px; font-size: 13px; font-weight: 400; }
+.chx .thread .agb-q-foot .btn--ghost { background: #f1f1ef; color: var(--x-ink); }
+.chx .thread .agb-q-foot .btn--ghost:hover { background: #e8e8e6; }
+
+/* ── the docked composer (.chdock): the home composer, one line tall ── */
+.chx .thread-dock {
+  position: relative; z-index: 2; margin-top: -28px; padding: 28px 24px 10px;
+  background: linear-gradient(180deg, rgba(241,242,244,0), #f1f2f4 40px);
+}
+.chx .thread-dock .askwrap { max-width: 680px; }
+.chx .thread .ask.ask-mini.cxa {
+  display: block; padding: 16px 8px 6px; border: 1px solid #fff; border-radius: 16px; background: #fff;
+  box-shadow: 0 0 0 .5px rgba(0,0,0,.14), inset 0 -1px 0 rgba(0,0,0,.02), 0 1px 1px rgba(0,0,0,.03), 0 14px 30px -18px rgba(0,0,0,.16);
+}
+.chx .thread .ask.ask-mini.cxa .askbar { display: flex; align-items: center; height: 32px; margin: 6px -4px 0 0; padding: 0 2px; gap: 0; }
+.chx .thread .ask.ask-mini.cxa .askbar > * { order: 0; }
+.chx .thread .ask.ask-mini.cxa .cetx.cetx { min-height: 26px; line-height: 22px; padding: 0 10px 4px; order: 0; }
+.chx .thread .ask.ask-mini.cxa .plus, .chx .thread .ask.ask-mini.cxa .hx-at,
+.chx .thread .ask.ask-mini.cxa .cx-svp { display: none !important; }
+.chx .thread .ask.ask-mini.cxa .hx-sp { flex: 1; }
+.chx .thread .ask.ask-mini.cxa .send { margin-left: 6px; }
+.chx .thread .ask.ask-mini.cxa .hx-mic { color: var(--x-ink2); }
+.chx .thread .ask.ask-mini.cxa .send:disabled { background: #ececea; color: #b4b4b0; }
+.chx .thread .ask.ask-mini.cxa .ink { border-radius: 0 0 16px 16px; }
+/* under the box: + and Improve, Prompts, then the model (.cmpu) */
+.chx .thread .hx-under { margin-top: 6px; height: 30px; padding: 0 7px 0 8px; gap: 2px; }
+.chx .thread .chx-dk { display: inline-flex; align-items: center; gap: 2px; }
+.chx .thread .chx-dk .iconbtn {
+  appearance: none; border: 0; background: none; cursor: pointer; display: grid; place-items: center;
+  width: 28px; height: 28px; padding: 0; border-radius: 999px; color: var(--x-ink3);
+}
+.chx .thread .chx-dk .iconbtn:hover, .chx .thread .chx-dk .iconbtn[aria-expanded="true"] { background: var(--x-hover); color: var(--x-ink); }
+.chx .thread .chx-dk .iconbtn svg { width: 16px; height: 16px; }
+.chx .thread .hx-plib, .chx .thread .hx-under .mdlbtn { height: 28px; padding: 0 8px; margin: 0; border-radius: 999px; font-size: 13px; color: var(--x-ink3); }
+.chx .thread .cx-asm svg, .cx-asm svg { width: 100%; height: 100%; }
+
+@media (max-width: 720px) {
+  .chx .thread-inner { padding: 20px 16px 32px; }
+  .chx .thread-dock { padding: 28px 16px 10px; }
+}
+
+/* 7 Dec: a saved journey from the shared prototype (journeys.js), drawn in a frame that fills the view */
+.jr-wrap { position: relative; flex: 1; min-width: 0; align-self: stretch; height: 100%; background: #fff; }
+.jr-frame { display: block; width: 100%; height: 100%; border: 0; }

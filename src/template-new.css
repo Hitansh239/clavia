@@ -1,0 +1,220 @@
+/* ================================================================
+   New Template (19 Nov): the upload-first dialog, the question card
+   in the chat, and suggested fields in a template.
+================================================================ */
+
+/* ── the dialog: one drop zone, a quiet row of other sources, then the files as they are read ── */
+.tpn-dlg { width: min(620px, calc(100vw - 32px)); padding: 18px 18px 14px; display: flex; flex-direction: column; max-height: min(720px, 82vh); }
+.tpn-head { padding: 0 0 14px 4px; }
+.tpn-zone {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  min-height: 196px; padding: 24px; border-radius: 14px; cursor: pointer; outline: 0; text-align: center;
+  border: 1.5px dashed #DCD7CE; background: var(--surface); color: var(--text-soft);
+  transition: min-height 320ms cubic-bezier(.2,0,0,1), background var(--fast) var(--ease), border-color var(--fast) var(--ease), padding 320ms cubic-bezier(.2,0,0,1);
+}
+/* white, so the buttons in it don't sit as patches on a grey fill (20 Nov); only the edge answers a hover */
+.tpn-zone:hover, .tpn-zone:focus-visible { border-color: #C9C2B6; }
+.tpn-zone.is-over { border-color: var(--text-soft); background: #FCFBF9; }
+.tpn-zone-ic { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--surface); color: var(--text); box-shadow: 0 0 0 1px var(--line), 0 1px 2px rgba(20,20,19,.05); transition: transform 200ms cubic-bezier(.2,0,0,1), width 320ms, height 320ms; }
+.tpn-zone-t { font-size: 14px; color: var(--text); }
+/* with files in, the zone gives way to the list, and Add sits under it */
+.tpn-dlg.has-files .tpn-zone { display: none; }
+
+/* the fan: two pages behind the upload tile, tipped out; they spread on hover and further while files are dragged over */
+.tpn-fan { position: relative; display: grid; place-items: center; width: 120px; height: 66px; margin-bottom: 4px; }
+.tpn-fan .tpn-zone-ic { position: relative; z-index: 2; width: 48px; height: 48px; border-radius: 13px; box-shadow: 0 0 0 1px var(--line), 0 6px 16px -8px rgba(20,20,19,.22); }
+.tpn-page { position: absolute; top: 9px; left: 50%; display: flex; flex-direction: column; gap: 3px; width: 36px; height: 46px; margin-left: -18px; padding: 10px 7px 0; border-radius: 6px;
+  background: var(--surface); box-shadow: 0 0 0 1px var(--line), 0 4px 12px -6px rgba(20,20,19,.18); transition: transform 360ms cubic-bezier(.2,0,0,1); }
+.tpn-page i { display: block; height: 2px; border-radius: 1px; background: #ECE8E1; }
+.tpn-page i:nth-child(2) { width: 70%; }
+.tpn-page b { position: absolute; left: 6px; bottom: 6px; padding: 0 3px; border-radius: 2px; background: #2B579A; color: #fff; font-size: 7px; font-weight: 700; letter-spacing: .03em; line-height: 10px; }
+.tpn-page b.is-pdf { background: #B4362B; }
+.tpn-page.is-l { transform: translateX(-24px) rotate(-11deg); }
+.tpn-page.is-r { transform: translateX(24px) rotate(11deg); }
+.tpn-zone:hover .tpn-page.is-l { transform: translateX(-28px) translateY(-2px) rotate(-14deg); }
+.tpn-zone:hover .tpn-page.is-r { transform: translateX(28px) translateY(-2px) rotate(14deg); }
+.tpn-zone.is-over .tpn-page.is-l { transform: translateX(-34px) translateY(-6px) rotate(-18deg); }
+.tpn-zone.is-over .tpn-page.is-r { transform: translateX(34px) translateY(-6px) rotate(18deg); }
+.tpn-zone.is-over .tpn-zone-ic { transform: translateY(-4px); }
+@media (prefers-reduced-motion: reduce) { .tpn-page { transition: none; } }
+
+/* Choose Files and Add From sit side by side in the zone */
+.tpn-acts { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.tpn-acts .btn { height: 32px; }
+/* a quiet hover: the fill warms, the edge only a shade darker (20 Nov) */
+.tpn-acts .btn:hover, .tpn-acts .btn[aria-expanded="true"] { background: #F7F5F2; border-color: #D9D4CB; }
+.tpn-acts .btn:focus-visible { outline: 0; border-color: #D9D4CB; box-shadow: 0 0 0 3px #EFECE6; }
+.tpn-acts .tpn-c { margin-right: -3px; }
+
+.tpn-files:empty { display: none; }
+.tpn-files { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 6px; }
+.tpn-files .mx-rqf-list { flex: 0 1 auto; min-height: 0; overflow-y: auto; }
+.tpn-files .mx-rqf-more { flex: none; }
+.tpn-files .mx-rqf-item.tpn-f.is-fresh { animation: tpnIn 260ms cubic-bezier(.2,0,0,1) backwards; }
+@keyframes tpnIn { from { opacity: 0; transform: translateY(4px); } }
+.tpn-f-st { display: flex; align-items: center; flex-wrap: wrap; gap: 0 6px; }
+.tpn-f-st i, .tpn-f-same i { font-style: normal; color: var(--text-faint); }
+.tpn-f-st.is-error { color: #B4362B; }
+.tpn-f-st.is-reading { color: var(--text-faint); gap: 8px; }
+.tpn-f-bar { position: relative; width: 64px; height: 3px; border-radius: 2px; background: #EFECE6; overflow: hidden; }
+.tpn-f-bar::after { content: ''; position: absolute; inset: 0; width: 40%; border-radius: 2px; background: var(--text-soft); animation: tpnBar 1s cubic-bezier(.4,0,.2,1) infinite; }
+@keyframes tpnBar { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+.tpn-sugg { color: #8A6A1E; }
+.tpn-warn-t { color: #8A6A1E; }
+.tpn-f-warn { font-size: 12px; color: #8A6A1E; }
+.tpn-f-same { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-soft); }
+.tpn-f-into { display: inline-flex; align-items: center; gap: 3px; padding: 1px 4px; margin-left: -4px; border: 0; border-radius: 5px; background: none; font: inherit; color: var(--text); font-weight: 500; cursor: pointer; }
+.tpn-f-into:hover { background: var(--tint); }
+.tpn-c { display: grid; color: var(--text-faint); }
+.tpn-f.is-error .mx-rqf-pick-n { color: var(--text-soft); }
+
+.tpn-foot { display: flex; align-items: center; gap: 8px; padding-top: 14px; margin-top: 10px; border-top: 1px solid #F0EDE8; }
+.tpn-foot-l { flex: 1; min-width: 0; font-size: 12.5px; color: var(--text-soft); }
+.tpn-foot .btn { height: 34px; }
+
+/* ── the question card in the chat: the agent builder's, with a quiet "Recommended" ── */
+.tpn-q { animation: tpnIn 240ms cubic-bezier(.2,0,0,1) backwards; }
+.tpn-rec { margin-left: 8px; font-size: 11.5px; color: var(--text-faint); }
+
+/* ── suggested fields in a template: dotted until kept ── */
+.mx-chip.is-sug { box-shadow: inset 0 -1.5px 0 #E2B65A; }
+.mx-fi.is-sug .mx-fi-ic { border-style: dashed; border-color: #E2B65A; }
+.mx-doc-hint.is-sug { position: sticky; top: -18px; z-index: 3; gap: 0 8px; padding-right: 8px; color: var(--text-soft); background: #FFFBF0; }
+.mx-sug-n { color: #8A6A1E; font-weight: 500; margin-right: 2px; }
+.mx-sug-chip { appearance: none; border: 0; cursor: pointer; font: inherit; font-size: 12.5px; border-radius: 4px; padding: 0 3px; }
+.mx-sug-chip:hover { background: #FFF0C7; }
+.mx-sug-more { font-size: 12.5px; color: var(--text-faint); }
+.mx-sug-btn { height: 24px; padding: 0 10px; border: 1px solid #EBD9AE; border-radius: 6px; background: var(--surface); font: inherit; font-size: 12.5px; font-weight: 500; color: var(--text); cursor: pointer; }
+.mx-sug-btn:hover { border-color: #D9BE7E; }
+
+/* ── analyzing (20 Nov): in the list at once, read in the background; fields and placeholders arrive when done ── */
+.tpn-spin { flex: none; display: inline-block; width: 13px; height: 13px; border-radius: 50%; border: 1.6px solid #E6E1D9; border-top-color: var(--text-soft); animation: tpnSpin .9s linear infinite; }
+.tpn-spin.is-sm { width: 11px; height: 11px; border-width: 1.4px; }
+@keyframes tpnSpin { to { transform: rotate(360deg); } }
+.tpn-busy-st { gap: 8px; color: var(--text-soft); }
+.tpl-tab-n:has(.tpn-spin) { display: inline-grid; place-items: center; }
+
+/* the fields side: a quiet line, then rows that shimmer where fields will be */
+.tpn-find { display: flex; align-items: center; gap: 9px; padding: 4px 0 10px; font-size: 13px; color: var(--text-soft); }
+/* each placeholder row is a field row's shape: its tile, a name the width of the list, the count at the end */
+.tpn-sk { display: flex; align-items: center; gap: 10px; min-height: 32px; margin: 0 -8px; padding: 0 8px; }
+.tpn-sk i { flex: none; box-sizing: border-box; width: 26px; height: 22px; border-radius: 6px; border: 1px solid #EFEBE5; background: var(--surface); }
+.tpn-sk b, .tpn-sk u { height: 9px; border-radius: 5px; background: linear-gradient(90deg, #F1EEE9 0%, #F8F6F2 40%, #F1EEE9 80%) 0 0 / 300% 100%; animation: tpnShim 1.6s ease-in-out infinite; animation-delay: var(--d); }
+.tpn-sk b { flex: 0 1 var(--w); }
+.tpn-sk u { flex: none; width: 10px; margin-left: auto; }
+@keyframes tpnShim { from { background-position: 100% 0; } to { background-position: -50% 0; } }
+
+/* the page: the words there, faded and still; no placeholder marked yet */
+.mx-tpl.is-analyzing .mx-doc { position: relative; overflow: hidden; }
+.mx-tpl.is-analyzing .mx-doc > * { opacity: .42; transition: opacity 400ms var(--ease); }
+.mx-tpl.is-analyzing .mx-chip { color: inherit; border-bottom-color: transparent; background: none !important; box-shadow: none !important; }
+.mx-tpl.is-analyzing .mx-doc-hint { display: none; }
+.tpn-reading { position: sticky; top: 0; z-index: 4; display: flex; align-items: center; justify-content: center; gap: 9px; margin: 0 auto 12px; width: fit-content; padding: 7px 14px; border-radius: 18px;
+  background: var(--surface); box-shadow: 0 0 0 1px var(--line), 0 4px 14px -8px rgba(20,20,19,.18); font-size: 12.5px; color: var(--text-soft); }
+@media (prefers-reduced-motion: reduce) { .tpn-sk b, .tpn-spin { animation: none; } }
+
+/* done: the placeholders light up once in the text, and the fields come in */
+.mx-tpl.is-reveal .mx-chip { animation: tpnChip 1.2s var(--ease) backwards; }
+@keyframes tpnChip { 0% { background: #FFF0C7; } }
+.mx-tpl.is-reveal .mx-fs > * { animation: tpnIn 320ms cubic-bezier(.2,0,0,1) backwards; }
+.mx-tpl.is-reveal .mx-fs > :nth-child(2) { animation-delay: 40ms; } .mx-tpl.is-reveal .mx-fs > :nth-child(3) { animation-delay: 80ms; }
+.mx-tpl.is-reveal .mx-fs > :nth-child(4) { animation-delay: 120ms; } .mx-tpl.is-reveal .mx-fs > :nth-child(n+5) { animation-delay: 160ms; }
+
+/* Vault in the upload menus: the rail's mark, in ink (20 Nov) */
+.menu-item .brand-ic svg.tpn-vault-ic { width: 16px; height: 16px; color: var(--text); }
+
+
+/* a file in the upload list (20 Nov): its type in colour on the tile, where it came from at the corner, a name you can change */
+.tpn-tile { position: relative; flex: none; display: grid; }
+.tpn-tile .mx-tile-ext { left: 50%; right: auto; bottom: 3px; transform: translateX(-50%); padding: 0 2.5px; border-radius: 2px; color: #fff; line-height: 9px; letter-spacing: .03em; }
+.tpn-tile.is-doc .mx-tile-ext { background: #2B579A; }
+.tpn-tile.is-pdf .mx-tile-ext { background: #B4362B; }
+.tpn-tile-src { position: absolute; right: -4px; bottom: -1px; display: grid; place-items: center; width: 15px; height: 15px; border-radius: 50%; background: var(--surface); box-shadow: 0 0 0 1px var(--line); }
+.tpn-tile-src svg, .tpn-tile-src img { width: 9px !important; height: 9px !important; display: block; color: var(--text); }
+.tpn-nm { align-self: flex-start; max-width: 100%; margin: -2px -5px; padding: 2px 5px; border-radius: 5px; cursor: text; outline: 0; transition: background var(--fast) var(--ease), box-shadow var(--fast) var(--ease); }
+.tpn-nm:hover { background: #F5F3EF; }
+.tpn-nm:focus-visible { box-shadow: 0 0 0 1.5px var(--line-strong); }
+.tpn-nm[contenteditable="plaintext-only"] { background: var(--surface); box-shadow: 0 0 0 1.5px var(--line-strong); white-space: normal; text-overflow: clip; }
+
+/* Context (20 Nov): an optional note for Clavia, there from the start under the files; it grows with what is
+   typed, so it never shows a scroll bar */
+.tpn-ctx { flex: none; display: block; margin-top: 18px; }
+/* its own box (23 Nov): a label above, then a field with a crisp edge, as a form field is */
+.tpn-ctx-l { display: flex; align-items: baseline; gap: 6px; margin-bottom: 7px; font-size: 13px; font-weight: 500; color: var(--text); }
+.tpn-ctx-o { font-size: 12px; font-weight: 400; color: var(--text-faint); }
+.tpn-dlg textarea.tpn-ctx-in { display: block; width: 100%; box-sizing: border-box; min-height: 64px; max-height: 160px; padding: 10px 12px;
+  border: 1px solid var(--line); border-radius: 10px; background: var(--surface); box-shadow: 0 1px 2px rgba(20, 20, 19, .03);
+  font: inherit; font-size: 14px; line-height: 1.5; color: var(--text); resize: none; outline: 0; overflow-y: auto; field-sizing: content;
+  transition: border-color var(--fast) var(--ease), box-shadow var(--fast) var(--ease); }
+.tpn-dlg textarea.tpn-ctx-in:hover { border-color: var(--line-strong); }
+.tpn-dlg textarea.tpn-ctx-in:focus { border-color: var(--text-faint); box-shadow: 0 0 0 3px rgba(20, 20, 19, .05); }
+.tpn-dlg textarea.tpn-ctx-in::placeholder { color: var(--text-faint); }
+
+/* placeholders, checked before they are made (20 Nov): what the document says, and the placeholder it becomes */
+.tpn-map { margin-top: 12px; padding: 2px 16px 0; background: var(--surface, #fff); border: 1px solid var(--line); border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(26,26,24,.04), 0 12px 26px -20px rgba(26,26,24,.26); font-size: 13px; }
+.tpn-map-r { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; align-items: center; column-gap: 12px; min-height: 40px; }
+.tpn-map-r + .tpn-map-r { border-top: 1px solid #F0EDE7; }
+.tpn-map-hd { min-height: 38px; font-size: 12px; font-weight: 500; color: var(--text-soft); }
+.tpn-map-hd > span:last-child { padding-right: 8px; }
+.tpn-map-g { display: flex; align-items: baseline; justify-content: space-between; padding: 16px 0 6px 28px; border-top: 1px solid #F0EDE7; }
+.tpn-map-g b { font-weight: 600; font-size: 12.5px; }
+.tpn-map-g span { font-size: 12px; color: var(--text-faint); font-variant-numeric: tabular-nums; }
+.tpn-map-g + .tpn-map-r { border-top: 0; }
+.tpn-map-v { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+.tpn-map-vt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); }
+.tpn-map-vt.is-blank { color: var(--text-soft); letter-spacing: .01em; }
+.tpn-map-n, .tpn-map-more-n { flex: none; font-size: 12px; color: var(--text-faint); font-variant-numeric: tabular-nums; }
+.tpn-map-n.is-miss { color: #B4532A; }
+.tpn-map-ph { justify-self: end; display: inline-flex; max-width: 230px; padding: 2px 8px; border-radius: 6px; background: #F3F1EC;
+  color: var(--text-soft); font-size: 12.5px; line-height: 20px; transition: opacity var(--base, .2s) var(--ease, ease), background var(--fast, .12s) var(--ease, ease); }
+.tpn-map-ph::before { content: '['; } .tpn-map-ph::after { content: ']'; }
+.tpn-map-ph-t { min-width: 1ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; outline: 0; cursor: text; }
+.tpn-map:not(.is-done) .tpn-map-ph:hover { background: #ECE9E2; }
+.tpn-map-ph:focus-within { background: #fff; box-shadow: inset 0 0 0 1px var(--line-strong, #D9D4CB); color: var(--text); }
+.tpn-map-ph-t:focus { text-overflow: clip; }
+.tpn-map-r.is-off .tpn-map-ph { opacity: .42; text-decoration: line-through; text-decoration-color: rgba(26,26,24,.35); }
+.tpn-map-ph.is-new { padding: 0; background: none; }
+.tpn-map-ph.is-new::before, .tpn-map-ph.is-new::after { content: none; }
+.tpn-map-in { min-width: 0; width: 100%; border: 0; padding: 0; background: none; font: inherit; color: var(--text); outline: 0; }
+.tpn-map-in::placeholder { color: var(--text-faint); }
+.tpn-map-in-ph { width: 150px; text-align: right; font-size: 12.5px; }
+.tpn-map-act { width: 100%; border: 0; padding: 0; background: none; font: inherit; text-align: left; color: var(--text-soft); cursor: pointer; }
+.tpn-map-act:hover { color: var(--text); }
+.tpn-map-act > span:last-child { grid-column: 2 / -1; }
+.tpn-map-plus { display: grid; place-items: center; }
+/* the house checkbox: small, forest when ticked, a fine white tick */
+.tpn-cb { flex: none; width: 16px; height: 16px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 4.5px; background: none;
+  color: transparent; box-shadow: inset 0 0 0 1.5px #C9C4BA; cursor: pointer; transition: background var(--fast, .12s) var(--ease, ease); }
+.tpn-cb:hover { box-shadow: inset 0 0 0 1.5px #A8A296; }
+.tpn-cb[aria-checked="true"], .tpn-cb[aria-checked="mixed"] { background: var(--rail-bg, #0D1F16); box-shadow: none; color: #fff; }
+.tpn-cb i { width: 8px; height: 1.8px; border-radius: 1px; background: #fff; }
+.tpn-cb:disabled { cursor: default; opacity: .55; }
+.tpn-map-ft { display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin: 0 -16px; padding: 12px 16px; border-top: 1px solid #F0EDE7; }
+.tpn-map-applied { font-size: 12.5px; color: var(--text-soft); margin-right: auto; padding-left: 28px; }
+.tpn-map.is-done .tpn-map-r.is-off .tpn-map-vt { color: var(--text-soft); }
+/* applied: one line, opened on a click */
+.tpn-map.is-folded { padding-bottom: 0; }
+.tpn-map.is-done:not(.is-folded) { padding-bottom: 4px; }
+.tpn-map-sum { width: 100%; min-height: 46px; border: 0; padding: 0; background: none; font: inherit; text-align: left; color: var(--text); cursor: pointer; grid-template-columns: minmax(0, 1fr) auto; }
+.tpn-map-sum-t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tpn-map-sum-t b { font-weight: 500; }
+.tpn-map-sum-t span { color: var(--text-soft); }
+.tpn-map-chev { display: grid; place-items: center; color: var(--text-faint); transition: transform var(--base, .2s) var(--ease, ease), color var(--fast, .12s) var(--ease, ease); }
+.tpn-map-sum:hover .tpn-map-chev { color: var(--text); }
+.tpn-map-sum[aria-expanded="true"] .tpn-map-chev { transform: rotate(180deg); }
+.tpn-map.is-done .tpn-cb { opacity: .45; }
+/* a chat redline's questions (30 Nov): the clause as they wrote it, and each option's wording under its name */
+.tpn-q-quote { margin: -4px 8px 8px; font-size: 12.5px; line-height: 1.5; color: var(--text-soft); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.agb-opt.has-sub { align-items: flex-start; }
+.agb-opt.has-sub .agb-radio, .agb-opt.has-sub .agb-opt-n { margin-top: 1px; }
+.tpn-opt-sub { display: block; margin-top: 2px; font-size: 12.5px; line-height: 1.45; color: var(--text-faint); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* 4 Dec: the fan in the prototype's document-icon colours ("no colorful icons"): white-to-grey pages, a soft grey edge,
+   grey lines with a darker title line, and PDF / DOC as plain grey type instead of red and blue chips */
+.tpn-page { background: linear-gradient(180deg, #FFFFFF 0%, #F4F4F3 100%); box-shadow: 0 0 0 .9px rgba(24, 24, 24, .2), 0 4px 12px -6px rgba(20, 20, 19, .16); }
+.tpn-page i { height: 1.6px; background: #D2D2D0; }
+.tpn-page i:first-child { width: 55%; height: 2px; background: #A3A3A1; }
+.tpn-page i:nth-child(2) { width: 100%; }
+.tpn-page i:nth-child(3) { width: 70%; }
+.tpn-page b, .tpn-page b.is-pdf { padding: 0; background: none; color: #8C8C8C; font-weight: 500; letter-spacing: .04em; }

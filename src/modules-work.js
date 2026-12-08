@@ -23,6 +23,63 @@ function mxDue(iso, done) {
   return h('span', { class: 'mx-due' + (!done && diff < 0 ? ' is-late' : !done && diff <= 1 ? ' is-soon' : '') }, text);
 }
 
+/* ── SLA: legal's turnaround promise per request type. The clock starts when the request comes in and
+   stops while the move is with the requester or the other side. One rounded square drawn six ways, set apart from the round status icons ── */
+const MX_SLA_DAYS = { NDA: 2, 'Contract review': 5, Drafting: 7, Advice: 3, Termination: 3, Privacy: 5, Signature: 1 };
+/* the demo's seeded requests: hours left on the clock when first opened, so the list shows a believable mix */
+const MX_SLA_SEED = { 'RQ-1051': 96, 'RQ-1050': 9, 'RQ-1049': 120, 'RQ-1048': 30, 'RQ-1047': 20, 'RQ-1046': 52, 'RQ-1045': -26, 'RQ-1044': 140,
+  'RQ-1043': 60, 'RQ-1042': 6, 'RQ-1041': 44, 'RQ-1040': 70, 'RQ-1039': -5, 'RQ-1038': 30 };
+/* a rounded square that fills from the bottom as the time is used: a quarter on track, three quarters at risk, full when breached */
+const MX_SLA_BODY = '<rect x="2.4" y="2.4" width="11.2" height="11.2" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/>';
+const MX_SLA_IC = {
+  ok:     `<svg viewBox="0 0 16 16">${MX_SLA_BODY}<rect x="5" y="9" width="6" height="2" rx="1" fill="currentColor"/></svg>`,
+  risk:   `<svg viewBox="0 0 16 16">${MX_SLA_BODY}<rect x="5" y="6" width="6" height="5" rx="1" fill="currentColor"/></svg>`,
+  breach: '<svg viewBox="0 0 16 16"><rect x="1.65" y="1.65" width="12.7" height="12.7" rx="3.6" fill="currentColor"/>'
+    + '<rect x="7.25" y="4.6" width="1.5" height="4.4" rx=".75" fill="#fff"/><rect x="7.25" y="10.1" width="1.5" height="1.5" rx=".75" fill="#fff"/></svg>',
+  paused: `<svg viewBox="0 0 16 16">${MX_SLA_BODY}<rect x="5.6" y="5.4" width="1.7" height="5.2" rx=".6" fill="currentColor"/><rect x="8.7" y="5.4" width="1.7" height="5.2" rx=".6" fill="currentColor"/></svg>`,
+  met:    `<svg viewBox="0 0 16 16">${MX_SLA_BODY}<path d="M5.6 8.2l1.6 1.6 3.2-3.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  missed: `<svg viewBox="0 0 16 16">${MX_SLA_BODY}<rect x="7.25" y="5" width="1.5" height="3.6" rx=".75" fill="currentColor"/><rect x="7.25" y="9.8" width="1.5" height="1.5" rx=".75" fill="currentColor"/></svg>`,
+};
+const MX_SLA_ST = {
+  breach: { label: 'Breached', color: '#B4472F' }, risk: { label: 'At risk', color: '#C28A1E' }, ok: { label: 'On track', color: '#9A968E' },
+  paused: { label: 'Paused', color: '#7C8AA0' }, met: { label: 'Met', color: '#9A968E' }, missed: { label: 'Missed', color: '#9A968E' },
+};
+const MX_SLA_RISK_H = 24;   // under a day left reads as at risk
+function mxSlaSpan(hrs) {
+  const a = Math.abs(hrs);
+  return a < 1 ? `${Math.max(1, Math.round(a * 60))}m` : a < 48 ? `${Math.round(a)}h` : `${Math.round(a / 24)}d`;
+}
+function mxSla(r) {
+  if (!r.slaAt) {
+    const d = mxData(), seed = r.id === d.showcaseId ? 96 : MX_SLA_SEED[r.id];
+    const at = seed != null ? Date.now() + seed * 36e5 : new Date(r.created || Date.now()).getTime() + (MX_SLA_DAYS[r.type] || 5) * 864e5;
+    r.slaAt = new Date(at).toISOString(); save();
+  }
+  const days = MX_SLA_DAYS[r.type] || 5, target = `${r.type || 'This type'}: ${days} ${days === 1 ? 'day' : 'days'}`;
+  const due = new Date(r.slaAt), when = due.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) + ', ' + due.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+  if (r.status === 'cancelled') return null;
+  if (mxClosed(r)) {
+    const met = new Date(r.updated || 0) <= due;
+    return { k: met ? 'met' : 'missed', text: met ? 'Met' : 'Missed', rank: 1e9, tip: `${met ? 'Finished within' : 'Finished after'} the SLA · ${target}` };
+  }
+  const left = (due - Date.now()) / 36e5, move = mxWhoseMove(r);
+  if (move !== 'Legal') return { k: 'paused', text: 'Paused', rank: 1e8, tip: `Clock stopped while waiting on the ${move.toLowerCase()} · ${mxSlaSpan(left)} ${left < 0 ? 'over' : 'left'} · ${target}` };
+  if (left < 0) return { k: 'breach', text: 'Breached', rank: left, tip: `Breached ${mxSlaSpan(left)} ago, at ${when} · ${target}` };
+  return { k: left < MX_SLA_RISK_H ? 'risk' : 'ok', text: `${mxSlaSpan(left)} left`, rank: left, tip: `Due ${when} · ${target}` };
+}
+function mxSlaCell(r) {
+  const s = mxSla(r);
+  if (!s) return h('span', { class: 'mx-none' }, '—');
+  return h('span', { class: `mx-sla is-${s.k}`, 'data-tip': s.tip },
+    h('span', { class: 'mx-sla-ic', style: `color:${MX_SLA_ST[s.k].color}`, html: MX_SLA_IC[s.k] }), s.text);
+}
+function mxSlaFilter() {
+  const order = Object.keys(MX_SLA_ST).map(k => MX_SLA_ST[k].label);
+  return { key: 'sla', label: 'SLA', of: (r) => { const s = mxSla(r); return s ? MX_SLA_ST[s.k].label : ''; }, none: 'No SLA',
+    order: (v) => order.indexOf(v),
+    mark: (v) => { const k = Object.keys(MX_SLA_ST).find(k => MX_SLA_ST[k].label === v); return k ? h('span', { class: 'mx-st-mi mx-fpop-st', style: `color:${MX_SLA_ST[k].color}`, html: MX_SLA_IC[k] }) : null; } };
+}
+
 function requestsView() {
   const o = MX.requests.open;
   if (o === 'new') return mxCreatePage({ view: 'requests', back: 'Contracts', title: 'New Contract',
@@ -70,7 +127,8 @@ function buildRequest(text, files, step) {
     : /\?|can we|are we|is it|do we|allowed|enforceable/i.test(text) && !files.length ? 'Legal question' : 'New contract';
   const kind = (PB_KINDS.find(k => k.re.test(all)) || {}).id;
   const pb = kind && pbList().find(p => p.id === kind);
-  const tpl = MX_SEED.templates.find(t => t.id === (MX_TPL_KINDS.find(([re]) => re.test(all)) || [])[1]);
+  /* never an archived template (19 Nov) */
+  const tpl = [mxTemplate((MX_TPL_KINDS.find(([re]) => re.test(all)) || [])[1])].find(t => t && t.status !== 'archived');
   const title = (text ? draftName(text) : files[0]?.replace(/\.[a-z0-9]+$/i, '')) || 'Untitled request';
   const n = Math.max(...mxData().requests.map(r => +r.id.split('-')[1] || 0)) + 1;
   step('Reading the request');
@@ -420,6 +478,8 @@ function mxIntake() {
     d.slackV = 1; save(); }
   /* the seeded requests a routing rule placed say so */
   if (INTAKE_FX.rules && d.rulesV !== 2 && typeof mxRulesSeedStory === 'function') { mxRulesSeedStory(d.intake); d.rulesV = 2; save(); }
+  /* by workload (23 Nov): what was waiting in Unassigned is assigned, and work moves off anyone away */
+  if (typeof RX_ON !== 'undefined' && RX_ON && !rxData().ran) rxSeedRun();
   return d.intake;
 }
 
@@ -429,6 +489,9 @@ function mxIntake() {
 function mxSuggest(r) {
   if (!INTAKE_FX.suggest) return null;
   if (r.attorney || r.resolvedBy) return null;
+  /* by workload (23 Nov), when assignment is set to suggest rather than assign */
+  if (typeof RX_ON !== 'undefined' && RX_ON) { const rule = typeof mxRuleFor === 'function' && mxRuleFor(r); if (rule?.handle === 'clavia') return null;
+    const p = rxPick(r, { team: rule?.team ? rxData().teams.find(t => t.id === rule.team) : null, person: rule?.assign || null }); return { name: p.name, why: rxWhy(p), rule }; }
   const rule = typeof mxRuleFor === 'function' && mxRuleFor(r);
   if (rule?.assign) return { name: rule.assign, why: `The “${rule.name}” rule`, rule };
   const others = mxIntake().filter(x => x !== r && x.attorney);
@@ -482,7 +545,7 @@ function mxAttorneyBtn(r, after) {
 /* anyone, found by typing: a face, a name, a title */
 function mxPersonPicker(anchor, pool, pick) {
   document.querySelector('.mx-ap')?.remove();
-  const q = h('input', { class: 'mx-ap-q', type: 'text', placeholder: 'Find someone…', 'aria-label': 'Find someone', autocomplete: 'off' });
+  const q = h('input', { class: 'mx-ap-q', type: 'text', placeholder: 'Search', 'aria-label': 'Find someone', autocomplete: 'off' });
   const list = h('div', { class: 'mx-ap-list', role: 'listbox' });
   const pop = h('div', { class: 'mx-ap', role: 'dialog', 'aria-label': 'Add a stakeholder' },
     h('div', { class: 'mx-ap-head' }, h('span', { class: 'mx-ap-glass', html: PB_SVG.search }), q), list);
@@ -541,7 +604,9 @@ function mxAssignPicker(anchor, r, set) {
         onclick: () => pick(p.name) },
         mxFace(p.name, 'pb-av mx-ap-av'),
         h('span', { class: 'mx-ap-t' }, h('span', { class: 'mx-ap-n' }, p.name, p.name === USER.name ? h('span', { class: 'mx-ap-you' }, 'You') : null),
-          p === lead ? h('span', { class: 'mx-ap-why' }, `Suggested · ${sg.why}`) : null),
+          p === lead ? h('span', { class: 'mx-ap-why' }, `Suggested · ${sg.why}`) : null,
+          /* how full they are, and whether they're in (23 Nov) */
+          typeof RX_ON !== 'undefined' && RX_ON && p !== lead ? ((s, l) => s.k === 'none' ? null : h('span', { class: 'mx-ap-why rx-ap-st', 'data-k': s.k }, s.k === 'ok' ? `${l.pts} of ${l.cap} points` : s.k === 'full' ? `At capacity · ${l.pts} of ${l.cap} points` : s.say))(rxState(p.name), rxLoad(p.name)) : null),
         h('span', { class: 'mx-ap-tick', html: on ? '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 8.3 2.8 2.8 6.2-6.4"/></svg>' : '' }));
     });
     if (lead && rows[1]) rows[1].classList.add('mx-ap-after');
@@ -654,7 +719,7 @@ function submitRequest(text, files, step) {
 /* ── the form: the four questions legal asks before anything else ── */
 function requestForm() {
   const f = { title: '', how: 'template', templates: [], files: [], counterparty: '', address: '' };
-  const tpls = mxData().templates.filter(t => t.status === 'live');
+  const tpls = mxData().templates.filter(mxTplOffered);   // published only: not drafts, not in approval, not archived
   const dim = h('div', { class: 'pb-dim mx-rqf-dim', onclick: (e) => { if (e.target === dim) close(); } });
   const onKey = (e) => { if (e.key === 'Escape') { e.stopPropagation(); e.preventDefault(); close(); } };
   const close = () => { removeEventListener('keydown', onKey, true); dim.classList.add('is-closing'); setTimeout(() => dim.remove(), 150); };
@@ -690,7 +755,7 @@ function requestForm() {
   /* the picker: find one by name, tick as many as the work needs, done */
   const openTpls = (anchor = addTpl) => {
     document.querySelector('.mx-tpk')?.remove();
-    const q = h('input', { class: 'mx-tpk-q', type: 'text', placeholder: 'Find a template…', 'aria-label': 'Find a template', autocomplete: 'off' });
+    const q = h('input', { class: 'mx-tpk-q', type: 'text', placeholder: 'Search', 'aria-label': 'Find a template', autocomplete: 'off' });
     const list = h('div', { class: 'mx-tpk-list', role: 'listbox', 'aria-multiselectable': 'true' });
     const count = h('span', { class: 'mx-tpk-n' });
     const done = h('button', { class: 'pb-btn pb-btn--primary mx-tpk-done', type: 'button', onclick: () => shut() }, 'Done');
@@ -1050,20 +1115,25 @@ const mxSegsHtml = (segs) => segs.map(([k, t]) => k === 't' ? mxEsc(t) : `<${k}>
 function mxRoundReview(r, d, rd) {
   const side = (r.counterparty || 'Their').split(/\s+/)[0], v = d.versions[rd.v - 1];
   const tag = /msa/.test(d.source || '') ? 'MSA' : d.source === 'dpa' ? 'DPA' : /nda/.test(d.source || '') ? 'NDA' : mxPlain(d.title).replace(/\.\w+$/, '');
-  const pbName = /msa/.test(d.source || '') ? 'SaaS subscription agreement' : d.source === 'dpa' ? 'Data protection' : /nda/.test(d.source || '') ? 'Mutual NDA' : 'Standard terms';
+  const ttl = mxPlain(d.title);
+  const pbName = rd.synth ? (/msa|master|services agreement|subscription/i.test(ttl + (d.source || '')) ? 'SaaS subscription agreement' : /dpa|data processing/i.test(ttl + (d.source || '')) ? 'Data protection' : /nda|non-disclosure|confidential/i.test(ttl + (d.source || '')) ? 'Mutual NDA' : 'SaaS subscription agreement')
+    : /msa/.test(d.source || '') ? 'SaaS subscription agreement' : d.source === 'dpa' ? 'Data protection' : /nda/.test(d.source || '') ? 'Mutual NDA' : 'Standard terms';
   const norm = (t) => mxPlain(t).toLowerCase().replace(/^[\d\s.]+/, '').trim();
   const secs = []; let cur = null;
   for (const b of v.blocks || []) {
     if (b.t === 'h2') secs.push(cur = { heading: mxPlain(b.v).replace(/^(\d+)(\d+)\./, (m0, a, b2) => `${b2}.`), html: [] });
     else if (cur && b.t === 'p') cur.html.push(b.v);
   }
+  /* a letter or a short document with no clause headings reads as one clause, named for the document */
+  if (!secs.length) secs.push({ heading: mxPlain(d.title).replace(/\.\w+$/, ''), html: (v.blocks || []).filter(b => b.t === 'p').map(b => b.v) });
   const counts = { unacceptable: 0, fallback: 0, preferred: 0 };
   const clauses = secs.map((c, i) => {
     const segs = mxHtmlSegs(c.html.join(' '));
     const changed = segs.some(([k]) => k !== 't');
     const p = changed ? rd.points.find(pt => norm(c.heading).startsWith(norm(pt.clause)) || norm(pt.clause).startsWith(norm(c.heading))) : null;
-    const status = !changed ? 'preferred' : p?.playbook ? MX_RD_STATUS[p.playbook] : 'none';
-    if (changed && counts[status] != null) counts[status]++;
+    /* with no round, every clause is listed: unchanged ones match the playbook, tracked changes sit in the fallback (scripted) */
+    const status = !changed ? 'preferred' : p?.playbook ? MX_RD_STATUS[p.playbook] : rd.synth ? 'fallback' : 'none';
+    if ((changed || rd.synth) && counts[status] != null) counts[status]++;
     const sug = [];
     if (changed) {
       const keep = segs.map(([k, t]) => [k === 'del' ? 'ins' : k === 'ins' ? 'del' : 't', t]);
@@ -1082,20 +1152,30 @@ function mxRoundReview(r, d, rd) {
     }
     const firstIns = segs.find(([k]) => k === 'ins')?.[1] || '';
     return { n: i + 1, heading: c.heading, topic: c.heading.replace(/^\d+\.\s*/, ''), status, segments: segs, text: mxSegsText(segs),
-      summary: !changed ? 'Unchanged from our draft.' : p?.playbook === 'within' ? `${side} changed this, and it is within the playbook.` : p?.playbook === 'fallback' ? `${side} changed this. It is past our starting position but within the fallback.` : p ? `${side} changed this.` : `${side} changed this clause. The playbook has no position on it.`,
+      summary: !changed ? (rd.synth ? 'Matches the playbook.' : 'Unchanged from our draft.') : p?.playbook === 'within' ? `${side} changed this, and it is within the playbook.` : p?.playbook === 'fallback' ? `${side} changed this. It is past our starting position but within the fallback.` : p ? `${side} changed this.` : rd.synth ? 'Changed from our draft. Past our starting position, within the fallback.' : `${side} changed this clause. The playbook has no position on it.`,
       why: [p?.why && `${p.why}.`, p?.flag].filter(Boolean).join(' '), issue: p?.playbook === 'outside' ? (p.why || `${side}’s change is outside the playbook`) : '', their_text: firstIns.trim(),
-      suggestions: sug, quiet: !changed, point: p || null, flag: p?.flag || null };
+      suggestions: sug, quiet: !changed && !rd.synth, point: p || null, flag: p?.flag || null };
   });
-  return { id: `round:${r.id}:${d.id}:${rd.v}`, name: `${side}’s changes to the ${tag}, v${rd.v}`, playbook: { id: 'round-' + pbName, name: pbName },
-    clauses, missing: [], missing_checked: true, deep: {}, counts, tag, side };
+  return { id: `round:${r.id}:${d.id}:${rd.v}`, name: rd.synth ? `${mxPlain(d.title).replace(/\.\w+$/, '')}, v${rd.v}` : `${side}’s changes to the ${tag}, v${rd.v}`, playbook: { id: 'round-' + pbName, name: pbName },
+    clauses, missing: [], missing_checked: true, deep: {}, counts, hideZero: !!rd.synth, tag, side };
 }
 /* the round, opened: the review workspace, with the way back to the request and our response as its action */
+/* a document with no round of theirs still opens in Playbook and Ask Clavia (3 Dec: "enable these always"):
+   its latest version, read against the playbook as it stands */
+const MX_RD_SYNTH = {};
+const MX_WD_FRESH = true;
+function mxRoundSynth(r, d) { const k = r.id + ':' + d.id; return MX_RD_SYNTH[k] ||= { v: d.versions.length, base: null, answered: null, points: [], synth: true }; }
 function mxRoundPage(r, docId) {
-  const d = mxDocuments(r).find(x => x.id === docId), rd = d && mxRoundOf(r, docId);
+  const d = mxDocuments(r).find(x => x.id === docId), rd = d && (mxRoundOf(r, docId) || mxRoundSynth(r, d));
   if (!rd) { MX.intake.round = null; return intakePage(r); }
   const a = mxRoundReview(r, d, rd);
   JV_REVIEWS[a.id] = a;
   /* what legal already decided on the point carries into the review as applied */
+  /* 4 Dec: in Word the review opens unapplied ("can you not run it in the applied state"), so each change is applied from the
+     pane. Once per round; MX_WD_FRESH = false brings back the carried-in decisions. */
+  if (typeof MX_WD_FRESH !== 'undefined' && MX_WD_FRESH && document.body.dataset.word === 'true' && !rd.wdFresh) {
+    rd.work = { applied: {}, mode: {}, notes: {}, edits: {} }; rd.wdFresh = true; save?.();
+  }
   if (!rd.work) {
     const applied = {};
     for (const c of a.clauses) { const k = c.point?.decision?.d; const o = k === 'keep' ? c.suggestions.find(x => x.key === 'starting') : k === 'counter' ? c.suggestions.find(x => x.key === 'fallback') : null; if (o) applied[c.n] = o.text; }
@@ -1136,6 +1216,7 @@ function mxRoundPage(r, docId) {
       save(); pbToast(`Our response is v${d.versions.length}`);
       MX.intake.round = null; MX.intake.tab = 'docs'; MX.intake.focus = { doc: d.id, v: d.versions.length }; go('intake');
     } };
+  if (rd.synth) { delete req.respond; req.noAct = true; }   /* nothing of theirs to answer: no response button */
   const swap = MX.intake.swap; MX.intake.swap = false;
   const pageEl = reviewPage(req);
   if (swap) { pageEl.classList.add('is-swap'); pageEl.style.animation = 'none'; setTimeout(() => pageEl.classList.remove('is-swap'), 450); }
@@ -1279,7 +1360,8 @@ function mxTemplateFor(r) {
     : r.type === 'Termination' ? 'non-renewal'
     : r.type === 'Drafting' ? (/order form|seats/i.test(r.title + r.detail) ? 'order-form' : /reseller|resell/i.test(r.title + r.detail) ? 'reseller' : 'msa-short')
     : r.type === 'Privacy' && !MX_CONTRACT_OF[r.counterparty] ? 'dpa' : null);
-  return id ? mxTemplate(id) : null;
+  const t = id ? mxTemplate(id) : null;
+  return t && t.status !== 'archived' ? t : null;   // an archived template is never suggested (19 Nov)
 }
 function mxFirstPass(r) {
   const tpl = mxTemplateFor(r);
@@ -1488,6 +1570,8 @@ const INTAKE_FX = {
   portal: true,       // the requester's view of their request, without a Clavia seat
   firstPass: true,    // "Clavia's first pass is ready · Review first pass" in Activity
   columns: 'v2',
+  sla: true,          // an SLA column after Due date, and an SLA filter: the turnaround clock per request type
+  createdCol: false,  // Created on, in v2 (off while SLA is on: nine columns left the request titles a few letters wide)
   inbox: false,       // the list ⇄ inbox toggle and the inbox view (removed 15 Oct; the table is the one view)
   approvals: false,   // an Approvals / Signatures tab on a request (hidden for now)
   suggest: false,
@@ -1953,6 +2037,7 @@ function intakePage(r, opts = {}) {
       cell('Status', stageVal(), F.stage),
       cell('Priority', priVal(), F.priority),
       cell('Due', dueVal(), F.due),
+      ...(INTAKE_FX.sla ? [cell('SLA', mxSlaCell(r))] : []),
       cell('Assignee', who(r.attorney), F.assignee),
       cell('Submitted by', who(r.submitter, r.team), F.submitter),
       cell('Counterparty', coVal(f), { run: () => setTab('details') }),
@@ -1967,6 +2052,7 @@ function intakePage(r, opts = {}) {
         cell('Status', stageVal(), F.stage),
         cell('Priority', priVal(), F.priority),
         cell('Due', dueVal(), F.due),
+        ...(INTAKE_FX.sla ? [cell('SLA', mxSlaCell(r))] : []),
         cell('Assignee', who(r.attorney), F.assignee),
         cell('Submitted by', who(r.submitter, r.team), F.submitter),
         cell('Submitted on', fmt(r.created), F.created))),
@@ -2387,7 +2473,7 @@ function intakePage(r, opts = {}) {
       e.stopPropagation(); mxGlyphs();
       const name = d.title.replace(/\.(docx?|pdf|txt|md)$/i, '');
       menu(b, [
-        { label: 'Open in Word', html: '<img src="assets/brand/word.svg" alt="" width="16" height="16">', run: () => { openRef({ doc: d.id }); giveFile(); } },
+        { label: 'Open in Word', html: '<img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz48c3ZnIGlkPSJ1dWlkLTcwZDM1MWMzLTlkNTItNGQ5Yy1iZjg3LWExZjBhOGViNTg1NiIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgdmlld0JveD0iMCAwIDM1IDM2Ij4KPHRpdGxlPk1pY3Jvc29mdCBXb3JkIDIwMjUgbG9nbyAtIEJyYW5kbG9nb3MubmV0PC90aXRsZT48ZGVmcz48cmFkaWFsR3JhZGllbnQgaWQ9InV1aWQtZWQyYThlYjgtZmNlMC00YmRlLTk1MmItODZlYzhlMjQxZWU5IiBjeD0iLTYxOS4yOSIgY3k9IjQ4OC44NCIgZng9Ii02MTkuMjkiIGZ5PSI0ODguODQiIHI9IjEiIGdyYWRpZW50VHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjk0OTUuNzQgOTg4NS44OSkgc2NhbGUoNDcuNTcgLTIwLjE1KSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIG9mZnNldD0iLjE4IiBzdG9wLWNvbG9yPSIjMTY1N2Y0Ii8+PHN0b3Agb2Zmc2V0PSIuNTciIHN0b3AtY29sb3I9IiMwMDM2YzQiLz48L3JhZGlhbEdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0idXVpZC0wNzk0MzU4MC02NDNlLTQ2MTEtYjEwMi1mMWZjODY4YmQwMTMiIHgxPSI1IiB5MT0iOTciIHgyPSIyNy45NyIgeTI9Ijk3IiBncmFkaWVudFRyYW5zZm9ybT0idHJhbnNsYXRlKDAgMTE2KSBzY2FsZSgxIC0xKSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzY2YzBmZiIvPjxzdG9wIG9mZnNldD0iLjI2IiBzdG9wLWNvbG9yPSIjMDA5NGYwIi8+PC9saW5lYXJHcmFkaWVudD48cmFkaWFsR3JhZGllbnQgaWQ9InV1aWQtNDkwMWU5NWMtNTRiMS00ZDhiLWJmMTQtMGU5YzdiYjkwYjg3IiBjeD0iLTYzNy43MiIgY3k9IjUxNy45OCIgZng9Ii02MzcuNzIiIGZ5PSI1MTcuOTgiIHI9IjEiIGdyYWRpZW50VHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTQwMDE3Ljk2IC0xMjIyNS4zNCkgcm90YXRlKDEzMy41NSkgc2NhbGUoMjkuMzYgLTcyLjMyKSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIG9mZnNldD0iLjE0IiBzdG9wLWNvbG9yPSIjZDQ3MWZmIi8+PHN0b3Agb2Zmc2V0PSIuODMiIHN0b3AtY29sb3I9IiM1MDlkZjUiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+PHJhZGlhbEdyYWRpZW50IGlkPSJ1dWlkLTk5ODhiOTc0LTA3ZmUtNDdlZS05OTE5LTM2NjBjNDViZjE1MCIgY3g9Ii02MTEuNzYiIGN5PSI1MTQuMTgiIGZ4PSItNjExLjc2IiBmeT0iNTE0LjE4IiByPSIxIiBncmFkaWVudFRyYW5zZm9ybT0idHJhbnNsYXRlKC01MjIzNC41NyAxMTQxMS40Nykgcm90YXRlKDkwKSBzY2FsZSgxOC42MiAtMTAxLjY1KSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIG9mZnNldD0iLjI4IiBzdG9wLWNvbG9yPSIjNGYwMDZmIiBzdG9wLW9wYWNpdHk9IjAiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM0ZjAwNmYiLz48L3JhZGlhbEdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0idXVpZC0wOTgzNzE0ZC02ZWZlLTQyMDMtYjhkYS0xNzBmMzhmZTcyMjUiIHgxPSI1IiB5MT0iMTA3LjIyIiB4Mj0iMzUiIHkyPSIxMDYuNzIiIGdyYWRpZW50VHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCAxMTYpIHNjYWxlKDEgLTEpIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjOWRlYWZmIi8+PHN0b3Agb2Zmc2V0PSIuMiIgc3RvcC1jb2xvcj0iIzNiZDVmZiIvPjwvbGluZWFyR3JhZGllbnQ+PHJhZGlhbEdyYWRpZW50IGlkPSJ1dWlkLWNhMmViMWMzLTRmNjItNDcxOS04ODBhLTc1YzMzNjI1Yzg3YiIgY3g9Ii02NTAuMjciIGN5PSI1MTUuMzQiIGZ4PSItNjUwLjI3IiBmeT0iNTE1LjM0IiByPSIxIiBncmFkaWVudFRyYW5zZm9ybT0idHJhbnNsYXRlKC0yNjkyMS40NyAtMzEwODkuNDIpIHJvdGF0ZSgxNjYuODUpIHNjYWxlKDI5LjQ5IC03MC42NCkiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBvZmZzZXQ9Ii4wNiIgc3RvcC1jb2xvcj0iI2U0YTdmZSIvPjxzdG9wIG9mZnNldD0iLjU0IiBzdG9wLWNvbG9yPSIjZTRhN2ZlIiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PjxyYWRpYWxHcmFkaWVudCBpZD0idXVpZC1iMDI5ODU0NC00NTI5LTQwZTktOGMyNy01N2E1NTAxZmUzOTAiIGN4PSItNjAwLjgiIGN5PSI1MTUuNTgiIGZ4PSItNjAwLjgiIGZ5PSI1MTUuNTgiIHI9IjEiIGdyYWRpZW50VHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTM2My41IDE3ODc4Ljk5KSByb3RhdGUoNDUpIHNjYWxlKDIyLjYzIC0yMi42MykiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBvZmZzZXQ9Ii4wOCIgc3RvcC1jb2xvcj0iIzM2N2FmMiIvPjxzdG9wIG9mZnNldD0iLjg3IiBzdG9wLWNvbG9yPSIjMDAxYThmIi8+PC9yYWRpYWxHcmFkaWVudD48cmFkaWFsR3JhZGllbnQgaWQ9InV1aWQtNmYyNTg5OWYtZmNiNS00MTQxLWFiMDctYjYxYTI1YmY5M2ZmIiBjeD0iLTU5OC4wNCIgY3k9IjU1Ny4yNCIgZng9Ii01OTguMDQiIGZ5PSI1NTcuMjQiIHI9IjEiIGdyYWRpZW50VHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTcxMDUuMTIgNjcyNC42KSByb3RhdGUoOTApIHNjYWxlKDExLjIgLTEyLjc3KSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIG9mZnNldD0iLjU5IiBzdG9wLWNvbG9yPSIjMjc2M2U1IiBzdG9wLW9wYWNpdHk9IjAiLz48c3RvcCBvZmZzZXQ9Ii45NyIgc3RvcC1jb2xvcj0iIzU4YWFmZSIvPjwvcmFkaWFsR3JhZGllbnQ+PC9kZWZzPjxwYXRoIGQ9Ik01LDI3LjA5bDE0LTE3LjA5LDE2LDExLjExdjExLjM5YzAsMS45My0xLjU3LDMuNS0zLjUsMy41SDExYy0zLjMxLDAtNi0yLjY5LTYtNnYtMi45MVoiIHN0eWxlPSJmaWxsOnVybCgjdXVpZC1lZDJhOGViOC1mY2UwLTRiZGUtOTUyYi04NmVjOGUyNDFlZTkpOyIvPjxwYXRoIGQ9Ik01LDE1LjA0YzAtMi40OSwyLjAxLTQuNSw0LjUtNC41aDIwLjM5bDUuMTEtMi41NHYxMi41YzAsMS45My0xLjU3LDMuNS0zLjUsMy41SDExYy0zLjMxLDAtNiwyLjY5LTYsNnYtMTQuOTZaIiBzdHlsZT0iZmlsbDp1cmwoI3V1aWQtMDc5NDM1ODAtNjQzZS00NjExLWIxMDItZjFmYzg2OGJkMDEzKTsiLz48cGF0aCBkPSJNNSwxNS4wNGMwLTIuNDksMi4wMS00LjUsNC41LTQuNWgyMC4zOWw1LjExLTIuNTR2MTIuNWMwLDEuOTMtMS41NywzLjUtMy41LDMuNUgxMWMtMy4zMSwwLTYsMi42OS02LDZ2LTE0Ljk2WiIgc3R5bGU9ImZpbGw6dXJsKCN1dWlkLTQ5MDFlOTVjLTU0YjEtNGQ4Yi1iZjE0LTBlOWM3YmI5MGI4Nyk7IGZpbGwtb3BhY2l0eTouNjsiLz48cGF0aCBkPSJNNSwxNS4wNGMwLTIuNDksMi4wMS00LjUsNC41LTQuNWgyMC4zOWw1LjExLTIuNTR2MTIuNWMwLDEuOTMtMS41NywzLjUtMy41LDMuNUgxMWMtMy4zMSwwLTYsMi42OS02LDZ2LTE0Ljk2WiIgc3R5bGU9ImZpbGw6dXJsKCN1dWlkLTk5ODhiOTc0LTA3ZmUtNDdlZS05OTE5LTM2NjBjNDViZjE1MCk7IGZpbGwtb3BhY2l0eTouMTsiLz48cGF0aCBkPSJNNSw2QzUsMi42OSw3LjY5LDAsMTEsMGgyMC41YzEuOTMsMCwzLjUsMS41NywzLjUsMy41djVjMCwxLjkzLTEuNTcsMy41LTMuNSwzLjVIMTFjLTMuMzEsMC02LDIuNjktNiw2VjZaIiBzdHlsZT0iZmlsbDp1cmwoI3V1aWQtMDk4MzcxNGQtNmVmZS00MjAzLWI4ZGEtMTcwZjM4ZmU3MjI1KTsiLz48cGF0aCBkPSJNNSw2QzUsMi42OSw3LjY5LDAsMTEsMGgyMC41YzEuOTMsMCwzLjUsMS41NywzLjUsMy41djVjMCwxLjkzLTEuNTcsMy41LTMuNSwzLjVIMTFjLTMuMzEsMC02LDIuNjktNiw2VjZaIiBzdHlsZT0iZmlsbDp1cmwoI3V1aWQtY2EyZWIxYzMtNGY2Mi00NzE5LTg4MGEtNzVjMzM2MjVjODdiKTsgZmlsbC1vcGFjaXR5Oi44OyIvPjxyZWN0IHk9IjE3IiB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIHJ4PSIzLjI1IiByeT0iMy4yNSIgc3R5bGU9ImZpbGw6dXJsKCN1dWlkLWIwMjk4NTQ0LTQ1MjktNDBlOS04YzI3LTU3YTU1MDFmZTM5MCk7Ii8+PHJlY3QgeT0iMTciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiIgcng9IjMuMjUiIHJ5PSIzLjI1IiBzdHlsZT0iZmlsbDp1cmwoI3V1aWQtNmYyNTg5OWYtZmNiNS00MTQxLWFiMDctYjYxYTI1YmY5M2ZmKTsgZmlsbC1vcGFjaXR5Oi42NTsiLz48cGF0aCBkPSJNMTMuNDksMjAuNDNsLTEuOTcsOS4xNGgtMi4zNXMtMS4xNi01LjQ4LTEuMTYtNS40OGwtMS4yMiw1LjQ5aC0yLjM4bC0xLjg5LTkuMTRoMS45NGwxLjE3LDYuMDMsMS4xNi02LjAzaDIuMzhsMS4yMSw2LjAzLDEuMTQtNi4wM2gxLjk3WiIgc3R5bGU9ImZpbGw6I2ZmZjsiLz48L3N2Zz4=" alt="" width="16" height="16">', run: () => { if (typeof WD_ON !== 'undefined' && WD_ON) return mxOpenWord(r, d.id, d.versions.length); openRef({ doc: d.id }); giveFile(); } },
         { label: 'Download', icon: 'download', run: () => { openRef({ doc: d.id }); giveFile(); pbToast('Downloading'); } },
         { label: 'Upload a New Version', icon: 'retry', run: () => { openRef({ doc: d.id }); upload(false); } },
         { label: 'Compare', icon: 'compare', run: () => { openRef({ doc: d.id }); compareDialog(); } },
@@ -3841,8 +3927,7 @@ function intakePage(r, opts = {}) {
       /* no box at the bottom (15 Oct): a comment starts from words you select in the document */
       /* Playbook and Ask open the playbook review of this document; Comments is here */
       tabMode ? null : ((has) => h('div', { class: 'rqp-cp-tabs' }, ...[['playbook', 'Playbook'], ['ask', 'Ask Clavia'], ['comments', 'Comments']].map(([k, label]) =>
-        h('button', { type: 'button', 'aria-selected': String(k === 'comments'), disabled: k !== 'comments' && !has,
-          'data-tip': k !== 'comments' && !has ? 'No playbook review of this document yet' : null,
+        h('button', { type: 'button', 'aria-selected': String(k === 'comments'),
           onclick: () => { if (k === 'comments') return; MX.intake.roundTab = k; MX.intake.swap = true; openReview(d.id); } },
           k === 'ask' ? quillEl('static', { cls: 'rqp-tab-q' }) : h('span', { html: MX_TAB_ICONS[k] }), label))))(!!mxRoundOf(r, d.id))].filter(Boolean));
     /* replies hang off the comment: a line from its author's face curves into each reply */
@@ -3945,8 +4030,8 @@ function intakePage(r, opts = {}) {
         h('div', { class: 'rqp-bar-r' },
           cmtBtn,
           tool('Download', h('span', { html: ICON('<path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M4.5 17v1.5A1.5 1.5 0 0 0 6 20h12a1.5 1.5 0 0 0 1.5-1.5V17"/>') }), () => { giveFile(); pbToast('Downloading'); }, 'rqp-tool--icon'),
-          tool('Email with Outlook', h('img', { src: 'assets/brand/outlook.svg', alt: '' }), emailDoc, 'rqp-tool--icon'),
-          tool('Open in Word', h('img', { src: 'assets/brand/word.svg', alt: '' }), giveFile, 'rqp-tool--word'),
+          tool('Email with Outlook', h('img', { src: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2ZXJzaW9uPSIxLjEiIHZpZXdCb3g9IjYwIDkwLjQgNTcwLjAyIDUzOS42NyI+CjxkZWZzPgo8bGluZWFyR3JhZGllbnQgaWQ9ImxpbmVhcjAiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIiB4MT0iOS45ODkwOCIgeTE9IjIyLjM2NDkwMSIgeDI9IjMwLjkzMjE5OSIgeTI9IjkuMzc0OTUiIGdyYWRpZW50VHJhbnNmb3JtPSJtYXRyaXgoMTUsMCwwLDE1LDAsMCkiPgo8c3RvcCBvZmZzZXQ9IjAiIHN0eWxlPSJzdG9wLWNvbG9yOnJnYigxMi41NDkwMiUsNjUuNDkwMTk2JSw5OC4wMzkyMTYlKTtzdG9wLW9wYWNpdHk6MTsiLz4KPHN0b3Agb2Zmc2V0PSIwLjQiIHN0eWxlPSJzdG9wLWNvbG9yOnJnYigyMy4xMzcyNTUlLDgzLjUyOTQxMiUsMTAwJSk7c3RvcC1vcGFjaXR5OjE7Ii8+CjxzdG9wIG9mZnNldD0iMSIgc3R5bGU9InN0b3AtY29sb3I6cmdiKDc2Ljg2Mjc0NSUsNjkuMDE5NjA4JSwxMDAlKTtzdG9wLW9wYWNpdHk6MTsiLz4KPC9saW5lYXJHcmFkaWVudD4KPGxpbmVhckdyYWRpZW50IGlkPSJsaW5lYXIxIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjE3LjE5NzIwMSIgeTE9IjI2Ljc5NDUiIHgyPSIyOC44NTYxOTkiIHkyPSI4LjEyNTc1IiBncmFkaWVudFRyYW5zZm9ybT0ibWF0cml4KDE1LDAsMCwxNSwwLDApIj4KPHN0b3Agb2Zmc2V0PSIwIiBzdHlsZT0ic3RvcC1jb2xvcjpyZ2IoOC42Mjc0NTElLDM1LjI5NDExOCUsODUuMDk4MDM5JSk7c3RvcC1vcGFjaXR5OjE7Ii8+CjxzdG9wIG9mZnNldD0iMC41MDA4IiBzdHlsZT0ic3RvcC1jb2xvcjpyZ2IoOS40MTE3NjUlLDUwLjE5NjA3OCUsODkuODAzOTIyJSk7c3RvcC1vcGFjaXR5OjE7Ii8+CjxzdG9wIG9mZnNldD0iMSIgc3R5bGU9InN0b3AtY29sb3I6cmdiKDUyLjE1Njg2MyUsNTIuOTQxMTc2JSwxMDAlKTtzdG9wLW9wYWNpdHk6MTsiLz4KPC9saW5lYXJHcmFkaWVudD4KPGxpbmVhckdyYWRpZW50IGlkPSJsaW5lYXIyIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjI1LjcwMDUiIHkxPSIyNy4wNDg0MDEiIHgyPSIxMi43NTYzIiB5Mj0iMTYuNTAxMzAxIiBncmFkaWVudFRyYW5zZm9ybT0ibWF0cml4KDE1LDAsMCwxNSwwLDApIj4KPHN0b3Agb2Zmc2V0PSIwLjIzNjk0NiIgc3R5bGU9InN0b3AtY29sb3I6cmdiKDI2LjY2NjY2NyUsNTQuMTE3NjQ3JSwxMDAlKTtzdG9wLW9wYWNpdHk6MDsiLz4KPHN0b3Agb2Zmc2V0PSIwLjc5MjExMyIgc3R5bGU9InN0b3AtY29sb3I6cmdiKDAlLDE5LjYwNzg0MyUsNjkuNDExNzY1JSk7c3RvcC1vcGFjaXR5OjAuMjsiLz4KPC9saW5lYXJHcmFkaWVudD4KPGxpbmVhckdyYWRpZW50IGlkPSJsaW5lYXIzIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjI0LjA1MzQiIHkxPSIzMS4xMDk5IiB4Mj0iNDQuNTA5OTk4IiB5Mj0iMTguMDE3NyIgZ3JhZGllbnRUcmFuc2Zvcm09Im1hdHJpeCgxNSwwLDAsMTUsMCwwKSI+CjxzdG9wIG9mZnNldD0iMCIgc3R5bGU9InN0b3AtY29sb3I6cmdiKDEwLjE5NjA3OCUsMjYuMjc0NTElLDY1LjA5ODAzOSUpO3N0b3Atb3BhY2l0eToxOyIvPgo8c3RvcCBvZmZzZXQ9IjAuNDkyMjY3IiBzdHlsZT0ic3RvcC1jb2xvcjpyZ2IoMTIuNTQ5MDIlLDMyLjE1Njg2MyUsNzkuNjA3ODQzJSk7c3RvcC1vcGFjaXR5OjE7Ii8+CjxzdG9wIG9mZnNldD0iMSIgc3R5bGU9InN0b3AtY29sb3I6cmdiKDM3LjI1NDkwMiUsMTIuNTQ5MDIlLDc5LjYwNzg0MyUpO3N0b3Atb3BhY2l0eToxOyIvPgo8L2xpbmVhckdyYWRpZW50Pgo8bGluZWFyR3JhZGllbnQgaWQ9ImxpbmVhcjQiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIiB4MT0iMjkuODI4MSIgeTE9IjMwLjMyNzI5OSIgeDI9IjE3LjM5NzQ5OSIgeTI9IjE5LjU3MDgwMSIgZ3JhZGllbnRUcmFuc2Zvcm09Im1hdHJpeCgxNSwwLDAsMTUsMCwwKSI+CjxzdG9wIG9mZnNldD0iMCIgc3R5bGU9InN0b3AtY29sb3I6cmdiKDAlLDI3LjA1ODgyNCUsNzIuNTQ5MDIlKTtzdG9wLW9wYWNpdHk6MDsiLz4KPHN0b3Agb2Zmc2V0PSIwLjY2OTg1OSIgc3R5bGU9InN0b3AtY29sb3I6cmdiKDUuMDk4MDM5JSwxMi4xNTY4NjMlLDQxLjE3NjQ3MSUpO3N0b3Atb3BhY2l0eTowLjI7Ii8+CjwvbGluZWFyR3JhZGllbnQ+CjxyYWRpYWxHcmFkaWVudCBpZD0icmFkaWFsMCIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIGN4PSIwIiBjeT0iMCIgZng9IjAiIGZ5PSIwIiByPSIxIiBncmFkaWVudFRyYW5zZm9ybT0ibWF0cml4KDAuMDAwMDAwMDAwMDAwMDI0ODAyLC00MDUuMDQwNTEyLDQzOC4zOTMwMDIsMC4wMDAwMDAwMDAwMDAwMjY4NDQsMzYwLjAyNzAwOCwxMDIuMjY4MjAyKSI+CjxzdG9wIG9mZnNldD0iMC41NjgxODIiIHN0eWxlPSJzdG9wLWNvbG9yOnJnYigxNS4yOTQxMTglLDM3LjI1NDkwMiUsOTQuMTE3NjQ3JSk7c3RvcC1vcGFjaXR5OjA7Ii8+CjxzdG9wIG9mZnNldD0iMC45OTI0MjQiIHN0eWxlPSJzdG9wLWNvbG9yOnJnYigwJSwxMi45NDExNzYlLDQ2LjY2NjY2NyUpO3N0b3Atb3BhY2l0eToxOyIvPgo8L3JhZGlhbEdyYWRpZW50Pgo8bGluZWFyR3JhZGllbnQgaWQ9ImxpbmVhcjUiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIiB4MT0iNDEuOTk4MDAxIiB5MT0iMjkuOTQzMSIgeDI9IjIzLjg1MTciIHkyPSIyOS45NDMxIiBncmFkaWVudFRyYW5zZm9ybT0ibWF0cml4KDE1LDAsMCwxNSwwLDApIj4KPHN0b3Agb2Zmc2V0PSIwIiBzdHlsZT0ic3RvcC1jb2xvcjpyZ2IoMzAuMTk2MDc4JSw3Ni44NjI3NDUlLDEwMCUpO3N0b3Atb3BhY2l0eToxOyIvPgo8c3RvcCBvZmZzZXQ9IjAuMTk2MTQ1IiBzdHlsZT0ic3RvcC1jb2xvcjpyZ2IoNS44ODIzNTMlLDY4LjYyNzQ1MSUsMTAwJSk7c3RvcC1vcGFjaXR5OjE7Ii8+CjwvbGluZWFyR3JhZGllbnQ+CjxyYWRpYWxHcmFkaWVudCBpZD0icmFkaWFsMSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIGN4PSIwIiBjeT0iMCIgZng9IjAiIGZ5PSIwIiByPSIxIiBncmFkaWVudFRyYW5zZm9ybT0ibWF0cml4KDEyMi43Mzk1OSwtMTIyLjczOTU5LDEyMi43Mzk1OSwxMjIuNzM5NTksNDIxLjM5MjAwMiw1NjguNjc1NTE4KSI+CjxzdG9wIG9mZnNldD0iMC4yNTk0NzciIHN0eWxlPSJzdG9wLWNvbG9yOnJnYigwJSwzNy42NDcwNTklLDgxLjk2MDc4NCUpO3N0b3Atb3BhY2l0eTowLjQ7Ii8+CjxzdG9wIG9mZnNldD0iMC45MDgxNjYiIHN0eWxlPSJzdG9wLWNvbG9yOnJnYigxLjE3NjQ3MSUsNTEuMzcyNTQ5JSw5NC41MDk4MDQlKTtzdG9wLW9wYWNpdHk6MDsiLz4KPC9yYWRpYWxHcmFkaWVudD4KPHJhZGlhbEdyYWRpZW50IGlkPSJyYWRpYWwyIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgY3g9IjAiIGN5PSIwIiBmeD0iMCIgZnk9IjAiIHI9IjEiIGdyYWRpZW50VHJhbnNmb3JtPSJtYXRyaXgoMzU3LjQwNzAyMiwtNDY4LjQ0NTkyNiw0MjMuNTk0NTY4LDMyMy4xODcwODUsMTU5LjQ3MTAwMiw2OTcuMDgwMDAyKSI+CjxzdG9wIG9mZnNldD0iMC43MzIzMTciIHN0eWxlPSJzdG9wLWNvbG9yOnJnYig5NS42ODYyNzUlLDY1LjQ5MDE5NiUsOTYuODYyNzQ1JSk7c3RvcC1vcGFjaXR5OjA7Ii8+CjxzdG9wIG9mZnNldD0iMSIgc3R5bGU9InN0b3AtY29sb3I6cmdiKDk1LjY4NjI3NSUsNjUuNDkwMTk2JSw5Ni44NjI3NDUlKTtzdG9wLW9wYWNpdHk6MC41MDE5NjE7Ii8+CjwvcmFkaWFsR3JhZGllbnQ+CjxyYWRpYWxHcmFkaWVudCBpZD0icmFkaWFsMyIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIGN4PSIwIiBjeT0iMCIgZng9IjAiIGZ5PSIwIiByPSIxIiBncmFkaWVudFRyYW5zZm9ybT0ibWF0cml4KC0xNzAuODYwODY4LDI1OS43MjU0MDYsLTY3NC4wMTgxMzMsLTQ0My40MDQxNTIsMjc4LjU2MjAxMiw0MTIuOTc4NTA2KSI+CjxzdG9wIG9mZnNldD0iMCIgc3R5bGU9InN0b3AtY29sb3I6cmdiKDI4LjYyNzQ1MSUsODcuMDU4ODI0JSwxMDAlKTtzdG9wLW9wYWNpdHk6MTsiLz4KPHN0b3Agb2Zmc2V0PSIwLjcyNDM0OSIgc3R5bGU9InN0b3AtY29sb3I6cmdiKDE2LjA3ODQzMSUsNzYuNDcwNTg4JSwxMDAlKTtzdG9wLW9wYWNpdHk6MTsiLz4KPC9yYWRpYWxHcmFkaWVudD4KPGxpbmVhckdyYWRpZW50IGlkPSJsaW5lYXI2IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjMuNDU3NTYiIHkxPSIzNy44NzIyOTkiIHgyPSIyMC45MjkxIiB5Mj0iMzcuODU5Njk5IiBncmFkaWVudFRyYW5zZm9ybT0ibWF0cml4KDE1LDAsMCwxNSwwLDApIj4KPHN0b3Agb2Zmc2V0PSIwLjIwNTg4MiIgc3R5bGU9InN0b3AtY29sb3I6cmdiKDQyLjM1Mjk0MSUsODcuODQzMTM3JSwxMDAlKTtzdG9wLW9wYWNpdHk6MTsiLz4KPHN0b3Agb2Zmc2V0PSIwLjUzNSIgc3R5bGU9InN0b3AtY29sb3I6cmdiKDMxLjM3MjU0OSUsODMuNTI5NDEyJSwxMDAlKTtzdG9wLW9wYWNpdHk6MDsiLz4KPC9saW5lYXJHcmFkaWVudD4KPHJhZGlhbEdyYWRpZW50IGlkPSJyYWRpYWw0IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgY3g9IjAiIGN5PSIwIiBmeD0iMCIgZnk9IjAiIHI9IjEiIGdyYWRpZW50VHJhbnNmb3JtPSJtYXRyaXgoMjE1Ljc2NzE5LDIzMC43NjkxMjUsLTIzMC43NjkxMjUsMjE1Ljc2NzE5LDU5LjE0MzY0OSwzNTQuMjMxMDA1KSI+CjxzdG9wIG9mZnNldD0iMC4wMzg4NzciIHN0eWxlPSJzdG9wLWNvbG9yOnJnYigwJSw1Ni44NjI3NDUlLDEwMCUpO3N0b3Atb3BhY2l0eToxOyIvPgo8c3RvcCBvZmZzZXQ9IjAuOTE5MTE5IiBzdHlsZT0ic3RvcC1jb2xvcjpyZ2IoOS40MTE3NjUlLDIzLjkyMTU2OSUsNjcuODQzMTM3JSk7c3RvcC1vcGFjaXR5OjE7Ii8+CjwvcmFkaWFsR3JhZGllbnQ+CjxyYWRpYWxHcmFkaWVudCBpZD0icmFkaWFsNSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIGN4PSIwIiBjeT0iMCIgZng9IjAiIGZ5PSIwIiByPSIxIiBncmFkaWVudFRyYW5zZm9ybT0ibWF0cml4KDAuMDAwMDAwMDAwMDAwMDEwMjg3LDE2Ny45OTk5OTcsLTE5My43ODIwMDUsMC4wMDAwMDAwMDAwMDAwMTE4NjYsMTgwLDQ5MS4xNTg1MDQpIj4KPHN0b3Agb2Zmc2V0PSIwLjU1Nzc5NiIgc3R5bGU9InN0b3AtY29sb3I6cmdiKDUuODgyMzUzJSw2NC43MDU4ODIlLDk2Ljg2Mjc0NSUpO3N0b3Atb3BhY2l0eTowOyIvPgo8c3RvcCBvZmZzZXQ9IjEiIHN0eWxlPSJzdG9wLWNvbG9yOnJnYig0NS40OTAxOTYlLDc3LjY0NzA1OSUsMTAwJSk7c3RvcC1vcGFjaXR5OjAuNTAxOTYxOyIvPgo8L3JhZGlhbEdyYWRpZW50Pgo8L2RlZnM+CjxnIGlkPSJzdXJmYWNlMSI+CjxwYXRoIHN0eWxlPSIgc3Ryb2tlOm5vbmU7ZmlsbC1ydWxlOm5vbnplcm87ZmlsbDp1cmwoI2xpbmVhcjApOyIgZD0iTSA0NjMuOTg0Mzc1IDE0MC4xNDQ1MzEgTCAxMTkuNjM2NzE5IDM1OC40MTQwNjIgTCA5MC4wMjM0MzggMzExLjY5NTMxMiBMIDkwLjAyMzQzOCAyNzEuNDM3NSBDIDkwLjAyMzQzOCAyNTYuNzgxMjUgOTcuNDQ1MzEyIDI0My4xMjEwOTQgMTA5Ljc0MjE4OCAyMzUuMTQ0NTMxIEwgMzA5LjkxMDE1NiAxMDUuMjU3ODEyIEMgMzQwLjQwNjI1IDg1LjQ2ODc1IDM3OS42ODc1IDg1LjQ2NDg0NCA0MTAuMTg3NSAxMDUuMjUgWiBNIDQ2My45ODQzNzUgMTQwLjE0NDUzMSAiLz4KPHBhdGggc3R5bGU9IiBzdHJva2U6bm9uZTtmaWxsLXJ1bGU6bm9uemVybztmaWxsOnVybCgjbGluZWFyMSk7IiBkPSJNIDQwNy4xMDE1NjIgMTAzLjMzOTg0NCBDIDQwOC4xMzY3MTkgMTAzLjk1MzEyNSA0MDkuMTY0MDYyIDEwNC41OTM3NSA0MTAuMTgzNTk0IDEwNS4yNTM5MDYgTCA1NjYuMzk4NDM4IDIwNi41ODU5MzggTCAxNzkuMDYyNSA0NTIuMTA1NDY5IEwgMTE5LjYyNSAzNTguMzM1OTM4IEwgNDAzLjg5NDUzMSAxNzcuODAwNzgxIEMgNDMwLjgyMDMxMiAxNjAuNjk5MjE5IDQzMiAxMjIuMjMwNDY5IDQwNy4xMDE1NjIgMTAzLjMzOTg0NCBaIE0gNDA3LjEwMTU2MiAxMDMuMzM5ODQ0ICIvPgo8cGF0aCBzdHlsZT0iIHN0cm9rZTpub25lO2ZpbGwtcnVsZTpub256ZXJvO2ZpbGw6dXJsKCNsaW5lYXIyKTsiIGQ9Ik0gNDA3LjEwMTU2MiAxMDMuMzM5ODQ0IEMgNDA4LjEzNjcxOSAxMDMuOTUzMTI1IDQwOS4xNjQwNjIgMTA0LjU5Mzc1IDQxMC4xODM1OTQgMTA1LjI1MzkwNiBMIDU2Ni4zOTg0MzggMjA2LjU4NTkzOCBMIDE3OS4wNjI1IDQ1Mi4xMDU0NjkgTCAxMTkuNjI1IDM1OC4zMzU5MzggTCA0MDMuODk0NTMxIDE3Ny44MDA3ODEgQyA0MzAuODIwMzEyIDE2MC42OTkyMTkgNDMyIDEyMi4yMzA0NjkgNDA3LjEwMTU2MiAxMDMuMzM5ODQ0IFogTSA0MDcuMTAxNTYyIDEwMy4zMzk4NDQgIi8+CjxwYXRoIHN0eWxlPSIgc3Ryb2tlOm5vbmU7ZmlsbC1ydWxlOm5vbnplcm87ZmlsbDp1cmwoI2xpbmVhcjMpOyIgZD0iTSAzMzMuNjAxNTYyIDQ5OC45ODgyODEgTCAxNzkuMDY2NDA2IDQ1Mi4xMDkzNzUgTCA1MDcuNjI4OTA2IDI0My44MzU5MzggQyA1MzUuMzAwNzgxIDIyNi4yOTY4NzUgNTM1LjIzMDQ2OSAxODUuODk4NDM4IDUwNy40OTYwOTQgMTY4LjQ1NzAzMSBMIDUwNi4wMTU2MjUgMTY3LjUyNzM0NCBMIDUxMC4yNzczNDQgMTcwLjE3NTc4MSBMIDYxMC4yNzM0MzggMjM1LjA0Mjk2OSBDIDYyMi41NzQyMTkgMjQzLjAxOTUzMSA2MjkuOTk2MDk0IDI1Ni42ODM1OTQgNjI5Ljk5NjA5NCAyNzEuMzQzNzUgTCA2MjkuOTk2MDk0IDMxMC4zMDQ2ODggWiBNIDMzMy42MDE1NjIgNDk4Ljk4ODI4MSAiLz4KPHBhdGggc3R5bGU9IiBzdHJva2U6bm9uZTtmaWxsLXJ1bGU6bm9uemVybztmaWxsOnVybCgjbGluZWFyNCk7IiBkPSJNIDMzMy42MDE1NjIgNDk4Ljk4ODI4MSBMIDE3OS4wNjY0MDYgNDUyLjEwOTM3NSBMIDUwNy42Mjg5MDYgMjQzLjgzNTkzOCBDIDUzNS4zMDA3ODEgMjI2LjI5Njg3NSA1MzUuMjMwNDY5IDE4NS44OTg0MzggNTA3LjQ5NjA5NCAxNjguNDU3MDMxIEwgNTA2LjAxNTYyNSAxNjcuNTI3MzQ0IEwgNTEwLjI3NzM0NCAxNzAuMTc1NzgxIEwgNjEwLjI3MzQzOCAyMzUuMDQyOTY5IEMgNjIyLjU3NDIxOSAyNDMuMDE5NTMxIDYyOS45OTYwOTQgMjU2LjY4MzU5NCA2MjkuOTk2MDk0IDI3MS4zNDM3NSBMIDYyOS45OTYwOTQgMzEwLjMwNDY4OCBaIE0gMzMzLjYwMTU2MiA0OTguOTg4MjgxICIvPgo8cGF0aCBzdHlsZT0iIHN0cm9rZTpub25lO2ZpbGwtcnVsZTpub256ZXJvO2ZpbGw6dXJsKCNyYWRpYWwwKTsiIGQ9Ik0gNDEwLjE4NzUgMTA1LjI1IEMgMzc5LjY4NzUgODUuNDY0ODQ0IDM0MC40MDYyNSA4NS40Njg3NSAzMDkuOTA2MjUgMTA1LjI1NzgxMiBMIDEwOS43NDIxODggMjM1LjE0NDUzMSBDIDk3LjQ0NTMxMiAyNDMuMTIxMDk0IDkwLjAyMzQzOCAyNTYuNzgxMjUgOTAuMDIzNDM4IDI3MS40Mzc1IEwgOTAuMDIzNDM4IDI3My40MDYyNSBDIDkwLjUwNzgxMiAyODguMTIxMDk0IDk4LjI1IDMwMS42Nzk2ODggMTEwLjc1NzgxMiAzMDkuNTY2NDA2IEwgMzU5LjY0NDUzMSA0NjYuNDc2NTYyIEwgNjA5LjE2MDE1NiAzMDkuODA0Njg4IEMgNjIyLjEyMTA5NCAzMDEuNjY3OTY5IDYyOS45ODQzNzUgMjg3LjQ0MTQwNiA2MjkuOTg0Mzc1IDI3Mi4xNDA2MjUgTCA2MjkuOTg0Mzc1IDMxMC4zMDg1OTQgTCA2MjkuOTkyMTg4IDI3MS4zNDM3NSBDIDYyOS45OTIxODggMjU2LjY4MzU5NCA2MjIuNTY2NDA2IDI0My4wMjM0MzggNjEwLjI2OTUzMSAyMzUuMDQyOTY5IFogTSA0MTAuMTg3NSAxMDUuMjUgIi8+CjxwYXRoIHN0eWxlPSIgc3Ryb2tlOm5vbmU7ZmlsbC1ydWxlOm5vbnplcm87ZmlsbDp1cmwoI2xpbmVhcjUpOyIgZD0iTSAzMTUuNzY5NTMxIDYzMC4wNTA3ODEgTCA1MzYuMjE4NzUgNjMwLjA1MDc4MSBDIDU4Ny45OTYwOTQgNjMwLjA1MDc4MSA2MjkuOTY4NzUgNTg4LjA3ODEyNSA2MjkuOTY4NzUgNTM2LjMwMDc4MSBMIDYyOS45Njg3NSAyNzIuMTQwNjI1IEMgNjI5Ljk2ODc1IDI4Ny40NDE0MDYgNjIyLjEwNTQ2OSAzMDEuNjY3OTY5IDYwOS4xNDg0MzggMzA5LjgwNDY4OCBMIDI4MS4yNDIxODggNTE1LjY5NTMxMiBDIDI2My41NTQ2ODggNTI2LjgwNDY4OCAyNTIuODIwMzEyIDU0Ni4yMjI2NTYgMjUyLjgyMDMxMiA1NjcuMTA5Mzc1IEMgMjUyLjgyNDIxOSA2MDEuODcxMDk0IDI4MS4wMDM5MDYgNjMwLjA1MDc4MSAzMTUuNzY5NTMxIDYzMC4wNTA3ODEgWiBNIDMxNS43Njk1MzEgNjMwLjA1MDc4MSAiLz4KPHBhdGggc3R5bGU9IiBzdHJva2U6bm9uZTtmaWxsLXJ1bGU6bm9uemVybztmaWxsOnVybCgjcmFkaWFsMSk7IiBkPSJNIDMxNS43Njk1MzEgNjMwLjA1MDc4MSBMIDUzNi4yMTg3NSA2MzAuMDUwNzgxIEMgNTg3Ljk5NjA5NCA2MzAuMDUwNzgxIDYyOS45Njg3NSA1ODguMDc4MTI1IDYyOS45Njg3NSA1MzYuMzAwNzgxIEwgNjI5Ljk2ODc1IDI3Mi4xNDA2MjUgQyA2MjkuOTY4NzUgMjg3LjQ0MTQwNiA2MjIuMTA1NDY5IDMwMS42Njc5NjkgNjA5LjE0ODQzOCAzMDkuODA0Njg4IEwgMjgxLjI0MjE4OCA1MTUuNjk1MzEyIEMgMjYzLjU1NDY4OCA1MjYuODA0Njg4IDI1Mi44MjAzMTIgNTQ2LjIyMjY1NiAyNTIuODIwMzEyIDU2Ny4xMDkzNzUgQyAyNTIuODI0MjE5IDYwMS44NzEwOTQgMjgxLjAwMzkwNiA2MzAuMDUwNzgxIDMxNS43Njk1MzEgNjMwLjA1MDc4MSBaIE0gMzE1Ljc2OTUzMSA2MzAuMDUwNzgxICIvPgo8cGF0aCBzdHlsZT0iIHN0cm9rZTpub25lO2ZpbGwtcnVsZTpub256ZXJvO2ZpbGw6dXJsKCNyYWRpYWwyKTsiIGQ9Ik0gMzE1Ljc2OTUzMSA2MzAuMDUwNzgxIEwgNTM2LjIxODc1IDYzMC4wNTA3ODEgQyA1ODcuOTk2MDk0IDYzMC4wNTA3ODEgNjI5Ljk2ODc1IDU4OC4wNzgxMjUgNjI5Ljk2ODc1IDUzNi4zMDA3ODEgTCA2MjkuOTY4NzUgMjcyLjE0MDYyNSBDIDYyOS45Njg3NSAyODcuNDQxNDA2IDYyMi4xMDU0NjkgMzAxLjY2Nzk2OSA2MDkuMTQ4NDM4IDMwOS44MDQ2ODggTCAyODEuMjQyMTg4IDUxNS42OTUzMTIgQyAyNjMuNTU0Njg4IDUyNi44MDQ2ODggMjUyLjgyMDMxMiA1NDYuMjIyNjU2IDI1Mi44MjAzMTIgNTY3LjEwOTM3NSBDIDI1Mi44MjQyMTkgNjAxLjg3MTA5NCAyODEuMDAzOTA2IDYzMC4wNTA3ODEgMzE1Ljc2OTUzMSA2MzAuMDUwNzgxIFogTSAzMTUuNzY5NTMxIDYzMC4wNTA3ODEgIi8+CjxwYXRoIHN0eWxlPSIgc3Ryb2tlOm5vbmU7ZmlsbC1ydWxlOm5vbnplcm87ZmlsbDp1cmwoI3JhZGlhbDMpOyIgZD0iTSA0MDUuNDAyMzQ0IDYzMC4wMzUxNTYgTCAxODMuNzM4MjgxIDYzMC4wMzUxNTYgQyAxMzEuOTYwOTM4IDYzMC4wMzUxNTYgODkuOTg4MjgxIDU4OC4wNjI1IDg5Ljk4ODI4MSA1MzYuMjg1MTU2IEwgODkuOTg4MjgxIDI3MS45NDUzMTIgQyA4OS45ODgyODEgMjg3LjIxODc1IDk3LjgyNDIxOSAzMDEuNDIxODc1IDExMC43NDIxODggMzA5LjU2NjQwNiBMIDQzOC4zMjQyMTkgNTE2LjA4NTkzOCBDIDQ1Ni4yNTc4MTIgNTI3LjM5MDYyNSA0NjcuMTMyODEyIDU0Ny4xMTMyODEgNDY3LjEzMjgxMiA1NjguMzEyNSBDIDQ2Ny4xMjg5MDYgNjAyLjQwMjM0NCA0MzkuNDkyMTg4IDYzMC4wMzUxNTYgNDA1LjQwMjM0NCA2MzAuMDM1MTU2IFogTSA0MDUuNDAyMzQ0IDYzMC4wMzUxNTYgIi8+CjxwYXRoIHN0eWxlPSIgc3Ryb2tlOm5vbmU7ZmlsbC1ydWxlOm5vbnplcm87ZmlsbDp1cmwoI2xpbmVhcjYpOyIgZD0iTSA0MDUuNDAyMzQ0IDYzMC4wMzUxNTYgTCAxODMuNzM4MjgxIDYzMC4wMzUxNTYgQyAxMzEuOTYwOTM4IDYzMC4wMzUxNTYgODkuOTg4MjgxIDU4OC4wNjI1IDg5Ljk4ODI4MSA1MzYuMjg1MTU2IEwgODkuOTg4MjgxIDI3MS45NDUzMTIgQyA4OS45ODgyODEgMjg3LjIxODc1IDk3LjgyNDIxOSAzMDEuNDIxODc1IDExMC43NDIxODggMzA5LjU2NjQwNiBMIDQzOC4zMjQyMTkgNTE2LjA4NTkzOCBDIDQ1Ni4yNTc4MTIgNTI3LjM5MDYyNSA0NjcuMTMyODEyIDU0Ny4xMTMyODEgNDY3LjEzMjgxMiA1NjguMzEyNSBDIDQ2Ny4xMjg5MDYgNjAyLjQwMjM0NCA0MzkuNDkyMTg4IDYzMC4wMzUxNTYgNDA1LjQwMjM0NCA2MzAuMDM1MTU2IFogTSA0MDUuNDAyMzQ0IDYzMC4wMzUxNTYgIi8+CjxwYXRoIHN0eWxlPSIgc3Ryb2tlOm5vbmU7ZmlsbC1ydWxlOm5vbnplcm87ZmlsbDp1cmwoI3JhZGlhbDQpOyIgZD0iTSAxMDguNzUgMzQ1IEwgMjUxLjI1IDM0NSBDIDI3OC4xNzU3ODEgMzQ1IDMwMCAzNjYuODI0MjE5IDMwMCAzOTMuNzUgTCAzMDAgNTM2LjI1IEMgMzAwIDU2My4xNzU3ODEgMjc4LjE3NTc4MSA1ODUgMjUxLjI1IDU4NSBMIDEwOC43NSA1ODUgQyA4MS44MjQyMTkgNTg1IDYwIDU2My4xNzU3ODEgNjAgNTM2LjI1IEwgNjAgMzkzLjc1IEMgNjAgMzY2LjgyNDIxOSA4MS44MjQyMTkgMzQ1IDEwOC43NSAzNDUgWiBNIDEwOC43NSAzNDUgIi8+CjxwYXRoIHN0eWxlPSIgc3Ryb2tlOm5vbmU7ZmlsbC1ydWxlOm5vbnplcm87ZmlsbDp1cmwoI3JhZGlhbDUpOyIgZD0iTSAxMDguNzUgMzQ1IEwgMjUxLjI1IDM0NSBDIDI3OC4xNzU3ODEgMzQ1IDMwMCAzNjYuODI0MjE5IDMwMCAzOTMuNzUgTCAzMDAgNTM2LjI1IEMgMzAwIDU2My4xNzU3ODEgMjc4LjE3NTc4MSA1ODUgMjUxLjI1IDU4NSBMIDEwOC43NSA1ODUgQyA4MS44MjQyMTkgNTg1IDYwIDU2My4xNzU3ODEgNjAgNTM2LjI1IEwgNjAgMzkzLjc1IEMgNjAgMzY2LjgyNDIxOSA4MS44MjQyMTkgMzQ1IDEwOC43NSAzNDUgWiBNIDEwOC43NSAzNDUgIi8+CjxwYXRoIHN0eWxlPSIgc3Ryb2tlOm5vbmU7ZmlsbC1ydWxlOm5vbnplcm87ZmlsbDpyZ2IoMTAwJSwxMDAlLDEwMCUpO2ZpbGwtb3BhY2l0eToxOyIgZD0iTSAxNzkuMzg2NzE5IDUzNCBDIDE1OS41MzkwNjIgNTM0IDE0My4yNSA1MjcuNzg5MDYyIDEzMC41MTE3MTkgNTE1LjM3NSBDIDExNy43NzM0MzggNTAyLjk2MDkzOCAxMTEuNDAyMzQ0IDQ4Ni43NTc4MTIgMTExLjQwMjM0NCA0NjYuNzY5NTMxIEMgMTExLjQwMjM0NCA0NDUuNjYwMTU2IDExNy44NjcxODggNDI4LjU4OTg0NCAxMzAuNzk2ODc1IDQxNS41NTA3ODEgQyAxNDMuNzMwNDY5IDQwMi41MTU2MjUgMTYwLjY2MDE1NiAzOTYgMTgxLjU5Mzc1IDM5NiBDIDIwMS4zNzUgMzk2IDIxNy40NzI2NTYgNDAyLjIzODI4MSAyMjkuODkwNjI1IDQxNC43MTQ4NDQgQyAyNDIuMzc1IDQyNy4xOTE0MDYgMjQ4LjYxNzE4OCA0NDMuNjQ0NTMxIDI0OC42MTcxODggNDY0LjA2NjQwNiBDIDI0OC42MTcxODggNDg1LjA1MDc4MSAyNDIuMTQ4NDM4IDUwMS45NjQ4NDQgMjI5LjIxODc1IDUxNC44MTY0MDYgQyAyMTYuMzUxNTYyIDUyNy42MDU0NjkgMTk5Ljc0MjE4OCA1MzQgMTc5LjM4NjcxOSA1MzQgWiBNIDE3OS45NjA5MzggNTA3LjY0ODQzOCBDIDE5MC43NzczNDQgNTA3LjY0ODQzOCAxOTkuNDg0Mzc1IDUwMy45NTMxMjUgMjA2LjA3ODEyNSA0OTYuNTY2NDA2IEMgMjEyLjY3MTg3NSA0ODkuMTc5Njg4IDIxNS45Njg3NSA0NzguOTAyMzQ0IDIxNS45Njg3NSA0NjUuNzQyMTg4IEMgMjE1Ljk2ODc1IDQ1Mi4wMjM0MzggMjEyLjc2NTYyNSA0NDEuMzQ3NjU2IDIwNi4zNjcxODggNDMzLjcxMDkzOCBDIDE5OS45NjQ4NDQgNDI2LjA3NDIxOSAxOTEuNDE3OTY5IDQyMi4yNTc4MTIgMTgwLjczMDQ2OSA0MjIuMjU3ODEyIEMgMTY5LjcxODc1IDQyMi4yNTc4MTIgMTYwLjg1MTU2MiA0MjYuMTk5MjE5IDE1NC4xMzI4MTIgNDM0LjA4MjAzMSBDIDE0Ny40MTAxNTYgNDQxLjkwNjI1IDE0NC4wNTA3ODEgNDUyLjI3MzQzOCAxNDQuMDUwNzgxIDQ2NS4xODM1OTQgQyAxNDQuMDUwNzgxIDQ3OC4yODUxNTYgMTQ3LjQxMDE1NiA0ODguNjUyMzQ0IDE1NC4xMzI4MTIgNDk2LjI4NTE1NiBDIDE2MC44NTE1NjIgNTAzLjg1OTM3NSAxNjkuNDYwOTM4IDUwNy42NDg0MzggMTc5Ljk2MDkzOCA1MDcuNjQ4NDM4IFogTSAxNzkuOTYwOTM4IDUwNy42NDg0MzggIi8+CjxwYXRoIHN0eWxlPSIgc3Ryb2tlOm5vbmU7ZmlsbC1ydWxlOm5vbnplcm87ZmlsbDpyZ2IoMTAwJSwxMDAlLDEwMCUpO2ZpbGwtb3BhY2l0eToxOyIgZD0iTSAxNzkuMzMyMDMxIDUzNS44NDc2NTYgQyAxNTkuNTYyNSA1MzUuODQ3NjU2IDE0My4zMzIwMzEgNTI5LjQ3MjY1NiAxMzAuNjQwNjI1IDUxNi43MTg3NSBDIDExNy45NTMxMjUgNTAzLjk2NDg0NCAxMTEuNjA1NDY5IDQ4Ny4zMjAzMTIgMTExLjYwNTQ2OSA0NjYuNzg5MDYyIEMgMTExLjYwNTQ2OSA0NDUuMTA1NDY5IDExOC4wNDY4NzUgNDI3LjU3MDMxMiAxMzAuOTI5Njg4IDQxNC4xNzk2ODggQyAxNDMuODEyNSA0MDAuNzg1MTU2IDE2MC42Nzk2ODggMzk0LjA4OTg0NCAxODEuNTMxMjUgMzk0LjA4OTg0NCBDIDIwMS4yMzQzNzUgMzk0LjA4OTg0NCAyMTcuMjczNDM4IDQwMC41IDIyOS42NDQ1MzEgNDEzLjMxNjQwNiBDIDI0Mi4wODIwMzEgNDI2LjEzNjcxOSAyNDguMjk2ODc1IDQ0My4wMzUxNTYgMjQ4LjI5Njg3NSA0NjQuMDE1NjI1IEMgMjQ4LjI5Njg3NSA0ODUuNTY2NDA2IDI0MS44NTU0NjkgNTAyLjk0NTMxMiAyMjguOTc2NTYyIDUxNi4xNDQ1MzEgQyAyMTYuMTU2MjUgNTI5LjI4MTI1IDE5OS42MDkzNzUgNTM1Ljg0NzY1NiAxNzkuMzMyMDMxIDUzNS44NDc2NTYgWiBNIDE3OS45MDIzNDQgNTA4Ljc4MTI1IEMgMTkwLjY3OTY4OCA1MDguNzgxMjUgMTk5LjM1NTQ2OSA1MDQuOTg0Mzc1IDIwNS45MjE4NzUgNDk3LjM5ODQzOCBDIDIxMi40OTIxODggNDg5LjgwODU5NCAyMTUuNzczNDM4IDQ3OS4yNTM5MDYgMjE1Ljc3MzQzOCA0NjUuNzM0Mzc1IEMgMjE1Ljc3MzQzOCA0NTEuNjQwNjI1IDIxMi41ODU5MzggNDQwLjY3NTc4MSAyMDYuMjEwOTM4IDQzMi44MzIwMzEgQyAxOTkuODMyMDMxIDQyNC45ODgyODEgMTkxLjMyMDMxMiA0MjEuMDY2NDA2IDE4MC42NzE4NzUgNDIxLjA2NjQwNiBDIDE2OS42OTkyMTkgNDIxLjA2NjQwNiAxNjAuODY3MTg4IDQyNS4xMTMyODEgMTU0LjE3MTg3NSA0MzMuMjE0ODQ0IEMgMTQ3LjQ3NjU2MiA0NDEuMjQ2MDk0IDE0NC4xMjg5MDYgNDUxLjg5ODQzOCAxNDQuMTI4OTA2IDQ2NS4xNjAxNTYgQyAxNDQuMTI4OTA2IDQ3OC42MTcxODggMTQ3LjQ3NjU2MiA0ODkuMjY1NjI1IDE1NC4xNzE4NzUgNDk3LjEwOTM3NSBDIDE2MC44NjcxODggNTA0Ljg5MDYyNSAxNjkuNDQ1MzEyIDUwOC43ODEyNSAxNzkuOTAyMzQ0IDUwOC43ODEyNSBaIE0gMTc5LjkwMjM0NCA1MDguNzgxMjUgIi8+CjwvZz4KPC9zdmc+', alt: '' }), emailDoc, 'rqp-tool--icon'),
+          tool('Open in Word', h('img', { src: 'data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz48c3ZnIGlkPSJ1dWlkLTcwZDM1MWMzLTlkNTItNGQ5Yy1iZjg3LWExZjBhOGViNTg1NiIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgdmlld0JveD0iMCAwIDM1IDM2Ij4KPHRpdGxlPk1pY3Jvc29mdCBXb3JkIDIwMjUgbG9nbyAtIEJyYW5kbG9nb3MubmV0PC90aXRsZT48ZGVmcz48cmFkaWFsR3JhZGllbnQgaWQ9InV1aWQtZWQyYThlYjgtZmNlMC00YmRlLTk1MmItODZlYzhlMjQxZWU5IiBjeD0iLTYxOS4yOSIgY3k9IjQ4OC44NCIgZng9Ii02MTkuMjkiIGZ5PSI0ODguODQiIHI9IjEiIGdyYWRpZW50VHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjk0OTUuNzQgOTg4NS44OSkgc2NhbGUoNDcuNTcgLTIwLjE1KSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIG9mZnNldD0iLjE4IiBzdG9wLWNvbG9yPSIjMTY1N2Y0Ii8+PHN0b3Agb2Zmc2V0PSIuNTciIHN0b3AtY29sb3I9IiMwMDM2YzQiLz48L3JhZGlhbEdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0idXVpZC0wNzk0MzU4MC02NDNlLTQ2MTEtYjEwMi1mMWZjODY4YmQwMTMiIHgxPSI1IiB5MT0iOTciIHgyPSIyNy45NyIgeTI9Ijk3IiBncmFkaWVudFRyYW5zZm9ybT0idHJhbnNsYXRlKDAgMTE2KSBzY2FsZSgxIC0xKSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzY2YzBmZiIvPjxzdG9wIG9mZnNldD0iLjI2IiBzdG9wLWNvbG9yPSIjMDA5NGYwIi8+PC9saW5lYXJHcmFkaWVudD48cmFkaWFsR3JhZGllbnQgaWQ9InV1aWQtNDkwMWU5NWMtNTRiMS00ZDhiLWJmMTQtMGU5YzdiYjkwYjg3IiBjeD0iLTYzNy43MiIgY3k9IjUxNy45OCIgZng9Ii02MzcuNzIiIGZ5PSI1MTcuOTgiIHI9IjEiIGdyYWRpZW50VHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTQwMDE3Ljk2IC0xMjIyNS4zNCkgcm90YXRlKDEzMy41NSkgc2NhbGUoMjkuMzYgLTcyLjMyKSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIG9mZnNldD0iLjE0IiBzdG9wLWNvbG9yPSIjZDQ3MWZmIi8+PHN0b3Agb2Zmc2V0PSIuODMiIHN0b3AtY29sb3I9IiM1MDlkZjUiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+PHJhZGlhbEdyYWRpZW50IGlkPSJ1dWlkLTk5ODhiOTc0LTA3ZmUtNDdlZS05OTE5LTM2NjBjNDViZjE1MCIgY3g9Ii02MTEuNzYiIGN5PSI1MTQuMTgiIGZ4PSItNjExLjc2IiBmeT0iNTE0LjE4IiByPSIxIiBncmFkaWVudFRyYW5zZm9ybT0idHJhbnNsYXRlKC01MjIzNC41NyAxMTQxMS40Nykgcm90YXRlKDkwKSBzY2FsZSgxOC42MiAtMTAxLjY1KSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIG9mZnNldD0iLjI4IiBzdG9wLWNvbG9yPSIjNGYwMDZmIiBzdG9wLW9wYWNpdHk9IjAiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM0ZjAwNmYiLz48L3JhZGlhbEdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0idXVpZC0wOTgzNzE0ZC02ZWZlLTQyMDMtYjhkYS0xNzBmMzhmZTcyMjUiIHgxPSI1IiB5MT0iMTA3LjIyIiB4Mj0iMzUiIHkyPSIxMDYuNzIiIGdyYWRpZW50VHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCAxMTYpIHNjYWxlKDEgLTEpIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjOWRlYWZmIi8+PHN0b3Agb2Zmc2V0PSIuMiIgc3RvcC1jb2xvcj0iIzNiZDVmZiIvPjwvbGluZWFyR3JhZGllbnQ+PHJhZGlhbEdyYWRpZW50IGlkPSJ1dWlkLWNhMmViMWMzLTRmNjItNDcxOS04ODBhLTc1YzMzNjI1Yzg3YiIgY3g9Ii02NTAuMjciIGN5PSI1MTUuMzQiIGZ4PSItNjUwLjI3IiBmeT0iNTE1LjM0IiByPSIxIiBncmFkaWVudFRyYW5zZm9ybT0idHJhbnNsYXRlKC0yNjkyMS40NyAtMzEwODkuNDIpIHJvdGF0ZSgxNjYuODUpIHNjYWxlKDI5LjQ5IC03MC42NCkiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBvZmZzZXQ9Ii4wNiIgc3RvcC1jb2xvcj0iI2U0YTdmZSIvPjxzdG9wIG9mZnNldD0iLjU0IiBzdG9wLWNvbG9yPSIjZTRhN2ZlIiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PjxyYWRpYWxHcmFkaWVudCBpZD0idXVpZC1iMDI5ODU0NC00NTI5LTQwZTktOGMyNy01N2E1NTAxZmUzOTAiIGN4PSItNjAwLjgiIGN5PSI1MTUuNTgiIGZ4PSItNjAwLjgiIGZ5PSI1MTUuNTgiIHI9IjEiIGdyYWRpZW50VHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTM2My41IDE3ODc4Ljk5KSByb3RhdGUoNDUpIHNjYWxlKDIyLjYzIC0yMi42MykiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBvZmZzZXQ9Ii4wOCIgc3RvcC1jb2xvcj0iIzM2N2FmMiIvPjxzdG9wIG9mZnNldD0iLjg3IiBzdG9wLWNvbG9yPSIjMDAxYThmIi8+PC9yYWRpYWxHcmFkaWVudD48cmFkaWFsR3JhZGllbnQgaWQ9InV1aWQtNmYyNTg5OWYtZmNiNS00MTQxLWFiMDctYjYxYTI1YmY5M2ZmIiBjeD0iLTU5OC4wNCIgY3k9IjU1Ny4yNCIgZng9Ii01OTguMDQiIGZ5PSI1NTcuMjQiIHI9IjEiIGdyYWRpZW50VHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTcxMDUuMTIgNjcyNC42KSByb3RhdGUoOTApIHNjYWxlKDExLjIgLTEyLjc3KSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIG9mZnNldD0iLjU5IiBzdG9wLWNvbG9yPSIjMjc2M2U1IiBzdG9wLW9wYWNpdHk9IjAiLz48c3RvcCBvZmZzZXQ9Ii45NyIgc3RvcC1jb2xvcj0iIzU4YWFmZSIvPjwvcmFkaWFsR3JhZGllbnQ+PC9kZWZzPjxwYXRoIGQ9Ik01LDI3LjA5bDE0LTE3LjA5LDE2LDExLjExdjExLjM5YzAsMS45My0xLjU3LDMuNS0zLjUsMy41SDExYy0zLjMxLDAtNi0yLjY5LTYtNnYtMi45MVoiIHN0eWxlPSJmaWxsOnVybCgjdXVpZC1lZDJhOGViOC1mY2UwLTRiZGUtOTUyYi04NmVjOGUyNDFlZTkpOyIvPjxwYXRoIGQ9Ik01LDE1LjA0YzAtMi40OSwyLjAxLTQuNSw0LjUtNC41aDIwLjM5bDUuMTEtMi41NHYxMi41YzAsMS45My0xLjU3LDMuNS0zLjUsMy41SDExYy0zLjMxLDAtNiwyLjY5LTYsNnYtMTQuOTZaIiBzdHlsZT0iZmlsbDp1cmwoI3V1aWQtMDc5NDM1ODAtNjQzZS00NjExLWIxMDItZjFmYzg2OGJkMDEzKTsiLz48cGF0aCBkPSJNNSwxNS4wNGMwLTIuNDksMi4wMS00LjUsNC41LTQuNWgyMC4zOWw1LjExLTIuNTR2MTIuNWMwLDEuOTMtMS41NywzLjUtMy41LDMuNUgxMWMtMy4zMSwwLTYsMi42OS02LDZ2LTE0Ljk2WiIgc3R5bGU9ImZpbGw6dXJsKCN1dWlkLTQ5MDFlOTVjLTU0YjEtNGQ4Yi1iZjE0LTBlOWM3YmI5MGI4Nyk7IGZpbGwtb3BhY2l0eTouNjsiLz48cGF0aCBkPSJNNSwxNS4wNGMwLTIuNDksMi4wMS00LjUsNC41LTQuNWgyMC4zOWw1LjExLTIuNTR2MTIuNWMwLDEuOTMtMS41NywzLjUtMy41LDMuNUgxMWMtMy4zMSwwLTYsMi42OS02LDZ2LTE0Ljk2WiIgc3R5bGU9ImZpbGw6dXJsKCN1dWlkLTk5ODhiOTc0LTA3ZmUtNDdlZS05OTE5LTM2NjBjNDViZjE1MCk7IGZpbGwtb3BhY2l0eTouMTsiLz48cGF0aCBkPSJNNSw2QzUsMi42OSw3LjY5LDAsMTEsMGgyMC41YzEuOTMsMCwzLjUsMS41NywzLjUsMy41djVjMCwxLjkzLTEuNTcsMy41LTMuNSwzLjVIMTFjLTMuMzEsMC02LDIuNjktNiw2VjZaIiBzdHlsZT0iZmlsbDp1cmwoI3V1aWQtMDk4MzcxNGQtNmVmZS00MjAzLWI4ZGEtMTcwZjM4ZmU3MjI1KTsiLz48cGF0aCBkPSJNNSw2QzUsMi42OSw3LjY5LDAsMTEsMGgyMC41YzEuOTMsMCwzLjUsMS41NywzLjUsMy41djVjMCwxLjkzLTEuNTcsMy41LTMuNSwzLjVIMTFjLTMuMzEsMC02LDIuNjktNiw2VjZaIiBzdHlsZT0iZmlsbDp1cmwoI3V1aWQtY2EyZWIxYzMtNGY2Mi00NzE5LTg4MGEtNzVjMzM2MjVjODdiKTsgZmlsbC1vcGFjaXR5Oi44OyIvPjxyZWN0IHk9IjE3IiB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIHJ4PSIzLjI1IiByeT0iMy4yNSIgc3R5bGU9ImZpbGw6dXJsKCN1dWlkLWIwMjk4NTQ0LTQ1MjktNDBlOS04YzI3LTU3YTU1MDFmZTM5MCk7Ii8+PHJlY3QgeT0iMTciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiIgcng9IjMuMjUiIHJ5PSIzLjI1IiBzdHlsZT0iZmlsbDp1cmwoI3V1aWQtNmYyNTg5OWYtZmNiNS00MTQxLWFiMDctYjYxYTI1YmY5M2ZmKTsgZmlsbC1vcGFjaXR5Oi42NTsiLz48cGF0aCBkPSJNMTMuNDksMjAuNDNsLTEuOTcsOS4xNGgtMi4zNXMtMS4xNi01LjQ4LTEuMTYtNS40OGwtMS4yMiw1LjQ5aC0yLjM4bC0xLjg5LTkuMTRoMS45NGwxLjE3LDYuMDMsMS4xNi02LjAzaDIuMzhsMS4yMSw2LjAzLDEuMTQtNi4wM2gxLjk3WiIgc3R5bGU9ImZpbGw6I2ZmZjsiLz48L3N2Zz4=', alt: '' }), () => typeof WD_ON !== 'undefined' && WD_ON && !cmp ? mxOpenWord(r, docs[di].id, vi + 1, state.rqCmtPanel ? 'comments' : 'playbook') : giveFile(), 'rqp-tool--word'),
           /* the document folds away, and the request takes the whole page */
           h('button', { class: 'rqp-fold', type: 'button', 'aria-label': 'Close the document', 'data-tip': 'Close',
             html: ICON('<path d="M6 6l12 12M18 6 6 18"/>', 16),
@@ -4050,6 +4135,7 @@ function intakeView() {
   /* the head both views share: settings, the view toggle, and New Request */
   const head = () => h('div', { class: 'mx-head-ctas' },
     INTAKE_FX.rules ? h('button', { class: 'pbv-icon mx-rules-btn', type: 'button', 'aria-label': 'Intake settings', 'data-tip': 'Intake Settings', html: MI(GLYPHS.gear), onclick: () => stGo('channels') }) : null,
+    typeof rxWorkloadBtn === 'function' ? rxWorkloadBtn() : null,
     typeof mxViewToggle === 'function' ? mxViewToggle() : null,
     mxCta('New Request', (btn, keyboard) => pbWaysMenu(btn, 'mx-rq-new', [
       { key: 'ai', name: 'Submit with AI', desc: 'Say what you need in your own words, and Clavia fills in the request.',
@@ -4073,6 +4159,7 @@ function intakeView() {
       ...(INTAKE_FX.dueCol ? [
         mxDueFilter(),
         { key: 'move', label: 'Waiting on', of: (r) => mxWhoseMove(r), order: (v) => ['Legal', 'Requester', 'Counterparty'].indexOf(v) }] : []),
+      ...(INTAKE_FX.sla ? [mxSlaFilter()] : []),
     ];
   if (typeof mxIntakeView === 'function' && mxIntakeView() === 'inbox') return mxInboxPage(everything, TABS, TABOF, head(), FILTERS);
   const t = mxTable({
@@ -4080,27 +4167,28 @@ function intakeView() {
     grid: INTAKE_FX.dueCol ? 'minmax(76px, 1fr) minmax(190px, 2.2fr) minmax(116px, 1fr) minmax(92px, 1fr) minmax(116px, 1fr) minmax(150px, 1fr) minmax(76px, 1fr) minmax(118px, 1fr) minmax(80px, 1fr) 28px'
       : '88px minmax(210px, 3.2fr) minmax(130px, 1.4fr) minmax(100px, 1fr) minmax(120px, 1.1fr) minmax(140px, 1.3fr) minmax(110px, 1fr) 96px 28px',
     cols: INTAKE_FX.columns === 'v2' ? [{ key: 'id', label: 'Request #' }, { key: 'title', label: 'Request' }, { key: 'stage', label: 'Status' }, { key: 'attorney', label: 'Assigned to' },
-      { key: 'submitter', label: 'Submitted by' }, { key: 'created', label: 'Created on' }, { key: 'due', label: 'Due date' }, { key: 'source', label: 'Source' }]
+      { key: 'submitter', label: 'Submitted by' }, ...(INTAKE_FX.createdCol ? [{ key: 'created', label: 'Created on' }] : []), { key: 'due', label: 'Due date' }, ...(INTAKE_FX.sla ? [{ key: 'sla', label: 'SLA' }] : []), { key: 'source', label: 'Source' }]
       : [{ key: 'id', label: 'Request #' }, { key: 'title', label: 'Request' },
       { key: 'counterparty', label: 'Counterparty' }, { key: 'type', label: 'Type' }, { key: 'submitter', label: 'Submitter' },
       { key: 'attorney', label: 'Attorney' }, ...(INTAKE_FX.dueCol ? [{ key: 'due', label: 'Due' }] : []), { key: 'stage', label: 'Stage' }, { key: 'comments', label: 'Comments' }],
     /* the two questions a head of legal asks of this list */
     tabs: TABS, tabOf: TABOF,
     /* the critical fields as dropdowns in place of tabs (INTAKE_FX.drops) */
-    drops: INTAKE_FX.drops ? ['stage', 'attorney', 'submitter', 'source', 'due'] : null,
+    drops: INTAKE_FX.drops ? ['stage', 'attorney', 'submitter', 'source', 'due', ...(INTAKE_FX.sla ? ['sla'] : [])] : null,
     items: everything,
     text: (r) => [r.id, r.title, r.deal, r.counterparty, r.type, r.team, r.submitter, r.attorney].join(' '),
     /* narrowing the list without leaving it */
     filters: FILTERS,
-    val: (r, k) => k === 'created' ? r.created : k === 'delegate' ? (mxDelegate(r) || '~') : k === 'source' ? (r.source ? mxChannel(r).name : 'Manual') : k === 'comments' ? mxWActive(r).length : k === 'stage' ? (order[r.status] ?? 1) : k === 'due' ? r.due : k === 'id' ? r.id : (r[k] || '~').toLowerCase(),
+    val: (r, k) => k === 'sla' ? (mxSla(r)?.rank ?? 2e9) : k === 'created' ? r.created : k === 'delegate' ? (mxDelegate(r) || '~') : k === 'source' ? (r.source ? mxChannel(r).name : 'Manual') : k === 'comments' ? mxWActive(r).length : k === 'stage' ? (order[r.status] ?? 1) : k === 'due' ? r.due : k === 'id' ? r.id : (r[k] || '~').toLowerCase(),
     cells: (r) => INTAKE_FX.columns === 'v2' ? [
       h('span', { class: 'mx-req-id' }, r.id),
       h('span', { class: 'pb-row-name' }, r.title),
       mxReqStatusBtn(r, () => setTimeout(t.paint, 420)),
       mxAttorneyBtn(r, () => setTimeout(t.paint, 420)),
       h('span', { class: 'mx-dlg' }, mxFace(r.submitter, 'pb-av mx-sb-av'), r.submitter),
-      h('span', { class: 'mx-created' }, new Date(r.created).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })),
+      ...(INTAKE_FX.createdCol ? [h('span', { class: 'mx-created' }, new Date(r.created).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }))] : []),
       mxDue(r.due, mxClosed(r)),
+      ...(INTAKE_FX.sla ? [mxSlaCell(r)] : []),
       h('span', { class: 'mx-srcc' }, r.source ? h('img', { src: brandSrc(r.source), alt: '' }) : h('span', { class: 'mx-dlg-q' }, quillEl('static', { cls: 'mx-dlg-qi' })), r.source ? mxChannel(r).name : 'Manual'),
     ] : [
       h('span', { class: 'mx-req-id' }, r.id),
@@ -4130,7 +4218,7 @@ function intakeView() {
       { label: 'Delete', icon: 'trash', danger: true, run: () => mxRemove(list, r, row, 'request', (back) => back && t.paint()) },
     ],
   });
-  t.el.classList.add('mx-intake'); if (INTAKE_FX.columns === 'v2') t.el.classList.add('mx-iv2'); else if (INTAKE_FX.dueCol) t.el.classList.add('has-due');
+  t.el.classList.add('mx-intake'); if (INTAKE_FX.columns === 'v2') { t.el.classList.add('mx-iv2'); if (!INTAKE_FX.createdCol) t.el.classList.add('no-created'); } else if (INTAKE_FX.dueCol) t.el.classList.add('has-due');
   /* two ways in: say it in your own words, or answer a short form */
   return mxListPage(INTAKE_NAME, head(), t.el);
 }

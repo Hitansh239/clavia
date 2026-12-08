@@ -346,6 +346,9 @@ MX_CPS['Brightwell Energy plc'] = { legal: 'Brightwell Energy plc', kind: 'Publi
   addr: '40 Holborn Viaduct, London EC1N 2PB, United Kingdom', law: 'England and Wales', lawFrom: 'our draft' };
 MX_DEALS['Brightwell — enterprise rollout'] = { value: '£1,860,000', stage: 'Negotiation', close: '14 Nov 2026', owner: 'Daniel Okafor' };
 
+/* the email Daniel sent to legal@lumen.io, which opened the Brightwell request */
+const MX_BW_MAIL = { subject: 'Brightwell Energy: MSA, DPA and Order Form before their board on 14 Nov',
+  body: 'Hi legal,\n\nBrightwell Energy are rolling the Analytics Platform out to 400 users across generation and retail. We need our MSA, DPA and Order Form agreed before their board signs off on 14 November.\n\nMarcus Hale leads procurement and their lawyer is Fiona Grant. The deal is in Salesforce as “Brightwell — enterprise rollout”, at £1.86m.\n\nThanks,\nDaniel' };
 function mxShowcase(id) {
   const P = (t) => ({ t: 'p', v: t }), H = (t) => ({ t: 'h2', v: t }), T = (t) => ({ t: 'h1', v: t }), M = (t) => ({ t: 'meta', v: t });
   const del = (x) => `<del>${x}</del>`, ins = (x) => `<ins>${x}</ins>`, blank = (x) => `<mark>[${x}]</mark>`, sw = (a, b) => del(a) + ins(b);
@@ -465,7 +468,9 @@ function mxShowcase(id) {
   }
   const m = (v) => ({ doc: 'd1', v }), dp = (v) => ({ doc: 'd2', v });
   const activity = [
-    { who: 'Daniel Okafor', ev: 'submit', what: 'submitted the request', when: at(9, 10, 28) },
+    /* 3 Dec: Brightwell starts as an email to legal@ (the deck's Outlook screen shows the same email) */
+    { who: 'Daniel Okafor', ev: 'submit', what: 'emailed legal@lumen.io', via: 'outlook', msg: MX_BW_MAIL, when: at(9, 10, 28) },
+    { who: 'Clavia', ev: 'clavia', what: 'opened this request from the email', when: at(9, 10, 29) },
     { who: 'Clavia', ev: 'clavia', what: 'matched this to the Master Services Agreement — short form template', when: at(9, 10, 30) },
     { who: 'Clavia', ev: 'clavia', what: 'drafted v1 from the MSA template, with three blanks for legal', when: at(9, 10, 32), ref: m(1) },
     { who: 'Roger Bennett', ev: 'assign', what: 'assigned this to Elena Petrova', when: at(9, 11, 15) },
@@ -495,7 +500,7 @@ function mxShowcase(id) {
     { who: 'Daniel Okafor', kind: 'reply', what: 'Marcus says the cap and payment terms work. Fiona has one question on the super-cap wording — call with her tomorrow at 10.', when: at(0, 9, 5) },
   ];
   const r = { id, title: 'Enterprise MSA for Brightwell Energy', type: 'Drafting', counterparty: 'Brightwell Energy plc', deal: 'Brightwell — enterprise rollout',
-    team: 'Sales', submitter: 'Daniel Okafor', attorney: 'Elena Petrova', urgent: true, status: 'progress', stage: 2, template: 'msa-short',
+    team: 'Sales', submitter: 'Daniel Okafor', attorney: 'Elena Petrova', urgent: true, status: 'progress', stage: 2, template: 'msa-short', source: 'outlook',
     due: (() => { const x = new Date(); x.setDate(x.getDate() + 4); x.setHours(17, 0, 0, 0); return x.toISOString(); })(),
     created: at(9, 10, 28), updated: at(0, 9, 5), triaged: true, address: '40 Holborn Viaduct, London EC1N 2PB, United Kingdom', purpose: 'Enterprise rollout of the Analytics Platform',
     detail: 'Brightwell Energy are rolling the Analytics Platform out to 400 users across generation and retail. We need our MSA, DPA and Order Form agreed before their board signs off on 14 November. Marcus Hale leads procurement; their lawyer is Fiona Grant.',

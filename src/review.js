@@ -81,6 +81,9 @@ function reviewPage(req, onStatus) {
      counterparty, what their changes add up to, their comments; and the reviewer's own
      progress, sign-offs and stacked playbooks, kept with the request like the rest */
   const RP = (typeof RP_REVIEW !== 'undefined' && RP_REVIEW[req.review]) || {};
+  /* removed 26 Oct, kept behind one switch: the run-setup line and card, "N of M reviewed",
+     and the deal lines (what their changes add up to, the counterparty) */
+  const PANE_EXTRAS = false;
   /* whose paper and which side, read from the contract when the run has no setup of its own */
   const guessed = { side: /nda/i.test(A.playbook?.name || '') ? null : /supplier/i.test(A.playbook?.name || '') ? 'customer' : 'provider', paper: /their paper/i.test(A.name) ? 'theirs' : 'ours', approach: 'strict' };
   Object.assign(R, { setup: { ...guessed, ...(RP.setup || {}), ...(w.setup || {}) },
@@ -224,13 +227,14 @@ function reviewPage(req, onStatus) {
     const back = h('button', { class: 'mx-back', type: 'button', onclick: () => { persist(); if (req.back) req.back.run(); else { mxClose('requests'); go('requests'); } } },
       h('span', { class: 'mx-back-ar', html: PB_SVG.chev }), req.back?.label || 'Contracts');
     /* a round, opened from a request: its one action is writing our response from what was applied */
-    const act = req.respond
+    const act = req.embed || req.noAct ? null : req.respond
       ? h('button', { class: 'rqg-act jv-respond', type: 'button', onclick: () => { persist(); req.respond(R.applied, R.notes); } }, req.answered ? `Open our response, v${req.answered}` : 'Create our response')
       : mxStatusBtn('req', req, (k) => {
         req.activity.push({ who: USER.name, what: 'moved this to ' + MX_ST.req[k].label, when: mxNow() }); save(); onStatus?.();
       });
-    bar.append(back, h('span', { class: 'mx-req-id' }, req.id), el('span', 'name', req.title || a.name), el('span', 'grow'), act);
-    dp.append(bar);
+    bar.append(back, h('span', { class: 'mx-req-id' }, req.id), el('span', 'name', req.title || a.name), el('span', 'grow'), ...(act ? [act] : []));
+    /* inside an artifact (a chat redline) the artifact's header is the bar */
+    if (!req.embed) dp.append(bar);
     const paper = el('div', 'paper');
     paper.append(el('h1', null, a.name));
     for (const c of a.clauses) paper.append(docClause(c));
@@ -304,16 +308,19 @@ function reviewPage(req, onStatus) {
     /* how far through: reviewed means applied, accepted, dismissed, signed off or marked */
     const done = all().filter(isReviewed).length;
     const prog = el('span', 'prog', `${done} of ${all().length} reviewed`);
+    if (R.a.failed || PANE_BLANK.includes(R.state)) prog.hidden = true;
     const more = el('button', 'prerun pmore');
     more.innerHTML = RP_IC.dots; more.dataset.tip = 'More'; more.setAttribute('aria-label', 'More');
     more.onclick = (e) => { e.stopPropagation(); finishMenu(more); };
-    top.append(sw, el('span', 'grow'), prog, again, more);
-    head.append(top, contextLine());
+    top.append(sw, el('span', 'grow'), ...(PANE_EXTRAS ? [prog] : []), again, more);
+    head.append(top, ...(PANE_EXTRAS ? [contextLine()] : []));
 
     const k = a.counts, u = k.unacceptable || 0, f = k.fallback || 0, g = k.preferred || 0;
     const stack = el('div', 'stack');
-    if (!u && !f && !g) stack.hidden = true;
+    const blank = a.failed || PANE_BLANK.includes(R.state);
+    if ((!u && !f && !g) || blank) stack.hidden = true;
     for (const [cls2, n, t] of [['seg-u', u, 'Unacceptable'], ['seg-f', f, 'Fallback'], ['seg-p', g, 'Preferred']]) {
+      if (!n && a.hideZero) continue;
       const seg = el('div', cls2, String(n));
       seg.style.flexGrow = Math.max(n, 0.6);
       seg.title = `${n} ${t}`;
@@ -332,9 +339,10 @@ function reviewPage(req, onStatus) {
 
     let list = null;
     if (R.tab === 'ask') p.append(askView());
+    else if (wsgOn()) { p.classList.add('jv-wsg-on'); p.append(wsgHead(sw), wsgList()); }
     else {
       p.append(head);
-      if (R.setupOpen) p.append(setupCard());
+      if (PANE_EXTRAS && R.setupOpen) p.append(setupCard());
       list = el('div', 'plist');
       list.addEventListener('scroll', () => head.classList.toggle('jv-scrolled', list.scrollTop > 2), { passive: true });
       p.append(list);
@@ -358,7 +366,8 @@ function reviewPage(req, onStatus) {
       b.onclick = () => { if (req.extraTab && t === req.extraTab.k) { req.extraTab.run(); return; } if ((R.tab || 'playbook') !== t) { R.tab = t; renderWorkspace(); } };
       tabs.append(b);
     }
-    p.append(tabs);
+    /* inside a chat redline the chat is where you ask, so the pane is the playbook alone (30 Nov) */
+    if (!req.embed) p.append(tabs);
     return p;
   }
 
@@ -1169,7 +1178,12 @@ function reviewPage(req, onStatus) {
       list.innerHTML = '';
       const term = q.value.trim().toLowerCase();
       const shown = pbs.filter((pb) => !term || `${pb.name} ${pb.description}`.toLowerCase().includes(term));
-      if (!shown.length) { list.append(el('div', 'empty-note', 'No playbooks match.')); return; }
+      if (!shown.length) {
+        /* the same dotted placeholder as the clause list, with the one way out */
+        list.append(placeholder(null, 'No playbooks match your search', 'Try other words. Search covers playbook names and descriptions.',
+          [['Clear search', () => { q.value = ''; draw(); q.focus(); }]]));
+        return;
+      }
       for (const pb of shown) {
         const cur = pb.id === a.playbook.id;
         const row = el('div', 'sheet-row' + (cur ? ' current' : ''));
@@ -1241,6 +1255,10 @@ function reviewPage(req, onStatus) {
 
   function renderList(list) {
     list.innerHTML = '';
+    /* a named state of the pane (see PANE_STATES): it replaces the list, or for "outdated" sits above it */
+    if (R.state && PANE_STATES[R.state]) { list.append(PANE_STATES[R.state]()); if (R.state !== 'outdated') return; }
+    /* the run failed: say so, and offer to run it again or pick another playbook */
+    if (R.a.failed) { list.append(failedState()); return; }
     /* the playbook run covers nothing in this contract: say so, and offer the right one */
     if (all().length && !all().some(c => c.status !== 'none')) { list.append(unmatchedState()); return; }
     const items = sorted(all()).filter(matches);
@@ -1254,7 +1272,7 @@ function reviewPage(req, onStatus) {
       list.append(el('div', 'empty-note', 'Not checked, because it isn’t clear this is the right playbook.'));
     };
     let missingShown = false;
-    if (R.filter === 'all' && !R.q) dealLines(list);
+    if (PANE_EXTRAS && R.filter === 'all' && !R.q) dealLines(list);
     for (const c of items) {
       if (showMissingEmpty && c.status === 'none' && !missingShown) { missingNote(); missingShown = true; lastGroup = MISSING; }
       const g = c.from ? `From the ${withWord(c.from)}` : c.status === 'missing' ? MISSING : c.status === 'none' ? 'Not covered by this playbook' : null;
@@ -1292,7 +1310,100 @@ function reviewPage(req, onStatus) {
     return item;
   }
 
+  /* ── In Word (7 Dec): suggestions, not a run ──────────────────
+     The add-in opens on the clauses that match a playbook position and
+     have a wording to offer, worst first. Each card says what we recommend,
+     shows the wording as a redline, and has Ignore and Apply. Apply puts the
+     wording into the document as a tracked change. Nothing runs on open:
+     no verdict bar, no re-run, no clause list. */
+  const wsgOn = () => typeof WD_SUGGEST !== 'undefined' && WD_SUGGEST && document.body.dataset.word === 'true';
+  const wsgOpts = (c) => optsFull(c).concat(roundOptions(c)).filter((o, i, a) => o.text && o.segments && a.findIndex(x => x.key === o.key) === i);
+  const wsgItems = () => sorted(all().filter(c => ['unacceptable', 'fallback', 'missing'].includes(c.status))).filter(c => wsgOpts(c).length);
+  function wsgHead(sw) {
+    const head = el('div', 'phead wsg-head');
+    const top = el('div', 'phead-top');
+    top.append(sw);
+    head.append(top);
+    return head;
+  }
+  function wsgList() {
+    const list = el('div', 'plist wsg');
+    const items = wsgItems();
+    if (!items.length) { list.append(el('p', 'wsg-none', 'Nothing in this document needs changing against the playbook.')); return list; }
+    for (const c of items) list.append(wsgCard(c));
+    return list;
+  }
+  /* the redline around the change only: unchanged text either side is cut to a few words, the way a margin card quotes */
+  function wsgTrim(list) {
+    const N = 70, cut = (t, end) => {
+      if (t.length <= N + 10) return t;
+      if (end) { const x = t.slice(-N); return '…' + x.slice(x.indexOf(' ') + 1 || 0); }
+      const x = t.slice(0, N); return x.slice(0, x.lastIndexOf(' ') > 0 ? x.lastIndexOf(' ') : N) + '…';
+    };
+    const changed = list.map(([k]) => k === 'ins' || k === 'del');
+    if (!changed.some(Boolean)) return list;
+    const first = changed.indexOf(true), last = changed.lastIndexOf(true);
+    return list.map(([k, t], i) => {
+      if (changed[i]) return [k, t];
+      if (i < first) return [k, cut(t, true)];
+      if (i > last) return [k, cut(t, false)];
+      return [k, t.length > 2 * N + 20 ? cut(t, false).replace(/…$/, ' … ') + cut(t, true).replace(/^…/, '') : t];
+    });
+  }
+  function wsgCard(c) {
+    const key = String(c.n), title = bare(c.heading);
+    const opts = wsgOpts(c);
+    const idx = Math.min(R.choice[key] ?? defaultIdx(c, opts), opts.length - 1);
+    const sel = opts[idx];
+    const applied = R.applied[key] != null, ignored = R.dismissed.has(key);
+    const head = (cls) => {
+      const hd = el('div', cls);
+      hd.append(icon(c.status));
+      const t = el('button', 'sg-t', title);
+      t.dataset.tip = 'Show in Document';
+      t.onclick = () => jumpTo(key);
+      hd.append(t);
+      return hd;
+    };
+    if (applied || ignored) {
+      /* settled: one line, and a way back */
+      const row = head('sg wsg-done' + (applied ? ' done' : ' off'));
+      row.id = 'jv-sg-' + key;
+      row.append(el('span', 'sg-state', applied ? (R.mode[key]?.accepted ? 'Accepted' : 'Applied') : 'Ignored'));
+      const undo = el('button', 'viewlink', 'Undo');
+      undo.onclick = () => { if (applied) { delete R.applied[key]; delete R.mode[key]; } else R.dismissed.delete(key); renderWorkspace(); };
+      row.append(undo);
+      return row;
+    }
+    const card = el('div', 'scard sg wsg-card' + (R.focus === key ? ' wsg-focus' : ''));
+    card.id = 'jv-sg-' + key;
+    card.append(head('sg-h'));
+    /* the recommendation, in a sentence */
+    const why = c.why && c.summary ? `${c.summary} ${c.why}` : R.deep[key]?.summary && c.status !== 'missing' ? R.deep[key].summary : c.summary;
+    if (why) card.append(el('p', 'wsg-why', why));
+    if (opts.length > 1) card.append(posPick(opts, idx, (i) => { R.choice[key] = i; renderWorkspace(); }));
+    const body = el('div', 'sbody rl');
+    body.append(segs(wsgTrim(sel.segments), true));
+    card.append(body);
+    const foot = el('div', 'sfoot');
+    const acts = el('div', 'acts2');
+    const no = el('button', 'btn ghost', 'Ignore');
+    no.onclick = () => { R.dismissed.add(key); renderWorkspace(); };
+    const yes = el('button', 'btn primary', sel.key === 'theirs' ? 'Accept' : 'Apply');
+    yes.onclick = () => { applyOpt(key, sel); R.focus = key; renderWorkspace(); jumpTo(key); };
+    acts.append(no, yes);
+    foot.append(el('span', 'grow'), acts);
+    card.append(foot);
+    return card;
+  }
+
   function openRow(key, fromDoc) {
+    /* in Word a clause in the document brings its card into view */
+    if (wsgOn() && R.tab !== 'ask') {
+      R.focus = key; renderWorkspace();
+      $('sg-' + key)?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      return;
+    }
     if (R.tab !== 'playbook') R.tab = 'playbook';
     if (R.open.has(key) && !fromDoc) R.open.delete(key); else R.open.add(key);
     R.focus = key;
@@ -2294,13 +2405,15 @@ function reviewPage(req, onStatus) {
     book: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.3C10.5 4.8 8.2 4.3 4.5 4.5v12.3c3.7-.2 6 .3 7.5 1.8 1.5-1.5 3.8-2 7.5-1.8V4.5c-3.7-.2-6 .3-7.5 1.8zM12 6.3v12.3"/></svg>',
     filter: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16l-6.2 7.2v5.6l-3.6 1.7v-7.3z"/></svg>',
   };
-  function placeholder(ic, title, say, acts) {
+  function placeholder(ic, title, say, acts, link) {
+    /* words and a way on; no icon (20 Oct) */
     const box = el('div', 'ph');
-    const i = el('span', 'ph-ic'); i.innerHTML = PH_IC[ic];
-    box.append(i, el('b', 'ph-t', title), el('p', 'ph-d', say));
+    box.append(el('b', 'ph-t', title), el('p', 'ph-d', say));
     const row = el('div', 'ph-acts');
     for (const [label, run] of acts) { const b = el('button', 'tert', label); b.type = 'button'; b.onclick = run; row.append(b); }
     box.append(row);
+    /* a second way on, quieter: words with an underline, under the button */
+    if (link) { const a = el('button', 'ph-link', link[0]); a.type = 'button'; a.onclick = link[1]; box.append(a); }
     return box;
   }
   /* the playbook whose clauses best fit this contract's, other than the one just run */
@@ -2316,7 +2429,7 @@ function reviewPage(req, onStatus) {
   }
   function runPlaybook(pb) {
     renderProgress(`${R.a.name} with the ${withWord(pb.name)}`, () => {
-      req.playbook = pb.id; req.ran = pb.id;
+      req.playbook = pb.id; req.ran = pb.id; R.state = null;
       Object.assign(R, { a: withStack(rerun(pb)), open: new Set(), choice: {}, dismissed: new Set(), q: '', filter: 'all', focus: null, tab: 'playbook' });
       R.deep = R.a.deep || {};
       renderWorkspace();
@@ -2326,28 +2439,69 @@ function reviewPage(req, onStatus) {
     const pb = bestPlaybook();
     const kind = pb ? pb.name.replace(/ playbook$/i, '') : '';
     const short = pb ? pb.name.replace(/ (agreement|addendum|playbook)$/i, '') : '';
-    return placeholder('book', 'This playbook doesn’t cover this contract',
-      'No clause here matches this playbook. Pick one made for this type of contract.',
+    return placeholder('book', 'This playbook doesn’t cover this document',
+      'No clause here matches this playbook. Pick one made for this type of document.',
       [['Choose another playbook', () => openPlaybookSheet(pane.querySelector('.jv-panel'))]]);
   }
+  /* ── every state the pane can be in where the list has nothing to show (26 Oct) ──
+     One placeholder each: what happened in a line, one button, at most one link. Each has an
+     address, ?review=<name>, for the team building it. */
+  const PANE_BLANK = ['no-playbooks', 'not-run', 'no-access', 'empty-playbook', 'unreadable', 'offline'];
+  const backToReview = () => { R.state = null; renderWorkspace(); };
+  const sheetOpen = () => openPlaybookSheet(pane.querySelector('.jv-panel'));
+  const PANE_STATES = {
+    'no-playbooks': () => placeholder(null, 'No playbooks yet',
+      'Create one from your standard terms or past deals to start reviewing.',
+      [['Create a playbook', () => { persist(); location.hash = 'playbooks/new'; }]]),
+    'not-run': () => placeholder(null, 'Run a playbook on this document',
+      'Pick a playbook to check each clause against your positions.',
+      [['Choose a playbook', sheetOpen]],
+      ['Run the suggested playbook', () => runPlaybook(pbFind(A.playbook.id) || { id: A.playbook.id, name: A.playbook.name })]),
+    'no-access': () => placeholder(null, 'You don’t have access to this playbook',
+      'Ask its owner for access, or run another playbook.',
+      [['Request access', () => toast(`Request sent to ${pbFind(R.a.playbook.id)?.owner || 'the owner'}`)]],
+      ['Run another playbook', sheetOpen]),
+    'empty-playbook': () => placeholder(null, 'This playbook has no clauses yet',
+      'Add clauses to it in Playbooks before running it on a document.',
+      [['Open playbook', () => { persist(); location.hash = 'playbooks/' + R.a.playbook.id; }]],
+      ['Run another playbook', sheetOpen]),
+    'unreadable': () => placeholder(null, 'Couldn’t read this document',
+      'It looks like a scan or an image. Upload a Word file or a searchable PDF.',
+      [['Upload a new version', () => {
+        const f = Object.assign(document.createElement('input'), { type: 'file', accept: '.docx,.doc,.pdf' });
+        f.onchange = () => { if (f.files[0]) { toast(`Reading ${f.files[0].name}`); runPlaybook(pbFind(A.playbook.id) || A.playbook); } };
+        f.click();
+      }]]),
+    'offline': () => placeholder(null, 'Can’t reach Clavia',
+      'Check your connection. Your changes are saved and will sync.',
+      [['Try again', () => runPlaybook(pbFind(R.a.playbook.id) || R.a.playbook)]]),
+    'outdated': () => placeholder(null, 'This playbook has changed',
+      'This review used an earlier version. Re-run it with the latest.',
+      [['Re-run playbook', () => runPlaybook(pbFind(R.a.playbook.id) || R.a.playbook)]]),
+    'all-clear': () => placeholder(null, 'Nothing to change',
+      'Every clause sits on the playbook’s starting position.',
+      [['Show all clauses', backToReview]]),
+    'all-done': () => placeholder(null, 'Every clause is reviewed',
+      'Download the issues list, or send a summary to the requester.',
+      [['Download issues list', downloadIssues]],
+      ['Show all clauses', backToReview]),
+  };
+
+  /* one message for any filter with nothing in it, whatever the status */
+  function failedState() {
+    const pb = pbFind(R.a.playbook.id);
+    return placeholder('book', 'Couldn’t run the playbook',
+      'Something went wrong during the review. Run it again, or try another playbook.',
+      [['Re-run playbook', () => runPlaybook(pb || { id: A.playbook.id, name: A.playbook.name })]],
+      ['Run another playbook', () => openPlaybookSheet(pane.querySelector('.jv-panel'))]);
+  }
   function filteredState() {
-    const label = FILTERS.flat().find(([v]) => v === R.filter)?.[1] || 'All clauses';
-    const n = all().length;
-    const SAY = {
-      unacceptable: 'No clause in this contract crosses a line the playbook won’t accept.',
-      fallback: 'No clause in this contract sits on a fallback.',
-      preferred: 'No clause in this contract is on the starting position.',
-      missing: 'Every clause the playbook expects is in this contract.',
-      none: 'Every clause in this contract is covered by the playbook.',
-      changed: 'No clause has changed since the last version.',
-      open: 'Every clause in this contract is reviewed.',
-    };
     const showAll = ['Show all clauses', () => { R.filter = 'all'; R.q = ''; renderWorkspace(); }];
-    if (R.q) return placeholder('filter', `Nothing matches “${R.q.trim()}”`,
-      `${R.filter !== 'all' ? `Searched ${label.toLowerCase()} only. ` : ''}Search covers clause names and text.`,
+    if (R.q) return placeholder('filter', 'No clauses match your search',
+      'Try other words. Search covers clause names and text.',
       [['Clear search', () => { R.q = ''; renderWorkspace(); }], ...(R.filter !== 'all' ? [showAll] : [])]);
-    return placeholder('filter', R.filter === 'missing' ? 'Nothing is missing' : R.filter === 'open' ? 'Everything is reviewed' : `No ${label.toLowerCase()} clauses`,
-      SAY[R.filter] || 'No clause fits this filter.', [showAll]);
+    return placeholder('filter', 'No clauses with this status',
+      'Nothing in this document fits the filter. Show all clauses to see the rest.', [showAll]);
   }
 
   /* ── skills in Ask: "/" and a name; each answers from this contract ── */
@@ -2435,7 +2589,9 @@ function reviewPage(req, onStatus) {
      that covers none of the contract; ?review=filtered opens on a filter with nothing in it */
   const SHOW = reviewPage.shown ? null : new URLSearchParams(location.search).get('review');
   if (SHOW) reviewPage.shown = true;
-  if (SHOW === 'unmatched') {
+  if (SHOW === 'unmatched' || SHOW === 'error') {
+    R.a = { ...R.a, failed: true };
+  } else if (SHOW === 'nomatch') {
     const other = pbList().find(pb => /nda/i.test(pb.name)) || pbList().find(pb => pb.id !== A.playbook.id);
     if (other) {
       const clauses = A.clauses.map(c => ({ ...c, status: 'none', topic: 'Not covered by the playbook', summary: 'This playbook has no clause for this.', why: '', issue: '', their_text: '', suggestions: [] }));
@@ -2443,6 +2599,17 @@ function reviewPage(req, onStatus) {
       R.deep = {};
     }
   } else if (SHOW === 'filtered') R.filter = 'missing';
+  else if (SHOW && PANE_STATES[SHOW]) {
+    R.state = SHOW;
+    if (SHOW === 'no-playbooks' || SHOW === 'not-run') R.a = { ...R.a, playbook: { id: null, name: 'Choose a playbook' } };
+  }
+  else if (SHOW === 'search') setTimeout(() => {
+    const panel = pane.querySelector('.jv-panel');
+    if (!panel) return;
+    openPlaybookSheet(panel);
+    const q = panel.querySelector('.jv-sheet input');
+    if (q) { q.value = 'dada'; q.dispatchEvent(new Event('input')); }
+  }, 300);
   renderWorkspace();
   return pane;
 }

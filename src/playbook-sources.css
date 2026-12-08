@@ -1,0 +1,177 @@
+/* ── where a playbook's positions came from (playbook-sources.js, 25 Nov) ── */
+
+/* the toggle in the Clauses bar: pressed, it holds a quiet fill */
+.pbs-toggle svg { width: 15px; height: 15px; }
+.pbs-toggle[aria-pressed="true"] { background: var(--tint); color: var(--text); }
+
+/* off: "2 sources" at the card's right edge, only while the card is under the pointer */
+.pbs-peek {
+  appearance: none; border: 0; background: none; cursor: pointer; font: inherit;
+  font-size: 12px; color: var(--text-faint); padding: 2px 6px; margin: -2px -6px -2px 0; border-radius: 6px;
+  opacity: 0; transition: opacity var(--fast) var(--ease), color var(--fast) var(--ease), background var(--fast) var(--ease);
+}
+.pbv-pos:hover .pbs-peek, .pbs-peek:focus-visible, .pbv-pos.is-src-active .pbs-peek { opacity: 1; }
+.pbs-peek:hover { color: var(--text); background: var(--tint); }
+.pbv.is-src .pbs-peek { display: none; }
+
+/* on: the marks under the text, each a document and where in it */
+.pbs-marks { display: none; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.pbv.is-src .pbs-marks { display: flex; animation: pbsIn 220ms var(--ease-out) backwards; }
+@keyframes pbsIn { from { opacity: 0; transform: translateY(-2px); } }
+.pbs-mark {
+  appearance: none; cursor: pointer; font: inherit; max-width: 100%;
+  display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 8px 0 6px;
+  border: 1px solid var(--line); border-radius: 7px; background: var(--surface);
+  font-size: 12px; color: var(--text-soft); white-space: nowrap;
+  transition: border-color var(--fast) var(--ease), color var(--fast) var(--ease), background var(--fast) var(--ease);
+}
+.pbs-mark:hover { border-color: var(--line-strong); color: var(--text); }
+.pbs-mark-ic { display: grid; place-items: center; width: 14px; height: 14px; flex: none; color: #B0322A; }
+.pbs-mark-ic img, .pbs-mark-ic svg { width: 14px; height: 14px; display: block; }
+.pbs-mark-t { overflow: hidden; text-overflow: ellipsis; }
+.pbs-mark-loc { color: var(--text-faint); }
+.pbs-mark-loc::before { content: '·'; margin-right: 6px; }
+
+/* on (round 4): the count in words, right after the position's label, in the label's own voice */
+.pbs-cites { display: none; align-items: center; }
+.pbv.is-src .pbs-cites { display: inline-flex; animation: pbsIn 220ms var(--ease-out) backwards; }
+/* 26 Nov: the count sits right under the position's text, on the text's left edge, the same place on every card */
+.pbs-foot { margin-top: 8px; }
+.pbs-foot:not(:has(.pbs-cites)) { display: none; }
+.pbv:not(.is-src) .pbs-foot { display: none; }
+.pbs-cite {
+  appearance: none; border: 0; background: none; cursor: pointer; font: inherit; font-size: 12.5px; color: var(--text-faint);
+  padding: 2px 6px; margin: -2px -6px; border-radius: 6px; font-variant-numeric: tabular-nums;
+  transition: color var(--fast) var(--ease), background var(--fast) var(--ease);
+}
+.pbs-cite:hover { color: var(--text); background: var(--tint); }
+.pbs-cite.is-on { color: var(--text); background: var(--tint); }
+
+/* the hover card: which document, where, and the passage itself */
+.pbs-hc {
+  position: fixed; z-index: 60; width: 300px; padding: 10px 12px 11px; pointer-events: none;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(20, 18, 14, .10), 0 1px 2px rgba(20, 18, 14, .05);
+  opacity: 0; transform: translateY(-2px); transition: opacity 140ms var(--ease), transform 140ms var(--ease);
+}
+.pbs-hc.is-on { opacity: 1; transform: none; }
+.pbs-hc-head { display: flex; align-items: center; gap: 6px; font-size: 12px; min-width: 0; }
+.pbs-hc-head + .pbs-hc-head { margin-top: 7px; }
+.pbs-hc-more { margin: 7px 0 0 20px; font-size: 12px; color: var(--text-faint); }
+.pbs-hc-t { font-weight: 500; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pbs-hc-loc { color: var(--text-faint); white-space: nowrap; flex: none; }
+.pbs-hc-loc::before { content: '·'; margin-right: 6px; }
+.pbs-hc-q { margin: 7px 0 0; font-size: 12px; line-height: 1.5; color: var(--text-soft);
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* the card whose source is open stays marked while you read */
+.pbv-pos.is-src-active { border-color: #CFC8BD !important; box-shadow: 0 0 0 3px #F1EEE8; }
+
+/* ── the reader: a third column that opens beside the sheet ── */
+.pbv.is-src-open { --pbs-w: 500px; }
+.pbs-r {
+  grid-column: 3; grid-row: 1; min-width: 0; height: 100%; min-height: 0; overflow: hidden;
+  display: grid; grid-template-rows: auto minmax(0, 1fr);
+  background: var(--surface); border-left: 1px solid var(--line);
+  opacity: 0; transition: opacity 200ms var(--ease);
+}
+.pbs-r.is-on { opacity: 1; }
+/* closed, the reader takes no room at all */
+.pbv:not(.is-src-open) > .pbs-r { display: none; }
+/* beside a chat the panel is too narrow for two columns: the source covers the sheet until closed */
+@container (max-width: 780px) {
+  .pbv { position: relative; }
+  .pbv > .pbs-r { position: absolute; inset: 0; grid-column: auto; grid-row: auto; z-index: 6; border-left: 0; }
+  .pbv > .pbs-r .pbs-r-head, .pbv > .pbs-r .pbs-r-body { width: auto; }
+}
+.pbs-r-head { display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 10px 12px 10px 18px; border-bottom: 1px solid var(--line); width: 500px; }
+.pbs-r-ic { width: 20px; height: 20px; flex: none; display: grid; place-items: center; color: #B0322A; }
+.pbs-r-ic img, .pbs-r-ic svg { width: 20px; height: 20px; display: block; }
+.pbs-r-names { display: grid; min-width: 0; flex: 1; }
+.pbs-r-t { font-size: 13.5px; font-weight: 500; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pbs-r-loc { font-size: 12px; color: var(--text-faint); }
+.pbs-r-x { flex: none; }
+.pbs-r-body { overflow-y: auto; background: #F6F5F2; padding: 20px; width: 500px; }
+
+/* the list: every source behind the position, grouped by kind of document */
+.pbs-r.is-list .pbs-r-body { background: var(--surface); padding: 6px 0 24px; }
+.pbs-r.is-list .pbs-r-head { padding-left: 20px; }
+.pbs-r-back { flex: none; margin-left: -6px; }
+.pbs-grp { padding: 0 20px; }
+.pbs-grp + .pbs-grp { margin-top: 10px; }
+.pbs-grp-h { display: flex; align-items: center; gap: 6px; margin: 14px 0 4px; font-size: 12px; font-weight: 500; color: var(--text-faint); }
+.pbs-grp-n { font-variant-numeric: tabular-nums; }
+.pbs-li {
+  appearance: none; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; width: calc(100% + 16px);
+  display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 10px; padding: 10px 8px; margin: 0 -8px; border-radius: 8px;
+  transition: background var(--fast) var(--ease);
+}
+/* the hairline between rows is drawn square, inside the text edges, so the rounded hover never bends it */
+.pbs-li { position: relative; }
+.pbs-li + .pbs-li::before { content: ''; position: absolute; top: 0; left: 8px; right: 8px; height: 1px; background: #F0EDE7; }
+.pbs-li:hover { background: var(--tint); }
+.pbs-li:hover::before, .pbs-li:hover + .pbs-li::before { opacity: 0; }
+/* flat (26 Nov): every source in one list, its own words underneath */
+.pbs-flat { padding: 8px 20px 0; }
+.pbs-flat .pbs-li { padding: 12px 8px; }
+.pbs-flat .pbs-li-q { color: var(--text-soft); }
+.pbs-flat .pbs-li-loc { display: none; }   /* 26 Nov: no clause or date on the right */
+.pbs-li-ic { width: 18px; height: 18px; margin-top: 1px; display: grid; place-items: center; color: #B0322A; }
+.pbs-li-ic img, .pbs-li-ic svg { width: 16px; height: 16px; display: block; }
+.pbs-li-main { display: grid; gap: 3px; min-width: 0; }
+.pbs-li-top { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+.pbs-li-t { font-size: 13px; font-weight: 500; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pbs-li-loc { margin-left: auto; flex: none; font-size: 12px; color: var(--text-faint); }
+.pbs-li-q { font-size: 12.5px; line-height: 1.5; color: var(--text-soft);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* a page of the document, as it reads in Word */
+.pbs-page { background: var(--surface); border: 1px solid #EFECE7; border-radius: 4px; padding: 36px 34px 44px; box-shadow: 0 1px 2px rgba(20, 18, 14, .04); }
+.pbs-page .pbs-h1 { font-family: var(--serif); font-weight: 400; font-size: 22px; line-height: 1.15; margin: 0 0 6px; color: var(--text); }
+.pbs-page .pbs-meta { font-size: 12px; color: var(--text-faint); margin: 0 0 22px; }
+.pbs-page .pbs-meta:last-child { margin: 26px 0 0; }
+.pbs-page .pbs-h2 { font-size: 13px; font-weight: 500; margin: 20px 0 6px; color: var(--text); }
+.pbs-page .pbs-p { font-size: 13px; line-height: 1.65; margin: 0; color: #3A3935; padding: 4px 8px; margin-inline: -8px; border-radius: 4px; }
+.pbs-page .pbs-quote { font-size: 13px; line-height: 1.65; margin: 10px 0; padding: 6px 12px; border-left: 2px solid var(--line); color: #3A3935; }
+.pbs-page .is-hit { background: #FBF1CF; box-shadow: inset 2px 0 0 #D9A521; color: var(--text); }
+
+/* a sheet, as it reads in Excel */
+.pbs-sheet { background: var(--surface); border: 1px solid #E4E0D9; border-radius: 4px; overflow: hidden; }
+.pbs-sheet table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 12px; }
+.pbs-sheet th, .pbs-sheet td { border-right: 1px solid #EEEBE5; border-bottom: 1px solid #EEEBE5; padding: 6px 8px; text-align: left; vertical-align: top; }
+.pbs-sheet th { background: #F7F6F3; font-weight: 500; color: var(--text-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pbs-sheet th:nth-child(1), .pbs-sheet td:nth-child(1) { width: 26px; text-align: center; color: var(--text-faint); background: #F7F6F3; }
+.pbs-sheet th:nth-child(2) { width: 54px; }
+.pbs-sheet td:nth-child(2) { white-space: nowrap; }
+.pbs-sheet td:nth-child(3) { overflow-wrap: break-word; hyphens: auto; }
+.pbs-sheet th:nth-child(3) { width: 104px; }
+.pbs-sheet th:nth-child(5) { width: 76px; }
+.pbs-sheet td { color: #3A3935; line-height: 1.45; }
+.pbs-sheet tr.is-hit td { background: #FBF1CF; color: var(--text); }
+.pbs-sheet tr.is-hit td:first-child { box-shadow: inset 2px 0 0 #D9A521; }
+
+/* the passage arrives with a short pulse of its mark */
+.pbs-page .is-flash, .pbs-sheet tr.is-flash td { animation: pbsFlash 1100ms var(--ease-out); }
+@keyframes pbsFlash { 0% { background: #F6DF95; } 100% { background: #FBF1CF; } }
+
+/* 26 Nov: a document that backs the position in two or three places */
+.pbs-li-n { flex: none; font-size: 12px; color: var(--text-faint); }
+.pbs-li-qs { display: grid; gap: 2px; margin-top: 2px; }
+.pbs-li-q1 {
+  appearance: none; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; min-width: 0;
+  font-size: 12.5px; line-height: 1.5; color: var(--text-soft); padding: 2px 0 2px 10px; position: relative;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-radius: 4px;
+  transition: color var(--fast) var(--ease);
+}
+.pbs-li-q1::before { content: ''; position: absolute; left: 0; top: 5px; bottom: 5px; width: 2px; border-radius: 1px; background: #E4DFD6; transition: background var(--fast) var(--ease); }
+.pbs-li-q1:hover { color: var(--text); }
+.pbs-li-q1:hover::before { background: #D9A521; }
+.pbs-li:focus-visible { outline: 2px solid var(--focus, #7A8B80); outline-offset: -2px; }
+/* the other places in the open document: marked, lighter, and a click brings one to the front */
+.pbs-page .is-hit-alt { background: #FCF6E3; box-shadow: inset 2px 0 0 #EBD48E; cursor: pointer; transition: background var(--fast) var(--ease); }
+.pbs-page .is-hit-alt:hover { background: #FBF1CF; }
+.pbs-sheet tr.is-hit-alt td { background: #FCF6E3; }
+/* the stepper: which place of how many, up and down */
+.pbs-r-nav { flex: none; display: flex; align-items: center; gap: 2px; margin-right: 2px; }
+.pbs-r-nav-n { font-size: 12px; color: var(--text-soft); font-variant-numeric: tabular-nums; min-width: 40px; text-align: center; }
+.pbs-r-nav-b svg { width: 15px; height: 15px; }

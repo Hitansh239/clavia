@@ -1,0 +1,911 @@
+/* ── Obligations (obligations.js, 26 Nov) ── */
+
+/* the list: the title, and the marks that read down a column */
+.ob-list { container-type: inline-size; }
+.ob-list .pb-tr { column-gap: 12px; }
+.ob-list .pb-td { min-width: 0; }
+.ob-row-t { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.ob-row-t .ob-row-name { min-width: 0; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.35; }
+/* a contract being read: one quiet row with a turning ring */
+.ob-row-t.is-pending .ob-row-name { color: var(--text-soft); }
+.ob-spin { flex: none; width: 13px; height: 13px; border-radius: 50%; border: 1.5px solid #E3DFD7; border-top-color: #8C877E; animation: obSpin 900ms linear infinite; }
+@keyframes obSpin { to { transform: rotate(360deg); } }
+.ob-check-tag { flex: none; font-size: 11.5px; line-height: 18px; padding: 0 6px; border-radius: 5px; color: #8A5A0B; background: #FBF1DC; }
+.ob-cp, .ob-type, .ob-ct, .ob-by { color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ob-type { color: var(--text-soft); }
+/* type: a grey line mark, then the word; the cell is a button that changes it (1 Dec) */
+.ob-type-ic { flex: none; display: inline-grid; place-items: center; width: 16px; height: 16px; color: #8C877E; }
+.ob-type-ic .ic { width: 15px; height: 15px; display: block; }
+.ob-type-btn { appearance: none; border: 0; background: none; cursor: pointer; font: inherit; font-size: 13px; color: var(--text-soft);
+  display: inline-flex; align-items: center; gap: 7px; max-width: calc(100% + 6px); padding: 4px 8px 4px 6px; margin-left: -6px; border-radius: 7px;
+  transition: background var(--fast) var(--ease); }
+.ob-type-btn:hover, .ob-type-btn[aria-expanded="true"] { background: var(--line-soft); }
+.ob-type-n { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ob-type-btn.is-set .ob-type-ic { animation: mxPop 380ms var(--ease-out); }
+/* risk in the list: the same quiet button as Type and Status */
+.ob-risk-btn { appearance: none; border: 0; background: none; cursor: pointer; font: inherit; font-size: 13px;
+  padding: 4px 8px 4px 6px; margin-left: -6px; border-radius: 7px; transition: background var(--fast) var(--ease); }
+.ob-risk-btn:hover, .ob-risk-btn[aria-expanded="true"] { background: var(--line-soft); }
+.ob-risk-btn.is-set .ob-risk-ic { animation: mxPop 380ms var(--ease-out); }
+.ob-prop-v .ob-type-btn { color: var(--text); }
+
+/* source: the PDF mark and the document's name */
+.ob-src { display: flex; align-items: center; gap: 7px; min-width: 0; }
+.ob-src-ic { flex: none; width: 16px; height: 16px; display: block; }
+.ob-src-n { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); }
+
+/* due, in words: late in red, close in amber, the rest quiet */
+.ob-due { font-variant-numeric: tabular-nums; color: var(--text); white-space: nowrap; }
+.ob-due.is-late { color: #B0322A; font-weight: 500; }
+.ob-due.is-soon { color: #A86A10; font-weight: 500; }
+.ob-due.is-quiet, .ob-due.is-done { color: var(--text-faint); }
+
+/* risk: three bars, filled to the level, then the word */
+.ob-risk { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; color: var(--text); }
+.ob-risk-ic, .ob-risk--mark { display: inline-grid; place-items: center; }
+.ob-risk svg { width: 14px; height: 12px; display: block; }
+.ob-risk rect { fill: #E3DFD7; }
+.ob-risk[data-k="high"] rect.on { fill: #C0392B; }
+.ob-risk[data-k="medium"] rect.on { fill: #D18A1C; }
+.ob-risk[data-k="low"] rect.on { fill: #8C9A90; }
+.ob-risk--mark { width: 16px; height: 16px; }
+.ob-grp-st { display: inline-grid; width: 14px; height: 14px; }
+.ob-grp-st svg { width: 14px; height: 14px; }
+.ob-grp-av { width: 18px !important; height: 18px !important; }
+
+/* the owner button holds its width so a change never moves the row */
+.ob-owner { max-width: calc(100% + 6px); }
+/* owner: the same quiet button as Type, Risk and Status, a fill on hover and while its picker is open; no chevron (1 Dec) */
+.mx-atty.ob-owner { height: auto; padding: 4px 8px 4px 6px; margin-left: -6px; border-radius: 7px; transition: background var(--fast) var(--ease); }
+.mx-atty.ob-owner:hover, .mx-atty.ob-owner[aria-expanded="true"] { background: var(--line-soft); }
+.mx-atty.ob-owner .mx-atty-chev { display: none; }
+
+/* V2: the prepared next step on hover, in the action column beside ⋯ (actW 124px) */
+.ob-row-cta {
+  appearance: none; cursor: pointer; font: inherit; font-size: 12.5px; height: 26px; padding: 0 10px; margin-right: 2px; border-radius: 7px;
+  color: var(--text); background: var(--surface); border: 1px solid var(--line); white-space: nowrap;
+  opacity: 0; transition: opacity var(--fast) var(--ease), border-color var(--fast) var(--ease);
+}
+.pb-row:hover .ob-row-cta, .pb-row:focus-within .ob-row-cta { opacity: 1; }
+.ob-row-cta:hover { border-color: #D6D1C8; }
+.ob-list.is-v2 .pb-td-act { display: flex; align-items: center; justify-content: flex-end; gap: 2px; }
+
+/* empty and not found */
+.ob-empty { max-width: 420px; margin: 96px auto; display: grid; justify-items: center; text-align: center; gap: 8px; }
+.ob-empty b { font-size: 15px; font-weight: 500; color: var(--text); }
+.ob-empty p { margin: 0 0 10px; font-size: 13px; line-height: 1.55; color: var(--text-soft); }
+.ob-empty-ic { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 10px; background: #F4F1EC; color: var(--text-soft); }
+.ob-empty-ic .ico { width: 18px; height: 18px; }
+
+/* add by hand, and waive: one dialog shape */
+.ob-dlg { width: min(560px, calc(100vw - 32px)); padding: 22px 22px 18px; }
+.ob-f-pick { display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer; text-align: left; }
+.ob-f-pick-v { display: flex; align-items: center; gap: 8px; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.ob-f-pick-c { display: grid; color: var(--text-faint); flex: none; }
+.ob-f-pick-c svg { width: 14px; height: 14px; }
+.ob-f-av { width: 20px !important; height: 20px !important; }
+.ob-f-tight { margin-top: 0; }
+.ob-f { display: grid; gap: 6px; margin-top: 14px; }
+.ob-f-l { font-size: 12px; color: var(--text-soft); }
+.ob-f-in { font: inherit; font-size: 13.5px; color: var(--text); height: 36px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); width: 100%; box-sizing: border-box; }
+.ob-f-in:focus { outline: 0; border-color: #B9B2A6; box-shadow: 0 0 0 3px #F1EEE8; }
+.ob-f-ta { height: auto; padding: 8px 10px; line-height: 1.5; resize: vertical; }
+.ob-f-grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; }
+.ob-f-grid .ob-f:first-child { grid-column: 1 / -1; }
+.ob-f-msg { margin: 6px 0 0; font-size: 12.5px; color: #B0322A; }
+.pb-btn--primary { background: var(--forest, #0D1F16); border-color: var(--forest, #0D1F16); color: #fff; }
+
+/* ── the page ── */
+.ob-left-in .ob-title { font-size: 28px; }
+.ob-id { font-size: 12px; color: var(--text-faint); font-variant-numeric: tabular-nums; margin-right: 4px; }
+.ob-sum { width: 100%; max-width: 640px; margin: 10px auto 0; font-size: 14px; line-height: 1.6; color: var(--text-soft); }
+.ob-faint { color: var(--text-faint); }
+.ob-body { width: 100%; max-width: 640px; margin: 0 auto; padding-top: 20px; display: grid; gap: 26px; }
+.ob-left-in .br-tabs { max-width: 640px; margin-left: auto; margin-right: auto; }
+/* one column for everything on the left (26 Nov: "why are these texts not aligned") */
+.ob-left-in > * { width: 100%; max-width: 640px; margin-left: auto; margin-right: auto; }
+.ob-left-in .br-top { max-width: 640px; }
+.ob-left-in .br-back { margin-left: -4px; }
+
+/* the facts, as rows: label, value; hairlines between */
+.ob-props { display: grid; }
+.ob-prop { display: grid; grid-template-columns: 128px minmax(0, 1fr); align-items: start; gap: 12px; padding: 6px 0; }
+.ob-prop + .ob-prop { border-top: 1px solid #F0EDE7; }
+.ob-prop-l { font-size: 12px; line-height: 28px; color: var(--text-faint); }
+.ob-prop-v { font-size: 13.5px; line-height: 20px; color: var(--text); min-width: 0; min-height: 28px; display: flex; align-items: center; }
+.ob-prop-v .mx-atty, .ob-prop-v .mx-st-btn { margin-left: -6px; }
+.ob-prop-due, .ob-prop-risk { display: flex; align-items: baseline; column-gap: 10px; row-gap: 2px; min-width: 0; flex-wrap: wrap; padding: 4px 0; }
+.ob-prop-sub { font-size: 12px; color: var(--text-faint); }
+.ob-link { appearance: none; border: 0; background: none; padding: 0; font: inherit; color: var(--text); cursor: pointer; text-align: left;
+  text-decoration: underline; text-decoration-color: #D6D1C8; text-underline-offset: 3px; }
+.ob-link:hover { text-decoration-color: var(--text-soft); }
+
+.ob-sec { display: grid; gap: 10px; }
+.ob-sec-h { margin: 0; font-size: 12px; font-weight: 500; color: var(--text-faint); display: flex; align-items: center; gap: 6px; }
+.ob-sec-n { font-variant-numeric: tabular-nums; }
+
+/* the clause it came from, in its own words: a click shows it in the contract */
+.ob-quote {
+  appearance: none; font: inherit; text-align: left; cursor: pointer; display: grid; gap: 4px;
+  padding: 2px 0 2px 16px; border: 0; border-left: 2px solid #E6E2DB; background: none;
+  transition: border-color var(--fast) var(--ease);
+}
+.ob-quote:hover { border-left-color: #D9A521; }
+.ob-quote-h { font-size: 12px; font-weight: 500; color: var(--text-faint); }
+.ob-quote-t { font-size: 13.5px; line-height: 1.6; color: var(--text); }
+.ob-sec-p { margin: 0; font-size: 13.5px; }
+
+/* other obligations in the same contract: title, due, risk */
+.ob-sibs { display: grid; }
+.ob-sib { appearance: none; border: 0; background: none; font: inherit; cursor: pointer; text-align: left;
+  display: grid; grid-template-columns: minmax(0, 1fr) 110px 86px; align-items: center; gap: 12px; padding: 9px 8px; margin: 0 -8px; border-radius: 8px; position: relative;
+  transition: background var(--fast) var(--ease); }
+.ob-sib + .ob-sib::before { content: ''; position: absolute; top: 0; left: 8px; right: 8px; height: 1px; background: #F0EDE7; }
+.ob-sib:hover { background: var(--tint); }
+.ob-sib:hover::before, .ob-sib:hover + .ob-sib::before { opacity: 0; }
+.ob-sib-t { font-size: 13.5px; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* activity: who, what, when */
+.ob-acts { display: grid; }
+.ob-act { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 10px; align-items: start; padding: 10px 0; }
+.ob-act + .ob-act { border-top: 1px solid #F0EDE7; }
+.ob-act-av { width: 22px !important; height: 22px !important; }
+.ob-act-q { width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; background: #F4F1EC; }
+.ob-act-qi { width: 13px; height: 13px; }
+.ob-act-t { font-size: 13.5px; line-height: 1.5; color: var(--text-soft); }
+.ob-act-t b { font-weight: 500; color: var(--text); }
+.ob-act-w { font-size: 12px; color: var(--text-faint); white-space: nowrap; padding-top: 2px; }
+
+/* found by Clavia, not yet checked */
+.ob-verify { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 10px 10px 10px 12px; border-radius: 10px; background: #FBF4E4; }
+.ob-verify-q { display: grid; place-items: center; }
+.ob-verify-t { font-size: 13px; line-height: 1.5; color: #5E4A1C; }
+.ob-verify-b { height: 30px; font-size: 12.5px; }
+
+/* V2: the next step, a card you act on */
+.ob-next { display: grid; gap: 10px; padding: 16px 18px; background: var(--surface); border: 1px solid #E8E4DF; border-radius: 12px; box-shadow: 0 1px 2px rgba(20, 18, 14, .04), 0 4px 14px rgba(20, 18, 14, .04); }
+.ob-next.is-done { box-shadow: none; border-color: #EDEAE4; }
+.ob-next-h { display: flex; align-items: flex-start; gap: 8px; font-size: 13.5px; min-width: 0; }
+.ob-next-ht { display: grid; gap: 2px; min-width: 0; flex: 1; padding-top: 1px; }
+.ob-next-h > .ob-next-link { margin: -4px -6px 0 auto; }
+.ob-next-h b { font-weight: 500; color: var(--text); }
+.ob-next-sub { font-size: 12.5px; color: var(--text-faint); }
+
+.ob-next-q, .ob-next-ok { width: 18px; height: 18px; display: grid; place-items: center; flex: none; margin-top: 1px; }
+.ob-next-qi { width: 15px; height: 15px; }
+.ob-next-ok { width: 16px; height: 16px; color: #3A8457; display: grid; }
+.ob-next-ok.is-waived { color: #B5B0A7; }
+.ob-next-ok svg { width: 16px; height: 16px; }
+.ob-next-p { margin: 0; font-size: 13.5px; line-height: 1.6; color: var(--text-soft); }
+.ob-next-go { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+.ob-next-go .btn { height: 32px; font-size: 13px; }
+.ob-next-link { appearance: none; border: 0; background: none; font: inherit; font-size: 13px; color: var(--text-soft); cursor: pointer; padding: 6px 8px; border-radius: 7px; margin-left: auto; }
+.ob-next-link:hover { color: var(--text); background: var(--tint); }
+.ob-next-go .ob-next-link + .ob-next-link { margin-left: 0; }
+.ob-next-files { display: flex; flex-wrap: wrap; gap: 6px; }
+.ob-chip { appearance: none; font: inherit; cursor: default; display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 9px 0 7px; border: 1px solid var(--line); border-radius: 7px; font-size: 12px; color: var(--text); background: var(--surface); max-width: 100%; }
+.ob-chip-ic { display: grid; color: #B0322A; }
+
+/* what the notice clause asks, checked against the draft */
+.ob-checks { list-style: none; margin: 0; padding: 0; display: grid; }
+.ob-checks li { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; gap: 10px; align-items: start; padding: 7px 0; font-size: 13px; line-height: 1.5; }
+.ob-checks li + li { border-top: 1px solid #F0EDE7; }
+.ob-check-ic { color: #3A8457; padding-top: 2px; }
+.ob-check-ic svg { width: 14px; height: 14px; display: block; }
+.ob-check-t { color: var(--text); }
+.ob-check-w { color: var(--text-faint); font-size: 12px; white-space: nowrap; }
+
+/* ── right: the contract, the passage in front, the others a click away ── */
+.ob-bar-l { min-width: 0; }
+.ob-bar-file { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.ob-bar-ic { display: grid; color: #B0322A; flex: none; }
+.ob-bar-n { font-size: 13.5px; font-weight: 500; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ob-bar-s { font-size: 12px; color: var(--text-faint); white-space: nowrap; }
+.ob-doc .doc-p { padding: 4px 8px; margin-inline: -8px; border-radius: 4px; }
+.ob-doc .ob-hit { background: #FBF1CF; box-shadow: inset 2px 0 0 #D9A521; color: var(--text); }
+.ob-doc .ob-hit.is-flash { animation: obFlash 1100ms var(--ease-out); }
+@keyframes obFlash { 0% { background: #F6DF95; } 100% { background: #FBF1CF; } }
+.ob-doc .ob-hit-alt { cursor: pointer; box-shadow: inset 2px 0 0 #EFE3BF; transition: background var(--fast) var(--ease); }
+.ob-doc .ob-hit-alt:hover { background: #FCF6E3; }
+
+/* the two things the right pane can hold: Contract | the draft */
+.ob-seg { display: inline-flex; padding: 2px; border-radius: 9px; background: #F1EEE8; }
+.ob-seg-b { appearance: none; border: 0; background: none; font: inherit; font-size: 12.5px; color: var(--text-soft); height: 26px; padding: 0 12px; border-radius: 7px; cursor: pointer; transition: background var(--fast) var(--ease), color var(--fast) var(--ease); }
+.ob-seg-b[aria-selected="true"] { background: var(--surface); color: var(--text); box-shadow: 0 1px 2px rgba(20, 18, 14, .08); }
+
+/* a draft letter or email, as it will read */
+.ob-doc.is-draft { animation: rise 280ms var(--ease-out) backwards; }
+.ob-lh { margin-bottom: 26px !important; }
+.ob-addr { line-height: 1.6; }
+.ob-sig { margin-top: 20px; }
+.ob-sig-line { display: inline-block; width: 180px; border-bottom: 1px solid #C9C3B8; height: 26px; }
+.ob-mail-h { display: grid; gap: 6px; padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid #EEEBE5; font-size: 13px; color: var(--text); }
+.ob-mail-h > div { display: grid; grid-template-columns: 64px minmax(0, 1fr); }
+.ob-mail-h span { color: var(--text-faint); }
+.ob-mail-att { margin-bottom: 8px; }
+
+button.ob-chip { cursor: pointer; transition: border-color var(--fast) var(--ease); }
+button.ob-chip:hover { border-color: #D6D1C8; }
+/* due and risk, changed where they are read */
+.ob-edit { appearance: none; border: 0; background: none; font: inherit; cursor: pointer; display: inline-flex; align-items: baseline; gap: 10px; flex-wrap: wrap;
+  padding: 3px 6px; margin: -3px -6px; border-radius: 6px; text-align: left; transition: background var(--fast) var(--ease); }
+.ob-edit:hover { background: var(--tint); }
+.ob-edit-wrap { position: relative; display: inline-flex; }
+.ob-date-in { position: absolute; left: 0; bottom: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; border: 0; padding: 0; }
+.ob-prop-risk { flex-direction: column; align-items: flex-start; }
+/* the contract: each clause opens with its number and heading */
+.ob-cl-n { font-weight: 500; color: var(--text); }
+.ob-signed { margin-top: 28px !important; }
+/* a draft is the user's to edit: no outline, just the caret */
+.ob-doc[contenteditable="true"] { outline: none; caret-color: var(--text); }
+.ob-doc[contenteditable="true"]:focus { box-shadow: 0 0 0 1px #E4DFD6, 0 1px 2px rgba(20, 18, 14, .04); }
+/* review round 2 */
+.ob-list .pb-tr { column-gap: 10px; }
+.ob-prop-v .mx-atty.is-none { margin-left: 0; }
+.ob-file-in { display: none; }
+.ob-f-grid--2 .ob-f:first-child { grid-column: auto; }
+/* both signatures, as on the executed copy */
+.ob-sigs { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 32px; padding-top: 18px; border-top: 1px solid #EEEBE5; font-size: 13px; color: #3A3935; }
+.ob-sigs > div { display: grid; gap: 2px; }
+.ob-sigs-l { font-size: 12px; color: var(--text-faint); margin-bottom: 6px; }
+.ob-sigs-n { font-weight: 500; color: var(--text); }
+.ob-sigs-d { color: var(--text-faint); font-size: 12px; margin-top: 4px; }
+.ob-esig { margin-top: 14px; font-size: 12.5px; color: var(--text-soft); font-style: italic; }
+.ob-sent-meta { margin: 0 0 22px; font-size: 12px; color: var(--text-faint); }
+span.ob-esig { display: inline-block; margin: 6px 0 2px; font-style: italic; font-size: 12.5px; color: #2E6B47; }
+.ob-ph { background: #FBF1DC; border-radius: 3px; padding: 0 2px; color: #8A5A0B; }
+.ob-list .pb-table .pb-tr { column-gap: 12px; }   /* 12, as Intake: room for the ID column (1 Dec) */
+/* Activity, as on Intake: the box under the tabs, then the log */
+.ob-activity { display: grid; gap: 22px; }
+.ob-activity .ob-compose { margin-top: 2px; }
+.ob-date-edit { height: 30px; width: 168px; margin: -1px 0; }
+
+/* Obligations uses the house list (1 Dec): columns fitted to their content with equal gaps (pbFit), and the page
+   scrolls under a sticky title, filter bar and column heads, so the scrollbar is at the window's edge.
+   When the columns cannot fit, the rows keep their fitted width and the page scrolls sideways rather than clip. */
+.ob-list .pb-table.is-fit > .pb-tr, .ob-list .pb-table.is-fit .pb-tbody > .pb-tr { min-width: var(--pb-fitw, 0px); }
+.ob-list .pb-table.is-fit .pb-tbody > .pb-grp { min-width: calc(var(--pb-fitw, 0px) - 24px); }
+/* a team as owner: a quiet round tile with the people mark, where a person has a photo (1 Dec; round, as a photo, at Rohan's call) */
+.ob-team-av { display: inline-grid; place-items: center; flex: none; border-radius: 50%; background: #F1EEE8; color: #6F6A62; box-shadow: inset 0 0 0 1px #E6E2DA; }
+.ob-team-av .ic { width: 58%; height: 58%; display: block; }
+.ob-ap-sec { padding: 10px 10px 4px; font-size: 11.5px; font-weight: 500; color: var(--text-faint); }
+.ob-ap-sec:first-child { padding-top: 4px; }
+/* an obligation read from more than one document: +n after the governing one; on the page, the governing clause is marked (1 Dec) */
+.ob-src-more { flex: none; font-size: 11.5px; line-height: 18px; padding: 0 5px; border-radius: 5px; color: var(--text-soft); background: #F3F1ED; font-variant-numeric: tabular-nums; }
+.ob-gov { margin-left: 8px; font-size: 11px; font-weight: 500; line-height: 17px; padding: 0 6px; border-radius: 5px; color: #2E6B47; background: #E9F3EC; }
+.ob-gov-why { margin: -2px 0 10px; font-size: 13px; color: var(--text-soft); }
+.ob-quote + .ob-quote { margin-top: 8px; }
+/* the source cell: a quiet fill on hover, as Type and Owner, and the card under it (1 Dec) */
+.ob-src-hov { max-width: calc(100% + 6px); margin-left: -6px; padding: 4px 8px 4px 6px; border-radius: 7px; cursor: default; transition: background var(--fast) var(--ease); }
+.ob-src-hov:hover { background: var(--line-soft); }
+/* the hover card: a floating holder for one or two evidence cards (1 Dec) */
+.ob-hc { position: fixed; z-index: 1000; width: 400px; max-width: calc(100vw - 24px); padding: 0; border-radius: 14px; background: var(--surface);
+  border: 1px solid var(--line); box-shadow: 0 12px 32px -10px rgba(30, 25, 15, .2), 0 2px 6px rgba(30, 25, 15, .05);
+  font-size: 13px; color: var(--text); opacity: 0; transform: translateY(3px); transition: opacity 140ms ease, transform 160ms ease; }
+.ob-hc.is-in { opacity: 1; transform: none; }
+.ob-hc > * + * { margin-top: 0; }
+.ob-hc-note { padding: 10px 16px 12px; border-top: 1px solid var(--line-soft); font-size: 12px; line-height: 1.45; color: var(--text-soft); }
+/* an evidence card, in the shape of a quoted email: mark, who, role, date; the document and clause; the text with the binding sentence marked */
+.ob-ev { padding: 14px 16px 15px; background: none; }   /* white, on the card itself (1 Dec) */
+.ob-ev + .ob-ev { border-top: 1px solid var(--line-soft); }
+.ob-ev-top { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+.ob-ev-ic { flex: none; width: 16px; height: 16px; align-self: center; }
+.ob-ev-who { flex: none; font-weight: 500; font-size: 14px; color: var(--text); }
+.ob-ev-role { min-width: 0; flex: 1; font-size: 12.5px; color: var(--text-faint); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ob-ev-date { flex: none; margin-left: auto; font-size: 12.5px; color: var(--text-faint); font-variant-numeric: tabular-nums; }
+.ob-ev-sub { margin: 3px 0 0 24px; font-size: 12.5px; color: var(--text-faint); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ob-ev-t { margin: 8px 0 0 24px; font-size: 13.5px; line-height: 1.6; color: var(--text-soft); }
+.ob-ev-hi { background: #FBEFC4; color: var(--text); border-radius: 3px; padding: 1px 0; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.ob-prop-v .mx-atty.ob-owner.is-none { margin-left: -6px; }
+.ob-none-av { flex: none; }
+
+/* Repeats (1 Dec): the mark in front, One time for what does not come back */
+.ob-every { display: inline-flex; align-items: center; gap: 7px; min-width: 0; white-space: nowrap; }
+/* Counterparty (1 Dec): the building mark in front of the name; the name trims, the mark stays */
+.ob-cp { display: inline-flex; align-items: center; gap: 7px; min-width: 0; max-width: 100%; }
+.ob-cp-n { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ── the page, as Intake's (1 Dec): one line under the title, owner and risk, four tabs; the document closed until clicked ── */
+.ob-left-in .ob-meta { display: flex; align-items: center; flex-wrap: wrap; font-size: 13px; color: var(--text-soft); }
+.ob-meta .ob-cp { color: var(--text-soft); }
+.ob-meta .ob-due { font-size: 13px; }
+.ob-ctl { gap: 10px; }
+.ob-ctl .ob-prop-risk { display: inline-flex; }
+.ob-left-in .rqp-stage { height: 30px; }
+.ob-body > .rqv + .rqv, .ob-body > .rqp-ai + .rqv { margin-top: 0; }
+
+/* From the contract: each document once, its clauses under it, lined up with its name */
+.ob-froms { display: grid; gap: 16px; }
+.ob-from { display: grid; gap: 8px; }
+.ob-from .ob-from-doc { padding: 6px 2px; }
+.ob-from .ob-quote { margin-left: 36px; }
+.ob-from .ob-quote + .ob-quote { margin-top: 2px; }
+.ob-quote.is-on { border-left-color: #D9A521; }
+.ob-from-doc .ob-gov { margin-left: auto; }
+.ob-gov-why { margin: 12px 0 0; font-size: 13px; line-height: 1.55; color: var(--text-soft); }
+.ob-doc .ob-hit-mine { cursor: pointer; background: #FDF8E8; box-shadow: inset 2px 0 0 #E8CF83; }
+
+/* evidence rows: the source's own mark (Outlook, Slack), a file tile, or the person who wrote the note */
+.ob-ev-mark { display: grid; place-items: center; width: 24px; height: 24px; flex: none; }
+.ob-ev-mark img { width: 18px; height: 18px; display: block; }
+.ob-ev-av { width: 22px !important; height: 22px !important; }
+.ob-ev-row { position: relative; }
+.ob-ev-row.is-on .rqp-pc-n { text-decoration: underline; text-decoration-color: #D6D1C8; text-underline-offset: 3px; }
+.ob-ev-tag { flex: none; font-size: 11.5px; line-height: 18px; padding: 0 6px; border-radius: 5px; color: #8A5A0B; background: #FBF1DC; }
+.ob-ev-dots { opacity: 0; transition: opacity var(--fast) var(--ease); }
+.ob-ev-row:hover .ob-ev-dots, .ob-ev-dots[aria-expanded="true"], .ob-ev-dots:focus-visible { opacity: 1; }
+
+/* a find to review: a card you act on — what it is, what it says, what it shows against the clause, the call */
+.ob-founds { display: grid; gap: 12px; }
+.ob-found { display: grid; gap: 8px; padding: 6px 16px 14px; border-radius: 12px; background: var(--surface); box-shadow: 0 0 0 1px #ECE9E3, 0 1px 2px rgba(20,20,19,.03); }
+.ob-found .ob-ev-row { padding-bottom: 4px; }
+.ob-found-t { margin: 0 0 0 36px; font-size: 13px; line-height: 1.55; color: var(--text-soft); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.ob-ev-checks { margin-left: 36px; }
+.ob-ev-checks li { padding: 5px 0; }
+.ob-checks li.is-no .ob-check-ic { color: #B7791F; }
+.ob-found .ob-next-go { margin: 4px 0 0 36px; }
+
+/* the evidence box: note, files, the status it leaves, Save */
+.ob-ev-compose { padding-bottom: 8px; }
+.ob-ev-foot { display: flex; align-items: center; gap: 8px; margin-top: 6px; padding: 8px 2px 0; border-top: 1px solid #F1EFEB; }
+.ob-ev-foot-l { margin-right: 2px; font-size: 12.5px; color: var(--text-faint); }
+.ob-ev-st { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 6px 0 8px; border: 0; border-radius: 7px; background: none; font: inherit; font-size: 13px; color: var(--text); cursor: pointer; }
+.ob-ev-st:hover, .ob-ev-st[aria-expanded="true"] { background: var(--tint); }
+.ob-ev-st .mx-st-mi { display: grid; }
+.ob-ev-st .mx-st-mi svg { width: 14px; height: 14px; display: block; }
+.ob-ev-st .mx-atty-chev { display: grid; width: 14px; color: var(--text-faint); }
+.ob-ev-save { margin-left: auto; height: 30px; padding: 0 14px; }
+.ob-ev-save:disabled { opacity: .45; cursor: default; }
+
+/* the item beside the page: an email reads as an email, a Slack message as a message */
+.ob-ev-h1 { margin-bottom: 14px; }
+.ob-mail { display: grid; grid-template-columns: 56px 1fr; gap: 6px 12px; margin: 0 0 18px; padding: 0 0 16px; border-bottom: 1px solid #F0EDE7; font-size: 13.5px; }
+.ob-mail dt { color: var(--text-faint); }
+.ob-mail dd { margin: 0; color: var(--text); }
+.ob-ev-files { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+.ob-slack { display: grid; grid-template-columns: 36px 1fr; gap: 12px; align-items: start; }
+.ob-slack-av { width: 36px !important; height: 36px !important; border-radius: 8px !important; }
+.ob-slack-bot { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 8px; background: #EEF1F4; color: #5B6673; }
+.ob-slack-h { display: flex; align-items: baseline; gap: 8px; margin-bottom: 2px; font-size: 14px; }
+.ob-slack-h .ob-faint { font-size: 12px; }
+.ob-slack .doc-p { margin-top: 0; }
+/* the evidence box is a box with a footer, not a pill */
+.ob-ev-compose.rqx-compose--rich { border-radius: 14px; padding: 8px 8px 8px 10px; }
+.ob-ev-compose .ob-ev-foot { padding-left: 4px; }
+
+/* New Obligation (1 Dec): one column; the title and both actions stay at the top while the fields scroll */
+.ob-new { display: flex; flex-direction: column; width: min(520px, calc(100vw - 32px)); max-height: calc(100vh - 160px); padding: 0; overflow: hidden; }
+.ob-new-h { display: flex; align-items: center; gap: 8px; padding: 18px 22px 14px; border-bottom: 1px solid #F1EFEB; }
+.ob-new-h .pb-dlg-t { flex: 1; margin: 0; }
+.ob-new-b { overflow-y: auto; padding: 2px 22px 22px; }
+.ob-new-b > .ob-f-msg { margin: 12px 0 0; }
+.ob-new .ob-f { margin-top: 16px; }
+.ob-f-req { margin-left: 2px; color: var(--text-faint); }
+.ob-new .ob-f-ta { min-height: 76px; }
+.ob-new .ob-f-pick .ob-type-ic, .ob-new .ob-f-pick .ob-cp { flex: none; }
+.ob-new .ob-f-pick:disabled { cursor: default; background: #FAFAF8; }
+/* the contract search: a glass, or the picked contract's mark, inside the field */
+.ob-cb { position: relative; }
+.ob-cb-in { padding-left: 34px; }
+.ob-cb-ic { position: absolute; left: 11px; top: 50%; translate: 0 -50%; display: grid; width: 16px; height: 16px; color: var(--text-faint); pointer-events: none; }
+.ob-cb-ic svg, .ob-cb-ic img { width: 16px; height: 16px; display: block; }
+.ob-cb-list { position: absolute; z-index: 5; left: 0; right: 0; top: calc(100% + 4px); max-height: 232px; overflow-y: auto; padding: 4px; border-radius: 10px; background: var(--surface); box-shadow: 0 0 0 1px #E8E4DF, 0 8px 24px rgba(20,20,19,.08); }
+.ob-cb-row { display: flex; align-items: center; gap: 8px; width: 100%; padding: 7px 8px; border: 0; border-radius: 7px; background: none; font: inherit; font-size: 13px; text-align: left; color: var(--text); cursor: pointer; }
+.ob-cb-row.is-at { background: var(--tint); }
+.ob-cb-row .ob-src-ic { width: 16px; height: 16px; flex: none; }
+.ob-cb-n { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ob-cb-s { flex: none; font-size: 12px; color: var(--text-faint); }
+.ob-cb-none { padding: 8px; font-size: 13px; color: var(--text-faint); }
+/* Counterparty and Responsible party: mark and name, no outline (1 Dec: "don't render like a pill") */
+.ob-org-logo { width: 15px; height: 15px; flex: none; border-radius: 3px; display: block; object-fit: contain; }
+
+/* evidence in a pop-up (1 Dec): the item as it came, its checks against the clause, the calls at the foot */
+.ob-evpop { display: flex; flex-direction: column; width: min(680px, calc(100vw - 32px)); max-height: calc(100vh - 120px); padding: 0; overflow: hidden; }
+.ob-evpop-h { display: flex; align-items: center; gap: 8px; padding: 14px 14px 12px 22px; border-bottom: 1px solid #F1EFEB; }
+.ob-evpop-src { font-size: 13px; color: var(--text-soft); }
+.ob-evpop-x { margin-left: auto; }
+.ob-evpop-b { overflow-y: auto; padding: 22px 30px 8px; }
+.ob-evpop-b .doc-h1 { font-family: var(--serif); font-weight: 400; font-size: 24px; line-height: 1.25; margin: 0 0 16px; }
+.ob-evpop-b .doc-p { font-size: 14px; line-height: 1.7; margin: 0 0 12px; }
+.ob-evpop-checks { margin: 18px 0 10px; padding-top: 14px; border-top: 1px solid #F1EFEB; }
+.ob-evpop-checks .ob-ev-checks { margin-left: 0; }
+.ob-evpop-f { display: flex; align-items: center; gap: 8px; padding: 12px 22px 16px; border-top: 1px solid #F1EFEB; }
+.ob-evpop-f .ob-next-link { margin-left: auto; }
+.ob-evpop-f .ob-evpop-done { margin-left: auto; }
+.ob-evpop-f .ob-next-link + .ob-evpop-done { margin-left: 8px; }
+/* reached from the Overview: the item flashes once where it sits */
+.ob-found.is-flash, .ob-ev-row.is-flash { animation: obEvFlash 1200ms var(--ease-out); }
+@keyframes obEvFlash { 0% { background: #FBF1CF; } 100% { background: var(--surface); } }
+.ob-evpop-checks .ob-check-w { display: none; }   /* the heading already names the clause */
+
+/* Overview, round 2 (1 Dec) ─ Contract cards: the list's hover card made whole, foldable to its top line */
+.ob-ctcs { display: grid; gap: 10px; }
+.ob-ctc { border-radius: 14px; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 1px 2px rgba(30, 25, 15, .04); overflow: hidden; }
+.ob-ctc-h { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 12px 10px 12px 16px; }
+.ob-ctc-n { min-width: 0; flex: 0 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0; border: 0; background: none; font: inherit; font-size: 14px; font-weight: 500; color: var(--text); text-align: left; cursor: pointer; }
+.ob-ctc-n:hover { text-decoration: underline; text-decoration-color: #D6D1C8; text-underline-offset: 3px; }
+.ob-ctc-h .ob-gov { margin-left: 0; flex: none; }
+.ob-ctc-h .ob-ev-date { margin-left: auto; }
+.ob-ctc-fold { display: grid; place-items: center; flex: none; width: 26px; height: 26px; border: 0; border-radius: 7px; background: none; color: var(--text-faint); cursor: pointer; transition: rotate var(--fast) var(--ease), background var(--fast) var(--ease); }
+.ob-ctc-fold:hover { background: var(--tint); color: var(--text); }
+.ob-ctc.is-folded .ob-ctc-fold { rotate: -90deg; }
+.ob-ctc-b { display: grid; grid-template-rows: 1fr; transition: grid-template-rows 220ms var(--ease); }
+.ob-ctc-b > div { min-height: 0; overflow: hidden; }
+.ob-ctc.is-folded .ob-ctc-b { grid-template-rows: 0fr; }
+.ob-ctc-cl { display: grid; gap: 2px; width: 100%; padding: 0 16px 14px 40px; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; }
+.ob-ctc-cl + .ob-ctc-cl { padding-top: 12px; border-top: 1px solid var(--line-soft); }
+.ob-ctc-ref { font-size: 12px; color: var(--text-faint); }
+.ob-ctc-cl .ob-ev-t { margin: 0; }
+.ob-ctc-cl:hover .ob-ev-t { color: var(--text); }
+
+/* Evidence cards: what it is and where it stands on top; what came with it; who, and when, at the foot */
+.ob-evcs { display: grid; gap: 10px; }
+.ob-evc { display: grid; gap: 10px; padding: 12px 16px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 1px 2px rgba(30, 25, 15, .04); cursor: pointer; outline: 0; transition: border-color var(--fast) var(--ease); }
+.ob-evc:hover, .ob-evc:focus-visible { border-color: var(--line-strong); }
+.ob-evc-h { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.ob-evc-h .rqp-pc-r { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ob-evc-st { flex: none; font-size: 11.5px; line-height: 18px; padding: 0 7px; border-radius: 5px; }
+.ob-evc-st.is-review { color: #8A5A0B; background: #FBF1DC; }
+.ob-evc-st.is-kept { color: #2E6B47; background: #E9F3EC; }
+.ob-evc-files { display: flex; flex-wrap: wrap; gap: 6px; margin-left: 36px; }
+.ob-evc-f { display: flex; align-items: center; gap: 8px; margin-left: 36px; font-size: 12.5px; color: var(--text-soft); }
+.ob-evc-av { width: 18px !important; height: 18px !important; flex: none; }
+.ob-evc-av .rqx-q { width: 11px; height: 11px; }
+.ob-evc-d { margin-left: auto; color: var(--text-faint); font-variant-numeric: tabular-nums; }
+
+/* round 3 (1 Dec): no cards on the Overview or in Evidence — rows divided by a hairline, as before */
+.ob-ctcs, .ob-evcs { gap: 0; }
+.ob-ctc, .ob-evc { border: 0; border-radius: 0; box-shadow: none; background: none; }
+.ob-ctc + .ob-ctc, .ob-evc + .ob-evc { border-top: 1px solid var(--line-soft); }
+.ob-ctc-h { padding: 12px 0; }
+.ob-ctc-cl { padding: 0 0 14px 24px; }
+.ob-ctc-cl + .ob-ctc-cl { border-top: 0; padding-top: 0; }
+.ob-evc { padding: 12px 0; gap: 6px; }
+.ob-evc:hover .rqp-pc-n, .ob-evc:focus-visible .rqp-pc-n { text-decoration: underline; text-decoration-color: #D6D1C8; text-underline-offset: 3px; }
+.ob-evc-t { margin: 0 0 0 36px; font-size: 13px; line-height: 1.55; color: var(--text-soft); }
+.ob-evc-x { display: grid; place-items: center; flex: none; width: 26px; height: 26px; margin-right: -4px; border: 0; border-radius: 7px; background: none; color: var(--text-faint); cursor: pointer; opacity: 0; transition: opacity var(--fast) var(--ease); }
+.ob-evc:hover .ob-evc-x, .ob-evc-x:focus-visible { opacity: 1; }
+.ob-evc-x:hover { background: var(--tint); color: var(--text); }
+.ob-evc-st.is-kept { color: #2E6B47; background: #E9F3EC; }
+/* the evidence form: where it came from as one line, then the fields */
+.ob-evf-src { display: flex; align-items: center; gap: 12px; margin-top: 16px; padding: 10px 12px; border-radius: 10px; background: #FAF9F6; }
+.ob-evf-files { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.ob-evf-att { display: inline-flex; align-items: center; gap: 4px; height: 30px; padding: 0 10px 0 8px; border: 1px dashed #DDD8D0; border-radius: 8px; background: none; font: inherit; font-size: 13px; color: var(--text-soft); cursor: pointer; }
+.ob-evf-att:hover { color: var(--text); border-color: #C9C3B9; }
+.ob-evf-att span { display: grid; }
+.ob-evf-no { display: block; margin: 18px 0 0 -8px; }
+.ob-evf-add { height: 28px; gap: 4px; padding: 0 10px 0 8px; font-size: 13px; }
+.ob-evf-add span { display: grid; }
+
+/* citations hang from their document (1 Dec, round 4): a thin line runs down from the file mark through a numbered
+   mark for each citation, so they read as parts of that document */
+.ob-ctc-b > div { position: relative; }
+.ob-ctc-cl { position: relative; padding: 0 0 16px 30px; }
+.ob-ctc-cl:last-child { padding-bottom: 14px; }
+.ob-ctc-num { position: absolute; left: -1px; top: 0; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%;
+  background: var(--surface); box-shadow: inset 0 0 0 1px #DDD8D0; font-size: 10.5px; font-weight: 600; line-height: 1; color: var(--text-soft); font-variant-numeric: tabular-nums; }
+.ob-ctc-cl::after { content: ''; position: absolute; left: 8px; top: 18px; bottom: 0; width: 1px; background: #E6E2DB; }
+.ob-ctc-cl:last-child::after { display: none; }
+.ob-ctc-cl:first-child::before { content: ''; position: absolute; left: 8px; top: -10px; height: 10px; width: 1px; background: #E6E2DB; }
+.ob-ctc-ref { line-height: 18px; }
+.ob-ctc-cl:hover .ob-ctc-num { box-shadow: inset 0 0 0 1px #D9A521; color: var(--text); }
+
+/* a citation in a sentence (1 Dec): the number in a soft round mark, as in Contract below; a click opens the clause */
+.ob-cites { display: inline-flex; gap: 3px; margin-left: 5px; vertical-align: 1px; }
+.ob-cite { display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px; border: 0; border-radius: 9px; background: #ECEAE5; font: inherit; font-size: 11px; font-weight: 500; line-height: 1; color: var(--text-soft); cursor: pointer; font-variant-numeric: tabular-nums; transition: background var(--fast) var(--ease), color var(--fast) var(--ease); }
+.ob-cite:hover { background: #FBEFC4; color: var(--text); }
+.ob-ctc-cl.is-flash { animation: obEvFlash 1200ms var(--ease-out); }
+/* round 5 (1 Dec): no line between citations ("doesn't need to be a timeline"); the number is the same mark as in the
+   summary, inside the column so nothing clips */
+.ob-ctc { overflow: visible; }
+.ob-ctc-cl::before, .ob-ctc-cl::after { display: none !important; }
+.ob-ctc-num { left: 0; top: 0; width: auto; min-width: 18px; height: 18px; padding: 0 5px; box-sizing: border-box; border-radius: 9px; background: #ECEAE5; box-shadow: none; font-size: 11px; font-weight: 500; color: var(--text-soft); }
+.ob-ctc-cl:hover .ob-ctc-num { box-shadow: none; background: #FBEFC4; color: var(--text); }
+.ob-ctc-cl { padding-left: 30px; }
+/* a citation is clickable, so it shows it (1 Dec): on hover the row takes a soft tint edge to edge, the number turns
+   to the highlight colour and the reference darkens; the row's box is widened so the text does not move */
+.ob-ctc-cl { margin: 0 -10px 4px; padding: 8px 10px 10px 40px; border-radius: 10px; transition: background var(--fast) var(--ease); }
+.ob-ctc-cl:last-child { margin-bottom: 8px; padding-bottom: 10px; }
+.ob-ctc-num { left: 10px; top: 8px; transition: background var(--fast) var(--ease), color var(--fast) var(--ease); }
+.ob-ctc-cl:hover, .ob-ctc-cl:focus-visible { background: #F7F5F0; outline: 0; }
+.ob-ctc-cl:hover .ob-ctc-ref, .ob-ctc-cl:focus-visible .ob-ctc-ref { color: var(--text-soft); }
+.ob-ctc-cl:focus-visible .ob-ctc-num { background: #FBEFC4; color: var(--text); }
+.ob-ctc-cl:active { background: #F1EEE7; }
+.ob-ctl .rqp-stage { height: 28px; }
+.ob-ctl .rqp-stage { margin-left: 6px; }   /* the same gap after Risk as after the owner */
+/* the fold's clip box takes the hover's 10px overhang too, so both rounded ends show (1 Dec) */
+.ob-ctc-b > div { margin: 0 -10px; padding: 0 10px; }
+/* every citation row has the same top padding, so its number sits on its reference line (the 2nd one sat 8px low) */
+.ob-ctc-cl + .ob-ctc-cl { padding-top: 8px; }
+
+/* option A (1 Dec): a document and its citations read as one unit through spacing and alignment alone.
+   The number sits under the file mark, the text lines up with the document's name, the citations sit close under
+   their document and each other, and the space and hairline between documents is larger. */
+.ob-ctc-h { padding: 12px 0 2px; }
+.ob-ctc-cl, .ob-ctc-cl + .ob-ctc-cl { margin: 0 -10px; padding: 6px 10px 6px 34px; }
+.ob-ctc-cl:last-child { margin-bottom: 10px; }
+.ob-ctc-num { left: 9px; top: 6px; }
+.ob-ctc + .ob-ctc { margin-top: 6px; padding-top: 12px; }
+/* the citation is its text only; the number sits on the first line */
+.ob-ctc-num { top: 8px; }
+.ob-ctc-cl .ob-ev-t { display: block; }
+
+/* round 6 (1 Dec, "still cluttered … needs to feel real"): the citations read like the contract itself.
+   Plain text at reading size; the sentence that binds is marked with a thin marker stroke, not a block; the number is a
+   quiet numeral in the file mark's column; the document line keeps only its name and date, the fold shows on hover. */
+.ob-ctc-cl .ob-ev-t { font-size: 14px; line-height: 1.7; color: var(--text-soft); }
+/* the binding sentence keeps the full highlight, as before (1 Dec: "I need highlight like before") */
+.ob-ctc-num { min-width: 16px; height: 20px; padding: 0; background: none; border-radius: 0; font-size: 12px; font-weight: 500; color: var(--text-faint); top: 7px; left: 10px; }
+.ob-ctc-cl:hover .ob-ctc-num, .ob-ctc-cl:focus-visible .ob-ctc-num { background: none; color: var(--text); }
+.ob-ctc-cl:hover, .ob-ctc-cl:focus-visible { background: #FAF8F4; }
+.ob-ctc-cl + .ob-ctc-cl { margin-top: 2px; }
+.ob-ctc-fold { opacity: 0; }
+.ob-ctc-h:hover .ob-ctc-fold, .ob-ctc.is-folded .ob-ctc-fold, .ob-ctc-fold:focus-visible { opacity: 1; }
+.ob-ctc-h { padding-bottom: 4px; }
+/* the summary's citation marks match: a quiet numeral on a pale ground */
+.ob-cite { background: #F0EEE9; color: var(--text-faint); }
+
+/* round 7 (1 Dec): the document line is Intake's Recent Documents row; the citations sit under it, lined up with the name */
+.ob-ctc-h.rqp-dc { padding: 10px 2px; gap: 12px; }
+.ob-ctc-h .rqp-pc-n { font-size: 13.5px; }
+.ob-ctc-h .ob-gov { margin-left: auto; }
+.ob-ctc-dots { flex: none; margin-left: 8px; }
+.ob-ctc-h .ob-gov + .ob-ctc-dots { margin-left: 8px; }
+.ob-ctc-h:not(:has(.ob-gov)) .ob-ctc-dots { margin-left: auto; }
+.ob-ctc-cl, .ob-ctc-cl + .ob-ctc-cl { padding-left: 48px; }
+.ob-ctc-num { left: 14px; width: 24px; min-width: 0; text-align: center; }
+.ob-ctc + .ob-ctc { margin-top: 4px; padding-top: 4px; }
+.ob-ctc-num { left: 12px; }   /* centred under the file tile (measured) */
+/* the fold chevron sits before the ⋯, always shown; the ⋯ follows it */
+.ob-ctc-h .ob-ctc-fold { opacity: 1; margin-left: auto; }
+.ob-ctc-h .ob-gov + .ob-ctc-fold { margin-left: 8px; }
+.ob-ctc-h .ob-gov { margin-left: auto; }
+.ob-ctc-h .ob-ctc-dots, .ob-ctc-h:not(:has(.ob-gov)) .ob-ctc-dots { margin-left: 0; }
+/* citation numbers in circles (1 Dec: "that's how people view citations") — the same mark in Reasoning and in Contract */
+.ob-ctc-num { left: 15px; top: 9px; width: 18px; height: 18px; min-width: 0; padding: 0; border-radius: 50%; background: #ECEAE5; font-size: 11px; font-weight: 500; line-height: 1; color: var(--text-soft); display: grid; place-items: center; }
+.ob-ctc-cl:hover .ob-ctc-num, .ob-ctc-cl:focus-visible .ob-ctc-num { background: #FBEFC4; color: var(--text); }
+.ob-cite { min-width: 18px; width: 18px; padding: 0; border-radius: 50%; background: #ECEAE5; color: var(--text-soft); }
+.ob-ctc-ic { width: 24px; height: 24px; flex: none; display: block; }
+/* the document row is clickable too, so it takes the same hover as a citation: a soft tint edge to edge, rounded;
+   the row's box widens by 10px each side so nothing inside moves (1 Dec) */
+.ob-ctc-h.rqp-dc { margin: 0 -10px; padding: 10px 10px; border-radius: 10px; transition: background var(--fast) var(--ease); }
+.ob-ctc-h.rqp-dc:hover, .ob-ctc-h.rqp-dc:focus-visible { background: #FAF8F4; outline: 0; }
+.ob-ctc-h.rqp-dc:hover .rqp-pc-n { text-decoration: none; }
+.ob-ctc-h.rqp-dc:active { background: #F1EEE7; }
+.ob-ctc-h.rqp-dc { padding-left: 12px; }   /* the icon stays centred over the citation circles (measured) */
+.ob-ctc-h .ob-ctc-fold { margin-right: -2px; }
+
+
+/* evidence rows, round 4 (1 Dec): one quiet mark; title and status; who and when; description; attachments */
+.ob-evc { display: grid; grid-template-columns: 24px minmax(0, 1fr); column-gap: 12px; align-items: start; padding: 14px 0; }
+.ob-ev-glyph { color: var(--text-faint); width: 24px; height: 22px; place-items: center; }
+.ob-ev-glyph svg { display: block; }
+.ob-evc-main { display: grid; gap: 4px; min-width: 0; }
+.ob-evc-h { display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 22px; }
+.ob-evc-n { flex: 1; min-width: 0; font-size: 14px; font-weight: 500; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ob-evc:hover .ob-evc-n, .ob-evc:focus-visible .ob-evc-n { text-decoration: underline; text-decoration-color: #D6D1C8; text-underline-offset: 3px; }
+.ob-evc:hover .rqp-pc-n { text-decoration: none; }
+.ob-evc-m { display: flex; align-items: center; font-size: 12.5px; color: var(--text-faint); min-width: 0; }
+.ob-evc-m .mt-sep { margin: 0 6px; }
+.ob-evc-t { margin: 4px 0 0; font-size: 13.5px; line-height: 1.6; color: var(--text-soft); }
+.ob-evc-files { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 0; }
+.ob-att { display: inline-flex; align-items: center; gap: 6px; height: 28px; max-width: 100%; padding: 0 10px 0 7px; border-radius: 8px; box-shadow: inset 0 0 0 1px #E8E4DF; background: var(--surface); font-size: 12.5px; color: var(--text); }
+.ob-att-ic { width: 15px; height: 15px; flex: none; }
+.ob-att-n { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ob-evc-x { margin-right: -6px; }
+
+/* evidence rows, round 5 (1 Dec): a 32px tile with the evidence's own kind; a tighter title block; attachments as light file tags */
+.ob-evk { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; background: #F4F2EE; color: #6E6A63; flex: none; }
+.ob-evk svg { display: block; }
+.ob-evk.is-file { background: #F8F6F2; }
+.ob-evk.is-file img { width: 18px; height: 18px; display: block; }
+.ob-evc { grid-template-columns: 32px minmax(0, 1fr); column-gap: 14px; padding: 16px 0; }
+.ob-evc-main { gap: 0; }
+.ob-evc-h { min-height: 20px; }
+.ob-evc-n { font-size: 14px; line-height: 20px; }
+.ob-evc-m { margin-top: 1px; font-size: 12.5px; line-height: 18px; }
+.ob-evc-t { margin: 8px 0 0; font-size: 13.5px; line-height: 1.55; color: var(--text-soft); }
+.ob-evc-files { margin: 10px 0 0; gap: 6px; }
+.ob-att { height: 26px; padding: 0 9px 0 6px; border-radius: 7px; background: #FAF9F6; box-shadow: inset 0 0 0 1px #ECE9E3; font-size: 12.5px; color: var(--text); }
+.ob-att-ic { width: 14px; height: 14px; }
+.ob-evc-st { align-self: flex-start; margin-top: 1px; }
+.ob-evc:hover .ob-evk { background: #EFECE6; }
+/* the form's source line uses the same tile */
+.ob-evf-src .ob-evk { width: 28px; height: 28px; border-radius: 8px; background: var(--surface); }
+/* evidence's own tile (1 Dec): the evidence mark in forest on a pale green, the same for every item */
+.ob-evk, .ob-evk.is-file { background: #EEF3EF; color: #2E6B47; }
+.ob-evc:hover .ob-evk { background: #E4EDE6; }
+/* evidence mark, round 3 (1 Dec): the Templates menu's paper tile and corner badge; no coloured tile behind it */
+.ob-evk.mx-way-tile, .ob-evk.mx-way-tile.is-file { width: 28px; height: 32px; border-radius: 0; background: none; color: inherit; place-items: center; }
+.ob-evc:hover .ob-evk.mx-way-tile { background: none; }
+.ob-evc:hover .ob-evk .mx-tile { border-color: var(--line-strong); }
+.ob-evc:hover .ob-evk .mx-way-badge { box-shadow: 0 0 0 1px var(--line-strong); }
+.ob-evk .mx-way-badge .pb-way-quill, .ob-evk .mx-way-badge .pb-way-quill svg { width: 9px; height: 9px; }
+.ob-evc { grid-template-columns: 28px minmax(0, 1fr); }
+.ob-evf-src .ob-evk.mx-way-tile { width: 28px; height: 32px; background: none; }
+.ob-evk .mx-way-badge { width: 15px; height: 15px; } .ob-evk .mx-way-badge svg { width: 9px; height: 9px; }   /* the envelope and bubble read at this size */
+
+/* round 8 (1 Dec): each document is a subtle card — the document row as its header, each citation its own row under a
+   hairline — and it folds to the header. Everything inside is set from the card's edge, so nothing overhangs. */
+.ob-ctcs { gap: 10px; }
+.ob-ctc { border: 1px solid #ECE9E3; border-radius: 12px; background: var(--surface); box-shadow: 0 1px 2px rgba(30, 25, 15, .04); overflow: hidden; }
+.ob-ctc + .ob-ctc { margin-top: 0; padding-top: 0; border-top: 1px solid #ECE9E3; }
+.ob-ctc-h.rqp-dc { margin: 0; padding: 12px 14px; border-radius: 0; }
+.ob-ctc-b > div { margin: 0; padding: 0; }
+.ob-ctc-cl, .ob-ctc-cl + .ob-ctc-cl { margin: 0; padding: 12px 16px 13px 50px; border-radius: 0; border-top: 1px solid #F1EFEB; }
+.ob-ctc-cl:last-child { margin-bottom: 0; padding-bottom: 13px; }
+.ob-ctc-num { left: 17px; top: 15px; }
+.ob-ctc-h.rqp-dc:hover, .ob-ctc-cl:hover { background: #FAF8F4; }
+.ob-ctc { box-shadow: none; }   /* no shadow on the contract card (1 Dec) */
+.ob-evk-page { display: grid; place-items: center; width: 28px; height: 32px; background: none !important; border-radius: 0; }
+.ob-evk-page svg { display: block; transition: transform var(--base) var(--ease-out); }
+.ob-evc:hover .ob-evk-page svg { transform: translateY(-1px); }
+.ob-evc:hover .ob-evk-page path:first-child { stroke: var(--line-strong); }
+
+/* evidence rows are clickable (1 Dec): on hover a soft tint sits behind the row, rounded and a little wider than the
+   column, inside the hairlines, so nothing moves; the page mark lifts as before */
+.ob-evc { position: relative; outline: 0; }
+.ob-evc::before { content: ''; position: absolute; inset: 5px -10px; border-radius: 10px; background: transparent; transition: background var(--fast) var(--ease); pointer-events: none; }
+.ob-evc:hover::before, .ob-evc:focus-visible::before { background: #FAF8F4; }
+.ob-evc:active::before { background: #F3F0EA; }
+.ob-evc > * { position: relative; }
+.ob-evc:hover .ob-evc-n, .ob-evc:focus-visible .ob-evc-n { text-decoration: none; }
+.ob-evc:hover .ob-att { box-shadow: inset 0 0 0 1px #E2DED6; background: var(--surface); }
+.ob-evst-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.ob-new .ob-f-grid--2 { grid-template-columns: 1fr 1fr; column-gap: 12px; }
+.ob-new .ob-f-grid--2 .ob-f { margin-top: 16px; }
+/* section actions that show on hover (1 Dec): Add New and View all at the heading's right */
+.ob-hacts { display: inline-flex; align-items: center; gap: 2px; opacity: 0; transition: opacity var(--fast) var(--ease); }
+.ob-hov:hover .ob-hacts, .ob-hacts:focus-within { opacity: 1; }
+.ob-hacts .rqv-all span { display: grid; }
+/* what changed, in a log line */
+.rqx-val { color: var(--text); font-weight: 500; }
+.ob-ev-empty { margin: 4px 0 0; }
+/* evidence empty state (1 Dec, round 2): a very light dashed box, one line, Add Evidence at the right */
+.ob-ev-empty { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 2px 0 0; padding: 10px 10px 10px 16px; border: 1px dashed #E9E5DE; border-radius: 10px; font-size: 13.5px; color: var(--text-faint); }
+.ob-ev-empty-b { margin-right: 0; color: var(--text-soft); }
+.ob-ev-empty-b span { display: grid; }
+.ob-ev-empty .ob-ev-empty-b { opacity: 1 !important; visibility: visible; }
+.ob-hov:hover .ob-hacts .rqv-all, .ob-hacts .rqv-all:focus-visible { opacity: 1; }   /* the hover actions on Contract and Evidence headings show (Intake hides .rqv-all outside .rqv-recent) */
+.ob-ev-empty { justify-content: center; gap: 6px; width: 100%; padding: 12px 16px; background: none; font: inherit; font-size: 13.5px; color: var(--text-soft); cursor: pointer; transition: background var(--fast) var(--ease), border-color var(--fast) var(--ease), color var(--fast) var(--ease); }
+.ob-ev-empty span { display: grid; }
+.ob-ev-empty:hover, .ob-ev-empty:focus-visible { background: #FAF8F4; border-color: #DDD8D0; color: var(--text); outline: 0; }
+.ob-ev-empty { box-sizing: border-box; height: 61px; padding-top: 0; padding-bottom: 0; border-radius: 12px; }   /* the same height and corners as a folded contract card (measured: 59 + 2px border) */
+.ob-evf-files .ob-evf-drop { flex: 1 1 100%; }
+.ob-new-f { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 22px 16px; border-top: 1px solid #F1EFEB; }
+
+/* the evidence form, lighter (1 Dec) */
+.ob-evf-h { padding: 18px 24px 0; border-bottom: 0; }
+.ob-evf-kicker { font-size: 12.5px; font-weight: 500; color: var(--text-faint); }
+.ob-evf { padding: 6px 24px 8px; }
+.ob-evf-name { display: block; width: 100%; padding: 0; border: 0; outline: 0; background: none; font-family: var(--serif); font-size: 22px; line-height: 1.3; color: var(--text); }
+.ob-evf-name::placeholder { color: #BDB8AF; }
+.ob-evf-desc { display: block; width: 100%; min-height: 44px; margin-top: 8px; padding: 0; border: 0; outline: 0; background: none; resize: none; overflow: hidden; font: inherit; font-size: 14px; line-height: 1.55; color: var(--text-soft); }
+.ob-evf-desc::placeholder { color: #BDB8AF; }
+.ob-evf-rows { display: grid; margin-top: 18px; }
+.ob-evf-row { display: grid; grid-template-columns: 88px minmax(0, 1fr); align-items: center; min-height: 38px; }
+.ob-evf-row.is-top { align-items: start; padding-top: 6px; }
+.ob-evf-row.is-top .ob-evf-l { padding-top: 5px; }
+.ob-evf-l { font-size: 13px; color: var(--text-faint); }
+/* the value buttons drop their boxes: a word with a chevron, tinted on hover */
+.ob-evf-row .ob-f-pick { width: auto; justify-self: start; height: 30px; padding: 0 6px 0 8px; margin-left: -8px; border: 0; border-radius: 7px; background: none; box-shadow: none; gap: 6px; font-size: 13.5px; }
+.ob-evf-row .ob-f-pick:hover, .ob-evf-row .ob-f-pick[aria-expanded="true"] { background: var(--tint); }
+.ob-evf-fv { min-width: 0; }
+.ob-evf-fv .ob-evf-files { gap: 6px; }
+.ob-evf-att--first { height: 28px; margin-left: -2px; border-style: dashed; }
+.ob-new-f { border-top: 0; padding: 8px 24px 20px; }
+.ob-evc .ob-evk-page { height: 39px; align-self: start; }   /* the page mark centred on the title and the name · date line together (measured: 39px block) */
+.ob-f-pick .mx-st-mi { display: grid; flex: none; }
+.ob-f-pick .mx-st-mi svg { width: 14px; height: 14px; display: block; }
+
+/* a citation's hover card (1 Dec): file mark, file name, signed date and clause, open; then the clause as written */
+.ob-hc:has(.ob-cc-h) { width: 440px; }
+.ob-cc-h { display: flex; align-items: center; gap: 12px; padding: 14px 12px 12px 16px; border-bottom: 1px solid var(--line-soft); }
+.ob-cc-ic { display: grid; place-items: center; width: 34px; height: 34px; flex: none; border-radius: 9px; box-shadow: inset 0 0 0 1px #ECE9E3; background: var(--surface); }
+.ob-cc-ic img { width: 20px; height: 20px; display: block; }
+.ob-cc-t { display: flex; flex-direction: column; min-width: 0; flex: 1; line-height: 1.35; }
+.ob-cc-n { font-size: 14px; font-weight: 500; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ob-cc-s { font-size: 12.5px; color: var(--text-faint); }
+.ob-cc-open { flex: none; }
+.ob-cc-b { margin: 0; padding: 14px 16px 16px; font-size: 14px; line-height: 1.75; color: var(--text-soft); }
+.ob-cc-no { font-size: 12px; color: var(--text-faint); margin-right: 2px; }
+.ob-cc-b b { font-weight: 600; color: var(--text); }
+.ob-evc-sti { display: inline-flex; align-items: center; gap: 6px; flex: none; font-size: 13px; color: var(--text); }
+.ob-evc-sti .mx-st-mi { display: grid; }
+.ob-evc-sti .mx-st-mi svg { width: 14px; height: 14px; display: block; }
+.ob-cc-ic { box-shadow: none; background: none; width: 24px; height: 28px; border-radius: 0; } .ob-cc-ic img { width: 24px; height: 24px; }   /* the file mark on its own, no box (1 Dec) */
+
+/* round 9 (1 Dec: "remove the box"): no card — the document row and its citations sit on the page, lined up with the
+   section; hover tints reach 10px past the column so nothing inside moves; a hairline only between documents */
+.ob-ctc { border: 0; border-radius: 0; background: none; overflow: visible; }
+.ob-ctc + .ob-ctc { border-top: 1px solid var(--line-soft); margin-top: 8px; padding-top: 8px; }
+.ob-ctc-h.rqp-dc { margin: 0 -10px; padding: 10px; border-radius: 10px; }
+.ob-ctc-b > div { margin: 0 -10px; padding: 0 10px; }
+.ob-ctc-cl, .ob-ctc-cl + .ob-ctc-cl { margin: 0 -10px; padding: 8px 10px 10px 46px; border-top: 0; border-radius: 10px; }
+.ob-ctc-cl:last-child { margin-bottom: 2px; }
+.ob-ctc-num { left: 13px; top: 11px; }
+
+/* round 10 (1 Dec): only the citations sit in a box — subtle, set in to the document's name, and joined to the file
+   mark by a thin elbow line so they read as part of that document */
+.ob-ctc-b > div { margin: 0 -10px; padding: 0 10px 2px; }
+.ob-ctc-box { position: relative; margin: 2px 0 6px 36px; border: 1px solid #EEEBE5; border-radius: 10px; background: #FCFBF9; }
+.ob-ctc-box::before { content: ''; position: absolute; left: -24px; top: -10px; width: 18px; height: 31px; border-left: 1px solid #DDD8D0; border-bottom: 1px solid #DDD8D0; border-bottom-left-radius: 8px; pointer-events: none; }
+.ob-ctc-box .ob-ctc-cl, .ob-ctc-box .ob-ctc-cl + .ob-ctc-cl { margin: 0; padding: 10px 16px 11px 42px; border-radius: 0; }
+.ob-ctc-box .ob-ctc-cl + .ob-ctc-cl { border-top: 1px solid #F0EDE7; }
+.ob-ctc-box .ob-ctc-cl:first-child { border-radius: 9px 9px 0 0; }
+.ob-ctc-box .ob-ctc-cl:last-child { border-radius: 0 0 9px 9px; margin-bottom: 0; }
+.ob-ctc-box .ob-ctc-cl:only-child { border-radius: 9px; }
+.ob-ctc-box .ob-ctc-num { left: 13px; top: 13px; }
+.ob-ctc-box .ob-ctc-cl:hover, .ob-ctc-box .ob-ctc-cl:focus-visible { background: #F6F3EE; }
+.ob-ctc-box::before { top: -17px; height: 40px; }   /* from just under the file mark to the first citation number (measured) */
+.ob-ctc-box::before { display: none; }   /* no connecting line (1 Dec: "remove") */
+
+/* round 11 (1 Dec): the citation box runs end to end, and a small notch on its top edge, under the file mark,
+   makes it read as opening out of the document */
+.ob-ctc-box { margin: 8px 0 6px; }
+.ob-ctc-box::after { content: ''; position: absolute; left: 7px; top: -6px; width: 10px; height: 10px; background: #FCFBF9; border-left: 1px solid #EEEBE5; border-top: 1px solid #EEEBE5; border-top-left-radius: 2px; transform: rotate(45deg); pointer-events: none; }
+.ob-ctc-box .ob-ctc-cl, .ob-ctc-box .ob-ctc-cl + .ob-ctc-cl { padding-left: 36px; }
+.ob-ctc-box .ob-ctc-num { left: 8px; }
+.ob-ctc-box .ob-ctc-cl:first-child:hover { background: linear-gradient(#F6F3EE, #F6F3EE); }
+.ob-ctc-box .ob-ctc-cl, .ob-ctc-box .ob-ctc-cl + .ob-ctc-cl { padding-left: 35px; }   /* text on the document name, allowing for the 1px border (measured) */
+.ob-evc { grid-template-columns: 24px minmax(0, 1fr); column-gap: 12px; } .ob-evc .ob-evk-page { width: 24px; }   /* evidence text starts where the document name does (1 Dec) */
+.ob-rqa .rqx-b { padding-left: 2px; }   /* activity text on the same edge as the document name and evidence (measured) */
+/* the notch, crisp (1 Dec): two stacked border triangles — the outline, then the fill 1px inside it — instead of a
+   rotated square, which blurs. Centred under the file mark (x = 12px) */
+.ob-ctc-box::after, .ob-ctc-box::before { content: ''; display: block; position: absolute; width: 0; height: 0; background: none; transform: none; border-radius: 0; pointer-events: none; }
+.ob-ctc-box::after { left: 5px; top: -7px; border-left: 7px solid transparent; border-right: 7px solid transparent; border-bottom: 7px solid #E6E2DB; border-top: 0; }
+.ob-ctc-box::before { left: 6px; top: -6px; height: 0; width: 0; border-left: 6px solid transparent; border-right: 6px solid transparent; border-bottom: 6px solid #FCFBF9; border-top: 0; z-index: 1; }
+.ob-ctc-box::before { top: -5px; }   /* the fill covers the box border under the notch, so the notch opens into the box */
+/* the notch, round 3 (1 Dec): drawn as one small SVG — a 1px outline in the box border's own colour, filled with the
+   box's own colour — so its edge matches the box border in width and tone; the fill covers the border under the gap */
+.ob-ctc-box::before { display: none; }
+.ob-ctc-box::after { left: 5px; top: -7px; width: 14px; height: 8px; border: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8' viewBox='0 0 14 8'%3E%3Cpath d='M0 8 L7 1 L14 8 Z' fill='%23FCFBF9'/%3E%3Cpath d='M0.5 8 L7 1.5 L13.5 8' fill='none' stroke='%23EEEBE5' stroke-width='1'/%3E%3C/svg%3E") no-repeat; }
+.ob-ctc-box::after { left: 29px; }   /* the point sits where the file name starts (x = 36px), not under the icon (1 Dec) */
+/* a larger notch (1 Dec): 20 × 11, point still where the file name starts */
+.ob-ctc-box::after { left: 26px; top: -10px; width: 20px; height: 11px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='11' viewBox='0 0 20 11'%3E%3Cpath d='M0 11 L10 1 L20 11 Z' fill='%23FCFBF9'/%3E%3Cpath d='M0.5 11 L10 1.5 L19.5 11' fill='none' stroke='%23EEEBE5' stroke-width='1'/%3E%3C/svg%3E") no-repeat; }
+/* wider, not taller (1 Dec: "width wise"): 24 × 9, point still where the file name starts */
+.ob-ctc-box::after { left: 24px; top: -8px; width: 24px; height: 9px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='9' viewBox='0 0 24 9'%3E%3Cpath d='M0 9 L12 1 L24 9 Z' fill='%23FCFBF9'/%3E%3Cpath d='M0.5 9 L12 1.4 L23.5 9' fill='none' stroke='%23EEEBE5' stroke-width='1'/%3E%3C/svg%3E") no-repeat; }
+/* notch, round 5 (1 Dec): narrower (18px), a rounded tip, and the outline ends on the box border's centre line
+   (y = 8.5) so nothing pokes past it; the fill covers the border between the two ends */
+.ob-ctc-box::after { left: 27px; top: -8px; width: 18px; height: 9px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='9' viewBox='0 0 18 9'%3E%3Cpath d='M1 9 L7.2 3.3 Q9 1.7 10.8 3.3 L17 9 Z' fill='%23FCFBF9'/%3E%3Cpath d='M0.5 8.5 L7.2 3.1 Q9 1.5 10.8 3.1 L17.5 8.5' fill='none' stroke='%23EEEBE5' stroke-width='1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat; }
+/* the outline stops at the top edge of the box border (y = 8) with flat ends, so nothing shows below the border */
+.ob-ctc-box::after {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='9' viewBox='0 0 18 9'%3E%3Cpath d='M0.8 9 L0.8 8 L7.2 3.3 Q9 1.7 10.8 3.3 L17.2 8 L17.2 9 Z' fill='%23FCFBF9'/%3E%3Cpath d='M0.3 8.2 L7.2 3.1 Q9 1.5 10.8 3.1 L17.7 8.2' fill='none' stroke='%23EEEBE5' stroke-width='1' stroke-linecap='butt' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat; }
+.ob-ctc-cl .ob-ev-t { font-size: 13px; line-height: 1.7; }   /* smaller than the file name (13.5px) (1 Dec) */
+
+.ob-evc-sti { font-size: 12.5px; color: var(--text-soft); }
+.ob-ctc-h .rqp-pc-r .mt-sep { margin: 0 6px; }
+.ob-ctc-box::after { left: calc(var(--notch-x, 36px) - 9px); }   /* centred under "N citations" */
+/* the round green evidence mark: 28px, soft green, the tick in the house green; centred on title + name · date */
+.ob-evk-round { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #E8F2EB; color: #2E7D4F; box-shadow: inset 0 0 0 1px #D5E7DA; }
+.ob-evk-round svg { display: block; }
+.ob-evc { grid-template-columns: 28px minmax(0, 1fr); column-gap: 12px; }
+.ob-evc .ob-evk-round { margin-top: 5.5px; }
+.ob-evc:hover .ob-evk-round { background: #E0EEE4; }
+/* round mark as status: 24px so the text column starts where the document name does */
+.ob-evk-round { width: 24px; height: 24px; cursor: pointer; transition: background var(--fast) var(--ease), box-shadow var(--fast) var(--ease); }
+.ob-evk-round.is-accepted { background: #E8F2EB; color: #2E7D4F; box-shadow: inset 0 0 0 1px #D5E7DA; }
+.ob-evk-round.is-review { background: #FBF3E2; color: #B7791F; box-shadow: inset 0 0 0 1px #F1E2C2; }
+.ob-evk-round.is-rejected { background: #F3F1ED; color: #9A968E; box-shadow: inset 0 0 0 1px #E6E2DB; }
+.ob-evk-round:hover, .ob-evk-round[aria-expanded="true"], .ob-evk-round:focus-visible { outline: 0; box-shadow: inset 0 0 0 1px currentColor; }
+.ob-evc { grid-template-columns: 24px minmax(0, 1fr); column-gap: 12px; }
+.ob-evc .ob-evk-round { margin-top: 7.5px; }
+.ob-evf-src .ob-evk-round { cursor: default; }
+/* solid round marks (1 Dec): the status colour fills the circle; the sign inside is white */
+.ob-evk-round.is-accepted { background: #2E7D4F; color: #fff; box-shadow: none; }
+.ob-evk-round.is-review { background: #C88A1E; color: #fff; box-shadow: none; }
+.ob-evk-round.is-rejected { background: #A39E95; color: #fff; box-shadow: none; }
+.ob-evk-round:hover, .ob-evk-round[aria-expanded="true"], .ob-evk-round:focus-visible { box-shadow: 0 0 0 3px rgba(46, 125, 79, .14); }
+.ob-evk-round.is-review:hover, .ob-evk-round.is-review[aria-expanded="true"] { box-shadow: 0 0 0 3px rgba(200, 138, 30, .16); }
+.ob-evk-round.is-rejected:hover, .ob-evk-round.is-rejected[aria-expanded="true"] { box-shadow: 0 0 0 3px rgba(163, 158, 149, .2); }
+.ob-evc:hover .ob-evk-round.is-accepted { background: #2A7349; }
+
+/* "N citations ⌄" at the right of the document row (1 Dec): opens and closes the citations; the notch points at it */
+.ob-ctc-toggle { display: inline-flex; align-items: center; gap: 4px; flex: none; height: 28px; margin-left: auto; padding: 0 6px 0 9px; border: 0; border-radius: 7px; background: none; font: inherit; font-size: 12.5px; color: var(--text-soft); cursor: pointer; transition: background var(--fast) var(--ease), color var(--fast) var(--ease); }
+.ob-ctc-toggle:hover, .ob-ctc-toggle:focus-visible { background: #EFECE6; color: var(--text); outline: 0; }
+.ob-ctc-chev { display: grid; color: var(--text-faint); transition: rotate var(--fast) var(--ease); }
+.ob-ctc.is-folded .ob-ctc-chev { rotate: -90deg; }
+.ob-ctc-h .ob-gov + .ob-ctc-toggle { margin-left: 8px; }
+.ob-ctc-h .ob-gov { margin-left: auto; }
+.ob-ctc-h .ob-ctc-toggle { margin-left: auto; }
+.ob-ctc-h .ob-ctc-dots { margin-left: 2px; flex: none; }
+.ob-ctc-toggle[aria-expanded="true"] { color: var(--text); }
+/* the status icon itself is the mark: no filled disc behind it */
+.ob-evk-round, .ob-evk-round.is-accepted, .ob-evk-round.is-review, .ob-evk-round.is-rejected { background: none; box-shadow: none; }
+.ob-evk-round.is-accepted { color: #2E7D4F; } .ob-evk-round.is-review { color: #B7791F; } .ob-evk-round.is-rejected { color: #9A968E; }
+.ob-evk-round svg { width: 24px; height: 24px; }
+.ob-evk-round:hover, .ob-evk-round[aria-expanded="true"], .ob-evk-round:focus-visible { box-shadow: 0 0 0 3px #F1EEE8; }
+.ob-evc:hover .ob-evk-round.is-accepted { background: none; }
+/* closed means closed (1 Dec: "weirdly cutting off"): no padding left showing a sliver, and the box (with its notch)
+   hidden once the fold has finished; it shows at once when opened */
+.ob-ctc.is-folded .ob-ctc-b > div { padding-top: 0; padding-bottom: 0; }
+.ob-ctc .ob-ctc-box { visibility: visible; transition: visibility 0s; }
+.ob-ctc.is-folded .ob-ctc-box { visibility: hidden; transition: visibility 0s 220ms; }
+.ob-ctc + .ob-ctc { margin-top: 2px; padding-top: 2px; }   /* equal space above and below the hairline between documents */
+.ob-src-mark { display: grid; place-items: center; width: 16px; height: 16px; color: var(--text-soft); }
+img.ob-src-mark { display: block; }
+.ob-evf-att:focus { outline: 0; }
+.ob-evf-att:focus-visible { box-shadow: 0 0 0 3px #F1EEE8; }
+.ob-ctcs { gap: 0; } .ob-ctc + .ob-ctc { margin-top: 0; padding-top: 0; }   /* the hairline sits midway: each row keeps its own 10px above and below (measured) */
+.ob-evc::before { inset: 0; border-radius: 0; }   /* the hover fills the row edge to edge, from hairline to hairline (1 Dec) */
+.ob-ctc-h.rqp-dc { margin: 0; padding: 10px 0; width: 100%; box-sizing: border-box; border-radius: 0; }   /* hover fills the row edge to edge, like evidence rows (1 Dec) */
+
+/* Suggested (1 Dec): a quiet tag after the title of anything Clavia found that nobody has decided on yet */
+.ob-sugg { display: inline-flex; align-items: center; gap: 4px; flex: none; height: 20px; padding: 0 7px 0 6px; border-radius: 6px; background: #F3F1EC; font-size: 11.5px; font-weight: 500; color: var(--text-soft); }
+.ob-sugg-ic { display: grid; width: 10px; height: 10px; color: #C9A24B; }
+.ob-sugg-ic svg { width: 10px; height: 10px; display: block; }
+.ob-evc-h .ob-evc-n { flex: 0 1 auto; }
+.ob-evc-h::after { content: ''; flex: 1; }
+
+/* Fetched from (1 Dec): a mini card of the Slack message or Outlook email a suggestion came from */
+.ob-fetch { display: grid; gap: 4px; min-width: 0; padding: 10px 12px 12px; border: 1px solid #ECE9E3; border-radius: 10px; background: #FCFBF9; }
+.ob-fetch-h { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.ob-fetch-ic { width: 16px; height: 16px; flex: none; display: block; }
+.ob-fetch-where { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; color: var(--text-soft); }
+.ob-fetch-where b { font-weight: 500; color: var(--text); }
+.ob-fetch-open { display: grid; place-items: center; flex: none; width: 24px; height: 24px; margin: -3px -4px -3px 0; border: 0; border-radius: 6px; background: none; color: var(--text-faint); cursor: pointer; }
+.ob-fetch-open:hover { background: var(--tint); color: var(--text); }
+.ob-fetch-m { display: flex; align-items: center; padding-left: 24px; font-size: 12px; color: var(--text-faint); }
+.ob-fetch-m .mt-sep { margin: 0 6px; }
+.ob-fetch-q { margin: 4px 0 0 24px; padding-left: 10px; border-left: 2px solid #E6E2DB; font-size: 13px; line-height: 1.55; color: var(--text-soft); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ob-fetch-files { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 0 24px; }
+.ob-fetch .ob-att { background: var(--surface); }
+.ob-fetch-m { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Fetched from, lighter (1 Dec: "too cluttered … touching above and bottom"): room above and below; one line for
+   where/who/when; the quote one line, no rule; the open arrow only on hover */
+.ob-evf-row:has(.ob-fetch) { padding: 8px 0 10px; }
+.ob-fetch { gap: 3px; padding: 10px 12px; }
+.ob-fetch-where { font-size: 13px; }
+.ob-fetch-by { color: var(--text-faint); font-weight: 400; }
+.ob-fetch-m { padding-left: 24px; font-size: 12px; }
+.ob-fetch-q { margin: 2px 0 0 24px; padding-left: 0; border-left: 0; font-size: 13px; color: var(--text-soft); -webkit-line-clamp: 1; }
+.ob-fetch-files { margin-top: 6px; }
+.ob-fetch-open { opacity: 0; transition: opacity var(--fast) var(--ease); }
+.ob-fetch:hover .ob-fetch-open, .ob-fetch-open:focus-visible { opacity: 1; }
+.ob-evc-src { display: inline-flex; align-items: center; gap: 5px; color: var(--text-soft); }
+.ob-evc-src img { width: 13px; height: 13px; display: block; }
+
+/* the evidence form, roomier (1 Dec: "cluttered … make it a little bigger") */
+.ob-new:has(.ob-evf) { width: min(640px, calc(100vw - 32px)); }
+.ob-evf-h { padding: 22px 28px 0; }
+.ob-evf { padding: 6px 28px 6px; }
+.ob-evf-desc { min-height: 0; }
+.ob-evf-rows { margin-top: 22px; row-gap: 4px; }
+.ob-evf-row { grid-template-columns: 112px minmax(0, 1fr); min-height: 40px; }
+.ob-evf-row:has(.ob-fetch) { padding: 6px 0 8px; }
+.ob-new-f:has(~ *), .ob-new:has(.ob-evf) .ob-new-f { padding: 14px 28px 24px; }
+.ob-att--x { padding-right: 4px; }
+.ob-att--x .rqx-file-x { display: grid; place-items: center; width: 20px; height: 20px; margin-left: 2px; border: 0; border-radius: 5px; background: none; color: var(--text-faint); cursor: pointer; }
+.ob-att--x .rqx-file-x:hover { background: var(--tint); color: var(--text); }
+
+/* Suggested, stronger (1 Dec: "getting lost"): amber fill and hairline, darker word, at the right end of the title row */
+.ob-sugg { height: 22px; padding: 0 8px 0 7px; gap: 5px; border-radius: 6px; background: #FCF3DF; box-shadow: inset 0 0 0 1px #F0DDB0; font-size: 12px; font-weight: 500; color: #855A12; margin-left: auto; }
+.ob-sugg-ic { width: 11px; height: 11px; color: #C9921F; }
+.ob-sugg-ic svg { width: 11px; height: 11px; }
+.ob-evc-h:has(.ob-sugg)::after { display: none; }
+.ob-evc-h:has(.ob-sugg) .ob-evc-n { flex: 0 1 auto; min-width: 0; }
+/* the status mark on a card's hover (1 Dec: "looking weird"): no green disc behind an amber or grey ring;
+   the mark stays as it is, and only hovering the mark itself shows the soft neutral halo */
+.ob-evc:hover .ob-evk-round, .ob-evc:hover .ob-evk-round.is-review, .ob-evc:hover .ob-evk-round.is-rejected { background: none; }
+/* the Obligation column leads (1 Dec: "should be bigger"): 20px between columns before anything gives way */
+.ob-list .pb-table { --pb-gap-min: 20; }
+
+/* the found message opens in place (2 Dec): the card is the button; the whole email folds open under its header */
+.ob-fetch.is-expandable { cursor: pointer; transition: border-color var(--fast) var(--ease); }
+.ob-fetch.is-expandable:hover { border-color: #E2DED7; }
+.ob-fetch-tog { display: grid; place-items: center; flex: none; width: 24px; height: 24px; margin: -3px -4px -3px 0; border: 0; border-radius: 6px; background: none; color: var(--text-faint); cursor: pointer; transition: transform 200ms var(--ease), opacity var(--fast) var(--ease); opacity: 0; }
+.ob-fetch-tog:hover { background: var(--tint); color: var(--text); }
+.ob-fetch:hover .ob-fetch-tog, .ob-fetch-tog:focus-visible, .ob-fetch.is-open .ob-fetch-tog { opacity: 1; }
+.ob-fetch.is-open .ob-fetch-tog { transform: rotate(180deg); }
+.ob-fetch-full { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 240ms cubic-bezier(.2,0,0,1); }
+.ob-fetch-full > div { overflow: hidden; min-height: 0; padding-left: 24px; }
+.ob-fetch.is-open .ob-fetch-full { grid-template-rows: 1fr; }
+.ob-fetch.is-open .ob-fetch-q { display: none; }
+.ob-fetch-hd { margin: 2px 0 8px; font-size: 12px; color: var(--text-faint); }
+.ob-fetch-p { margin: 0 0 8px; font-size: 13px; line-height: 1.55; color: var(--text); white-space: pre-line; cursor: text; }
+.ob-fetch-p:last-child { margin-bottom: 2px; }

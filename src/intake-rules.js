@@ -42,8 +42,11 @@ function mxRules() {
     d.rulesChanV = 1; save(); }
   return d.rules;
 }
-const mxRuleWhen = (rule) => { const t = rule.when.map(([f, v]) => MX_RULE_FIELDS[f].say(v)).join(' and ') || 'every request'; return t[0].toUpperCase() + t.slice(1); };
-const mxRuleThen = (rule) => [rule.assign ? `${rule.assign} has it` : null, MX_RULE_HANDLING[rule.handle].say, `due in ${mxPlural(rule.dueIn, 'working day')}`].filter(Boolean).join(' · ');
+const mxRuleWhen = (rule) => { if (rule.say) return rule.say; const t = rule.when.map(([f, v]) => MX_RULE_FIELDS[f].say(v)).join(' and ') || 'every request'; return t[0].toUpperCase() + t.slice(1); };
+/* a rule sends work to a person or a team (23 Nov); the team picks by workload */
+const rxRuleTeam = (rule) => (typeof RX_ON !== 'undefined' && RX_ON && rule.team) ? rxData().teams.find(t => t.id === rule.team) : null;
+const RX_METHOD = { load: 'by workload', turn: 'in turn', lead: 'lead first' };
+const mxRuleThen = (rule) => rule.acts && typeof rrSayActs === 'function' ? rrSayActs(rule.acts) : [rxRuleTeam(rule) ? `the ${rxRuleTeam(rule).name} team has it, ${RX_METHOD[rxRuleTeam(rule).method]}` : rule.assign ? `${rule.assign} has it` : null, MX_RULE_HANDLING[rule.handle].say, `due in ${mxPlural(rule.dueIn, 'working day')}`].filter(Boolean).join(' · ');
 
 /* what a request looks like to a rule */
 function mxRuleFacts(r) {
@@ -67,6 +70,8 @@ function mxRuleFits(rule, r) {
 /* the first rule that is on and fits */
 function mxRuleFor(r) {
   if (!INTAKE_FX.rules) return null;
+  /* enterprise routing (23 Nov): the rules or the flow, whichever is in use */
+  if (typeof RR_ON !== 'undefined' && RR_ON) return rrAsRule(rrRoute(r));
   return mxRules().find(rule => rule.on && mxRuleFits(rule, r)) || null;
 }
 /* the NDA self-serve flow asks the rules whether Clavia may finish an NDA on its own */
@@ -79,12 +84,25 @@ function mxRuleLetsClaviaFinish(facts) {
 /* a new request meets the rules once, as it arrives */
 function mxApplyRules(r) {
   const rule = mxRuleFor(r);
-  if (!rule) return;
+  /* by workload (23 Nov): no request waits for someone to raise a hand */
+  const auto = typeof RX_ON !== 'undefined' && RX_ON && rxData().mode === 'auto';
+  if (!rule) {
+    if (auto && !r.resolvedBy) { const p = rxAssign(r, null);
+      if (p) mxLog(r, { who: 'Clavia', ev: 'clavia', what: `assigned this to ${p.name} by workload`, rule: `${r.type}, ${p.pts} ${p.pts === 1 ? 'point' : 'points'}. ${rxWhy(p)}` }); }
+    return;
+  }
   mxIntake();                                    // its story so far is written before the rule adds to it
   const due = new Date(); let n = rule.dueIn;
   while (n > 0) { due.setDate(due.getDate() + 1); if (due.getDay() % 6) n--; }
   due.setHours(17, 0, 0, 0);
   r.due = due.toISOString(); r.handling = rule.handle; r.ruleId = rule.id;
+  if (auto && rule.handle !== 'clavia') {
+    const p = rxAssign(r, rule);
+    mxLog(r, { who: 'Clavia', ev: 'clavia', what: `assigned this to ${p.name} using the “${rule.name}” rule`,
+      rule: `${mxRuleWhen(rule)} → ${mxRuleThen(rule)}. ${p.pts} ${p.pts === 1 ? 'point' : 'points'}. ${rxWhy(p)}`.replace(/\. $/, '') });
+    if (typeof rrApplyExtras === 'function') rrApplyExtras(r, rule);
+    return;
+  }
   if (rule.assign) r.attorney = rule.assign;
   mxLog(r, { who: 'Clavia', ev: 'clavia', what: rule.assign ? `assigned this to ${rule.assign} using the “${rule.name}” rule` : `took this on using the “${rule.name}” rule`,
     rule: `${mxRuleWhen(rule)} → ${mxRuleThen(rule)}` });
@@ -183,8 +201,17 @@ function mxRuleDialog(rule, done) {
       f.when.push([free, []]); paintConds(); sync(); } }, f.when.length ? 'Add a condition' : 'Add a condition (with none, every request fits)'));
   };
   const who = h('span', {});
-  const paintWho = () => who.replaceChildren(pick(f.assign ? h('span', { class: 'mx-rule-who' }, mxFace(f.assign), f.assign) : 'No one: leave it in Unassigned',
-    (a) => mxPersonPicker(a, [{ name: 'No one', role: 'Leave it in Unassigned' }, ...MX_LEGAL], (p) => { f.assign = p.name === 'No one' ? null : p.name; paintWho(); sync(); }), !f.assign));
+  /* a team or a person (23 Nov): a team picks within itself, by workload, in turn or lead first */
+  const rxOn = typeof RX_ON !== 'undefined' && RX_ON;
+  const teamOf = () => rxOn && f.team ? rxData().teams.find(t => t.id === f.team) : null;
+  const paintWho = () => who.replaceChildren(pick(teamOf() ? h('span', { class: 'mx-rule-who' }, h('span', { class: 'rx-team-mk', html: MI(ST2_IC.people) }), `${teamOf().name} team`, h('span', { class: 'rx-faint' }, RX_METHOD[teamOf().method]))
+      : f.assign ? h('span', { class: 'mx-rule-who' }, mxFace(f.assign), f.assign) : rxOn ? 'Whoever has the most room' : 'No one: leave it in Unassigned',
+    (a) => rxOn ? menu(a, [
+      ...rxData().teams.map(t => ({ label: `${t.name} team`, html: `<span class="rx-mi">${MI(ST2_IC.people)}</span>`, tick: f.team === t.id, run: () => { f.team = t.id; f.assign = null; paintWho(); sync(); } })),
+      { rule: true },
+      { label: 'A person…', icon: 'person', run: () => setTimeout(() => mxPersonPicker(a, MX_LEGAL, (p) => { f.assign = p.name; f.team = null; paintWho(); sync(); }), 0) },
+      { label: 'Whoever has the most room', html: `<span class="rx-mi">${MI(ST2_IC.load)}</span>`, tick: !f.team && !f.assign, run: () => { f.team = null; f.assign = null; paintWho(); sync(); } }])
+      : mxPersonPicker(a, [{ name: 'No one', role: 'Leave it in Unassigned' }, ...MX_LEGAL], (p) => { f.assign = p.name === 'No one' ? null : p.name; paintWho(); sync(); }), !f.assign && !teamOf()));
   const how = h('div', { class: 'mx-rule-how', role: 'radiogroup', 'aria-label': 'Handled by' });
   const paintHow = () => how.replaceChildren(...Object.entries(MX_RULE_HANDLING).map(([k, x]) =>
     h('button', { class: 'mx-rule-opt' + (f.handle === k ? ' is-on' : ''), type: 'button', role: 'radio', 'aria-checked': String(f.handle === k),

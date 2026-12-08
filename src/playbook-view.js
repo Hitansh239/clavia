@@ -96,7 +96,7 @@ function pbEnsureVersions(pb) {
 function pbBump(pb, meta, change) {
   change?.(pb);
   pbTouch(pb);
-  pb.versions.push({ when: 'Just now', by: 'Assistant', ...meta, snap: pbSnap(pb) });
+  pb.versions.push({ when: 'Just now', at: new Date().toISOString(), by: 'Assistant', ...meta, snap: pbSnap(pb) });
   pb.version = pb.versions.length;
   pb.synced = pb.versions.length;
   save();
@@ -432,12 +432,12 @@ function pbPublishPop(pb, anchor, repaint) {
     h('div', { class: 'pb-pub-acts' },
       already
         ? h('button', { class: 'btn btn-quiet', type: 'button', onclick: () => {
-            closeMenu(); pb.status = 'draft'; pb.published = null; pbTouch(pb); save();
+            closeMenu(); pb.status = 'draft'; pb.published = null; pbTouch(pb); pbLog(pb, { ev: 'unpublish', what: `unpublished ${v}` });
             repaint(); PB.repaintList?.(); pbToast(`Unpublished. Reviews no longer use this playbook.`);
           } }, 'Unpublish')
         : h('button', { class: 'btn btn-quiet', type: 'button', onclick: () => closeMenu() }, 'Cancel'),
       already ? null : h('button', { class: 'btn btn--primary', type: 'button', onclick: () => {
-        closeMenu(); pb.status = 'live'; pb.published = last; pbTouch(pb); save();
+        closeMenu(); pb.status = 'live'; pb.published = last; pbTouch(pb); pbLog(pb, { ev: 'publish', what: `published ${v}` });
         repaint(); PB.repaintList?.(); pbToast(`${v} is published.`);
       } }, `Publish ${v}`)));
   document.body.append(el);
@@ -558,6 +558,7 @@ function pbRender(a) {
       return h('div', { class: 'pbv-idx-group' }, head, items);
     }));
     wasOpen = nowOpen;
+    paintIdxCount();
     markCurrent();
     syncIdxFold();
     if (hl.q) queueHits();
@@ -625,15 +626,32 @@ function pbRender(a) {
     renaming = true;
     input.focus(); input.select();
   }
-  const idx = h('aside', { class: 'pbv-idx' + (PB.idxHidden ? ' is-hidden' : '') },
-    h('div', { class: 'pbv-idx-head' },
-      h('span', { class: 'pbv-cap' }, 'Clauses'),
-      h('span', { class: 'pb-grow' }),
-      idxFoldBtn,
-      h('button', { class: 'pbv-icon', type: 'button', 'aria-label': 'Hide the clause list',
-        'data-tip': 'Hide Clause List', html: PBV_PANEL,
-        onclick: () => showList(false) })),
-    idxList);
+  /* the side's three tabs (19 Nov), as a template's: the Clauses outline as it was, the playbook's Details,
+     and its Activity. The fold handle on the side's edge replaces the hide and show buttons. */
+  /* the outline's header (25 Nov): "Sections" and a count, the way the page says "Clauses 25",
+     rather than a faint line of figures hanging over the list */
+  const idxCount = h('span', { class: 'pbv-count' });
+  const paintIdxCount = () => { const n = src.clauses.length, g = groups().length;
+    idxCount.textContent = String(g);
+    idxCount.dataset.tip = `${g} ${g === 1 ? 'section' : 'sections'}, ${n} ${n === 1 ? 'clause' : 'clauses'}`; };
+  const idxScroll = h('div', { class: 'pbv-idx-scroll' },
+    h('div', { class: 'pbv-idx-head' }, h('span', { class: 'pbv-idx-ht' }, 'Sections'), idxCount, h('span', { class: 'pb-grow' }), idxFoldBtn), idxList);
+  let sideTab = PB.sideTab || 'clauses';
+  const sideBtn = (k, label) => h('button', { class: 'tpl-tab', type: 'button', role: 'tab', 'data-k': k, 'aria-selected': String(k === sideTab),
+    onclick: () => { sideTab = PB.sideTab = k; paintSide(); } }, h('span', {}, label));
+  const sideTabs = h('div', { class: 'tpl-tabs', 'data-style': tplTabsStyle() },
+    h('div', { class: 'tpl-seg', role: 'tablist' }, sideBtn('clauses', 'Clauses'), sideBtn('details', 'Details'), sideBtn('activity', 'Activity')));
+  const idx = h('aside', { class: 'pbv-idx has-tabs' + (PB.idxHidden ? ' is-hidden' : '') });
+  function paintSide() {
+    for (const b of sideTabs.querySelectorAll('.tpl-tab')) b.setAttribute('aria-selected', String(b.dataset.k === sideTab));
+    idx.replaceChildren(sideTabs, sideTab === 'details'
+      ? h('div', { class: 'pbv-idx-scroll is-pad' }, tplDetails(pb, { ro: !editable, props: PB_PROPS, log: pbLog,
+          onChange: () => { pbTouch(pb); PB.repaintList?.(); a.repaintPub?.(); } }))
+      : sideTab === 'activity' ? h('div', { class: 'pbv-idx-scroll is-pad' }, tplActivity(pb, pbTrail))
+      : idxScroll);
+  }
+  PB.repaintSide = () => { if (idx.isConnected && sideTab !== 'clauses') paintSide(); };
+  paintSide();
   /* ── carrying a clause to a new place ─────────────────────────
      Pointer-driven rather than the browser's own drag, so the row can
      follow the hand, the list can open a slot for it as it goes, and the
@@ -704,9 +722,9 @@ function pbRender(a) {
   };
   const dragScroll = () => {
     if (!drag) return;
-    const r = idx.getBoundingClientRect();
-    if (drag.y < r.top + 44) idx.scrollTop -= 7;
-    else if (drag.y > r.bottom - 44) idx.scrollTop += 7;
+    const r = idxScroll.getBoundingClientRect();
+    if (drag.y < r.top + 44) idxScroll.scrollTop -= 7;
+    else if (drag.y > r.bottom - 44) idxScroll.scrollTop += 7;
     drag.raf = requestAnimationFrame(dragScroll);
   };
   const dragEnd = (cancel) => {
@@ -824,9 +842,6 @@ function pbRender(a) {
     addEventListener('keydown', key, true);
   });
 
-  const showIdx = h('button', { class: 'pbv-icon pbv-panel-btn pbv-show-idx', type: 'button', 'aria-label': 'Show the clause list',
-    'data-tip': 'Show Clause List', html: PBV_PANEL,
-    onclick: () => showList(true) });
 
   /* ── the sheet ── */
   const count = h('span', { class: 'pbv-count' });
@@ -856,6 +871,39 @@ function pbRender(a) {
   /* the section being read: the one open in the list, and where a new clause goes */
   let curSec = src.clauses[0] ? (src.clauses[0].section || 'General') : null;
 
+  /* Sources (25 Nov): off, a position shows where it came from only on hover; on, every position
+     carries its source marks. A mark opens the document beside the sheet, at the passage. */
+  const hasSrc = typeof pbHasSources === 'function' && pbHasSources(pb);
+  const srcBtn = hasSrc ? h('button', { class: 'pbv-add pbs-toggle', type: 'button', html: PB_SRC_TOGGLE,
+    onclick: () => { PB.srcOn = !PB.srcOn; paintSrc(); } }) : null;
+  const paintSrc = () => {
+    if (!srcBtn) return;
+    srcBtn.setAttribute('aria-pressed', String(!!PB.srcOn));
+    srcBtn.dataset.tip = PB.srcOn ? 'Hide Sources' : 'Show Sources';
+    srcBtn.setAttribute('aria-label', srcBtn.dataset.tip);
+    root?.classList.toggle('is-src', !!PB.srcOn);
+  };
+  let srcCard = null;
+  const reader = hasSrc ? pbSrcReader(() => srcClose()) : null;
+  function srcOpen(list, i, card, ctx) {
+    if (!reader) return;
+    srcCard?.classList.remove('is-src-active');
+    srcCard?.querySelector('.pbs-cite')?.classList.remove('is-on');
+    srcCard = card; card?.querySelector('.pbs-cite')?.classList.add('is-on'); card?.classList.add('is-src-active');
+    /* the side panel steps away while a source is open, so the sheet keeps its measure; it comes back after */
+    if (!root.classList.contains('is-src-open')) { srcIdxWas = !PB.idxHidden; if (srcIdxWas) showList(false); }
+    reader.open(list, i, ctx);
+    root.classList.add('is-src-open');
+    requestAnimationFrame(() => card?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }));
+  }
+  let srcIdxWas = false;
+  function srcClose() {
+    reader?.close(); root.classList.remove('is-src-open');
+    srcCard?.classList.remove('is-src-active');
+    srcCard?.querySelector('.pbs-cite')?.classList.remove('is-on'); srcCard = null;
+    if (srcIdxWas) { srcIdxWas = false; showList(true); }
+  }
+
   /* one control folds every clause to its heading, and opens them all again */
   const foldAllBtn = h('button', { class: 'pbv-add pbv-fold-all', type: 'button',
     onclick: () => foldAll(!allFolded()) });
@@ -871,6 +919,7 @@ function pbRender(a) {
     h('span', { class: 'pbv-bar-t' }, 'Clauses'), count,
     h('div', { class: 'pbv-bar-sub' }, ctx),
     h('span', { class: 'pb-grow' }),
+    srcBtn,
     find,
     foldAllBtn,
     editable && h('button', { class: 'pbv-add', type: 'button', 'aria-label': 'Add', 'data-tip': 'Add Clause or Section',
@@ -903,8 +952,36 @@ function pbRender(a) {
      width inside, so it slides out whole instead of being squeezed. */
   const root = h('div', { class: 'pbv' + (PB.idxHidden ? ' is-idx-hidden' : '') + (editable ? ' is-editable' : '')
       + (PBV_CARD_BORDERS === 'hover' ? ' is-quiet-cards' : '') },
-    h('div', { class: 'pbv-idx-wrap' }, idx), scroll, showIdx);   // the button stays put while the sheet scrolls
+    h('div', { class: 'pbv-idx-wrap' }, idx), scroll, reader?.el || null);
   idx.inert = !!PB.idxHidden;
+  paintSrc();
+  /* Escape puts the source away before it does anything else */
+  if (reader) {
+    const esc = (e) => {
+      if (!root.isConnected) return removeEventListener('keydown', esc, true);
+      if (e.key !== 'Escape' || !root.classList.contains('is-src-open')) return;
+      if (e.target.closest?.('input, textarea, [contenteditable]')) return;
+      e.stopPropagation(); e.preventDefault(); srcClose();
+    };
+    addEventListener('keydown', esc, true);
+  }
+  /* opening, the panel is narrow for a moment and the clause list folds to nothing there; when the panel opens
+     out, the list's own slide would play and the sheet would shift across (19 Nov). It lands laid out instead:
+     no transitions for the first moments; folding and dragging the list stay animated after that. */
+  root.classList.add('is-settling');
+  setTimeout(() => root.classList.remove('is-settling'), 500);
+  /* the fold handle on the side's edge (19 Nov), as a template's: a small white disc that shows while the side or
+     its edge is under the pointer, ‹ to fold the side away; folded, it waits at the sheet's left edge, › to bring it back */
+  const knob = h('button', { class: 'tpl-knob pbv-knob', type: 'button', onclick: () => showList(!!PB.idxHidden) });
+  const paintKnob = () => {
+    const on = !PB.idxHidden;
+    knob.dataset.tip = on ? 'Hide Side Panel' : 'Show Side Panel';
+    knob.setAttribute('aria-label', knob.dataset.tip);
+    knob.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+      + (on ? '<path d="M9.5 4 5.5 8l4 4"/>' : '<path d="M6.5 4l4 4-4 4"/>') + '</svg>';
+  };
+  paintKnob();
+  root.append(knob);
   /* `/` anywhere on the sheet (but not while typing) starts a search */
   const slash = (e) => {
     if (!root.isConnected) return removeEventListener('keydown', slash);
@@ -919,6 +996,7 @@ function pbRender(a) {
     PB.idxHidden = !on;
     idx.inert = !on;
     root.classList.toggle('is-idx-hidden', !on);
+    paintKnob();
   }
 
   /* ── reordering on the sheet itself ───────────────────────────
@@ -1283,10 +1361,10 @@ function pbRender(a) {
     const cards = h('div', { class: 'pbv-cards' });
     const paintCards = () => {
       cards.replaceChildren(
-        posCard(c, 'preferred', 'preferred', 'Our ideal position, in plain words.'),
-        posCard(c, 'walkaway', 'walkaway', 'What we will not accept.'),
+        posCard(c, 'preferred', 'preferred', 'Our ideal position, in plain words.', null, c),
+        posCard(c, 'walkaway', 'walkaway', 'What we will not accept.', null, c),
         ...c.fallbacks.map((f, i) => posCard(f, 'fallback', 'text',
-          'What we can concede to.', { n: i, list: c.fallbacks, repaint: paintCards })));
+          'What we can concede to.', { n: i, list: c.fallbacks, repaint: paintCards }, c)));
       paintIdx();
     };
     /* two plain text links under the cards: another fallback for this
@@ -1308,19 +1386,28 @@ function pbRender(a) {
 
   /* The drafting wording (language) is kept on the playbook but not shown:
      a card is the position in plain words and nothing more. */
-  function posCard(obj, kind, key, ph, fb) {
+  function posCard(obj, kind, key, ph, fb, cl) {
     const label = kind === 'fallback' ? (fb.n ? `Fallback ${fb.n + 1}` : 'Fallback') : PBV_POS[kind].label;
     const text = editable
       ? pbField('textarea', obj, key, commit, { class: 'pbv-pos-t', placeholder: ph })
       : h('p', { class: 'pbv-pos-t' + (obj[key]?.trim() ? '' : ' is-empty') }, obj[key]?.trim() || 'Not set');
-    return h('div', { class: 'pbv-pos', 'data-k': kind },
+    /* where it came from (playbook-sources.js): a count on hover, or the marks when Sources is on */
+    const cites = typeof pbCites === 'function' ? pbCites(pb, cl, kind, fb?.n || 0) : [];
+    let card;
+    const openSrc = (list, i) => srcOpen(list, i, card, { label, topic: cl?.topic });
+    card = h('div', { class: 'pbv-pos', 'data-k': kind },
       h('div', { class: 'pbv-pos-head' },
         pbvMark(kind), h('span', { class: 'pbv-pos-l' }, label),
+        cites.length && !PB_SRC_NAMES && PB_SRC_AT === 'head' ? pbSrcCites(cites, openSrc) : null,
         h('span', { class: 'pb-grow' }),
+        cites.length ? pbSrcPeek(cites, openSrc) : null,
         editable && fb && h('button', { class: 'pbv-icon pbv-pos-del', type: 'button',
           'aria-label': `Delete ${label}`, 'data-tip': `Delete ${label}`, html: PBV_TRASH,
           onclick: () => { fb.list.splice(fb.n, 1); commit(); fb.repaint(); } })),
-      text);
+      text,
+      cites.length && !PB_SRC_NAMES && PB_SRC_AT === 'foot' ? h('div', { class: 'pbs-foot' }, pbSrcCites(cites, openSrc)) : null,
+      cites.length && PB_SRC_NAMES ? pbSrcMarks(cites, openSrc) : null);
+    return card;
   }
 
   /* `flash` marks one clause: arrived (an add, an Undo) or moved (a drag) */
@@ -1748,4 +1835,81 @@ function pbProposalsEl(pb, props, a) {
   };
   paint();
   return wrap;
+}
+
+
+/* ── a playbook's Details and Activity (19 Nov) ──────────────────
+   The same two tabs a template has, from the same parts: tplDetails and
+   tplActivity (template-chat.js) given the playbook's own properties and trail. */
+const PB_SEED_PROPS = {
+  saas:     { type: 'SaaS Subscription Agreement', jurisdiction: 'England and Wales' },
+  nda:      { type: 'Non-Disclosure Agreement', jurisdiction: 'All jurisdictions' },
+  dpa:      { type: 'Data Processing Addendum', jurisdiction: 'European Union' },
+  services: { type: 'Statement of Work', jurisdiction: 'Delaware' },
+  supplier: { type: 'Supplier Agreement', jurisdiction: 'England and Wales' },
+};
+/* a playbook you made takes the contract type its name names, if it names one */
+const pbGuessType = (pb) => {
+  const name = (pb.name || '').toLowerCase();
+  for (const [, items] of TPL_TYPE_GROUPS) for (const [n, ab] of items)
+    if (name.includes(n.toLowerCase()) || new RegExp(`\\b${ab.toLowerCase()}\\b`).test(name)) return n;
+  return null;
+};
+const pbProp = (pb, k) => {
+  const p = pb.props || {}, seed = PB_SEED_PROPS[pb.id] || {};
+  if (p[k] != null) return p[k];
+  if (k === 'type') return seed.type || pbGuessType(pb) || 'Not set';
+  if (k === 'jurisdiction') return seed.jurisdiction || 'England and Wales';
+  if (k === 'language') return 'English';
+  return seed[k] ?? null;
+};
+const PB_PROPS = [
+  { k: 'type', label: 'Type', get: (pb) => pbProp(pb, 'type'),
+    choices: () => [['', TPL_TYPE_GROUPS.flatMap(([, items]) => items.map(([n, a]) => ({ v: n, keys: a })))]], find: 'Find a type' },
+  { k: 'jurisdiction', label: 'Jurisdiction', get: (pb) => pbProp(pb, 'jurisdiction'),
+    mark: (v) => h('span', { class: 'tpl-flag' }, (TPL_JURIS.find(j => j[0] === v) || [])[1] || ''),
+    choices: () => TPL_JURIS_GROUPS.map(([g, items]) => [g, items.map(([n, f]) => ({ v: n, mark: () => h('span', { class: 'tpl-flag' }, f) }))]), find: 'Find a jurisdiction' },
+  { k: 'language', label: 'Language', get: (pb) => pbProp(pb, 'language'),
+    choices: () => TPL_LANG_GROUPS.map(([g, items]) => [g, items.map(([n, c]) => ({ v: n, mark: () => h('span', { class: 'tpl-lang' }, c), keys: c }))]), find: 'Find a language',
+    mark: (v) => h('span', { class: 'tpl-lang' }, (TPL_LANGS.find(l => l[0] === v) || [, v.slice(0, 2).toUpperCase()])[1]) },
+  { rule: true },
+  { k: 'owner', label: 'Owner', person: true, get: (pb) => pb.owner, set: (pb, v) => { pb.owner = v; } },
+  /* Published is what reviews use: choosing it publishes the latest version, as the Publish button does */
+  { k: 'status', label: 'Status', get: (pb) => pb.status, say: (v) => PB_STATUS[v]?.label || v, find: 'Find a status',
+    set: (pb, v) => { pb.status = v; pb.published = v === 'live' ? pb.versions.length - 1 : null; },
+    choices: () => [['', ['live', 'draft', 'archived'].map(k => ({ v: k, label: PB_STATUS[k].label,
+      mark: () => h('span', { class: 'pb-st tpl-st', 'data-st': k }, h('span', { class: 'pb-st-ic', html: PB_STATUS[k].svg })) }))]],
+    mark: (v) => h('span', { class: 'pb-st tpl-st', 'data-st': v }, h('span', { class: 'pb-st-ic', html: PB_STATUS[v]?.svg || '' })) },
+  { rule: true },
+  { k: 'version', label: 'Version', ro: true,
+    get: (pb) => { const n = pb.versions.length; return 'v' + n + (pb.status === 'live' && pb.published != null && pb.published + 1 !== n ? ` · v${pb.published + 1} published` : ''); } },
+  { k: 'created', label: 'Created', ro: true, get: (pb) => { const a = pbTrail(pb).at(-1); return a ? tplDate(a.when) : null; } },
+  { k: 'updated', label: 'Last updated', ro: true, get: (pb) => tplDate(pb.updated) },
+];
+
+/* every change made by hand is said in the playbook's own log */
+function pbLog(pb, a) {
+  if (!pb) return;
+  (pb.activity ||= []).push({ who: USER.name, when: new Date().toISOString(), ...a });
+  save();
+  PB.repaintSide?.();
+}
+
+/* What happened to it, newest first: created, each version saved after it (by its author, or Clavia),
+   published for the seeded playbooks in use, and everything since from pb.activity. */
+function pbTrail(pb) {
+  const out = [];
+  const seed = PLAYBOOK_SEED.find(x => x.id === pb.id);
+  const V0 = seed ? Math.max(1, seed.version || 1) : 1;
+  const end = new Date(seed?.updated || pb.updated).getTime();
+  (pb.versions || []).forEach((ver, i) => {
+    const k = i + 1;
+    const when = ver.at || (seed && k <= V0 ? new Date(end - (V0 - k) * (19 * 864e5 + 97 * 6e4)).toISOString() : pb.updated);
+    const by = ver.by === 'Assistant' ? 'Clavia' : (ver.by || pb.owner);
+    out.push(k === 1 ? { who: seed ? pb.owner : by === 'Clavia' ? pb.owner : by, when, ev: 'create', what: 'created this playbook', v: 1 }
+      : { who: by, when, ev: 'version', what: `saved v${k}`, v: k, name: ver.name });
+  });
+  if (seed && seed.status !== 'draft') out.push({ who: pb.owner, when: new Date(end + 2 * 36e5).toISOString(), ev: 'publish', what: `published v${V0}`, v: V0 });
+  if (seed?.status === 'archived') out.push({ who: pb.owner, when: new Date(end + 30 * 864e5).toISOString(), ev: 'unpublish', what: 'archived this playbook' });
+  return [...out, ...(pb.activity || [])].sort((a, b) => new Date(b.when) - new Date(a.when));
 }

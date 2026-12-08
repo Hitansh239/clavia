@@ -1,0 +1,68 @@
+/* ── assignment by workload (routing-engine.js, 23 Nov) ── */
+
+/* the load bar: a hairline track, ink fill; amber from 80%, red past capacity */
+.rx-bar { position: relative; display: inline-block; width: 96px; height: 5px; flex: none; border-radius: 3px; background: #ECE9E3; overflow: hidden; }
+.rx-bar i { position: absolute; inset: 0 auto 0 0; border-radius: 3px; background: #4A4945; transition: width 360ms cubic-bezier(.2, 0, 0, 1); }
+.rx-bar[data-k="high"] i { background: #C98A12; }
+.rx-bar[data-k="over"] i { background: #C2412D; }
+.rx-load { display: inline-flex; align-items: center; gap: 10px; }
+.rx-load-t { font-size: 13px; color: var(--text-soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.rx-faint { margin-left: 6px; color: var(--text-faint); white-space: nowrap; }
+.rx-team-mk { display: grid; place-items: center; width: 22px; height: 22px; flex: none; margin-right: 8px; border-radius: 50%; background: #F1EFEA; color: var(--text-soft); }
+.rx-team-mk .ic { width: 13px; height: 13px; }
+.mx-rule-who .rx-team-mk { margin-right: 0; }
+
+/* the controls beside a page's title */
+.rx-ctas { display: inline-flex; align-items: center; gap: 10px; }
+.rx-mode { height: 34px; padding: 0 10px 0 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); gap: 6px; }
+.rx-mode:hover { border-color: var(--line-strong); }
+.rx-mode-l { color: var(--text-faint); font-weight: 400; }
+.rx-cal { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-soft); }
+.rx-cal img { width: 16px; height: 16px; }
+
+/* a number changed in place */
+.rx-step { display: inline-flex; align-items: center; height: 26px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); overflow: hidden; }
+.rx-step-b { appearance: none; border: 0; background: none; width: 24px; height: 100%; cursor: pointer; font: inherit; font-size: 14px; color: var(--text-soft);
+  transition: background var(--fast) var(--ease), color var(--fast) var(--ease); }
+.rx-step-b:hover:not(:disabled) { background: #F4F2EE; color: var(--text); }
+.rx-step-b:disabled { color: #D2CEC6; cursor: default; }
+.rx-step-v { min-width: 26px; text-align: center; font-size: 13px; font-weight: 500; color: var(--text); font-variant-numeric: tabular-nums;
+  border-left: 1px solid #F0EDE7; border-right: 1px solid #F0EDE7; line-height: 24px; }
+.rx-plus { margin-right: 6px; color: var(--text-faint); }
+
+.rx-st { display: inline-flex; align-items: center; gap: 8px; }
+.rx-st-src { display: grid; }
+.rx-st-src img { width: 14px; height: 14px; }
+
+/* the assignee picker: how full each person is, and whether they're in */
+.rx-ap-st[data-k="away"] { color: #8A5A0B; }
+.rx-ap-st[data-k="full"] { color: #A3341F; }
+
+/* Team workload, from Intake's header */
+.rx-wl-wrap { margin-right: 2px; }
+.rx-wl { width: 360px; padding: 8px; }
+.rx-wl-h { display: flex; align-items: baseline; justify-content: space-between; padding: 6px 8px 8px; }
+.rx-wl-t { font-size: 13.5px; font-weight: 500; color: var(--text); }
+.rx-wl-s { font-size: 12px; color: var(--text-faint); }
+.rx-wl-r { display: grid; grid-template-columns: 26px minmax(0, 1fr) 96px 40px; align-items: center; gap: 10px; padding: 7px 8px; border-radius: 8px; }
+.rx-wl-r.is-away { opacity: .72; }
+.rx-wl-av { width: 26px !important; height: 26px !important; }
+.rx-wl-m { display: grid; min-width: 0; }
+.rx-wl-n { font-size: 13px; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rx-wl-st { font-size: 12px; color: var(--text-faint); }
+.rx-wl-st[data-k="away"] { color: #8A5A0B; }
+.rx-wl-st[data-k="full"] { color: #A3341F; }
+.rx-wl-p { text-align: right; font-size: 12px; color: var(--text-soft); font-variant-numeric: tabular-nums; }
+.rx-wl-go { appearance: none; border: 0; background: none; cursor: pointer; display: block; width: 100%; margin-top: 4px; padding: 9px 8px; border-top: 1px solid #F0EDE7;
+  text-align: left; font: inherit; font-size: 13px; color: var(--text-soft); border-radius: 0 0 8px 8px; }
+.rx-wl-go:hover { color: var(--text); background: #F7F5F2; }
+.rx-wl-log { display: grid; gap: 2px; margin-top: 2px; padding: 8px 8px 4px; border-top: 1px solid #F0EDE7; }
+.rx-wl-log > .rx-wl-s { margin-bottom: 4px; }
+.rx-wl-mv { appearance: none; border: 0; background: none; cursor: pointer; padding: 4px 0; text-align: left; font: inherit; font-size: 12.5px; line-height: 1.45; color: var(--text-soft); }
+.rx-wl-mv b { font-weight: 500; color: var(--text); }
+.rx-wl-mv:hover { color: var(--text); }
+
+/* team marks in a menu stay in ink; the menu's icon slot paints svgs green otherwise */
+.menu-item .rx-mi { display: grid; color: var(--text-soft); }
+.menu-item .rx-mi svg, .menu-item .rx-mi .ic { color: var(--text-soft); width: 16px; height: 16px; }

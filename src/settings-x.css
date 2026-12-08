@@ -1,0 +1,127 @@
+/* ── Settings, from scratch (23 Nov): the menu in the rail, list pages on the Templates list template ── */
+
+/* the rail: while Settings is open its own menu replaces the app's */
+.st2-rail { display: none; padding-top: 12px; }
+.app[data-settings="true"] .rail-head,
+.app[data-settings="true"] .rail > .rail-scroll:not(.st2-rail) { display: none; }
+.app[data-settings="true"] .st2-rail { display: block; }
+
+.st2-back { appearance: none; border: 0; background: none; cursor: pointer; display: flex; align-items: center; gap: 8px; width: 100%;
+  height: 34px; padding: 0 var(--item-pad); border-radius: var(--radius); font: inherit; font-size: 13px; color: var(--rail-text-soft);
+  transition: background var(--fast) var(--ease), color var(--fast) var(--ease); }
+.st2-back:hover { background: var(--rail-hover); color: var(--rail-text); }
+.st2-back-ar { display: grid; width: 16px; justify-items: center; }
+.st2-back-ar svg { width: 13px; height: 13px; transform: rotate(180deg); }
+
+.st2-find { display: flex; align-items: center; gap: 10px; height: 34px; margin: 8px 0 14px; padding: 0 var(--item-pad); border-radius: var(--radius);
+  background: rgba(255, 255, 255, .06); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .07); color: var(--rail-text-faint); }
+.st2-find:focus-within { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22); }
+.st2-find-ic { display: grid; width: 16px; justify-items: center; }
+.st2-find-ic svg { width: 14px; height: 14px; }
+.st2-find-in { flex: 1; min-width: 0; border: 0; outline: 0; background: none; font: inherit; font-size: 13px; color: var(--rail-text); }
+.st2-find-in::placeholder { color: var(--rail-text-faint); }
+.st2-find-in::-webkit-search-cancel-button { display: none; }
+
+.st2-g + .st2-g { margin-top: 16px; }
+.st2-g-l { padding: 0 var(--item-pad) 6px; font-size: 12px; color: var(--rail-text-faint); }
+.st2-g .rail-item { gap: 12px; padding-top: 7px; padding-bottom: 7px; }
+.st2-ri-ic { display: grid; width: 16px; height: 16px; flex: none; opacity: .85; }
+.st2-ri-ic .ic { width: 16px; height: 16px; }
+.st2-none { padding: 4px var(--item-pad); font-size: 13px; color: var(--rail-text-faint); }
+
+/* the page: the Templates list page as it is, edge to edge */
+.st2 { height: 100%; min-height: 0; overflow-y: auto; }
+.st2 > .pb { animation: rise 280ms var(--ease-out) backwards; }
+
+/* cells */
+.st2-faint { color: var(--text-soft); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.st2-tag { display: inline-flex; align-items: center; height: 20px; margin-left: 8px; padding: 0 7px; border-radius: 6px; background: #F1EFEA;
+  font-size: 11.5px; font-weight: 500; color: var(--text-soft); white-space: nowrap; flex: none; }
+.st2-tag[data-tone="warn"] { margin-left: 0; background: #FBEFD9; color: #8A5A0B; }
+.st2-dot { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+.st2-dot i { width: 7px; height: 7px; border-radius: 50%; background: var(--text-faint); flex: none; }
+.st2-dot[data-tone="ok"] i { background: #12A45C; }
+.st2-dot[data-tone="wait"] i { background: #C98A12; }
+.st2-dot[data-tone="bad"] i { background: #C2412D; }
+.st2-dot[data-tone="bad"] { color: #A3341F; }
+.st2-faces { display: inline-flex; align-items: center; min-width: 0; }
+.st2-stack { display: inline-flex; flex: none; margin-right: 9px; }
+.st2-stack .st2-face + .st2-face { margin-left: -6px; }
+.st2-stack .st2-face { box-shadow: 0 0 0 2px var(--surface); }
+.st2-pick { appearance: none; border: 0; background: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; margin: 0 -6px; padding: 4px 6px;
+  border-radius: 7px; font: inherit; color: var(--text); transition: background var(--fast) var(--ease); }
+.st2-pick:hover { background: #F1EFEB; }
+.st2-pick-c { display: grid; color: var(--text-faint); opacity: 0; transition: opacity var(--fast) var(--ease); }
+.st2-pick-c svg { width: 11px; height: 11px; transform: rotate(90deg); }
+.st2-pick:hover .st2-pick-c { opacity: 1; }
+.st2-pbmk { display: grid; width: 22px; height: 22px; flex: none; margin-right: 10px; }
+.st2-pbmk svg { width: 22px; height: 22px; }
+.st2-role-g { display: grid; width: 18px; height: 18px; margin-right: 10px; color: var(--text-soft); flex: none; }
+.st2-role-g .ic { width: 18px; height: 18px; }
+.st2-mono { font-family: var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace); font-size: 12.5px; font-weight: 400; }
+.st2 .tpl-abbr { margin-right: 10px; }
+
+/* a row's details: a panel on the right, the Details rows of a template */
+.st2-peek { position: fixed; z-index: 60; top: 12px; right: 12px; bottom: 12px; width: 400px; display: flex; flex-direction: column;
+  border-radius: 14px; background: var(--surface); box-shadow: 0 0 0 1px rgba(20, 20, 19, .07), 0 18px 48px -12px rgba(20, 20, 19, .22);
+  animation: st2PeekIn 240ms cubic-bezier(.2, 0, 0, 1); }
+.st2-peek.is-closing { animation: st2PeekOut 160ms var(--ease) forwards; }
+@keyframes st2PeekIn { from { opacity: 0; transform: translateX(16px); } }
+@keyframes st2PeekOut { to { opacity: 0; transform: translateX(16px); } }
+.st2-peek-h { display: flex; align-items: flex-start; gap: 12px; padding: 22px 18px 16px 24px; border-bottom: 1px solid var(--line-soft, #F0EDE7); }
+.st2-peek-m { flex: 1; min-width: 0; }
+.st2-peek-k { font-size: 12px; color: var(--text-faint); }
+.st2-peek-t { margin: 4px 0 0; font-family: var(--serif); font-size: 22px; font-weight: 400; line-height: 1.15; color: var(--text); }
+.st2-peek-b { flex: 1; overflow-y: auto; padding: 14px 24px 28px; }
+.st2-peek .tpl-prop { grid-template-columns: 120px minmax(0, 1fr); min-height: 38px; }
+.st2-peek .tpl-prop-v { gap: 8px; flex-wrap: wrap; white-space: normal; }
+
+/* a short form: one setting a row, a hairline between rows */
+.st2-rows { max-width: 760px; margin-top: 8px; }
+.st2-row { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 32px; align-items: center; padding: 16px 0; }
+.st2-row + .st2-row { border-top: 1px solid var(--line-soft, #F0EDE7); }
+.st2-row-l { display: grid; gap: 3px; }
+.st2-row-n { font-size: 13.5px; font-weight: 500; color: var(--text); }
+.st2-row-s { font-size: 12.5px; color: var(--text-faint); }
+.st2-in { width: 100%; max-width: 420px; }
+.st2-ro { font-size: 13.5px; color: var(--text-soft); }
+.st2-me { display: inline-flex; align-items: center; gap: 14px; }
+.st2-me-av { width: 40px !important; height: 40px !important; }
+
+/* a connector's own page keeps its layout inside the new frame */
+.st2-old { padding: 34px 48px 96px; }
+
+@media (max-width: 720px) {
+  .st2-row { grid-template-columns: 1fr; gap: 10px; }
+  .st2-peek { left: 12px; width: auto; }
+}
+
+.st2-noview .mx-drops { visibility: hidden; }
+
+/* a light rail in Settings (23 Nov, "try a greyish background"): the same menu on a warm grey, ink text, the
+   chosen item on a white pill. ST2_LIGHT in settings-v2.js turns it off and the dark rail comes back. */
+.app[data-settings="true"][data-st-light="true"] .rail {
+  --rail-bg: #F4F3EF; --rail-text: var(--text); --rail-text-soft: #4A4945; --rail-text-faint: #8F8C85;
+  --rail-hover: rgba(20, 20, 19, .045); --rail-active: #FFFFFF; --rail-line: #E6E3DC;
+  border-right: 1px solid #E6E3DC; }
+.app[data-settings="true"][data-st-light="true"] .st2-rail .rail-item[aria-current="true"] { color: var(--text); font-weight: 500;
+  box-shadow: 0 0 0 .5px rgba(20, 20, 19, .08), 0 1px 2px rgba(20, 20, 19, .08); }
+.app[data-settings="true"][data-st-light="true"] .st2-find { background: #FFFFFF; box-shadow: inset 0 0 0 1px #E3E0D9; }
+.app[data-settings="true"][data-st-light="true"] .st2-find:focus-within { box-shadow: inset 0 0 0 1px var(--text-faint); }
+.app[data-settings="true"][data-st-light="true"] .rail-user-name { color: var(--text); }
+
+/* 4 Dec: a very light steel grey rail in Settings only ("toward white … looks white but isn't white"):
+   cool near-white ground, ink text, the chosen item on a white pill. ST2_STEEL in settings-v2.js turns it off
+   and the green rail comes back. */
+.app[data-settings="true"][data-st-steel="true"]:not([data-st-light="true"]) .rail {
+  --rail-bg: #F8F9FB; --rail-bg-active-solid: #ECEEF1; --rail-text: var(--text); --rail-text-soft: #4B4F55; --rail-text-faint: #8D9198;
+  --rail-hover: #F0F2F5; --rail-active: #E9ECF0; --rail-line: #E4E7EB;
+  box-shadow: inset -.5px 0 0 #DFE2E6; }
+.app[data-settings="true"][data-st-steel="true"]:not([data-st-light="true"]) .st2-rail .rail-item[aria-current="true"] { color: var(--text); font-weight: 500;
+  box-shadow: none; }
+.app[data-settings="true"][data-st-steel="true"]:not([data-st-light="true"]) .st2-find { background: #FFFFFF; box-shadow: inset 0 0 0 .5px #DADDE2; }
+.app[data-settings="true"][data-st-steel="true"]:not([data-st-light="true"]) .st2-find:focus-within { box-shadow: inset 0 0 0 1px #B8BCC3; }
+.app[data-settings="true"][data-st-steel="true"]:not([data-st-light="true"]) .rail-user-name { color: var(--text); }
+.app[data-settings="true"][data-st-steel="true"]:not([data-st-light="true"]) .st2-ri-ic { color: #6B7078; }
+.app[data-settings="true"][data-st-steel="true"]:not([data-st-light="true"]) .st2-g .rail-item:hover .st2-ri-ic,
+.app[data-settings="true"][data-st-steel="true"]:not([data-st-light="true"]) .st2-g .rail-item[aria-current="true"] .st2-ri-ic { color: var(--text); }

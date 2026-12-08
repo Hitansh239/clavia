@@ -51,6 +51,7 @@ function stState(c) {
 
 /* ── the page frame ── */
 function settingsView() {
+  if (typeof ST_V2 !== 'undefined' && ST_V2) return settingsV2View();   // Settings from scratch (23 Nov)
   const sec = MX.settings.open || 'connectors';
   const [top, sub] = sec.split('/');
   const side = h('aside', { class: 'sx-side' },

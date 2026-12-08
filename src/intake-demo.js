@@ -457,6 +457,14 @@ function mxDemoSeed(d) {
   const nda = find('gulf-nda'), letter = find('gulf-letter');
   if (nda) MX_WCOMMENTS[nda.id] = MX_WCOMMENTS['gulf-nda'];
   if (letter) MX_WCOMMENTS[letter.id] = MX_WCOMMENTS['gulf-letter'];
+  /* 3 Dec: a browser seeded before Brightwell started from email gets the email as its first entry */
+  const bw = list.find(q => q.id === d.showcaseId);
+  if (bw && !d.bwMailV && typeof MX_BW_MAIL !== 'undefined') {
+    const a = bw.activity || [], i = a.findIndex(x => x.ev === 'submit' && x.what === 'submitted the request');
+    if (i >= 0) { a.splice(i, 1, { who: bw.submitter, ev: 'submit', what: 'emailed legal@lumen.io', via: 'outlook', msg: MX_BW_MAIL, when: a[i].when },
+      { who: 'Clavia', ev: 'clavia', what: 'opened this request from the email', when: new Date(new Date(a[i].when).getTime() + 6e4).toISOString() }); }
+    bw.source = 'outlook'; d.bwMailV = 1; save();
+  }
   if (d.demoV === 3) return;
   for (const [r, k, fill] of [[nda, 'gulf-nda', mxGulfNda], [letter, 'gulf-letter', mxGulfLetter]]) {
     if (!r) continue;

@@ -1,0 +1,219 @@
+/* ==================================================================
+   Match the shared Clavia prototype (4 Dec 2026)
+   The left nav, New Chat home and Settings nav, value for value with the
+   prototype Rohan shared (claude.ai artifact "Clavia"). Loaded last, so it
+   wins over styles.css, composer.css and settings-v2.css. Take the <link>
+   out of index.html to go back.
+================================================================== */
+
+/* ── the left nav ── */
+:root {
+  --rail-w: 250px;
+  --rail-pad: 10px;
+  --item-pad: 10px;
+  --rail-hover: rgba(228, 228, 228, 0.06);
+  --rail-active: rgba(228, 228, 228, 0.11);
+  --rail-line: rgba(228, 228, 228, 0.10);
+  --rail-text: rgba(228, 228, 228, 0.92);
+  --rail-text-soft: rgba(228, 228, 228, 0.68);
+  --rail-text-faint: rgba(228, 228, 228, 0.40);
+}
+.rail { font-family: "Instrument Sans", var(--font); }
+.rail-head { height: 56px; padding: 0 var(--rail-pad); flex: none; }
+.brand { gap: 0; color: #f0f0f0; }
+.brand-symbol { width: 24px; height: 24px; margin: 6px; }
+.brand-word { width: 80px; height: 28px; }   /* 4 Dec: "a little bigger": 70px → 80px wide, the word reads about 21px instead of 19px */
+.brand-word text { font-size: 23px; font-weight: 500; letter-spacing: .005em; }
+/* the collapse control sits on the quill and shows on hover, as in the prototype */
+.app:not([data-rail="collapsed"]) .rail-head .icon-btn[data-action="collapse"] {
+  position: absolute; left: var(--rail-pad); top: 10px; width: 36px; height: 36px; border-radius: 8px;
+  opacity: 0; color: var(--rail-text); transition: opacity var(--fast) var(--ease), background var(--fast) var(--ease); }
+.app:not([data-rail="collapsed"]) .rail-head:hover .icon-btn[data-action="collapse"] { opacity: 1; }
+.app:not([data-rail="collapsed"]) .rail-head:hover .brand-symbol { opacity: 0; }
+.brand-symbol { transition: opacity var(--fast) var(--ease); }
+
+.rail-scroll { padding-bottom: 12px; }
+#navPrimary { gap: 2px; margin-top: 2px; }
+.rail-item { height: 36px; padding: 0 10px; gap: 10px; font-size: 13.5px; line-height: 20px; }
+.rail-item-new { font-weight: 400; color: var(--rail-text); }
+.rail-item .ico { width: 16px; height: 16px; }
+.rail-section { margin-top: 22px; }
+.rail-section-head { height: 28px; padding: 0 10px; }
+.rail-section-head .chev { display: none; }
+.rail-section-head .link-btn { padding: 0; font-size: 12px; }
+.sec-toggle { padding: 0; }
+#navHistory { gap: 0; }
+#navHistory .rail-item { height: 34px; font-size: 13px; }
+#navHistory .rail-item-meta { font-size: 11.5px; font-variant-numeric: tabular-nums; }
+.rail-user { height: 56px; padding: 0 6px 0 16px; gap: 10px; font-size: 13px; border-top-width: .5px; flex: none; }
+.rail-user-avatar { width: 24px; height: 24px; }
+.rail-user-name { font-size: 13px; }
+.rail-user-ch { display: grid; width: 14px; height: 14px; margin-left: auto; margin-right: 8px; color: var(--rail-text-faint); flex: none; }
+.rail-user-ch svg { width: 14px; height: 14px; }
+.app[data-rail="collapsed"] .rail-user-ch { display: none; }
+
+/* ── Settings nav: the same rail, kept in our green (4 Dec: "keep green only") ── */
+.st2-rail { padding-top: 14px; }
+.st2-back { height: 36px; padding: 0 8px 0 6px; gap: 8px; font-size: 13.5px; }
+.st2-find { height: 36px; margin: 10px 0 18px; padding: 0 10px; gap: 10px; background: rgba(228, 228, 228, .06); box-shadow: none; }
+.st2-find:focus-within { background: rgba(228, 228, 228, .09); box-shadow: none; }
+.st2-find-in { font-size: 13.5px; }
+.st2-g + .st2-g { margin-top: 18px; }
+.st2-g { display: flex; flex-direction: column; gap: 2px; }
+.st2-g-l { height: 28px; display: flex; align-items: center; padding: 0 8px; }
+.st2-g .rail-item { height: 36px; padding: 0 8px; gap: 10px; font-size: 13.5px; }
+.st2-ri-ic { opacity: 1; color: rgba(228, 228, 228, .55); }
+.st2-g .rail-item:hover .st2-ri-ic { color: rgba(228, 228, 228, .8); }
+.st2-g .rail-item[aria-current="true"] { color: rgba(228, 228, 228, .96); }
+.st2-g .rail-item[aria-current="true"] .st2-ri-ic { color: rgba(228, 228, 228, .92); }
+
+/* ── New Chat home ── */
+.main:has(> .view > .home) {
+  isolation: isolate;
+  background: radial-gradient(circle at center, rgba(28, 31, 38, .12) .65px, transparent .9px) 0 0 / 10px 10px,
+              linear-gradient(180deg, #ffffff 0%, #f7f7f8 50%, #eff0f2 100%);
+}
+.home { display: block; flex: none; width: min(560px, 100%); margin: 0 auto; padding: calc(14vh + 96px) 0 0; font-family: "Instrument Sans", var(--font); }
+.view:has(> .home) { overflow-y: auto; }
+.home-head { padding-bottom: 22px; }
+.home-glyph { width: 60px; height: 60px; margin-bottom: 14px; }
+.home .display { font-size: 34px; line-height: 40px; letter-spacing: -0.02em; margin: 0; }
+.home .askwrap { max-width: none; }
+.home .ask {
+  padding: 16px 8px 6px; border: 0; border-radius: 24px;
+  background: linear-gradient(#fff 0%, #fff 70%, #fcfcfc 100%);
+  box-shadow: 0 0 0 .5px rgba(24, 26, 30, .12), 0 1px 2px rgba(24, 26, 30, .03), 0 14px 32px -20px rgba(24, 26, 30, .14);
+}
+.home .ask:focus-within { box-shadow: 0 0 0 .5px rgba(24, 26, 30, .16), 0 1px 2px rgba(24, 26, 30, .03), 0 16px 36px -20px rgba(24, 26, 30, .17); }
+.home .ask textarea { display: block; font-family: inherit; font-size: 14px; line-height: 22px; padding: 0 10px 4px; min-height: 52px; }
+.home .askbar { padding: 0; margin-top: 6px; margin-right: -4px; gap: 2px; }
+.home .askbar .iconbtn { width: 28px; height: 28px; border-radius: 999px; color: #474747; }
+.home .askbar .iconbtn svg { width: 16px; height: 16px; }
+.home .askbar .plus .iconbtn svg { width: 16px; height: 16px; }
+.home .askbar .hx-sp { flex: 1; }
+.home .askbar .send { width: 32px; height: 32px; border-radius: 999px; margin-left: 6px; }
+.home .askbar .send[disabled] { background: #ececea; color: #b4b4b0; }
+.home .askbar .send:not([disabled]) { background: linear-gradient(180deg, #1d3628, #0d1f16); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14); color: #fff; }
+.hx-mic.on { color: #2f5d43; background: rgba(63, 115, 81, .12); }
+.hx-pen.busy svg { animation: hxspin 1.4s linear infinite; }
+@keyframes hxspin { to { transform: rotate(360deg); } }
+.hx-shake { animation: hxsh .35s; }
+@keyframes hxsh { 20%, 60% { transform: translateX(-3px); } 40%, 80% { transform: translateX(3px); } }
+.ask.hx-shim textarea { color: var(--text-faint); }
+
+/* under the box: Prompts on the left, the model on the right */
+.hx-under { display: flex; align-items: center; gap: 2px; height: 30px; margin-top: 8px; padding: 0 7px 0 6px; }
+.hx-under .hx-sp { flex: 1; }
+.hx-plib, .hx-under .mdlbtn { appearance: none; border: 0; background: none; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+  height: 28px; padding: 0 8px; border-radius: 999px; font: inherit; font-size: 13px; color: #676767; }
+.hx-plib:hover, .hx-plib.open, .hx-under .mdlbtn:hover, .hx-under .mdlbtn.on { background: var(--tint); color: var(--text); }
+.hx-under .mdl { margin-left: 0; }
+.hx-under .mdlname { font-size: 13px; font-weight: 400; }
+.hx-cv { display: grid; width: 14px; height: 14px; }
+.hx-cv svg { width: 14px; height: 14px; }
+
+/* the prompt list */
+.hx-pl { position: fixed; z-index: 60; width: 340px; padding: 6px; border-radius: 14px; background: #fff; font-family: "Instrument Sans", var(--font);
+  box-shadow: 0 0 0 .5px rgba(0, 0, 0, .1), 0 12px 30px -10px rgba(20, 22, 26, .25); animation: menuIn .16s var(--ease) backwards; }
+.hx-pl[hidden] { display: none; }
+.hx-q { display: flex; align-items: center; gap: 8px; height: 34px; margin-bottom: 4px; padding: 0 10px; border-radius: 8px; box-shadow: inset 0 0 0 .5px #d6d5d1; color: #8a8a86; }
+.hx-q input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; font: inherit; font-size: 13.5px; color: var(--text); }
+.hx-q input::placeholder { color: #b9b8b4; }
+.hx-pl-list { max-height: 320px; overflow-y: auto; }
+.hx-pr { display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 6px 0 10px; border-radius: 8px; font-size: 13.5px; color: var(--text); cursor: pointer; }
+.hx-pr.k { background: #f4f4f2; }
+.hx-pr .ico { width: 16px; height: 16px; color: #8a8a86; flex: none; }
+.hx-pr-n { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hx-pin { appearance: none; border: 0; background: none; cursor: pointer; width: 26px; height: 26px; border-radius: 6px; display: grid; place-items: center; color: #8a8a86; opacity: 0; }
+.hx-pr.k .hx-pin, .hx-pin.on { opacity: 1; }
+.hx-pin.on { color: var(--text); }
+.hx-pin:hover { background: #ebebe9; color: var(--text); }
+.hx-rule { height: .5px; margin: 4px 6px; background: #ebeae7; }
+.hx-none { padding: 14px 10px; font-size: 13px; color: #8a8a86; }
+.st2-rail { padding-left: 12px; padding-right: 12px; }
+
+/* metallic line icons in the main nav, as in the prototype: a champagne sheen, 0.9px line (match.js) */
+#navPrimary svg.mt [stroke] { stroke: url(#metal); stroke-width: .9; }
+#navPrimary svg.mt [fill="currentColor"] { fill: url(#metal); }
+#navPrimary .rail-item:not([aria-current="true"]):not(:hover) svg.mt { opacity: .85; }
+
+/* ── home backdrop that moves, as in the prototype: fine dots that drift in and out ── */
+.main:has(> .view > .home) { position: relative; }
+.main:has(> .view > .home) > .view { position: relative; z-index: 2; }
+.main:has(> .view > .home)::before, .main:has(> .view > .home)::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+.main:has(> .view > .home)::before {
+  background: radial-gradient(circle at center, rgba(28, 31, 38, .42) .75px, transparent 1px) 0 0 / 10px 10px;
+  -webkit-mask-image: radial-gradient(closest-side, #000 0%, rgba(0,0,0,.55) 45%, transparent 100%), radial-gradient(closest-side, #000 0%, rgba(0,0,0,.4) 50%, transparent 100%), radial-gradient(closest-side, #000 0%, rgba(0,0,0,.45) 50%, transparent 100%);
+          mask-image: radial-gradient(closest-side, #000 0%, rgba(0,0,0,.55) 45%, transparent 100%), radial-gradient(closest-side, #000 0%, rgba(0,0,0,.4) 50%, transparent 100%), radial-gradient(closest-side, #000 0%, rgba(0,0,0,.45) 50%, transparent 100%);
+  -webkit-mask-size: 34% 46%, 28% 40%, 30% 36%; mask-size: 34% 46%, 28% 40%, 30% 36%;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-position: 10% 20%, 88% 70%, 60% 96%; mask-position: 10% 20%, 88% 70%, 60% 96%; opacity: .9; }
+.main:has(> .view > .home)::after { z-index: 1; background:
+    radial-gradient(ellipse 70% 48% at 50% -8%, #ffffff 0%, rgba(255,255,255,.9) 35%, rgba(255,255,255,0) 75%),
+    radial-gradient(ellipse 40% 32% at 50% 47%, #fafafb 0%, rgba(250,250,251,.82) 50%, rgba(250,250,251,0) 100%),
+    radial-gradient(closest-side, rgba(249,249,250,.95), rgba(249,249,250,0)),
+    radial-gradient(closest-side, rgba(248,248,249,.85), rgba(248,248,249,0)),
+    radial-gradient(closest-side, rgba(246,246,248,.9), rgba(246,246,248,0)),
+    radial-gradient(closest-side, rgba(247,247,248,.7), rgba(247,247,248,0));
+  background-size: 100% 100%, 100% 100%, 44% 52%, 38% 60%, 46% 40%, 34% 46%;
+  background-repeat: no-repeat;
+  background-position: 0 0, 0 0, 4% 12%, 96% 30%, 72% 98%, 16% 84%; }
+@media (prefers-reduced-motion: no-preference) {
+  .main:has(> .view > .home)::after { animation: hxdrift 18s ease-in-out infinite alternate; }
+  .main:has(> .view > .home)::before { animation: hxglint 14s ease-in-out infinite alternate; }
+}
+@keyframes hxdrift {
+  33% { background-position: 0 0, 0 0, 18% 30%, 84% 10%, 58% 84%, 30% 96%; }
+  66% { background-position: 0 0, 0 0, 8% 52%, 100% 52%, 86% 72%, 4% 66%; }
+  100% { background-position: 0 0, 0 0, 26% 8%, 78% 40%, 64% 100%, 22% 74%; } }
+@keyframes hxglint {
+  0% { -webkit-mask-position: 10% 20%, 88% 70%, 60% 96%; mask-position: 10% 20%, 88% 70%, 60% 96%; opacity: .9; }
+  35% { -webkit-mask-position: 26% 64%, 72% 18%, 96% 88%; mask-position: 26% 64%, 72% 18%, 96% 88%; opacity: .6; }
+  70% { -webkit-mask-position: 4% 92%, 98% 44%, 34% 4%; mask-position: 4% 92%, 98% 44%, 34% 4%; opacity: 1; }
+  100% { -webkit-mask-position: 18% 8%, 80% 96%, 70% 30%; mask-position: 18% 8%, 80% 96%, 70% 30%; opacity: .75; } }
+
+/* ── the home block sits in the middle of the page, with equal insets left and right ── */
+.home { padding-top: max(48px, calc(50vh - 170px)); }
+.home .askbar { margin-right: 0; }
+.hx-under { padding: 0 8px; }
+#navPrimary svg.mt { width: 16px; height: 16px; flex: none; }
+
+/* 4 Dec: the prototype's type everywhere: Instrument Sans for the UI (was Geist), Spectral for titles */
+:root { --font: "Instrument Sans", ui-sans-serif, -apple-system, "Segoe UI", system-ui, sans-serif; --serif: "Spectral", ui-serif, Georgia, serif; }
+
+/* 4 Dec: search on top of every dropdown of choices (menu() in app.js, MENU_SEARCH) */
+.menu-q { display: flex; align-items: center; gap: 8px; height: 32px; margin: 0 0 4px; padding: 0 10px; border-radius: 8px; box-shadow: inset 0 0 0 .5px #d6d5d1; color: #8a8a86; cursor: text; }
+.menu-q:focus-within { box-shadow: inset 0 0 0 1px #b9b8b3; }
+.menu-q-ic { display: grid; flex: none; }
+.menu-q-in { flex: 1; min-width: 0; border: 0; outline: 0; background: none; font: inherit; font-size: 13px; color: var(--text); }
+.menu-q-in::placeholder { color: #b9b8b4; }
+.menu-none { padding: 8px 10px; font-size: 13px; color: #8a8a86; }
+.menu-none[hidden], .menu .menu-item[hidden], .menu .menu-rule[hidden] { display: none; }
+
+/* 4 Dec: Create New Playbook / Agent / …: the New Chat composer, with the back link at the page's top left */
+.view:has(> .home.pb-create) { position: relative; }
+.home.pb-create { position: static; }
+.home.pb-create .pb-create-back { position: absolute; top: 18px; left: 22px; z-index: 2; }
+.home.pb-create .pb-create-status { margin-top: 10px; }
+.home.pb-create .ask.is-over { box-shadow: 0 0 0 1px #b9b8b3, 0 14px 32px -20px rgba(24, 26, 30, .14); background: #fff; }
+
+/* 4 Dec: a white rail, to compare with the green one. ?rail=white turns it on, ?rail=green turns it off
+   (kept in localStorage); RAIL_WHITE_DEFAULT in match.js picks the default. Same layout as the prototype's rail. */
+html.rail-white .app:not([data-settings="true"]) .rail, html.rail-white .rail {
+  --rail-bg: #FFFFFF; --rail-text: #191919; --rail-text-soft: #5a5a57; --rail-text-faint: #8a8a86;
+  --rail-hover: rgba(24, 26, 30, .04); --rail-active: rgba(24, 26, 30, .065); --rail-line: #ebeae7;
+  background: #FFFFFF; color: #191919; box-shadow: inset -.5px 0 0 #e1e0dc; }
+html.rail-white .brand { color: #0D1F16; }
+html.rail-white #navPrimary .rail-item { color: #474747; }
+html.rail-white .rail .rail-item[aria-current="true"] { color: #191919; font-weight: 500; }
+html.rail-white #navPrimary svg.mt [stroke] { stroke: currentColor; stroke-width: 1.25; }
+html.rail-white #navPrimary svg.mt [fill="currentColor"] { fill: currentColor; }
+html.rail-white .rail-item-new { color: #191919; }
+html.rail-white .rail-user { border-top-color: #ebeae7; }
+html.rail-white .st2-find { background: #f6f6f5; }
+
+/* 4 Dec ("this is getting broken"): the app frame could be scrolled sideways (overflow:hidden still scrolls when
+   something off-screen takes focus), which slid the rail and the review table to the left. clip cannot scroll. */
+html, body { overflow: clip; }
+.app { overflow: clip; }
+.main { overflow-x: clip; }

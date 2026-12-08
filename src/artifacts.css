@@ -79,6 +79,13 @@
 }
 /* the canvas is a card that sits on the page, not a wall welded to its edge */
 .main[data-expanded="true"] .artifact-panel { padding: 12px; }
+/* the detail pages of playbooks, templates and review tables (19 Nov): closer to the edge, and a crisp
+   shadow that is even on all four sides rather than a soft drop below */
+.main[data-expanded="true"] .artifact-panel:has(> .deck-view:is([data-kind="playbook"], [data-kind="template"], [data-kind="rtable"])) { padding: 6px; }
+.main[data-expanded="true"] .deck-view:is([data-kind="playbook"], [data-kind="template"], [data-kind="rtable"]) {
+  border-color: rgba(20, 20, 19, .09);
+  box-shadow: 0 0 0 .5px rgba(20, 20, 19, .03), 0 0 2px rgba(20, 20, 19, .06), 0 0 8px -2px rgba(20, 20, 19, .08);
+}
 
 .deck-view {
   height: 100%;

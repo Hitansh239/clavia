@@ -236,6 +236,7 @@ const LEGAL_AGENTS = [
 
 /* the cards, under tabs as Vault has them: all of legal's agents, the ones you starred, yours, and ones shared with you */
 const AG_ST = { tab: 'all', find: '' };
+let AG_REPAINT = null;   // the shared list's repaint, once Agents is on it (4 Dec)
 /* the agents you see: legal's, and the one you built in conversation once it is published */
 const agAll = () => (typeof AGB_AGENT !== 'undefined' && state.agBuilt ? [AGB_AGENT, ...LEGAL_AGENTS] : LEGAL_AGENTS);
 const agentById = (id) => LEGAL_AGENTS.find(x => x.id === id) || (typeof AGB_AGENT !== 'undefined' && state.agBuilt && id === AGB_AGENT.id ? AGB_AGENT : null);
@@ -251,14 +252,14 @@ function agentsView() {
   const card = (a) => {
     const star = h('button', { class: 'ag-star' + (agStarred(a) ? ' is-on' : ''), type: 'button', html: STAR,
       'aria-pressed': String(agStarred(a)), 'aria-label': agStarred(a) ? 'Unstar' : 'Star', 'data-tip': agStarred(a) ? 'Unstar' : 'Star',
-      onclick: (e) => { e.stopPropagation(); (state.agStar ||= {})[a.id] = !agStarred(a); save(); paint(); } });
+      onclick: (e) => { e.stopPropagation(); (state.agStar ||= {})[a.id] = !agStarred(a); save(); (AG_REPAINT || paint)(); } });
     const open = () => mxOpen('agents', a.built ? 'build/done' : a.id);
     return h('div', { class: 'ag-card', role: 'button', tabindex: '0', 'data-id': a.id, onclick: open, onkeydown: (e) => { if (e.key === 'Enter' && e.target === e.currentTarget) open(); } }, star,
       h('span', { class: 'ag-mark', html: agIcon(a.mark || a.id) }),
       h('span', { class: 'ag-name' }, a.name),
       h('span', { class: 'ag-say' }, a.say));
   };
-  const add = h('button', { class: 'btn btn--primary pb-new', type: 'button', onclick: () => mxOpen('agents', 'new') },
+  const add = h('button', { class: 'btn btn--primary pb-new' + (typeof MX_RF !== 'undefined' && MX_RF ? ' rf-primary' : ''), type: 'button', onclick: () => mxOpen('agents', 'new') },
     icon('plus', 'ico ico-14'), 'New Agent');
   const grid = h('div', { class: 'ag-grid' });
   const empty = h('p', { class: 'pb-empty ag-empty' });
@@ -283,8 +284,57 @@ function agentsView() {
     onkeydown: (e) => { if (e.key === 'Escape') { e.target.value = ''; AG_ST.find = ''; paint(); } } });
   const search = h('div', { class: 'pb-find pb-list-find is-open' },
     h('button', { class: 'pb-find-btn', type: 'button', 'aria-label': 'Search agents', html: PB_SVG.search, onclick: () => qIn.focus() }), qIn);
+  if (AG_MATCH && typeof MX_RF !== 'undefined' && MX_RF) return agentsList(card, add);
   paint();
   return mxListPage('Agents', add, h('div', { class: 'pb-card ag-wrap' }, h('div', { class: 'pb-bar-list' }, tabs, search), grid, empty));
+}
+
+/* Agents on the shared list (4 Dec): the same bar as every list (Starred, Yours and Shared as the view, Owner
+   and Starred to filter, Group, search, columns), the cards as they were, and a table to switch to.
+   AG_MATCH = false brings back the tabs and the search box above. */
+const AG_MATCH = true;
+const agOwner = (a) => a.by === 'me' ? USER.name : a.by;
+function agentsList(card, add) {
+  AG_ST.sort ||= { key: 'name', dir: 1 };
+  const STAR_S = '<svg viewBox="0 0 24 24" width="14" height="14" stroke-linejoin="round"><path d="M12 3.6l2.5 5.2 5.7.8-4.1 4 1 5.6L12 16.5l-5.1 2.7 1-5.6-4.1-4 5.7-.8z"/></svg>';
+  let t = null;
+  const starBtn = (a) => h('button', { class: 'ag-star ag-star--row' + (agStarred(a) ? ' is-on' : ''), type: 'button', html: STAR_S,
+    'aria-pressed': String(agStarred(a)), 'aria-label': agStarred(a) ? 'Unstar' : 'Star',
+    onclick: (e) => { e.stopPropagation(); (state.agStar ||= {})[a.id] = !agStarred(a); save(); t.paint(); } });
+  t = mxTable({
+    label: 'Agents', st: AG_ST, empty: 'No agents yet.', columnsKey: 'agents-rf', views: 'grid', cardsCls: 'ag-grid',
+    columns: [
+      { key: 'name', label: 'Name', track: 'minmax(220px, 1.4fr)', cell: (a) => [h('span', { class: 'ag-mark ag-mark--row', html: agIcon(a.mark || a.id) }), h('span', { class: 'pb-row-name' }, a.name)] },
+      { key: 'say', label: 'What it does', track: 'minmax(240px, 2fr)', cell: (a) => h('span', { class: 'rf-c-ty' }, a.say) },
+      { key: 'owner', label: 'Owner', track: 'minmax(150px, 1fr)', cell: (a) => [mxFace(agOwner(a), 'pb-av'), h('span', { class: 'pb-owner-n' }, agOwner(a))] },
+      { key: 'shared', label: 'Shared', track: 'minmax(90px, .6fr)', cell: (a) => a.shared ? 'Shared with you' : '' , off: true },
+      { key: 'star', label: 'Starred', track: 'minmax(64px, .4fr)', cell: (a) => starBtn(a) },
+    ],
+    tabs: AG_TABS.slice(1).map(([k, label, test]) => ({ k, label, in: test })), allLabel: 'All agents',
+    tabOf: () => null,
+    drops: ['owner'],
+    filters: [
+      { key: 'owner', label: 'Owner', find: true, of: agOwner, mark: (v) => mxFace(v, 'pb-av mx-fpop-av'),
+        label_of: (v) => v === USER.name ? `${v} (You)` : v, order: (v) => v === USER.name ? -1 : 0 },
+      { key: 'starred', label: 'Starred', of: (a) => agStarred(a) ? 'Starred' : 'Not starred', fixed: ['Starred', 'Not starred'] },
+      { key: 'shared', label: 'Shared', of: (a) => a.shared ? 'Shared with you' : 'Not shared', fixed: ['Shared with you', 'Not shared'] },
+    ],
+    groups: [
+      { key: 'owner', label: 'Owner', of: agOwner, mark: (v) => mxFace(v, 'pb-av mx-fpop-av') },
+      { key: 'starred', label: 'Starred', of: (a) => agStarred(a) ? 'Starred' : 'Not starred', order: (v) => v === 'Starred' ? 0 : 1 },
+    ],
+    items: () => agAll(),
+    text: (a) => [a.name, a.say, agOwner(a)].join(' '),
+    val: (a, k) => k === 'owner' ? agOwner(a).toLowerCase() : k === 'star' ? (agStarred(a) ? 0 : 1) : k === 'shared' ? (a.shared ? 0 : 1) : String(a[k] || '').toLowerCase(),
+    cardEl: (a) => card(a),
+    open: (a) => mxOpen('agents', a.built ? 'build/done' : a.id),
+    menu: (a) => [
+      { label: 'Open', icon: 'files', run: () => mxOpen('agents', a.built ? 'build/done' : a.id) },
+      { label: agStarred(a) ? 'Unstar' : 'Star', icon: 'pin', run: () => { (state.agStar ||= {})[a.id] = !agStarred(a); save(); t.paint(); } },
+    ],
+  });
+  AG_REPAINT = () => t.paint();
+  return mxListPage('Agents', add, t.el);
 }
 
 /* a new agent, and each agent, open on the same screen as a new playbook: a mark, a name, one box.
@@ -313,8 +363,10 @@ function agentScreen({ glyph, title, label, placeholder, run, prefill = '', head
     h('div', { class: 'home-head' }, glyph, h('h1', { class: 'display' }, title)),
     h('div', { class: 'askwrap' }, box));
   queueMicrotask(() => {
+    if (typeof cxAdoptPrep === 'function') cxAdoptPrep(page);
     composer = initComposer(box, { noModel: true, noTokens: true, attach,
       onSend: (_, { pills }) => { const files = pills.filter(p => p.kind === 'file').map(p => p.label); run(ta.value.trim(), files); } });
+    if (typeof cxAdoptMount === 'function') cxAdoptMount(page, composer);
     syncSend();
   });
   const focus = () => { if (page.isConnected) ta.focus({ preventScroll: true }); };

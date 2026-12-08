@@ -475,3 +475,15 @@
 
 #main[data-expanded="true"] .aga-tabs { gap: 22px; }
 #main[data-expanded="true"] .aga-tab { font-size: 13px; gap: 7px; }
+
+/* Agents as a table (4 Dec): the mark at 24px inside the name cell, the star in its own column, faint until hover or on */
+.rf-list .pb-row .ag-mark--row { display: grid; place-items: center; flex: none; width: 24px; height: 24px; margin: 0 10px 0 0; }
+.rf-list .pb-row .ag-mark--row .ag-ic, .rf-list .pb-row .ag-mark--row .ag-ic[data-style] { width: 24px; height: 24px; margin: 0; }
+.rf-list .pb-row .ag-star--row { position: static; width: 28px; height: 28px; border-radius: 6px; opacity: 0; color: #B5B5B5; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.rf-list .pb-row:hover .ag-star--row, .rf-list .pb-row .ag-star--row.is-on, .rf-list .pb-row .ag-star--row:focus-visible { opacity: 1; }
+.rf-list .pb-row .ag-star--row.is-on { color: #B08A4E; fill: #B08A4E; }
+.rf-list .pb-row .ag-star--row:hover { background: #F0F0F0; }
+.rf-list .pb-row .ag-mark--row svg { width: 24px; height: 24px; margin: 0; }
+/* on the shared list the page keeps one width in both views, and the cards flow like the other grids */
+.pb.rf-page:has(.rf-list .ag-grid) { max-width: none; margin-inline: 0; }
+.rf-list > .ag-grid { grid-template-columns: repeat(auto-fill, minmax(264px, 1fr)); gap: 16px; margin-top: 12px; }

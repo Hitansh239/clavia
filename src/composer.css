@@ -359,3 +359,6 @@
    waiting for you. (.ask:focus-within out-specifies this, so the lift
    still arrives the moment you click in.) */
 .ask { box-shadow: none; }
+/* a file's pill carries its app's mark (30 Nov) */
+.modechip .sw img { position: absolute; inset: 0; width: 14px; height: 14px; display: block; transition: opacity .16s var(--ease), transform .18s var(--ease); }
+.ask.is-drop { box-shadow: 0 0 0 1.5px var(--text-faint); }

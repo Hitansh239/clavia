@@ -1,0 +1,889 @@
+/* Obligations › Setup in Settings (obligations-setup.js, 1 Dec). The rule page wears the Routing rule page (rr-*);
+   these are only what it adds: the type picker, the plain-words box, what to record, the handling rows and the test. */
+.obs-tmk { display: inline-flex; align-items: center; gap: 7px; min-width: 0; color: var(--text-soft); }
+.obs-tmk .ob-type-ic { color: #8C877E; }
+.obs-who { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.obs-av { width: 20px !important; height: 20px !important; flex: none; }
+
+
+/* a type's rules: the list of rules on its page */
+.obs-of { color: var(--text-faint); }
+.obs-finds { display: grid; margin-top: 8px; }
+.obs-find { appearance: none; border: 0; background: none; text-align: left; cursor: pointer; font: inherit; display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; align-items: baseline;
+  padding: 7px 8px; margin: 0 -8px; border-radius: 7px; transition: background var(--fast) var(--ease); }
+.obs-find:hover { background: var(--line-soft); }
+.obs-find-t { font-size: 13px; color: var(--text); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.obs-find-t.is-off { color: var(--text-faint); }
+.obs-find-s { grid-column: 1 / -1; font-size: 12px; color: var(--text-faint); }
+
+/* a type's page */
+.obs-tpage .mx-back { margin-bottom: 4px; }
+.obs-th { display: inline-flex; align-items: center; gap: 12px; }
+.obs-th-ic { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #F1EEE8; color: #6F6A62; box-shadow: inset 0 0 0 1px #E6E2DA; }
+.obs-th-ic .ic { width: 18px; height: 18px; }
+.obs-pick.mx-atty.ob-owner { margin-left: -6px; }
+.obs-swrow { display: inline-flex; align-items: center; gap: 10px; font-size: 13.5px; }
+.obs-trules { margin-top: 36px; }
+.obs-n { margin-left: 6px; color: var(--text-faint); font-weight: 400; }
+.obs-page .rr-sec > .rr-adds { padding-left: 0; margin-left: 0; }
+.obs-tmk.is-name { color: var(--text); }
+.obs-page .rr-sec > .rr-adds .rr-add:first-child { margin-left: -8px; }
+
+/* ── the rule page (3 Dec), in Clavia design 2.0: one column of fields at the left, the test panel at the right.
+   Inputs 36px, white, .5px inset hairline, 9px radius; labels 12.5px secondary above; selected = navy fill or a tick ── */
+.st2 > .obs-page { animation: none; }
+.obs-page { --o-ink: #191919; --o-2: #5a5a57; --o-3: #8a8a86; --o-ph: #b9b8b4; --o-line: #e1e0dc; --o-row: #ebeae7; --o-navy: #141d33; --o-navy-h: #24304d;
+  display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; width: 100%; max-width: none; min-height: 100%; padding: 0; color: var(--o-ink); }
+.obs-main { min-width: 0; padding: 34px 48px 96px; animation: rise 280ms var(--ease-out) backwards; }
+.obs-col { max-width: 620px; margin-inline: auto; }
+.obs-head { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin: 2px 0 26px; }
+.obs-title { margin: 0; min-width: 0; font-family: var(--serif); font-size: 28px; font-weight: 400; line-height: 1.2; letter-spacing: -.01em;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.obs-ctas { display: flex; gap: 8px; flex: none; }
+.obs-btn { appearance: none; border: 0; cursor: pointer; height: 32px; padding: 0 14px; border-radius: 8px; font: inherit; font-size: 13px; font-weight: 500;
+  color: var(--o-ink); background: #fff; box-shadow: inset 0 0 0 .5px #cfcecb; transition: background 120ms; }
+.obs-btn:hover { background: #f8f8f7; }
+.obs-btn.is-primary { background: var(--o-navy); color: #fff; box-shadow: none; min-width: 72px; }
+.obs-btn.is-primary:hover { background: var(--o-navy-h); }
+.obs-btn.is-primary:disabled { background: #e6e6e4; color: #a3a29e; cursor: default; }
+
+.obs-form { display: grid; gap: 26px; }
+.obs-f { display: grid; gap: 7px; min-width: 0; }
+.obs-l { font-size: 12.5px; color: var(--o-2); }
+.obs-l-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.obs-count { font-size: 12px; color: var(--o-3); }
+
+.obs-in, .obs-dd, .obs-pb { box-sizing: border-box; width: 100%; background: #fff; border: 0; border-radius: 9px; box-shadow: inset 0 0 0 .5px #cfcecb;
+  transition: box-shadow 120ms; font: inherit; color: var(--o-ink); }
+.obs-in { height: 36px; padding: 0 12px; font-size: 13.5px; }
+.obs-in::placeholder, .obs-pb-t::placeholder { color: var(--o-ph); }
+.obs-in:focus, .obs-pb:focus-within { outline: none; box-shadow: inset 0 0 0 .5px #8f8f8b, 0 0 0 3px rgba(0, 0, 0, .04); }
+.obs-dd { appearance: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 260px; height: 36px; padding: 0 10px 0 11px; cursor: pointer; font-size: 13.5px; text-align: left; }
+.obs-dd:hover { box-shadow: inset 0 0 0 .5px #a9a8a3; }
+.obs-dd-t { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.obs-dd-t .ob-type-ic { color: var(--o-3); }
+.obs-dd-c { display: grid; color: var(--o-3); } .obs-dd-c svg { width: 13px; height: 13px; }
+
+/* the prompt box: text, then a quiet bar for the example clause */
+.obs-pb { position: relative; padding: 10px 12px 8px; cursor: text; }
+.obs-pb-t { display: block; width: 100%; min-height: 66px; padding: 0; border: 0; outline: none; resize: none; overflow: hidden; background: none;
+  font: inherit; font-size: 13.5px; line-height: 1.55; color: var(--o-ink); }
+.obs-pb-bar { display: flex; margin: 6px 0 0 -6px; }
+.obs-pb-add, .obs-add { appearance: none; border: 0; background: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 8px 0 6px;
+  border-radius: 7px; font: inherit; font-size: 12.5px; color: var(--o-2); }
+.obs-pb-add span, .obs-add span { display: grid; } .obs-pb-add svg, .obs-add svg { width: 13px; height: 13px; }
+.obs-pb-add:hover, .obs-add:hover { background: #f3f3f2; color: var(--o-ink); }
+.obs-pb-ex { margin-top: 8px; padding-top: 8px; }
+.obs-pb-ex .obs-pb-t { min-height: 44px; color: var(--o-2); font-size: 13px; }
+.obs-pb-h { display: flex; align-items: center; justify-content: space-between; margin: -2px -6px 4px 0; font-size: 12px; color: var(--o-3); }
+.obs-ib { appearance: none; border: 0; background: none; cursor: pointer; display: grid; place-items: center; width: 24px; height: 24px; flex: none; border-radius: 7px; color: var(--o-3); }
+.obs-ib svg { width: 13px; height: 13px; }
+.obs-ib:hover { background: #f3f3f2; color: var(--o-ink); }
+
+/* which contracts: a two-way segment, then the conditions one a line */
+.obs-seg { display: inline-grid; grid-auto-flow: column; justify-self: start; padding: 2px; border-radius: 9px; background: #f3f3f2; }
+.obs-seg-b { appearance: none; border: 0; background: none; cursor: pointer; height: 28px; padding: 0 14px; border-radius: 7px; font: inherit; font-size: 13px; color: var(--o-2); }
+.obs-seg-b:hover { color: var(--o-ink); }
+.obs-seg-b[aria-checked="true"] { background: #fff; color: var(--o-ink); box-shadow: 0 0 0 .5px rgba(0, 0, 0, .08), 0 1px 2px rgba(0, 0, 0, .06); }
+.obs-conds { display: grid; gap: 8px; margin-top: 6px; }
+.obs-conds[hidden] { display: none; }
+.obs-cond { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.obs-join { appearance: none; flex: none; width: 52px; height: 34px; border: 0; border-radius: 7px; background: none; cursor: pointer; font: inherit; font-size: 12.5px; color: var(--o-2); text-align: left; padding: 0 0 0 2px; }
+.obs-join:not(.is-first):hover { background: #f3f3f2; color: var(--o-ink); }
+.obs-join.is-first { display: inline-flex; align-items: center; cursor: default; color: var(--o-3); }
+.obs-page .rr-cond { grid-template-columns: minmax(150px, 1.2fr) minmax(84px, .6fr) minmax(140px, 1.3fr) 24px; gap: 6px; }
+.obs-page .rr-sel, .obs-page .rr-num, .obs-page .rr-in.rr-v { height: 34px; border: 0; border-radius: 9px; background: #fff; box-shadow: inset 0 0 0 .5px #cfcecb; font-size: 13px; }
+.obs-page .rr-sel:hover { box-shadow: inset 0 0 0 .5px #a9a8a3; }
+.obs-page .rr-x { width: 24px; height: 24px; color: var(--o-3); }
+.obs-page .rr-x:hover { background: #f3f3f2; }
+.obs-add { justify-self: start; margin-left: 54px; }
+
+/* what to record: one field a row, a tick box, the name, the kind of value faint at the right */
+.obs-rec { display: grid; }
+.obs-rec-i { appearance: none; border: 0; background: none; cursor: pointer; display: flex; align-items: center; gap: 11px; height: 40px; padding: 0 8px; margin: 0 -8px;
+  border-radius: 8px; font: inherit; text-align: left; position: relative; }
+.obs-rec-i + .obs-rec-i::before { content: ''; position: absolute; left: 8px; right: 8px; top: 0; border-top: .5px solid var(--o-row); }
+.obs-rec-i:hover { background: #f8f8f7; }
+.obs-rec-i:hover::before, .obs-rec-i:hover + .obs-rec-i::before { border-color: transparent; }
+.obs-ck { display: grid; place-items: center; width: 16px; height: 16px; flex: none; border-radius: 4.5px; box-shadow: inset 0 0 0 .5px #a9a8a3; background: #fff; color: transparent; transition: background 120ms; }
+.obs-ck svg { width: 11px; height: 11px; }
+.obs-rec-i[aria-checked="true"] .obs-ck { background: var(--o-navy); box-shadow: none; color: #fff; }
+.obs-rec-n { font-size: 13.5px; color: var(--o-ink); }
+.obs-rec-k { margin-left: auto; font-size: 12.5px; color: var(--o-3); }
+
+/* the test panel: full height at the right, a hairline at its left edge */
+.obs-side { position: sticky; top: 0; display: flex; flex-direction: column; height: 100vh; min-width: 0; box-sizing: border-box; border-left: .5px solid #e6e5e2; background: #fff; }
+.obs-side-h { display: flex; align-items: center; justify-content: space-between; flex: none; height: 56px; padding: 0 16px 0 20px; }
+.obs-side-t { font-size: 14px; font-weight: 500; }
+.obs-rerun { appearance: none; border: 0; background: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 9px; border-radius: 7px;
+  font: inherit; font-size: 12.5px; color: var(--o-2); }
+.obs-rerun span { display: grid; } .obs-rerun svg { width: 13px; height: 13px; }
+.obs-rerun:hover { background: #f3f3f2; color: var(--o-ink); }
+.obs-rerun[hidden] { display: none; }
+.obs-side-b { flex: 1; min-height: 0; overflow-y: auto; padding: 0 20px 24px; transition: opacity 160ms; }
+.obs-side-b.is-stale .obs-cards, .obs-side-b.is-stale .obs-note { opacity: .5; }
+.obs-drop { display: grid; justify-items: center; gap: 3px; padding: 18px 12px 16px; border-radius: 12px; cursor: pointer; text-align: center;
+  box-shadow: inset 0 0 0 .5px #d6d5d1; transition: background 120ms, box-shadow 120ms; }
+.obs-drop:hover, .obs-drop.is-over { background: #f8f8f7; box-shadow: inset 0 0 0 .5px #a9a8a3; }
+.obs-drop-ic { display: grid; place-items: center; width: 30px; height: 30px; margin-bottom: 5px; border-radius: 50%; box-shadow: inset 0 0 0 .5px #d6d5d1; color: var(--o-2); background: #fff; }
+.obs-drop-ic svg { width: 15px; height: 15px; }
+.obs-drop-t { font-size: 13px; color: var(--o-ink); }
+.obs-drop-s { font-size: 12px; color: var(--o-3); }
+.obs-side-l { margin: 20px 0 8px; font-size: 12px; color: var(--o-3); }
+.obs-search { display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 10px; margin-bottom: 6px; border-radius: 8px; box-shadow: inset 0 0 0 .5px #d6d5d1; color: var(--o-3); }
+.obs-search span { display: grid; } .obs-search svg { width: 13px; height: 13px; }
+.obs-search input { flex: 1; min-width: 0; border: 0; outline: none; background: none; font: inherit; font-size: 13px; color: var(--o-ink); }
+.obs-search input::placeholder { color: var(--o-ph); }
+.obs-search:focus-within { box-shadow: inset 0 0 0 .5px #8f8f8b, 0 0 0 3px rgba(0, 0, 0, .04); }
+.obs-vault { display: grid; margin: 0 -8px; }
+.obs-vrow, .obs-file { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 7px 8px; border-radius: 8px; text-align: left; font: inherit; }
+.obs-vrow { appearance: none; border: 0; background: none; cursor: pointer; }
+.obs-vrow:hover { background: #f3f3f2; }
+.obs-vrow-ic { width: 18px; height: 18px; flex: none; }
+.obs-vrow-x { display: grid; min-width: 0; flex: 1; }
+.obs-vrow-n { font-size: 13px; color: var(--o-ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.obs-vrow-s { font-size: 12px; color: var(--o-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.obs-empty { margin: 8px; font-size: 13px; color: var(--o-3); }
+.obs-file { margin: 0 -8px 4px; padding-right: 4px; }
+.obs-spin { width: 14px; height: 14px; margin-right: 5px; flex: none; border-radius: 50%; border: 1.5px solid #e1e0dc; border-top-color: var(--o-2); animation: obs-spin .8s linear infinite; }
+
+/* results: a card per find; the fields it would fill; the clause in a footer band with the binding words marked */
+.obs-cards { display: grid; gap: 10px; transition: opacity 160ms; }
+.obs-card { overflow: hidden; border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 .5px var(--o-line); animation: rise 240ms var(--ease-out) backwards; }
+.obs-card-b { padding: 12px 14px 13px; }
+.obs-card-t { font-size: 13px; font-weight: 500; line-height: 1.45; }
+.obs-kv { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 5px 10px; margin: 10px 0 0; font-size: 12.5px; line-height: 1.45; }
+.obs-kv dt { color: var(--o-3); }
+.obs-kv dd { margin: 0; color: var(--o-ink); }
+.obs-kv dd.is-none { color: var(--o-ph); }
+.obs-cite { padding: 10px 14px 12px; border-top: .5px solid var(--o-line); background: #fafaf9; }
+.obs-cite-h { font-size: 12px; color: var(--o-3); }
+.obs-cite-p { margin: 4px 0 0; font-size: 12.5px; line-height: 1.6; color: var(--o-2); }
+.obs-cite-p .ob-ev-hi { color: var(--o-ink); }
+.obs-note { margin-top: 10px; padding: 12px 14px 13px; border-radius: 12px; box-shadow: inset 0 0 0 .5px var(--o-line); transition: opacity 160ms; }
+.obs-note-h { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; }
+.obs-dot { width: 7px; height: 7px; border-radius: 50%; background: #a9a8a3; }
+.obs-note p { margin: 4px 0 0 15px; font-size: 12.5px; line-height: 1.5; color: var(--o-ink); }
+.obs-sk { margin-top: 10px; }
+.obs-sk i { display: block; height: 9px; margin: 6px 0 10px; border-radius: 5px; background: linear-gradient(90deg, #f1f1ef 0%, #e8e8e6 50%, #f1f1ef 100%); background-size: 200% 100%; animation: obs-sh 1.2s linear infinite; }
+.obs-sk i:nth-child(1) { width: 62%; height: 11px; } .obs-sk i:nth-child(2) { width: 88%; } .obs-sk i:nth-child(3) { width: 74%; } .obs-sk i:nth-child(4) { width: 46%; margin-bottom: 4px; }
+@keyframes obs-sh { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+@keyframes obs-spin { to { transform: rotate(360deg); } }
+
+/* Test Extraction, one step away (3 Dec): the panel exists only once a contract is chosen */
+.obs-page.has-test { grid-template-columns: minmax(0, 1fr) 360px; }
+.obs-side[hidden] { display: none; }
+.obs-side { animation: obs-in 260ms cubic-bezier(.2, 0, 0, 1) backwards; }
+@keyframes obs-in { from { opacity: 0; transform: translateX(16px); } }
+.obs-side-a { display: inline-flex; align-items: center; gap: 2px; }
+.obs-side-h .obs-ib { width: 28px; height: 28px; }
+.obs-side-b { padding-top: 2px; }
+.obs-file .obs-rerun { flex: none; }
+.obs-vp { width: 340px; padding: 6px; border-radius: 14px; }
+.obs-vp .obs-search { margin: 0 0 4px; height: 34px; box-shadow: none; background: #f8f8f7; }
+.obs-vp .obs-search:focus-within { box-shadow: none; background: #f3f3f2; }
+.obs-vp-list { display: grid; max-height: 320px; overflow-y: auto; }
+.obs-vp .obs-vrow { padding: 6px 8px; }
+
+/* Extraction Rules, simplified (3 Dec): one dropdown, and the contract types beside it when chosen */
+.obs-scope { display: flex; gap: 8px; min-width: 0; }
+.obs-dd-scope { width: 260px; flex: none; }
+.obs-dd-types { flex: 1; width: auto; min-width: 0; }
+.obs-dd-types[hidden] { display: none; }
+.obs-dd-v { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.obs-dd-ph { color: var(--o-ph); }
+
+/* Obligation Type and Priority side by side (3 Dec) */
+.obs-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.obs-pair .obs-dd { width: 100%; }
+.obs-scope { gap: 12px; }
+.obs-dd-scope { flex: 0 0 calc(50% - 6px); width: auto; }   /* lines up with Obligation Type above */
+
+/* actions in a sticky footer (3 Dec): Test Extraction at the left, Cancel and Save at the right, on the form's edges */
+.obs-main { padding-bottom: 0; }
+.obs-form { padding-bottom: 40px; }
+.obs-foot { position: sticky; bottom: 0; z-index: 2; margin: 0 -48px; padding: 12px 48px; background: #fff; border-top: .5px solid #e1e0dc; }
+.obs-foot-in { display: flex; align-items: center; justify-content: space-between; gap: 12px; max-width: 620px; margin-inline: auto; }
+.obs-head { margin-bottom: 22px; }
+.obs-main { display: flex; flex-direction: column; min-height: 100vh; box-sizing: border-box; }
+.obs-col { width: 100%; }
+.obs-foot { margin-top: auto; }
+
+/* Test: text with an icon, no box (3 Dec) */
+.obs-test-btn { appearance: none; border: 0; background: none; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 10px 0 8px;
+  margin-left: -8px; border-radius: 8px; font: inherit; font-size: 13px; font-weight: 500; color: var(--o-ink); }
+.obs-test-btn > span { display: grid; color: var(--o-2); }
+.obs-test-btn svg, .obs-test-btn .ic { width: 16px; height: 16px; }
+.obs-test-btn:hover { background: #f3f3f2; }
+
+/* the example clause sits inside the instructions box, under the instructions (3 Dec): a small label, then the clause in secondary ink */
+.obs-pb-ex { margin: 14px 0 0; padding: 0; box-shadow: none; background: none; border-radius: 0; }
+.obs-pb-ex[hidden] { display: none; }
+.obs-pb-ex .obs-pb-h { margin: 0 -6px 3px 0; }
+.obs-pb-ex .obs-ib { opacity: 0; transition: opacity 120ms; }
+.obs-pb-ex:hover .obs-ib, .obs-pb-ex:focus-within .obs-ib { opacity: 1; }
+.obs-pb-ex .obs-pb-t { min-height: 22px; font-size: 13px; color: var(--o-2); }
+.obs-pb:has(> .obs-pb-ex:not([hidden])) { padding-bottom: 12px; }
+
+/* instructions + example clause as one unit (3 Dec, round 2): the band under the instructions, a hairline between, #f8f8f7 ground */
+.obs-unit { padding: 0; overflow: hidden; cursor: default; }
+.obs-unit .obs-pb-in { padding: 10px 12px 8px; cursor: text; }
+.obs-unit > .obs-pb-ex { margin: 0; padding: 10px 12px 12px; background: #f8f8f7; border-top: .5px solid #e1e0dc; }
+.obs-unit > .obs-pb-ex[hidden] { display: none; }
+.obs-unit .obs-pb-ex .obs-pb-t { background: none; }
+.obs-pb:has(> .obs-pb-ex:not([hidden])) { padding-bottom: 0; }
+.obs-unit .obs-pb-in > .obs-pb-t { min-height: 66px; }
+/* one border round the whole unit (3 Dec: "one has border, other doesn't"): a real hairline border, so the band sits inside it */
+.obs-unit, .obs-unit:focus-within { box-shadow: none; border: .5px solid #cfcecb; }
+.obs-unit:focus-within { border-color: #8f8f8b; box-shadow: 0 0 0 3px rgba(0, 0, 0, .04); }
+.obs-unit > .obs-pb-ex { border-top-color: #e6e5e2; }
+
+/* ── 3 Dec, round 4: name as the title, Write with AI from the prompt editor, filters, reminders, sections ── */
+.obs-nm { display: block; width: 100%; padding: 2px 8px; margin-left: -8px; border: 0; border-radius: 8px; outline: none; background: none; color: var(--o-ink); box-sizing: content-box; max-width: calc(100% - 16px); }
+.obs-nm::placeholder { color: var(--o-ph); }
+.obs-nm:hover { background: #f8f8f7; }
+.obs-nm:focus, .obs-nm:focus:hover { background: none; box-shadow: none; }   /* plain while you type (3 Dec) */
+/* sections (3 Dec, round 2: "the sectioning is not looking great"): no rules between them; a clear heading and even space */
+.obs-form { gap: 44px; }
+.obs-sec { display: flex; flex-direction: column; gap: 20px; }
+.obs-sec-h { margin: 0 0 -2px; font-size: 16px; font-weight: 500; line-height: 22px; color: var(--o-ink); }
+.obs-scope { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: center; margin-bottom: -8px; }
+.obs-scope .obs-dd-scope { width: 100%; }
+.obs-scope .obs-count { font-size: 13px; color: var(--o-3); padding-left: 4px; }
+/* the instructions box keeps its height when the example opens: only the band appears (3 Dec: "the UI seems to be shifting") */
+.obs-unit .obs-pb-in > .obs-pb-t { min-height: 66px; }
+.obs-pb-bar { display: flex; margin: 8px 0 0 -6px; min-height: 30px; }
+.obs-ai { display: flex; align-items: center; gap: 2px; flex: 1; min-height: 30px; }
+.obs-ai-b { appearance: none; border: 0; background: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px 0 8px;
+  border-radius: 999px; font: inherit; font-size: 13px; color: var(--o-2); transition: background .12s, color .12s; }
+.obs-ai-b:hover { background: #f3f3f2; color: var(--o-ink); }
+.obs-ai-b span { display: grid; } .obs-ai-b svg { width: 15px; height: 15px; }
+.obs-ai-pill { flex: 1; display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 4px 0 12px; border-radius: 999px; box-shadow: inset 0 0 0 .5px #cfcecb; margin-right: -6px; }
+.obs-ai-pill input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; font: inherit; font-size: 13px; color: var(--o-ink); }
+.obs-ai-pill input::placeholder { color: var(--o-ph); }
+.obs-ai-go { appearance: none; border: 0; cursor: pointer; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: #141d33; color: #fff; flex: none; }
+.obs-ai-go:hover { background: #24304d; } .obs-ai-go svg { width: 13px; height: 13px; }
+.obs-ai-pill.is-shake { animation: obs-shake .3s; }
+@keyframes obs-shake { 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
+.obs-ai-run { display: inline-flex; align-items: center; gap: 8px; height: 28px; padding-left: 8px; font-size: 13px; color: var(--o-3, #8a8a86); }
+.obs-ai-busy { display: grid; } .obs-ai-busy svg { width: 15px; height: 15px; animation: obs-pulse 1s ease-in-out infinite; }
+@keyframes obs-pulse { 50% { opacity: .35; } }
+.obs-pb-t.is-wash { animation: obs-wash 1.1s ease; border-radius: 4px; }
+@keyframes obs-wash { 0% { background: rgba(110,126,148,0); } 25% { background: rgba(110,126,148,.12); } 100% { background: rgba(110,126,148,0); } }
+/* filters: the review tables' Add filter pattern */
+.obs-flts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 0; margin-bottom: -8px; }
+.obs-flts[hidden] { display: none; }
+.obs-flts .flt { appearance: none; border: 0; background: none; cursor: pointer; font: inherit; height: 28px; padding: 0 6px 0 8px; border-radius: 6px; display: inline-flex; align-items: center; gap: 4px;
+  font-size: 13px; line-height: 18px; color: var(--o-2); transition: background-color .12s, color .12s; }
+.obs-flts .flt span { display: grid; } .obs-flts .flt svg { width: 14px; height: 14px; color: var(--o-ph); }
+.obs-flts .flt.add { color: var(--o-ph); padding: 0 8px 0 6px; }
+.obs-flts .flt.add:first-child { margin-left: -6px; }
+.obs-flts .flt.add:hover { background: #f3f3f2; color: var(--o-2); }
+.obs-flts .flt.add[hidden] { display: none; }
+.obs-flts .af-c { position: relative; padding: 0 4px 0 8px; color: var(--o-ink); background: #f2f2f2; margin-right: 4px; }
+.obs-flts .af-c:hover { background: #ebebea; }
+.obs-flts .af-c .l { display: inline; } .obs-flts .af-c .l i { font-style: normal; color: var(--o-3, #8a8a86); margin-left: 4px; }
+.obs-flts .af-c .l i::before { content: "is "; }
+.obs-flts .af-c > span:not(.l) svg { width: 13px; height: 13px; }
+.obs-flts .af-c .x { appearance: none; border: 0; background: none; cursor: pointer; display: grid; place-items: center; width: 18px; height: 18px; padding: 0; border-radius: 4px; color: var(--o-ph); }
+.obs-flts .af-c .x:hover { background: #e4e4e4; color: var(--o-ink); }
+.obs-flts .af-c .x svg { width: 12px; height: 12px; }
+.obs-mh { padding: 6px 10px 4px; font-size: 12px; color: #8a8a86; }
+.obs-back { border-top: 0 !important; }
+/* reminders: hairline rows like the properties list; timing and recipient are inline text menus (3 Dec, round 2) */
+.obs-rem { display: flex; flex-direction: column; }
+.obs-rem-r { position: relative; display: flex; align-items: center; gap: 8px; height: 40px; border-top: .5px solid #ebeae7; }
+.obs-rem-r::after { content: ''; position: absolute; left: 100%; top: 0; bottom: 0; width: 36px; }
+.obs-rem-r:first-child { border-top: 0; }
+.obs-rem-ic { display: grid; color: #8a8a86; flex: none; width: 16px; } .obs-rem-ic svg { width: 15px; height: 15px; }
+.obs-rem-sep { flex: 1; }
+.obs-inl { appearance: none; border: 0; background: none; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; height: 28px; padding: 0 6px 0 8px; margin-left: -5px;
+  border-radius: 6px; font: inherit; font-size: 13.5px; color: var(--o-ink); transition: background .12s; }
+.obs-inl:hover { background: #f3f3f2; }
+.obs-inl-c { display: grid; color: var(--o-ph); } .obs-inl-c svg { width: 13px; height: 13px; }
+.obs-rem-to { color: var(--o-2); margin: 0 -6px 0 0; }
+.obs-rem-x { position: absolute; top: 8px; left: calc(100% + 8px); opacity: 0; transition: opacity .12s; }
+.obs-rem-r:hover .obs-rem-x, .obs-rem-x:focus-visible { opacity: 1; }
+.obs-rem > .obs-add { align-self: flex-start; margin: 4px 0 0 -6px; }
+.obs-rem > .obs-add[hidden] { display: none; }
+.obs-rem-to { gap: 6px; }
+.obs-rem-av { width: 18px !important; height: 18px !important; flex: none; }
+.ob-ap-role { display: grid; place-items: center; border-radius: 50%; box-shadow: inset 0 0 0 .5px #cfcecb; color: #5a5a57; background: #fff; }
+.ob-ap-role svg { width: 14px; height: 14px; }
+/* properties: icon of the kind, name, × on hover; Add property below (3 Dec) */
+.obs-props { display: flex; flex-direction: column; }
+.obs-prop { position: relative; display: flex; align-items: center; gap: 11px; height: 40px; border-top: .5px solid #ebeae7; font-size: 13.5px; color: var(--o-ink); }
+.obs-prop:first-child { border-top: 0; }
+.obs-prop-ic { display: grid; width: 16px; color: #8a8a86; flex: none; } .obs-prop-ic svg { width: 15px; height: 15px; }
+.obs-prop-n { flex: 1; }
+.obs-prop-x { opacity: 0; transition: opacity .12s; margin-right: -4px; }
+.obs-prop:hover .obs-prop-x, .obs-prop-x:focus-visible { opacity: 1; }
+.obs-props > .obs-add { align-self: flex-start; margin: 4px 0 0 -6px; }
+.obs-props > .obs-add[hidden] { display: none; }
+/* Extraction Rules as two tabs, the height of a field (3 Dec) */
+.obs-seg-scope { display: grid; grid-template-columns: 1fr 1fr; padding: 3px; border-radius: 10px; }
+.obs-seg-scope .obs-seg-b { height: 30px; font-size: 13.5px; }
+.obs-sec > .obs-seg-scope { justify-self: stretch; align-self: stretch; margin-bottom: -6px; }
+/* conditions: the review tables' filter card, inline (3 Dec) */
+.obs-rl { border: .5px solid #e1e0dc; border-radius: 12px; overflow: hidden; background: #fff; margin-bottom: -6px; }
+.obs-rl[hidden] { display: none; }
+.obs-rlb { display: flex; flex-direction: column; gap: 4px; padding: 12px 10px 12px 16px; }
+.obs-rlb:empty { display: none; }
+.obs-rlr { display: grid; grid-template-columns: 44px minmax(0, 1fr) minmax(0, .8fr) minmax(0, 1.2fr) 24px; gap: 4px; align-items: center; }
+.obs-rlw { font-size: 13px; color: #8a8a86; }
+.obs-rls { appearance: none; border: 0; cursor: pointer; position: relative; display: flex; align-items: center; justify-content: space-between; gap: 6px; min-width: 0;
+  height: 30px; padding: 0 8px 0 10px; border-radius: 7px; background: #f4f4f2; font: inherit; font-size: 13px; color: var(--o-ink); text-align: left; transition: background .12s; }
+.obs-rls:hover { background: #eeeeec; }
+.obs-rls-t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.obs-rls-c { display: grid; flex: none; color: var(--o-ph); } .obs-rls-c svg { width: 13px; height: 13px; }
+.obs-rl-ph { color: var(--o-ph); }
+.obs-rl-in { box-sizing: border-box; width: 100%; min-width: 0; height: 30px; padding: 0 10px; border: 0; border-radius: 7px; outline: 0; background: #f4f4f2; font: inherit; font-size: 13px; color: var(--o-ink); }
+.obs-rl-in::placeholder { color: var(--o-ph); }
+.obs-rl-in:focus { background: #fff; box-shadow: inset 0 0 0 .5px #b4b4b1; }
+.obs-rlx { width: 24px; height: 24px; color: #9a9a96; }
+.obs-rlx:hover { background: #f2f2f1; color: var(--o-ink); }
+.obs-rlx svg { width: 13px; height: 13px; }
+.obs-rlf { display: flex; align-items: center; padding: 10px 12px 10px 10px; background: #f8f8f7; border-top: .5px solid #e4e3df; }
+.obs-rlb:empty + .obs-rlf { border-top: 0; }
+.obs-rlf .obs-add { margin: 0; }
+/* properties and reminders: one card each, rows inside, the add action in a footer band (3 Dec: "looking hanging") */
+.obs-card { border: .5px solid #e1e0dc; border-radius: 12px; overflow: hidden; background: #fff; }
+.obs-card > .obs-prop, .obs-card > .obs-rem-r { padding: 0 10px 0 14px; height: 44px; }
+.obs-cardf { display: flex; align-items: center; padding: 8px 10px; background: #f8f8f7; border-top: .5px solid #e4e3df; }
+.obs-cardf[hidden] { display: none; }
+.obs-card > .obs-cardf:first-child { border-top: 0; }
+.obs-cardf .obs-add, .obs-props > .obs-cardf .obs-add, .obs-rem > .obs-cardf .obs-add { margin: 0; align-self: auto; }
+.obs-card .obs-rem-r::after { display: none; }
+.obs-card .obs-rem-x { position: static; margin-left: 2px; }
+.obs-card .obs-rem-to { margin-right: 0; }
+.obs-card .obs-prop-x { margin-right: 0; }
+/* Extraction Rules: two tiles, a tick on the chosen one */
+.obs-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: -6px; }
+.obs-tile { appearance: none; display: flex; align-items: center; gap: 12px; min-width: 0; padding: 12px 14px 12px 12px; border: .5px solid #e1e0dc; border-radius: 12px; background: #fff;
+  font: inherit; text-align: left; cursor: pointer; transition: border-color .12s, background .12s; }
+.obs-tile:hover { background: #f8f8f7; }
+.obs-tile[aria-checked="true"] { border-color: #8f8f8b; }
+.obs-tile-ic { display: grid; place-items: center; width: 36px; height: 36px; flex: none; border-radius: 9px; background: #f3f3f2; color: var(--o-2); }
+.obs-tile-ic svg { width: 17px; height: 17px; }
+.obs-tile-t { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; line-height: 1.3; }
+.obs-tile-t b { font-size: 13.5px; font-weight: 500; color: var(--o-ink); }
+.obs-tile-t span { font-size: 12.5px; color: var(--o-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.obs-tile-r { display: grid; place-items: center; width: 18px; height: 18px; flex: none; border-radius: 50%; box-shadow: inset 0 0 0 .5px #b9b8b4; color: transparent; }
+.obs-tile-r svg { width: 11px; height: 11px; }
+.obs-tile[aria-checked="true"] .obs-tile-r { background: #141d33; box-shadow: none; color: #fff; }
+/* reminders as a timeline round the due date (3 Dec) */
+.obs-rem.obs-card > .obs-rem-r { height: 42px; border-top: 0; gap: 10px; }
+.obs-rem.obs-card > .obs-rem-r.is-first { margin-top: 6px; } .obs-rem.obs-card > .obs-rem-r.is-last { margin-bottom: 6px; }
+.obs-tl { position: relative; align-self: stretch; display: grid; place-items: center; width: 16px; flex: none; }
+.obs-tl::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; margin-left: -.5px; background: #e1e0dc; }
+.is-first > .obs-tl::before { top: 50%; } .is-last > .obs-tl::before { bottom: 50%; } .is-first.is-last > .obs-tl::before { display: none; }
+.obs-tl i { position: relative; width: 9px; height: 9px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 1.5px #a9a8a3; }
+[data-k="on"] > .obs-tl i { background: #e0a03a; box-shadow: none; }
+[data-k="late"] > .obs-tl i { background: #d2503c; box-shadow: none; }
+[data-k="due"] > .obs-tl i { width: 12px; height: 12px; background: #141d33; box-shadow: 0 0 0 3px #fff, 0 0 0 3.5px #c9c8c4; }
+.obs-rem-due { pointer-events: none; }
+.obs-rem-dl { font-size: 13px; font-weight: 500; color: var(--o-ink); padding-left: 3px; }
+[data-k="late"] .obs-rem-when > span:first-child { color: #b8432f; }
+/* conditions without a box (3 Dec: "don't need a box here") */
+.obs-rl { border: 0; border-radius: 0; overflow: visible; background: none; }
+.obs-rlb { padding: 0; gap: 6px; }
+.obs-rlr { grid-template-columns: 44px minmax(0, 1fr) minmax(0, .8fr) minmax(0, 1.2fr) 24px; margin-right: -30px; }
+.obs-rlf { padding: 6px 0 0; background: none; border-top: 0; }
+.obs-rlf .obs-add { margin-left: -6px; }
+.obs-rlr { margin-right: 0; }
+.obs-rem.obs-card > .obs-rem-r { padding-right: 6px; }
+.obs-cardf { background: #fff; padding: 6px 10px 8px; }   /* no grey band (3 Dec: "this grey patch is looking bad") */
+.obs-pmenu .brand-ic { color: #8a8a86; } .obs-pmenu .brand-ic svg { width: 15px; height: 15px; }
+/* Add property / Add reminder under their card, outside it (3 Dec) */
+.obs-list-w { display: flex; flex-direction: column; gap: 6px; }
+.obs-list-w > .obs-card[hidden], .obs-list-w > .obs-add[hidden] { display: none; }
+.obs-list-w > .obs-add { align-self: flex-start; margin: 0 0 0 -6px; }
+.obs-f-rules { gap: 10px; } .obs-f-rules > .obs-tiles, .obs-f-rules > .obs-rl { margin-bottom: 0; }
+.obs-f-back > .obs-back { margin-top: 2px; }
+/* structured (3 Dec, reference: headed lists with counts, rows with icon tiles and a second line) */
+.obs-form .obs-l { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: var(--o-ink); line-height: 20px; }
+.obs-form .obs-f { gap: 10px; }
+.obs-sec { gap: 28px; }
+.obs-n { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 6px; background: #f3f3f2; font-size: 12px; font-weight: 400; color: var(--o-2); box-sizing: border-box; }
+.obs-n:empty, .obs-n:is([data-z]) { display: none; }
+.obs-card > .obs-prop { height: auto; padding: 12px 10px 12px 14px; gap: 12px; }
+.obs-prop-ic { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; background: #f3f3f2; color: var(--o-2); }
+.obs-prop-ic svg { width: 16px; height: 16px; }
+.obs-prop-n { display: flex; flex-direction: column; gap: 1px; min-width: 0; line-height: 1.35; }
+.obs-prop-n b { font-size: 13.5px; font-weight: 500; color: var(--o-ink); }
+.obs-prop-n span { font-size: 12.5px; color: var(--o-3); }
+.obs-card > .obs-prop { padding-top: 8px; padding-bottom: 8px; }
+.obs-tile { padding-top: 8px; padding-bottom: 8px; } .obs-tile-ic { width: 32px; height: 32px; border-radius: 8px; } .obs-tile-ic svg { width: 16px; height: 16px; }
+.obs-n { display: none !important; }   /* counts removed (3 Dec) */
+.obs-unit .obs-pb-in > .obs-pb-t { min-height: 112px; }   /* a little bigger (3 Dec) */
+/* Extraction Rules: two plain radios (3 Dec) */
+.obs-radios { display: flex; gap: 28px; align-items: center; min-height: 28px; }
+.obs-radio { appearance: none; border: 0; background: none; cursor: pointer; display: inline-flex; align-items: center; gap: 9px; padding: 0; font: inherit; font-size: 13.5px; color: var(--o-ink); }
+.obs-radio-o { width: 16px; height: 16px; border-radius: 50%; box-shadow: inset 0 0 0 1px #c4c3bf; background: #fff; flex: none; transition: box-shadow .12s; }
+.obs-radio:hover .obs-radio-o { box-shadow: inset 0 0 0 1px #8f8f8b; }
+.obs-radio[aria-checked="true"] .obs-radio-o { box-shadow: inset 0 0 0 5px #141d33; }
+/* reminders: the same rows as the properties (3 Dec, round 3) */
+.obs-rem.obs-card > .obs-rem-r { height: auto; padding: 8px 8px 8px 14px; margin: 0; gap: 12px; border-top: .5px solid #ebeae7; }
+.obs-rem.obs-card > .obs-rem-r:first-child { border-top: 0; }
+.obs-rem-tile svg { width: 16px; height: 16px; }
+[data-k="late"] > .obs-rem-tile { background: #fbe5e0; color: #d2503c; }
+[data-k="late"] .obs-rem-when > span:first-child { color: var(--o-ink); }
+.obs-rem-when { font-weight: 500; }
+/* ── Clavia design 2.0 pass on the whole rule page (3 Dec) ── */
+/* fields: the prototype's input (36px, .5px #d6d5d1, focus 1px #8f8f8b, no halo) */
+.obs-in, .obs-dd, .obs-pb, .obs-page .rr-sel, .obs-page .rr-num, .obs-page .rr-in.rr-v, .obs-ai-pill { box-shadow: inset 0 0 0 .5px #d6d5d1; }
+.obs-in:focus, .obs-pb:focus-within { box-shadow: inset 0 0 0 1px #8f8f8b; }
+.obs-unit, .obs-unit:focus-within { border-color: #d6d5d1; box-shadow: none; }
+.obs-unit:focus-within { border-color: #8f8f8b; }
+.obs-search:focus-within { box-shadow: inset 0 0 0 1px #8f8f8b; }
+.obs-rl-in:focus { box-shadow: inset 0 0 0 1px #8f8f8b; }
+/* checkbox and radio: the prototype's .cbx (16px, 4.5px radius, 1px #cfcfcf), checked = navy fill */
+.obs-ck { box-shadow: inset 0 0 0 1px #cfcfcf; }
+.obs-radio-o { box-shadow: inset 0 0 0 1px #cfcfcf; }
+.obs-back { height: 32px; }
+.obs-back:hover { background: none; }
+.obs-back:hover .obs-ck, .obs-radio:hover .obs-radio-o { box-shadow: inset 0 0 0 1px #a9a8a3; }
+.obs-back[aria-checked="true"]:hover .obs-ck { box-shadow: none; }
+.obs-radio[aria-checked="true"]:hover .obs-radio-o { box-shadow: inset 0 0 0 5px #141d33; }
+/* the form's cards: one hairline, no entrance on every repaint (panels animate in once) */
+.obs-form .obs-card { box-shadow: none; animation: none; }
+/* the test panel's cards keep their inset hairline only (the form card's border was doubling it) */
+.obs-side .obs-card { border: 0; }
+.obs-side { border-left-color: #e1e0dc; }
+.obs-cite { background: #f8f8f7; border-top-color: #ebeae7; }
+/* tokens: tertiary for quiet icons, the house hover grey */
+.obs-rlx { color: #8a8a86; }
+.obs-rlx:hover { background: #f3f3f2; }
+.obs-rls:hover { background: #ededeb; }
+.obs-unit > .obs-pb-ex { border-top-color: #ebeae7; }
+/* row icons without the grey tile (3 Dec: "looking too cheap … don't need the background"); the icon sits on the row, tertiary ink */
+.obs-card .obs-prop-ic { width: 18px; height: 18px; border-radius: 0; background: none; color: #8a8a86; }
+.obs-card .obs-prop-ic svg { width: 17px; height: 17px; }
+.obs-card > .obs-prop, .obs-rem.obs-card > .obs-rem-r { min-height: 44px; padding-left: 16px; }
+.obs-rem.obs-card > .obs-rem-r[data-k="late"] > .obs-rem-tile { background: none; color: #d2503c; }
+/* empty lists: one dashed row, the action in secondary ink, a round + at the right (3 Dec) */
+.obs-empty-r { appearance: none; display: flex; align-items: center; gap: 14px; width: 100%; height: 56px; padding: 0 16px; box-sizing: border-box; border: 1px dashed #dcdbd7; border-radius: 12px;
+  background: #fff; cursor: pointer; font: inherit; text-align: left; transition: background .12s, border-color .12s; }
+.obs-empty-r:hover { background: #f8f8f7; border-color: #c9c8c4; }
+.obs-empty-ic { display: grid; color: var(--o-2); flex: none; } .obs-empty-ic svg { width: 18px; height: 18px; }
+.obs-empty-t { flex: 1; font-size: 13.5px; color: var(--o-2); }
+.obs-empty-p { display: grid; color: var(--o-2); flex: none; } .obs-empty-p svg { width: 20px; height: 20px; }
+.obs-empty-r:hover .obs-empty-t, .obs-empty-r:hover .obs-empty-p { color: var(--o-ink); }
+/* empty lists, round 2 (3 Dec: "like this"): a + and the action centred in a light dashed box */
+.obs-empty-r { justify-content: center; gap: 8px; height: 60px; border-color: #e1e0dc; }
+.obs-empty-r:hover { border-color: #c9c8c4; }
+.obs-empty-t { flex: none; font-size: 13.5px; }
+.obs-empty-p svg { width: 14px; height: 14px; }
+.obs-empty-r { height: 44px; }   /* the height of a row (3 Dec: "too big") */
+/* Extraction Rules end to end, still quiet (3 Dec): two option fields the width of Type and Priority, radio inside, the chosen one outlined in navy */
+.obs-radios { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.obs-radio { height: 40px; padding: 0 12px; border-radius: 9px; background: #fff; box-shadow: inset 0 0 0 .5px #d6d5d1; transition: box-shadow .12s, background .12s; }
+.obs-radio:hover { background: #f8f8f7; }
+.obs-radio[aria-checked="true"] { box-shadow: inset 0 0 0 1px #141d33; background: #fff; }
+/* Run on existing contracts in Vault, end to end (3 Dec: "looks floating … a first class citizen"): a full-width field like the options above */
+.obs-f-back > .obs-back { display: flex; width: 100%; height: 44px; margin: 0; padding: 0 14px; box-sizing: border-box; border-radius: 9px; background: #fff;
+  box-shadow: inset 0 0 0 .5px #d6d5d1; transition: background .12s, box-shadow .12s; }
+.obs-f-back > .obs-back::before { display: none; }
+.obs-f-back > .obs-back:hover { background: #f8f8f7; }
+.obs-f-back > .obs-back[aria-checked="true"] { box-shadow: inset 0 0 0 1px #141d33; background: #fff; }
+.obs-radio { height: 44px; padding: 0 14px; }
+/* selected, quieter (3 Dec: "too overwhelming"): the dot and the tick carry it; the chosen field only firms its hairline a little */
+.obs-radio[aria-checked="true"] { box-shadow: inset 0 0 0 1px #c9c8c4; }
+.obs-f-back > .obs-back[aria-checked="true"] { box-shadow: inset 0 0 0 .5px #d6d5d1; }
+.obs-radio[aria-checked="true"] { box-shadow: inset 0 0 0 .5px #b9b8b4; }   /* very subtle (3 Dec) */
+/* conditions, structured (3 Dec: "patchy … unstructured"): one card like Properties and Reminders, a row per condition with hairlines between,
+   white hairline fields like the rest of the form, Add condition under the card */
+.obs-rl { display: flex; flex-direction: column; gap: 6px; }
+.obs-rlb { gap: 0; padding: 0; border: .5px solid #e1e0dc; border-radius: 12px; background: #fff; }
+.obs-rlr { grid-template-columns: 40px minmax(0, 1fr) minmax(0, .7fr) minmax(0, 1.3fr) 24px; gap: 8px; padding: 8px 8px 8px 16px; }
+.obs-rlr + .obs-rlr { border-top: .5px solid #ebeae7; }
+.obs-rlw { font-size: 13.5px; color: #8a8a86; }
+.obs-rls, .obs-rl-in { height: 34px; border-radius: 8px; background: #fff; box-shadow: inset 0 0 0 .5px #d6d5d1; font-size: 13.5px; }
+.obs-rls:hover { background: #f8f8f7; }
+.obs-rl-in:focus { background: #fff; box-shadow: inset 0 0 0 1px #8f8f8b; }
+.obs-rlf { padding: 0; }
+.obs-rlf .obs-add { margin-left: -6px; }
+/* Other Settings: tick rows in one card, hairlines between, like Reminders (3 Dec) */
+.obs-opts { display: flex; flex-direction: column; }
+.obs-opts > .obs-back { display: flex; width: 100%; height: 44px; margin: 0; padding: 0 16px; border-radius: 0; box-sizing: border-box; background: none; box-shadow: none; }
+.obs-opts > .obs-back + .obs-back { border-top: .5px solid #ebeae7; }
+.obs-opts > .obs-back::before { display: none; }
+.obs-opts > .obs-back:hover { background: #f8f8f7; }
+.obs-opts > .obs-back + .obs-back { border-top: .5px solid #ebeae7 !important; }   /* beats the old .obs-back border reset */
+/* ── lists without boxes (3 Dec: "less boxy … icon, text, description and dividers"): Properties, Reminders and Other Settings
+   are rows, each an icon, a name and a line under it; hairlines between rows; the add action is the last row ── */
+.obs-list-w { gap: 0; }
+.obs-list-w > .obs-card, .obs-f-back > .obs-opts { border: 0; border-radius: 0; overflow: visible; background: none; }
+.obs-card > .obs-prop, .obs-rem.obs-card > .obs-rem-r, .obs-opts > .obs-back {
+  display: flex; align-items: flex-start; gap: 14px; height: auto; min-height: 0; padding: 14px 4px 14px 0; margin: 0; border-radius: 0; background: none; border-top: .5px solid #ebeae7 !important; }
+.obs-card > .obs-prop:first-child, .obs-rem.obs-card > .obs-rem-r:first-child, .obs-opts > .obs-back:first-child { border-top: 0 !important; }
+.obs-opts > .obs-back:hover { background: none; }
+.obs-card .obs-prop-ic { width: 20px; height: 20px; margin-top: 0; }
+.obs-card .obs-prop-ic svg { width: 18px; height: 18px; }
+.obs-prop-n { gap: 3px; line-height: 20px; }
+.obs-prop-n b { font-size: 14px; font-weight: 500; }
+.obs-prop-n span { font-size: 13px; line-height: 18px; color: #5a5a57; }
+.obs-card .obs-prop-x, .obs-card .obs-rem-x { margin-top: -2px; }
+/* reminders: when on the first line, Send to on the second */
+.obs-rem-tx { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-width: 0; }
+.obs-rem-tx > .obs-rem-when { height: 20px; padding: 0 4px 0 5px; margin: 0 0 0 -5px; font-size: 14px; }
+.obs-rem-sub { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; line-height: 18px; color: #5a5a57; }
+.obs-rem-sub .obs-rem-to { height: 22px; padding: 0 4px 0 4px; margin: 0; gap: 5px; font-size: 13px; color: var(--o-ink); }
+.obs-rem-sub .obs-rem-av { width: 16px !important; height: 16px !important; }
+/* other settings: the tick sits where the icon does */
+.obs-opts > .obs-back .obs-ck { margin: 2px 2px 0; }
+.obs-opts > .obs-back .obs-prop-n { text-align: left; }
+/* the add action closes the list as its last row */
+.obs-list-w > .obs-add { align-self: stretch; justify-content: flex-start; gap: 14px; height: 48px; margin: 0; padding: 0; border-radius: 0; border-top: .5px solid #ebeae7; background: none; font-size: 14px; color: #5a5a57; }
+.obs-list-w > .obs-add > span:first-child { display: grid; place-items: center; width: 20px; }
+.obs-list-w > .obs-add svg { width: 15px; height: 15px; }
+.obs-list-w > .obs-add:hover { background: none; color: var(--o-ink); }
+.obs-list-w > .obs-empty-r { margin: 0; }
+/* the right of each row (3 Dec): what it is in tertiary, then an always-visible ⋯ */
+.obs-row-k { flex: none; margin-left: auto; font-size: 13px; line-height: 20px; color: #8a8a86; }
+.obs-rem-r > .obs-rem-sep { display: none; }
+.obs-more { flex: none; width: 28px; height: 28px; margin: -4px -4px 0 4px; opacity: 1 !important; }
+.obs-more svg { width: 16px; height: 16px; }
+.obs-row-sp { flex: 1; }
+.obs-pmenu .brand-ic .ic, .obs-pmenu .brand-ic svg { color: #8a8a86 !important; }   /* grey, never green (3 Dec) */
+/* Extraction Rules as one control (3 Dec: "one composite component, less boxy, no spots"): the prototype's segment bar, full width,
+   the chosen half a white raised chip, no radio dots */
+.obs-radios { display: grid; grid-template-columns: 1fr 1fr; gap: 0; padding: 3px; border-radius: 10px; background: #f3f3f2; }
+.obs-radio { justify-content: center; height: 34px; padding: 0 12px; border-radius: 8px; background: none; box-shadow: none; font-size: 13.5px; color: #5a5a57; }
+.obs-radio:hover { background: none; color: var(--o-ink); }
+.obs-radio-o { display: none; }
+.obs-radio[aria-checked="true"], .obs-radio[aria-checked="true"]:hover { background: #fff; color: var(--o-ink); box-shadow: 0 0 0 .5px rgba(0, 0, 0, .08), 0 1px 2px rgba(0, 0, 0, .06); }
+/* Extraction Rules as two rows, one above the other, like Other Settings (3 Dec): a round mark that fills navy with a tick when chosen */
+.obs-radios.obs-radios-l { display: flex; flex-direction: column; gap: 0; padding: 0; border-radius: 0; background: none; }
+.obs-radios-l > .obs-radio, .obs-radios-l > .obs-radio:hover, .obs-radios-l > .obs-radio[aria-checked="true"], .obs-radios-l > .obs-radio[aria-checked="true"]:hover {
+  display: flex; align-items: flex-start; justify-content: flex-start; gap: 14px; height: auto; padding: 14px 4px 14px 0; border-radius: 0; background: none; box-shadow: none; color: var(--o-ink); text-align: left; }
+.obs-radios-l > .obs-radio + .obs-radio { border-top: .5px solid #ebeae7; }
+.obs-radios-l .obs-radio-o { display: grid; place-items: center; width: 18px; height: 18px; margin: 1px 1px 0; border-radius: 50%; box-shadow: inset 0 0 0 1px #cfcfcf; background: #fff; color: transparent; }
+.obs-radios-l .obs-radio-o svg { width: 11px; height: 11px; }
+.obs-radios-l > .obs-radio:hover .obs-radio-o { box-shadow: inset 0 0 0 1px #a9a8a3; }
+.obs-radios-l > .obs-radio[aria-checked="true"] .obs-radio-o { background: #141d33; box-shadow: none; color: #fff; }
+/* the conditions sit under Specific contracts, on its text column */
+.obs-f-rules { gap: 4px; }
+.obs-f-rules > .obs-l { margin-bottom: 6px; }
+.obs-f-rules > .obs-rl { margin: -4px 0 6px 34px; }
+.obs-radios.obs-radios-l { align-items: stretch; width: 100%; } .obs-radios-l > .obs-radio { width: 100%; }
+/* headings and entries like the obligation page's Contract / Evidence sections (3 Dec): small grey heading, 14px entry with a quieter line under it.
+   Weight 500, not that page's 600 (Clavia design 2.0 keeps weight at 500 or under) */
+.obs-form .obs-l { font-size: 12px; font-weight: 500; line-height: 18px; letter-spacing: .02em; color: #6b6862; }
+.obs-prop-n { gap: 2px; }
+.obs-prop-n span, .obs-rem-sub { font-size: 12.5px; line-height: 18px; color: #8a8a86; }
+.obs-rem-sub .obs-rem-to { font-size: 12.5px; color: #5a5a57; }
+.obs-rem-sub .obs-rem-to { margin-left: -4px; }   /* "Send to" removed (3 Dec): the picker starts on the title edge */
+/* Additional Settings, closed by default (3 Dec): a heading you click, a chevron that turns; the three sections inside keep the form's rhythm */
+.obs-adv { display: flex; flex-direction: column; }
+.obs-adv-h { appearance: none; border: 0; background: none; cursor: pointer; align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 8px; margin-left: -8px;
+  border-radius: 7px; font: inherit; font-size: 14px; font-weight: 500; color: var(--o-ink); }
+.obs-adv-h:hover { background: #f3f3f2; }
+.obs-adv-c { display: grid; color: #8a8a86; transition: transform .16s cubic-bezier(.2, 0, 0, 1); } .obs-adv-c svg { width: 13px; height: 13px; }
+.obs-adv-h[aria-expanded="false"] .obs-adv-c { transform: rotate(-90deg); }
+.obs-adv-b { display: flex; flex-direction: column; gap: 28px; margin-top: 18px; }
+.obs-adv-b[hidden] { display: none; }
+.obs-adv-b .obs-dd { width: 100%; }
+.obs-empty-r { height: 36px; border-radius: 9px; }   /* the height of a field (3 Dec) */
+/* hover on every row (3 Dec): a soft grey ground that reaches 8px past the text edges, 8px radius, inset so the hairlines stay */
+.obs-card > .obs-prop, .obs-rem.obs-card > .obs-rem-r, .obs-opts > .obs-back, .obs-radios-l > .obs-radio, .obs-list-w > .obs-add { position: relative; isolation: isolate; }
+.obs-card > .obs-prop::after, .obs-rem.obs-card > .obs-rem-r::after, .obs-opts > .obs-back::after, .obs-radios-l > .obs-radio::after, .obs-list-w > .obs-add::after {
+  content: ''; display: block; position: absolute; inset: 3px -8px; z-index: -1; border-radius: 8px; background: #f8f8f7; opacity: 0; transition: opacity .12s; pointer-events: none; }
+.obs-card > .obs-prop:hover::after, .obs-rem.obs-card > .obs-rem-r:hover::after, .obs-opts > .obs-back:hover::after, .obs-radios-l > .obs-radio:hover::after, .obs-list-w > .obs-add:hover::after { opacity: 1; }
+/* controls inside a hovered row go one step darker so they still read */
+.obs-card .obs-more:hover, .obs-rem-r .obs-inl:hover { background: #eeeeec; }
+/* the add action at the right of its heading (3 Dec: "looking floating"), like View All on the obligation page */
+.obs-form .obs-l:has(> .obs-add) { justify-content: flex-start; }
+.obs-l > .obs-add { margin: -6px -8px -6px auto; height: 28px; padding: 0 8px 0 6px; gap: 5px; border-radius: 7px; font-size: 12.5px; font-weight: 400; letter-spacing: 0; color: #5a5a57; }
+.obs-l > .obs-add[hidden] { display: none; }
+.obs-l > .obs-add svg { width: 12px; height: 12px; }
+.obs-l > .obs-add:hover { background: #f3f3f2; color: var(--o-ink); }
+.obs-form .obs-f:has(> .obs-list-w) { gap: 4px; }   /* the first row sits closer under its heading */
+/* fix (3 Dec: "this is weird"): an old reminder ::after kept width 36px, so the hover showed as a strip by the bell; it now fills the row */
+.obs-rem.obs-card > .obs-rem-r::after { left: -8px; right: -8px; top: 3px; bottom: 3px; width: auto; height: auto; }
+.obs-rem-r .obs-inl:hover, .obs-card .obs-more:hover { background: #f0f0ee; }
+.obs-unit > .obs-pb-ex { background: #fff; }   /* no grey band under the instructions (3 Dec); the hairline alone separates the example */
+/* conditions without the outer card (3 Dec: "do we need boxes here"): a box in a box; the fields stay, the card goes */
+.obs-rlb { border: 0; border-radius: 0; background: none; }
+.obs-rlr { padding: 4px 0; }
+.obs-rlr + .obs-rlr { border-top: 0; }
+.obs-rlw { font-size: 13px; }
+.obs-rlr { grid-template-columns: 44px minmax(0, 1fr) minmax(0, .7fr) minmax(0, 1.3fr) 24px; }
+.obs-rlf .obs-add { margin-left: -6px; }
+
+/* ── 4 Dec: the shared Clavia prototype's rule page (Direction D). Scoped to .obs-d; OBS_D false in the JS turns it off ── */
+.obs-d { --o-navy: #16231c; --o-navy-h: #1d3628; font-family: "Instrument Sans", var(--font); }
+.obs-d .obs-col, .obs-d .obs-foot-in { max-width: 820px; }
+.obs-d .obs-main { padding-top: 36px; }
+.obs-d .mx-back { font-size: 13px; }
+.obs-d .obs-head { margin: 14px 0 6px; }
+.obs-d .obs-title { font-size: 30px; line-height: 40px; }
+.obs-d .obs-form-d { display: block; padding-bottom: 60px; }
+.obs-dsec { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 40px; padding: 30px 0; }
+.obs-dsec:first-child { margin-top: 12px; }
+.obs-dl h3 { margin: 0 0 6px; font-size: 15px; line-height: 22px; font-weight: 500; color: #191919; }
+.obs-dl p { margin: 0; font-size: 13.5px; line-height: 20px; color: #8a8a86; }
+.obs-dr { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.obs-df { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.obs-dlbl { display: flex; align-items: center; gap: 6px; height: 20px; font-size: 13px; line-height: 20px; color: #5a5a57; }
+.obs-dlbl .obs-n { color: #b9b8b4; font-size: 13px; }
+.obs-dlbl .obs-add { height: 24px; padding: 0 6px; margin-right: -6px; font-size: 13px; color: #5a5a57; }
+.obs-d .obs-pair { gap: 14px; }
+.obs-fl { display: flex; flex-direction: column; gap: 24px; }
+
+/* dropdowns: 40px, radius 10 */
+.obs-d .obs-dd { width: 100% !important; height: 40px; padding: 0 12px; gap: 10px; border-radius: 10px; font-size: 14px; background: #fff;
+  box-shadow: inset 0 0 0 .5px #d6d5d1 !important; transition: box-shadow .12s, background .12s; }
+.obs-d .obs-dd:hover { box-shadow: inset 0 0 0 .5px #b9b8b3 !important; }
+.obs-d .obs-dd[aria-expanded="true"] { box-shadow: inset 0 0 0 1px #16231c !important; }
+.obs-d .obs-dd-t { display: flex; align-items: center; gap: 10px; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.obs-d .obs-dd-c { display: grid; width: 16px; height: 16px; color: #9d9c97; flex: none; }
+.obs-d .obs-dd-c svg { width: 16px; height: 16px; }
+.obs-dd-ic { display: grid; width: 16px; height: 16px; color: #5a5a57; flex: none; }
+.obs-dd-ic svg, .obs-dd-ic .ic { width: 16px; height: 16px; }
+.obs-dd-ic.is-late { color: #d2503c; }
+.obs-d .obs-dd .obs-av { width: 22px; height: 22px; }
+.obs-dd-st { cursor: default; }
+.obs-dd-st:hover { box-shadow: inset 0 0 0 .5px #d6d5d1 !important; }
+
+/* instructions box */
+.obs-d .obs-pb { padding: 0; border-radius: 10px; box-shadow: inset 0 0 0 .5px #cfcec9, 0 1px 2px rgba(20, 22, 26, .05) !important; background: #fff; }
+.obs-d .obs-pb:focus-within { box-shadow: 0 0 0 1px #16231c, 0 0 0 4px rgba(22, 35, 28, .08) !important; }
+.obs-d .obs-pb-in { padding: 0; }
+.obs-d .obs-pb-t { padding: 12px 14px 6px; font-size: 14px; line-height: 21px; min-height: 0; }
+.obs-d .obs-pb-bar { height: 42px; padding: 0 8px; display: flex; align-items: center; margin: 0; }
+.obs-d .obs-ai-b { height: 30px; padding: 0 8px; gap: 6px; font-size: 13px; color: #5a5a57; border-radius: 7px; }
+.obs-d .obs-unit > .obs-pb-ex { margin: 0 12px; padding: 10px 0 4px; border-top: .5px solid #ebeae7; }
+
+/* rows: a still field or two dropdowns, the ⋯ in a 32px column */
+.obs-rr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 32px; gap: 8px; align-items: center; }
+.obs-rr.one { grid-template-columns: minmax(0, 1fr) 32px; }
+.obs-d .obs-list-w > .obs-card { display: flex; flex-direction: column; gap: 8px; border: 0; background: none; box-shadow: none; padding: 0; }
+.obs-d .obs-rr .obs-more { width: 32px; height: 32px; justify-self: end; border-radius: 8px; }
+.obs-d .obs-rr::after, .obs-d .obs-rr::before { display: none !important; }
+.obs-d .obs-list-w > .obs-card > .obs-rr { border-top: 0 !important; padding: 0 !important; }
+
+/* Extraction Rules: plain radios, a navy ring when chosen */
+.obs-d .obs-radios.obs-radios-l { display: flex; flex-direction: column; gap: 0; padding: 0; background: none; }
+.obs-d .obs-radio { display: flex; align-items: flex-start; gap: 12px; width: 100%; padding: 10px 0 !important; border: 0 !important; border-top: 0 !important; background: none !important; box-shadow: none !important; text-align: left; cursor: pointer; }
+.obs-d .obs-radio::after, .obs-d .obs-radio::before { display: none !important; }
+.obs-d .obs-radio-o { width: 16px; height: 16px; margin-top: 2px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 1px #c3c2be; flex: none; }
+.obs-d .obs-radio-o svg { display: none; }
+.obs-d .obs-radio[aria-checked="true"] .obs-radio-o { background: #fff; box-shadow: inset 0 0 0 5px #16231c; }
+.obs-d .obs-radio .obs-prop-n b { font-size: 14px; font-weight: 500; line-height: 20px; }
+.obs-d .obs-radio .obs-prop-n span { font-size: 13px; line-height: 18px; color: #8a8a86; }
+
+/* the conditions card: grey fields, a footer band with Add condition and the count */
+.obs-d .obs-f-rules { gap: 0; }
+.obs-d .obs-f-rules > .obs-rl { margin: 8px 0 0 !important; padding: 0; border-radius: 12px; overflow: hidden; background: #fff;
+  box-shadow: inset 0 0 0 .5px #d6d5d1, 0 1px 2px rgba(20, 22, 26, .04); }
+.obs-d .obs-rlb { display: flex; flex-direction: column; gap: 8px; padding: 16px; border: 0; background: none; }
+.obs-d .obs-rlr { grid-template-columns: 42px minmax(0, 1.15fr) 78px minmax(0, 1.2fr) 24px !important; gap: 8px; padding: 0 !important; margin: 0 !important; }
+.obs-d .obs-rlr::after, .obs-d .obs-rlr::before { display: none !important; }
+.obs-d .obs-rlw { font-size: 14px; color: #8a8a86; }
+.obs-d .obs-rls, .obs-d .obs-rl-in { height: 40px !important; padding: 0 10px !important; border-radius: 10px !important; background: #f3f3f2 !important; box-shadow: none !important; font-size: 14px; }
+.obs-d .obs-rls:hover, .obs-d .obs-rl-in:hover { background: #eeeeec !important; }
+.obs-d .obs-rls[aria-expanded="true"], .obs-d .obs-rl-in:focus { background: #fff !important; box-shadow: inset 0 0 0 1px #8f8f8b !important; }
+.obs-d .obs-rls-c { color: #9d9c97; }
+.obs-rl-vv { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.obs-more-n { font-style: normal; height: 20px; line-height: 20px; padding: 0 6px; border-radius: 6px; background: #e7e6e3; color: #5a5a57; font-size: 12px; flex: none; }
+.obs-d .obs-rlx { width: 24px; height: 24px; justify-self: end; }
+.obs-d .obs-rlf { display: flex; align-items: center; justify-content: space-between; height: 52px; margin: 0 !important; padding: 0 16px 0 10px !important;
+  background: #f8f8f6; box-shadow: inset 0 .5px 0 #e1e0dc; border: 0; }
+.obs-d .obs-rlf .obs-add { margin: 0; height: 30px; padding: 0 8px; font-size: 13px; color: #5a5a57; }
+.obs-d .obs-rlf .obs-count { font-size: 13px; color: #8a8a86; margin: 0; }
+
+/* Other Settings: switches */
+.obs-d .obs-opts { display: flex; flex-direction: column; gap: 0; border: 0; background: none; box-shadow: none; padding: 0; }
+.obs-d .obs-opts > .obs-rec-i { display: flex; align-items: flex-start; gap: 12px; width: 100%; padding: 10px 0 !important; border: 0 !important; border-top: 0 !important; background: none !important; text-align: left; cursor: pointer; }
+.obs-d .obs-opts > .obs-rec-i::after, .obs-d .obs-opts > .obs-rec-i::before { display: none !important; }
+.obs-sw { position: relative; width: 30px; height: 18px; margin-top: 1px; border-radius: 9px; background: #dcdbd7; flex: none; transition: background .15s; }
+.obs-sw::after { content: ""; position: absolute; left: 2px; top: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .18); transition: transform .15s; }
+.obs-rec-i[aria-checked="true"] .obs-sw { background: #16231c; }
+.obs-rec-i[aria-checked="true"] .obs-sw::after { transform: translateX(12px); }
+.obs-d .obs-opts .obs-prop-n b { font-size: 14px; font-weight: 500; line-height: 20px; }
+.obs-d .obs-opts .obs-prop-n span { font-size: 13px; line-height: 18px; color: #8a8a86; }
+
+/* footer */
+.obs-d .obs-foot-in { height: 60px; }
+.obs-d .obs-foot { padding-top: 0; padding-bottom: 0; }
+.obs-d .obs-btn { height: 36px; padding: 0 16px; border-radius: 9px; font-size: 13.5px; display: inline-flex; align-items: center; gap: 6px; }
+.obs-d .obs-btn.is-primary:disabled { background: #e9e9e7; color: #a9a8a3; }
+.obs-save-ar { display: grid; width: 15px; height: 15px; }
+.obs-save-ar svg { width: 15px; height: 15px; }
+.obs-d .obs-test-btn { font-size: 13.5px; }
+.obs-d .obs-pb-t { min-height: 64px; }
+.obs-dlbl .obs-n { display: inline !important; min-width: 0; height: auto; padding: 0; background: none; color: #b9b8b4; font-size: 13px; }
+.obs-dlbl .obs-n:empty { display: none !important; }
+.obs-d .obs-radio, .obs-d .obs-radio[aria-checked="true"] { gap: 12px !important; }
+.obs-d .obs-main { padding-top: 42px; }
+.obs-d .obs-head { margin-top: 0; }
+.obs-d .obs-unit .obs-pb-in > .obs-pb-t { min-height: 64px; }
+
+/* 4 Dec: reminder rows, value for value with the prototype's .rr */
+.obs-d .obs-dd-t { gap: 11px; }
+.obs-d .obs-dd .obs-dd-ic { width: 18px; height: 18px; }
+.obs-d .obs-dd .obs-dd-ic svg { width: 18px; height: 18px; }
+.obs-tm { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; background: #ebeae7; color: #5a5a57; flex: none; }
+.obs-tm svg { width: 13px; height: 13px; }
+.obs-d .obs-dd .pb-av.obs-av { width: 22px !important; height: 22px !important; flex: none; }
+.obs-d .obs-more { width: 32px; height: 32px; margin: 0; align-self: center; justify-self: end; border-radius: 8px; color: #8a8a86; }
+.obs-d .obs-more svg { width: 14px; height: 14px; }
+.obs-d .obs-more:hover { background: #ebebe9; color: #191919; }
+
+/* 4 Dec: Add property / Add reminder sit under the last row, in line with the fields */
+.obs-d .obs-df > .obs-add { align-self: flex-start; height: 32px; margin-top: 4px; padding: 0 8px; margin-left: -8px; gap: 6px; font-size: 13.5px; color: #5a5a57; border-radius: 8px; }
+.obs-d .obs-df > .obs-add:hover { background: #f3f3f2; color: #191919; }
+.obs-d .obs-df > .obs-add[hidden] { display: none; }
+/* the instructions box opens taller */
+.obs-d .obs-pb-t, .obs-d .obs-unit .obs-pb-in > .obs-pb-t { min-height: 110px; }
+
+/* 4 Dec: "Selected state is too dark": a soft grey line in focus, no dark ring */
+.obs-d .obs-pb:focus-within { box-shadow: inset 0 0 0 1px #b9b8b3, 0 0 0 3px rgba(24, 26, 30, .04) !important; }
+.obs-d .obs-dd[aria-expanded="true"] { box-shadow: inset 0 0 0 1px #b9b8b3, 0 0 0 3px rgba(24, 26, 30, .04) !important; }
+.obs-d .obs-unit, .obs-d .obs-unit:focus-within { border: 0 !important; }
+/* 4 Dec: the empty "Add reminder / Add property" row is the same 40px as the dropdowns, radius 10 */
+.obs-d .obs-empty-r { height: 40px !important; min-height: 40px; border-radius: 10px; box-sizing: border-box; }
+
+/* ── Test pane, 4 Dec: add many contracts, run, results with sources (obsTestPanel2) ── */
+.obs-page.has-test { grid-template-columns: minmax(0, 1fr) 420px; }
+.obs-t2 { font-family: var(--font); }
+.obs-t2.is-over { box-shadow: inset 0 0 0 2px #d6d5d1; }
+.obs-t2 .obs-side-h { flex: none; }
+.obs-t2-b { display: flex; flex-direction: column; gap: 8px; padding: 4px 20px 20px; }
+.obs-t2-zone { min-height: 260px; margin-top: 4px; }
+.obs-t2-list { display: flex; flex-direction: column; }
+.obs-t2-doc { padding: 12px 0; border-top: .5px solid #ebeae7; }
+.obs-t2-doc:first-child { border-top: 0; padding-top: 4px; }
+.obs-t2-row { display: flex; align-items: center; gap: 12px; min-height: 40px; }
+.obs-t2-tile { flex: none; position: relative; }
+.obs-t2-row-t { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.obs-t2-row-n { font-size: 13.5px; color: #191919; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.obs-t2-row-s { font-size: 12px; color: #8a8a86; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.obs-t2-st { display: inline-flex; align-items: center; gap: 2px; flex: none; font-size: 12.5px; color: #5a5a57; white-space: nowrap; }
+.obs-t2-st.is-wait { color: #b9b8b4; }
+.obs-t2-st.is-found { color: #191919; }
+.obs-t2-st.is-skip, .obs-t2-st.is-none, .obs-t2-st.is-off { color: #8a8a86; }
+.obs-t2-x { opacity: 0; }
+.obs-t2-row:hover .obs-t2-x, .obs-t2-x:focus-visible { opacity: 1; }
+.obs-t2-sk { margin: 10px 0 0 !important; }
+.obs-t2-cards { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+.obs-t2-card { animation: obs-in 240ms cubic-bezier(.2, 0, 0, 1) backwards; }
+.obs-t2-why { margin: 6px 0 0 52px; font-size: 12.5px; line-height: 1.5; color: #8a8a86; }
+.obs-t2-src { display: flex; align-items: center; gap: 6px; min-width: 0; font-size: 12px; color: #5a5a57; }
+.obs-t2-src-ic { width: 14px; height: 14px; flex: none; }
+.obs-t2-src-n { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #191919; }
+.obs-t2-src-c { flex: none; color: #8a8a86; }
+.obs-t2-src-c::before { content: "·"; margin-right: 6px; }
+.obs-t2-more { align-self: flex-start; height: 32px; padding: 0 8px; margin-left: -8px; gap: 6px; font-size: 13.5px; color: #5a5a57; border-radius: 8px; }
+.obs-t2-more:hover:not(:disabled) { background: #f3f3f2; color: #191919; }
+.obs-t2-more:disabled { opacity: .45; cursor: default; }
+.obs-t2-foot { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 20px; border-top: .5px solid #e1e0dc; background: #fff; }
+.obs-t2-foot[hidden] { display: none; }
+.obs-t2-foot .btn { height: 32px; }
+.obs-t2-spin { margin-right: 6px; border-color: rgba(0, 0, 0, .12); border-top-color: currentColor; }
+.obs-t2-note { font-size: 12.5px; color: #8a8a86; }
+.obs-t2-b.is-stale .obs-t2-cards { opacity: .55; }
+.obs-t2-tile { position: relative; display: grid; place-items: center; width: 28px; height: 28px; }
+.obs-t2-tile img { width: 24px; height: 24px; }
+.obs-t2-tile .tpn-tile-src { position: absolute; right: -3px; bottom: -3px; display: grid; place-items: center; width: 14px; height: 14px; border-radius: 4px; background: #fff; box-shadow: 0 0 0 .5px #d6d5d1; color: #5a5a57; }
+.obs-t2-tile .tpn-tile-src svg { width: 10px; height: 10px; }
+.obs-t2-why { margin-left: 40px; }
+
+/* 4 Dec: outlines drawn on top of the contents. An inset shadow paints under the children, so the white example
+   area and the grey Add condition band were covering the box's edge ("bottom is cutting off"). */
+.obs-d .obs-pb { box-shadow: 0 1px 2px rgba(20, 22, 26, .05) !important; }
+.obs-d .obs-pb:focus-within { box-shadow: 0 0 0 3px rgba(24, 26, 30, .04) !important; }
+.obs-d .obs-pb::after, .obs-d .obs-f-rules > .obs-rl::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 1;
+  box-shadow: inset 0 0 0 .5px #cfcec9; }
+.obs-d .obs-pb:focus-within::after { box-shadow: inset 0 0 0 1px #b9b8b3; }
+
+/* 4 Dec: the conditions card without patches ("looking patchy"): no grey band, and the fields look like every other
+   dropdown on this page (white, hairline) instead of grey fills inside a white card */
+.obs-d .obs-f-rules > .obs-rl { position: relative; box-shadow: 0 1px 2px rgba(20, 22, 26, .04) !important; }
+.obs-d .obs-rlb { padding: 14px 14px 6px 16px; }
+.obs-d .obs-rls, .obs-d .obs-rl-in { background: #fff !important; box-shadow: inset 0 0 0 .5px #d6d5d1 !important; }
+.obs-d .obs-rls:hover, .obs-d .obs-rl-in:hover { background: #fff !important; box-shadow: inset 0 0 0 .5px #b9b8b3 !important; }
+.obs-d .obs-rls[aria-expanded="true"], .obs-d .obs-rl-in:focus { box-shadow: inset 0 0 0 1px #b9b8b3, 0 0 0 3px rgba(24, 26, 30, .04) !important; }
+.obs-d .obs-rlf { height: 44px; padding: 0 14px 6px 8px !important; background: none; box-shadow: none; }
+.obs-d .obs-rlb:empty + .obs-rlf { height: 48px; padding-bottom: 0 !important; }
+/* the example clause: its text starts under its label, and it is not as tall as the instructions */
+.obs-d .obs-unit > .obs-pb-ex .obs-pb-t { min-height: 44px !important; padding: 6px 0 10px; }
+/* 4 Dec: every icon in the rule's fields is one grey, the overdue bell too ("all the icons should be of the same color") */
+.obs-d .obs-dd-ic, .obs-d .obs-dd-ic.is-late { color: #5a5a57; }
+
+/* 4 Dec: Obligation Properties: the lock on a default property, the type with its glyph, the options as plain text */
+.obs-plk { display: inline-grid; place-items: center; width: 16px; height: 16px; margin-left: 8px; color: #8a8a86; flex: none; vertical-align: -2px; }
+.obs-plk svg { width: 13px; height: 13px; }
+.obs-ptype { display: inline-flex; align-items: center; gap: 8px; }
+.obs-ptype-ic { display: grid; width: 15px; height: 15px; color: #5a5a57; }
+.obs-ptype-ic svg { width: 15px; height: 15px; }
+.obs-pvals { display: inline-flex; align-items: center; gap: 8px; min-width: 0; color: #474747; }
+.rtm .obs-pdlg .obs-pnm { position: relative; display: flex; align-items: center; }
+.rtm .obs-pdlg .obs-pnm .acx-nm { flex: 1; }
+.rtm .obs-pdlg .acx-nm:disabled { background: none; color: #191919; -webkit-text-fill-color: #191919; opacity: 1; }
+.rtm .obs-pdlg .acx-tp:disabled { cursor: default; opacity: 1; }
+.rtm .obs-pdlg .acx-tp:disabled:hover { background: inherit; }
+.rtm .obs-pdlg .acx-nm.is-shake { animation: pbNudge 380ms cubic-bezier(.2,0,0,1); }
+/* rule status in the list: the mark and word, a quiet button that opens Active / Paused */
+.obs-stb { appearance: none; border: 0; background: none; font: inherit; color: inherit; display: inline-flex; align-items: center; height: 28px; margin-left: -8px; padding: 0 8px; border-radius: 7px; cursor: pointer; }
+.obs-stb:hover { background: rgba(24, 26, 30, .05); }
+.obs-stb[aria-expanded="true"] { background: rgba(24, 26, 30, .06); }
+.obs-stm { min-width: 160px; }
+
+/* 4 Dec: conditions without the card ("looking boxy"): the fields sit straight under Specific contracts, lined up
+   with its text, the same white hairline dropdowns as the rest of the page; Add condition is a quiet text button under them */
+.obs-d .obs-f-rules > .obs-rl { margin: 10px 0 2px 28px !important; border-radius: 0; overflow: visible; background: none !important; box-shadow: none !important; }
+.obs-d .obs-f-rules > .obs-rl::after { display: none !important; }
+.obs-d .obs-rlb { padding: 0 !important; gap: 8px; }
+.obs-d .obs-rlr { grid-template-columns: 46px minmax(0, 1fr) 88px minmax(0, 1.45fr) 28px !important; }
+.obs-d .obs-rlf { height: auto !important; padding: 6px 0 0 !important; background: none !important; box-shadow: none !important; }
+.obs-d .obs-rlb:empty + .obs-rlf { padding-top: 0 !important; }
+.obs-d .obs-rlf .obs-add { margin-left: -8px; }
+
+/* 4 Dec: row fields fill the column (same width as Default Assignee); ⋯ and × sit outside on the right */
+.obs-d .obs-rr { margin-right: -40px !important; }
+.obs-d .obs-rlr { margin-right: -36px !important; }
+
+/* 4 Dec: Assignee in a reminder uses the menu's round assign icon */
+.obs-tm.obs-tm-a { border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 .5px #cfcecb; color: #5a5a57; }
+.obs-tm.obs-tm-a svg { width: 12px; height: 12px; }
+
+/* 4 Dec: Test footer, New Test with Run Again beside it after the rule changes */
+.obs-t2-fa { display: flex; gap: 8px; margin-left: auto; }
+.obs-t2-fa .btn { white-space: nowrap; flex: none; }
+.obs-t2-note { min-width: 0; font-size: 12.5px; line-height: 1.35; }
+
+/* 4 Dec: ⋯ and × show only when the row is hovered (space kept); ⋯ a little larger and darker */
+.obs-d .obs-rr .obs-more, .obs-d .obs-rlr .obs-rlx { opacity: 0 !important; transition: opacity .12s cubic-bezier(.2,0,0,1); }
+.obs-d .obs-rr:hover .obs-more, .obs-d .obs-rr:focus-within .obs-more, .obs-d .obs-rr .obs-more[aria-expanded="true"], .obs-d .obs-rr .obs-more.is-open,
+.obs-d .obs-rlr:hover .obs-rlx, .obs-d .obs-rlr:focus-within .obs-rlx { opacity: 1 !important; }
+.obs-d .obs-rr .obs-more { color: #5a5a57; }
+.obs-d .obs-rr .obs-more svg { width: 18px; height: 18px; }
+.obs-d .obs-rlr .obs-rlx { color: #5a5a57; }
+@media (hover: none) { .obs-d .obs-rr .obs-more, .obs-d .obs-rlr .obs-rlx { opacity: 1 !important; } }
+
+/* 4 Dec: Test Rule footer, one large button: Run Test, then New Test */
+.obs-t2-foot .obs-t2-go { flex: 1; height: 40px !important; justify-content: center; font-size: 14px; border-radius: 10px; }
+.obs-t2-foot .obs-t2-go.btn:not(.btn--primary) { background: #fff; box-shadow: inset 0 0 0 .5px #cfcecb; }
+.obs-t2-foot .obs-t2-go:disabled { opacity: 1; }
+.obs-t2-b .obs-t2-x { opacity: 0; }
+.obs-t2-doc:hover .obs-t2-x, .obs-t2-x:focus-visible { opacity: 1; }
+
+/* 4 Dec: property and reminder rows remove with a ×, shown on hover like conditions */
+.obs-d .obs-rr .obs-rx { width: 28px; height: 28px; justify-self: center; border-radius: 8px; color: #5a5a57; opacity: 0 !important; transition: opacity .12s cubic-bezier(.2,0,0,1); }
+.obs-d .obs-rr:hover .obs-rx, .obs-d .obs-rr .obs-rx:focus-visible { opacity: 1 !important; }
+.obs-d .obs-rr .obs-rx:hover { background: #ebebe9; color: #191919; }
+@media (hover: none) { .obs-d .obs-rr .obs-rx { opacity: 1 !important; } }
+
+/* 4 Dec: Test Rule result as a filled circle, tick or cross */
+.obs-t2-yn { display: grid; place-items: center; width: 24px; height: 24px; flex: none; margin-right: -3px; }
+.obs-t2-yn svg { width: 18px; height: 18px; display: block; }
+.obs-t2-yn.is-no { color: #d2503c; }   /* 4 Dec: red cross when nothing is found */
+
+/* 4 Dec: the test card's hairline runs round the grey clause part too (the inset shadow was hidden under its fill) */
+.obs-t2-card { box-shadow: none !important; border: .5px solid #e1e0dc !important; }
+.obs-t2-card .obs-t2-cite { border-top: .5px solid #e1e0dc; }
+
+/* 4 Dec: Properties list, description in body grey */
+.obs-pq { color: #5a5a57; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }

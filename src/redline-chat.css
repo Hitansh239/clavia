@@ -1,0 +1,8 @@
+/* Redline in chat (30 Nov): the redline and the playbook pane are one artifact.
+   It needs the room of both, so beside a chat it takes all but a reading column
+   for the conversation; a wider drag of the split still wins. */
+.main[data-artifact="open"]:not([data-expanded="true"]):has(.deck-view[data-kind="redline"]) {
+  grid-template-columns: minmax(0, 1fr) 7px max(var(--artifact-w), calc(100% - 440px));
+}
+.deck-view[data-kind="redline"] .artifact-shell { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+.deck-view[data-kind="redline"] .artifact-shell > .crl-embed { flex: 1; min-height: 0; display: flex; flex-direction: column; }
