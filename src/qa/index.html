@@ -39,6 +39,24 @@ function load(p){
       var f=document.createElement('iframe');f.className='qa-vault-frame';f.title='Vault';f.src='/vault.html#vault';m.appendChild(f)}
     addVault()});
 }
+/* account menu (copied from QA 16 Dec): name, Settings, Log Out; opens above the name */
+var acct=null;
+var ACCT_IC={settings:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke-width="1.7"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></g></svg>',
+ 'sign-out':'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke-width="1.8"><path d="M15.5 20.5H6.5a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2h9"></path><path d="M15.5 16l4.5-4-4.5-4"></path><path d="M20 12H9.5"></path></g></svg>'};
+function openAcct(btn){
+  closeAcct();var n=(btn.querySelector('.rail-user-name')||btn).textContent.trim();
+  acct=document.createElement('div');acct.className='cv-app menu pb-ways pb-ways--sm rail-acct-menu opening';
+  acct.setAttribute('data-test-id','shared-ways-menu');acct.setAttribute('role','menu');
+  var head=document.createElement('div');head.className='pb-ways-head';head.textContent=n;acct.appendChild(head);
+  [['settings','Settings'],['sign-out','Log Out']].forEach(function(w){
+    acct.insertAdjacentHTML('beforeend','<button class="pb-way" type="button" role="menuitem" data-way="'+w[0]+'" data-test-id="shared-ways-menu-item" data-test-key="'+w[0]+'"><span class="pb-way-ic">'+ACCT_IC[w[0]]+'</span><span class="pb-way-t"><span class="pb-way-n">'+w[1]+'</span></span></button>')});
+  acct.style.cssText='position:fixed;left:12px;top:0;visibility:hidden';document.body.appendChild(acct);
+  var r=btn.getBoundingClientRect();acct.style.top=Math.max(8,r.top-6.5-acct.offsetHeight)+'px';acct.style.visibility='';
+  btn.setAttribute('aria-expanded','true');
+  setTimeout(function(){if(acct)acct.classList.remove('opening')},180);
+}
+function closeAcct(){if(!acct)return;acct.remove();acct=null;var b=root.querySelector('.rail-user');if(b)b.setAttribute('aria-expanded','false')}
+addEventListener('keydown',function(e){if(e.key==='Escape')closeAcct()});
 function openSettings(){
   if(spx)return;
   spx=document.createElement('iframe');spx.className='qa-spx';spx.title='Settings';
@@ -48,7 +66,9 @@ window.SPX={back:function(){if(spx){spx.remove();spx=null}if(route()==='/setting
 document.addEventListener('click',function(e){
   var t=e.target;if(!t.closest)return;
   if(t.closest('.qa-spx'))return;
-  var user=t.closest('.rail-user');if(user){e.preventDefault();openSettings();return}
+  var way=t.closest('.rail-acct-menu .pb-way');if(way){e.preventDefault();var w=way.dataset.way;closeAcct();if(w==='settings')openSettings();return}
+  if(acct&&!t.closest('.rail-acct-menu')&&!t.closest('.rail-user'))closeAcct();
+  var user=t.closest('.rail-user');if(user){e.preventDefault();acct?closeAcct():openAcct(user);return}
   var rail=t.closest('nav.rail');
   if(rail){
     var brand=t.closest('a.brand');if(brand){e.preventDefault();go('/');return}
@@ -66,7 +86,7 @@ document.addEventListener('click',function(e){
   var back=t.closest('[data-test-id$="-back"],[data-test-id="rt-table-header-close"]');
   if(back&&cur&&cur.split('/').length>2){e.preventDefault();go('/'+cur.split('/')[1])}
 },true);
-addEventListener('hashchange',function(){if(route()!=='/settings'&&spx){spx.remove();spx=null}load(route())});
+addEventListener('hashchange',function(){closeAcct();if(route()!=='/settings'&&spx){spx.remove();spx=null}load(route())});
 load(route());
 })();
 </script>
