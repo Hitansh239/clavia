@@ -11,6 +11,7 @@
  */
 import { readFileSync, writeFileSync, mkdirSync, existsSync, cpSync } from 'node:fs';
 import { join, dirname } from 'node:path';
+import { gunzipSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 
 await import('./sprite.mjs');   // keep src/sprite.html in step with src/assets
@@ -219,6 +220,13 @@ if (existsSync(join(qaSrc, 'index.html'))) {
   cpSync(qaSrc, join(dist, 'qa'), { recursive: true });
   writeFileSync(join(dist, 'index.html'), readFileSync(join(qaSrc, 'index.html'), 'utf8'));
   console.log('dist/index.html     QA copy (dist/qa)');
+}
+/* Vault (artifact 3WgRhU3d), shown under Repository in the QA copy. Kept compressed in the
+   repository (the page is 11 MB) and unpacked here. */
+const vaultGz = join(src, 'vault.html.gz');
+if (existsSync(vaultGz)) {
+  writeFileSync(join(dist, 'vault.html'), gunzipSync(readFileSync(vaultGz)));
+  console.log('dist/vault.html     Vault');
 }
 
 const kb = s =>(Buffer.byteLength(s) / 1024).toFixed(1) + ' KB';
