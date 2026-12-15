@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clavia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap">
+<link rel="stylesheet" href="/qa/qa.css">
+<style>.qa-spx{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:900;background:#fff}</style>
+</head><body>
+<div id="root"></div>
+<script>
+(function(){
+var R={"/history": {"f": "history", "title": "History", "body": ""}, "/": {"f": "home", "title": "Clavia", "body": ""}, "/playbooks": {"f": "playbooks", "title": "Playbooks", "body": ""}, "/templates": {"f": "templates", "title": "Templates", "body": ""}, "/intake": {"f": "intake", "title": "Intake", "body": ""}, "/repository": {"f": "repository", "title": "Repository", "body": ""}, "/review-tables": {"f": "review-tables", "title": "Review Tables", "body": ""}, "/obligations": {"f": "obligations", "title": "Obligations", "body": ""}, "/apps": {"f": "apps", "title": "Clavia", "body": ""}, "/playbooks/eb-sdk-test-nda-3": {"f": "playbooks_eb-sdk-test-nda-3", "title": "Playbooks", "body": ""}, "/playbooks/eb-dpa-negotiation-playbook-processor": {"f": "playbooks_eb-dpa-negotiation-playbook-processor", "title": "Playbooks", "body": ""}, "/intake/RQ-3539": {"f": "intake_RQ-3539", "title": "Request", "body": ""}, "/intake/RQ-3534": {"f": "intake_RQ-3534", "title": "Request", "body": ""}, "/repository/e_6b2025a086d2da3160be3f18": {"f": "repository_e_6b2025a086d2da3160be3f18", "title": "Repository", "body": ""}, "/repository/e_6b2024ba83f5bf2508e10bd6": {"f": "repository_e_6b2024ba83f5bf2508e10bd6", "title": "Repository", "body": ""}, "/review-tables/e_6b206815517e4719b9b7bc9f": {"f": "review-tables_e_6b206815517e4719b9b7bc9f", "title": "Review table", "body": "rvt-on"}, "/review-tables/e_6b2031e97b53527eba9a4df1": {"f": "review-tables_e_6b2031e97b53527eba9a4df1", "title": "Review table", "body": "rvt-on"}, "/templates/tpl-ab0bb7954bb643648e0557b5": {"f": "templates_tpl-ab0bb7954bb643648e0557b5", "title": "Templates", "body": ""}, "/templates/tpl-0bab7c1747ad4970813f1982": {"f": "templates_tpl-0bab7c1747ad4970813f1982", "title": "Templates", "body": ""}, "/obligations/OB-90": {"f": "obligations_OB-90", "title": "Obligation", "body": ""}}, ROWS={"/playbooks": {"sel": ".pb-row", "to": {"0": "/playbooks/eb-sdk-test-nda-3", "3": "/playbooks/eb-dpa-negotiation-playbook-processor"}}, "/intake": {"sel": ".pb-row", "to": {"0": "/intake/RQ-3539", "1": "/intake/RQ-3534"}}, "/repository": {"sel": ".pb-row", "to": {"0": "/repository/e_6b2025a086d2da3160be3f18", "1": "/repository/e_6b2024ba83f5bf2508e10bd6"}}, "/review-tables": {"sel": ".rt-row", "to": {"0": "/review-tables/e_6b206815517e4719b9b7bc9f", "2": "/review-tables/e_6b2031e97b53527eba9a4df1"}}, "/templates": {"sel": ".lv-card", "to": {"0": "/templates/tpl-ab0bb7954bb643648e0557b5", "1": "/templates/tpl-0bab7c1747ad4970813f1982"}}, "/obligations": {"sel": ".pb-row", "to": {"0": "/obligations/OB-90"}}}, RAIL={"New Chat": "/", "Playbooks": "/playbooks", "Templates": "/templates", "Intake": "/intake", "Repository": "/repository", "Review Tables": "/review-tables", "Obligations": "/obligations", "Apps": "/apps", "See All": "/history"}, TITLES={"[verify] MSA and NDA review": "/review-tables/e_6b206815517e4719b9b7bc9f", "Brambleworth Mutual NDAs": "/review-tables/e_6b2031e97b53527eba9a4df1"};
+var root=document.getElementById('root'), cache={}, cur=null, spx=null;
+function route(){var h=location.hash.replace(/^#/,'');return h||'/'}
+function go(p){if(p===route())return;location.hash=p}
+function load(p){
+  if(p==='/settings'){openSettings();return}
+  if(!R[p])p='/';
+  var r=R[p];document.title=r.title||'Clavia';document.body.className=r.body||'';
+  (cache[p]?Promise.resolve(cache[p]):fetch('/qa/p/'+r.f+'.txt').then(function(x){return x.text()}).then(function(t){return cache[p]=t}))
+  .then(function(t){if(route()!==p&&!(p==='/'&&!R[route()]))return;root.innerHTML=t;cur=p;window.scrollTo(0,0);
+    root.querySelectorAll('.rail-scroll,main,[class*="scroll"]').forEach(function(e){e.scrollTop=0})});
+}
+function openSettings(){
+  if(spx)return;
+  spx=document.createElement('iframe');spx.className='qa-spx';spx.title='Settings';
+  spx.src='/settings-proto.html#settings/fields/ik';document.body.appendChild(spx);
+}
+window.SPX={back:function(){if(spx){spx.remove();spx=null}if(route()==='/settings')history.back()}};
+document.addEventListener('click',function(e){
+  var t=e.target;if(!t.closest)return;
+  if(t.closest('.qa-spx'))return;
+  var user=t.closest('.rail-user');if(user){e.preventDefault();openSettings();return}
+  var rail=t.closest('nav.rail');
+  if(rail){
+    var brand=t.closest('a.brand');if(brand){e.preventDefault();go('/');return}
+    var b=t.closest('button');if(!b)return;
+    var label=(b.getAttribute('title')||b.textContent||'').trim();
+    if(RAIL[label]){e.preventDefault();go(RAIL[label]);return}
+    if(TITLES[label]){e.preventDefault();go(TITLES[label]);return}
+    return;
+  }
+  var a=t.closest('a[href^="/"]');
+  if(a){e.preventDefault();var hp=a.getAttribute('href');if(R[hp])go(hp);return}
+  var rw=ROWS[cur];
+  if(rw){var row=t.closest(rw.sel);if(row){var i=[].indexOf.call(root.querySelectorAll(rw.sel),row);if(rw.to[i])go(rw.to[i]);return}}
+  if(cur==='/history'){var txt=t.closest('button,a,[role="row"],li,div');while(txt&&txt!==root){var s=txt.textContent.trim();for(var k in TITLES){if(s.indexOf(k)===0){go(TITLES[k]);return}}txt=txt.parentElement}}
+  var back=t.closest('[data-test-id$="-back"],[data-test-id="rt-table-header-close"]');
+  if(back&&cur&&cur.split('/').length>2){e.preventDefault();go('/'+cur.split('/')[1])}
+},true);
+addEventListener('hashchange',function(){if(route()!=='/settings'&&spx){spx.remove();spx=null}load(route())});
+load(route());
+})();
+</script>
+</body></html>
