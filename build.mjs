@@ -196,6 +196,8 @@ const spxSrc = join(src, 'settings-proto.html');
 if (existsSync(spxSrc)) {
   const spx = readFileSync(spxSrc, 'utf8');
   writeFileSync(join(dist, 'settings-proto.html'), spx);
+  /* 16 Dec: QA's Memory, Connectors, Skills, Plugins, Get App pages, framed by settings-proto */
+  if (existsSync(join(src, 'settings-qa-pages.html'))) writeFileSync(join(dist, 'settings-qa-pages.html'), readFileSync(join(src, 'settings-qa-pages.html')));
   console.log(`dist/settings-proto.html ${(Buffer.byteLength(spx) / 1024).toFixed(1)} KB`);
 }
 
