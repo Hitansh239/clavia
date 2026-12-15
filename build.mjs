@@ -9,7 +9,7 @@
  *
  * Zero dependencies. Run: node build.mjs
  */
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, cpSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -208,6 +208,17 @@ if (existsSync(jrSrc)) {
   const jr = readFileSync(jrSrc, 'utf8');
   writeFileSync(join(dist, 'proto', 'journeys.html'), jr);
   console.log(`dist/proto/journeys.html ${(Buffer.byteLength(jr) / 1024).toFixed(1)} KB`);
+}
+
+/* ---- QA copy ---------------------------------------------------------
+   Static copies of the QA platform's pages (src/qa, captured 15 Dec), linked
+   so the rail, rows and history open them. This is the home page now; the
+   earlier app stays at /app. Settings opens the Clavia Fields design. */
+const qaSrc = join(src, 'qa');
+if (existsSync(join(qaSrc, 'index.html'))) {
+  cpSync(qaSrc, join(dist, 'qa'), { recursive: true });
+  writeFileSync(join(dist, 'index.html'), readFileSync(join(qaSrc, 'index.html'), 'utf8'));
+  console.log('dist/index.html     QA copy (dist/qa)');
 }
 
 const kb = s =>(Buffer.byteLength(s) / 1024).toFixed(1) + ' KB';
