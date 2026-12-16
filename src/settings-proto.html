@@ -18866,7 +18866,7 @@ new MutationObserver(ms=>{const l=document.querySelector('.en-ddl');if(l&&ms.som
 const enUnder=(x,root)=>{let p=x,n=0;while(p&&p.parent&&n++<64){if(p.parent===root)return true;p=byId(p.parent)}return false};
 const enDesc=id=>S.ents.filter(x=>!x.gone&&enUnder(x,id));
 function parentDD(b,s){const me=LV.dr||{},id=me.id,kind=me.kind||'own';const ok=x=>!x.gone&&x.kind===kind;const its=[];
- const walk=(x,d)=>{if(x.id===id)return;const pn=x.parent&&byId(x.parent);its.push(x.status==='inactive'?{v:x.id,t:x.name,d,off:1,why:'Inactive',tip:'An inactive company can’t hold others.'}:{v:x.id,t:x.name,d,on:s.value===x.id,whyQ:pn?'Under '+pn.name:''});kids(x.id).filter(ok).sort((p,q)=>p.name.localeCompare(q.name)).forEach(k=>walk(k,d+1))};
+ const walk=(x,d)=>{if(x.id===id)return;const pn=x.parent&&byId(x.parent),off=x.status==='inactive';if(!off)its.push({v:x.id,t:x.name,d,on:s.value===x.id,whyQ:pn?'Under '+pn.name:''});kids(x.id).filter(ok).sort((p,q)=>p.name.localeCompare(q.name)).forEach(k=>walk(k,off?d:d+1))};
  S.ents.filter(x=>ok(x)&&!(x.parent&&byId(x.parent)&&!byId(x.parent).gone)).sort((p,q)=>p.name.localeCompare(q.name)).forEach(x=>walk(x,0));
  const put=v=>{s.value=v;ddPaint(b,s);s.dispatchEvent(new Event('change',{bubbles:true}));render();document.querySelector('.en-dd[aria-label^="Parent"]')?.focus({preventScroll:true})};
  ddOpen(b,{items:()=>its,search:true,lab:'Parent company',ph:'Search companies',pick:put,foot:id&&id!=='new'?(q=>q.trim()?`New company “${q.trim()}”`:'New company'):null,
@@ -18880,7 +18880,7 @@ function subMenu(b){const x=byId(b.dataset.id),me=LV.dr||{};if(!x)return;const s
   toast(x.name+' is now at the top of its own group'+(n?`, with the ${n===1?'company':n+' companies'} under it`:''),()=>{x.parent=was;save();render()})},{left:1,w:180})}
 function addUnder(b){const me=LV.dr||{},id=me.id,kind=me.kind||'own';const self=byId(id);if(!self)return;const ok=x=>!x.gone&&x.kind===kind;
  const up=x=>enUnder(self,x.id)||(me.parent&&(x.id===me.parent||enUnder(byId(me.parent),x.id)));const its=[];
- const walk=(x,d)=>{if(x.id===id)return;const sk=up(x),pn=x.parent&&byId(x.parent);if(!sk)its.push({v:x.id,t:x.name,d,whyQ:pn?'Under '+pn.name:''});kids(x.id).filter(ok).sort((p,q)=>p.name.localeCompare(q.name)).forEach(k=>walk(k,sk?d:d+1))};
+ const walk=(x,d)=>{if(x.id===id)return;const sk=up(x)||x.status==='inactive',pn=x.parent&&byId(x.parent);if(!sk)its.push({v:x.id,t:x.name,d,whyQ:pn?'Under '+pn.name:''});kids(x.id).filter(ok).sort((p,q)=>p.name.localeCompare(q.name)).forEach(k=>walk(k,sk?d:d+1))};
  S.ents.filter(x=>ok(x)&&!(x.parent&&byId(x.parent)&&!byId(x.parent).gone)).sort((p,q)=>p.name.localeCompare(q.name)).forEach(x=>walk(x,0));
  const w=b.getBoundingClientRect().width;
  ddOpen(b,{items:()=>its,search:true,minW:w,lab:'Add a company under '+me.name,ph:'Search companies',
