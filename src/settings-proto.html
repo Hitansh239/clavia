@@ -20504,7 +20504,7 @@ function act(m,e){if(m==='open'){go('#settings/entities/e/'+e.id);return}if(m===
    <input class="en-in en-off-o" data-offo maxlength="40" placeholder="Say why, e.g. Restructured" aria-label="Other reason" hidden></div>
    <div class="en-mf"><button type="button" class="en-b" data-close autofocus>Cancel</button><button type="button" class="en-b dk" data-ok>Mark inactive</button></div>`,m=>{
    const r=m.querySelector('[data-offr]'),o=m.querySelector('[data-offo]');r.addEventListener('change',()=>{o.hidden=r.value!=='Other';if(!o.hidden)o.focus()});
-   m.querySelector('[data-ok]').onclick=()=>{const why=r.value==='Other'?o.value.trim():r.value;closeModal();const d=fmtD(today());
+   m.querySelector('[data-ok]').onclick=()=>{const why=r.value==='Other'?(o.value.trim()||'Other'):r.value;closeModal();const d=fmtD(today());
     fam.forEach(x=>{if(x.status!=='inactive'){x.status='inactive';x.upd=today();if(why){x.tag=why;x.note=why+' on '+d+(x===e?'':', with '+e.name)}else{delete x.tag;delete x.note}hist(x.id,'Roger Bennett',(x===e?'marked it inactive':'marked it inactive with '+e.name)+(why?' ('+why+')':''))}});
     save();LV.drId='';render();toast(below?`${e.name} and ${pl(below,'company','companies')} under it are inactive`:e.name+' is inactive')}},{keepPanel:1});return}
  if(m==='del'){enDelFlow(e);return}   /* EN-D1: the companies under it, see and untick */}
@@ -20521,7 +20521,7 @@ function enDelFlow(e){
  const under=id=>{const out=[];const w=i=>kids(i).forEach(k=>{out.push(k.id);w(k.id)});w(id);return out};
  const goesTo=x=>{let p=x.parent,g=0;while(p&&(p===e.id||del.has(p))&&g++<50)p=(byId(p)||{}).parent||'';const t=p&&byId(p);return t&&!t.gone?'Moves under '+t.name:'Moves to the top'};
  const cbx=(on,lk)=>`<span class="en-cb${on?' on':''}${lk?' lk':''}" aria-hidden="true">${on?I('tick',11,2):''}</span>`;
- const rows=()=>tree.map(t=>{const b=busy(t.e),on=del.has(t.e.id);const why=b?(cOf(t.e).length?'Has contracts':'Has a request'):on?'':goesTo(t.e);
+ const rows=()=>tree.map(t=>{const b=busy(t.e),on=del.has(t.e.id);const pg=t.e.parent===e.id||del.has(t.e.parent);const why=b?(cOf(t.e).length?'Has contracts':'Has a request'):on||!pg?'':goesTo(t.e);
   return `<button type="button" class="en-ck en-dl-r${on?'':' keep'}" role="checkbox" aria-checked="${on}" data-dl="${t.e.id}" style="--d:${t.d}" ${b?'disabled':''}>${cbx(on,!!b)}<span class="en-c">${E(t.e.name)}</span>${why?`<em>${E(why)}</em>`:''}</button>`}).join('');
  const sum=()=>{const n=tree.length,k=del.size;return k===n?`The ${pl(n,'company','companies')} under it ${n===1?'is':'are'} deleted too.`:k?`${k} of the ${pl(n,'company','companies')} under it ${k===1?'is':'are'} deleted too. The others stay.`:`The ${pl(n,'company','companies')} under it stay${n===1?'s':''}.`};
  const okT=()=>del.size?`Delete ${del.size+1} companies`:'Delete';
