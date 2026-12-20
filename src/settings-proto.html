@@ -16886,6 +16886,9 @@ function addMenu(anchor,cid,{secs=true,align='left',after}={}){let q='';
   const b=e.target.closest('[data-f],[data-new],[data-sec],[data-dt]');if(!b||b.disabled)return;if(b.dataset.dt){dtMenu(anchor,cid,{align});return}closeMenu();
   if(b.dataset.new){nf(q.trim());return}
   if(b.dataset.sec&&PROPS[CURF]&&MODE==='form'){if(SEC_EDIT)addSec();return}
+  /* v187 (20 Dec): a field that sits under a condition moves out of it to the bottom of the form, with Undo (q.request-form-add-field-a-field-under-a-condition) */
+  if(b.dataset.f&&!b.dataset.sec){const fid=b.dataset.f;const loc=(function w(items){for(let i=0;i<items.length;i++){const n=items[i];if(n.k==='f'&&n.f===fid)return{arr:items,i,n};for(const sub of [n.items,...(n.ifs||[]).map(x=>x.items)]){if(sub){const r=w(sub);if(r)return r}}}return null})(form());
+   if(loc){const u=snapUndo(`${L(fid).n} moved to the bottom of the form`);loc.arr.splice(loc.i,1);const node=loc.n;form().push(node);secOpenFor&&secOpenFor(node.id);save();flash=node.id;render();u();return}}
   const node=b.dataset.sec?s('New section'):f(b.dataset.f);insertNode(b.dataset.sec?cid:toCid(),node,b.dataset.sec||!secPick?after:undefined);
   if(b.dataset.sec){renameAfter=node.id}},{w:280,align})}
 let renameAfter=null;
