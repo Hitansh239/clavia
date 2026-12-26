@@ -402,7 +402,7 @@ function obHeadCtas(t) {
 function obPickContract(anchor, t) {
   const d = obData();
   const left = OB_PENDING.filter(c => !d.read.includes(c.id));
-  if (!left.length) return pbToast('Every signed contract in the Vault has been read');
+  if (!left.length) return pbToast('Every signed contract in the Repository has been read');
   menu(anchor, left.map(c => ({ label: c.name, run: () => obReadContract(c, t) })));
 }
 function obReadContract(c, t) {
@@ -1066,7 +1066,7 @@ function obPage(o) {
     function attachFrom(anchor, k) { k.stopPropagation();
       pbWaysMenu(anchor, 'ob-attach', [
         { key: 'pc', name: 'From your computer', icon: () => h('span', { class: 'ob-src-mark', html: OB_IC('<rect x="3" y="4.5" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16.5V20"/>', 16) }) },
-        { key: 'vault', name: 'From the Vault', icon: () => h('span', { class: 'ob-src-mark', html: '<svg width="16" height="16"><use href="#i-vault"/></svg>' }) },
+        { key: 'vault', name: 'From the Repository', icon: () => h('span', { class: 'ob-src-mark', html: '<svg width="16" height="16"><use href="#i-vault"/></svg>' }) },
         { key: 'sp', name: 'From SharePoint', icon: () => h('img', { class: 'ob-src-mark', src: 'data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNDggNDgiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxjaXJjbGUgY3g9IjIwLjUiIGN5PSIxNC41IiByPSIxMi41IiBmaWxsPSIjMDM2QzcwIi8+CjxjaXJjbGUgY3g9IjMyIiBjeT0iMjYiIHI9IjExIiBmaWxsPSIjMUE5QkExIi8+CjxjaXJjbGUgY3g9IjIzIiBjeT0iMzYuNSIgcj0iOC41IiBmaWxsPSIjMzdDNkQwIi8+CjxwYXRoIGQ9Ik0yMyAxNUg2LjZBMS42IDEuNiAwIDAgMCA1IDE2LjZ2MTYuOEExLjYgMS42IDAgMCAwIDYuNiAzNUgyM2ExLjYgMS42IDAgMCAwIDEuNi0xLjZWMTYuNkExLjYgMS42IDAgMCAwIDIzIDE1eiIgZmlsbD0iIzAzNzg3QyIvPgo8cGF0aCBkPSJNMTguMSAyMi42YTIuNCAyLjQgMCAwIDAtMS0uOSAzLjQgMy40IDAgMCAwLTEuNS0uMyAzIDMgMCAwIDAtMSAuMTUgMi4yIDIuMiAwIDAgMC0uOC40MiAxLjkgMS45IDAgMCAwLS41LjY1IDEuOSAxLjkgMCAwIDAtLjIuODUgMS43IDEuNyAwIDAgMCAuMi44MyAyLjIgMi4yIDAgMCAwIC42LjYzIDQuOSA0LjkgMCAwIDAgLjkuNTJxLjUuMjQgMS4xLjQ3YTExIDExIDAgMCAxIDEuMi41NSA0LjYgNC42IDAgMCAxIDEgLjcyIDMuMiAzLjIgMCAwIDEgLjcgMSAzLjIgMy4yIDAgMCAxIC4zIDEuNCAzLjUgMy41IDAgMCAxLS40IDEuNzIgMy4zIDMuMyAwIDAgMS0xIDEuMTYgNC4zIDQuMyAwIDAgMS0xLjUuNjYgNy42IDcuNiAwIDAgMS0xLjguMiA3LjUgNy41IDAgMCAxLTIuNC0uNCA0LjYgNC42IDAgMCAxLTEuOC0xLjF2LTIuM2E0IDQgMCAwIDAgMS43IDEuMiA1LjYgNS42IDAgMCAwIDIuMS40IDMuNiAzLjYgMCAwIDAgMS0uMTQgMi42IDIuNiAwIDAgMCAuOC0uNCAxLjkgMS45IDAgMCAwIC42LS42MyAxLjcgMS43IDAgMCAwIC4yLS44MyAxLjggMS44IDAgMCAwLS4yLS45IDIuNCAyLjQgMCAwIDAtLjYtLjY4IDUgNSAwIDAgMC0xLS41NnEtLjUtLjI2LTEuMi0uNTNhMTEgMTEgMCAwIDEtMS4yLS41NyA0LjQgNC40IDAgMCAxLTEtLjcyIDMuMSAzLjEgMCAwIDEtLjYtLjk2IDMuMyAzLjMgMCAwIDEtLjMtMS4zMiAzLjMgMy4zIDAgMCAxIC40LTEuNjYgMy40IDMuNCAwIDAgMSAxLTEuMTQgNC40IDQuNCAwIDAgMSAxLjUtLjY2IDcgNyAwIDAgMSAxLjctLjIgNyA3IDAgMCAxIDIgLjI1IDQuMiA0LjIgMCAwIDEgMS40LjZ6IiBmaWxsPSIjZmZmIi8+Cjwvc3ZnPgo=', alt: '' }) },
       ], (x) => { if (x === 'pc') fileIn.click(); else fromList(anchor, x === 'vault' ? OB_VAULT_FILES : OB_SP_FILES); }, { keyboard: k.detail === 0, small: true }); }
     paintFiles();

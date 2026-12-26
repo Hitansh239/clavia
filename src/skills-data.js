@@ -98,7 +98,7 @@ const SK_SEED = (() => {
       asks: [{ label: 'Their DPA', kind: 'Document' }, { label: 'Where their data is hosted', kind: 'Answer', optional: true }],
       steps: [
         'Ask for their DPA, and where their data is hosted if they know.',
-        'Read it alongside our Data Processing Addendum template, and look in the Customer DPAs vault for what we have agreed with others before.',
+        'Read it alongside our Data Processing Addendum template, and look in the Customer DPAs folder in the Repository for what we have agreed with others before.',
         'Check sub-processors, breach notice, audit rights, international transfers and liability against our Data processing addendum playbook.',
         'Breach notice under 48 hours is not acceptable. Offer 48 hours, or 72 with an initial notice at 24.',
         'Where they ask for on-site audits, offer our SOC 2 report and one remote audit a year.',
@@ -118,7 +118,7 @@ const SK_SEED = (() => {
       asks: [{ label: 'The question', kind: 'Answer' }],
       steps: [
         'Ask for the question in their own words.',
-        'Search the Employment and HR policies vault, our SaaS subscription agreement playbook and earlier answers before anything else.',
+        'Search the Employment and HR policies folder in the Repository, our SaaS subscription agreement playbook and earlier answers before anything else.',
         'Answer in plain English, in under 150 words, and name the policy or clause the answer rests on.',
         'If the answer depends on facts we do not have, ask for them rather than assume.',
         'If it needs judgement (a dispute, a regulator, or anything about a named employee), say so and open a request for legal instead of answering.',
@@ -128,7 +128,7 @@ const SK_SEED = (() => {
         v(5, R, '09-24', 'Opens a request instead of answering anything about a named employee'),
         v(4, R, '09-10', 'Answers capped at 150 words'),
         v(3, 'Marcus Lee', '08-30', 'Opened it to everyone at the company'),
-        v(2, R, '08-21', 'Searches earlier answers in Vault first'),
+        v(2, R, '08-21', 'Searches earlier answers in the Repository first'),
         v(1, R, '08-14', 'First version'),
       ],
       runs: runs(46, ['Can we use the customer’s logo on our website?', 'Do we need an NDA for a demo call?', 'Can I accept a gift from a supplier?',
@@ -151,7 +151,7 @@ const SK_SEED = (() => {
 
     { id: 'sk-terms', name: 'Extract Key Terms', area: 'Commercial', status: 'live', owner: M, updated: at('09-12', '14:00'),
       output: 'Table', access: 'legal',
-      about: 'When you need the same facts out of many contracts at once. Builds a review table in Vault, one row per contract.',
+      about: 'When you need the same facts out of many contracts at once. Builds a review table in the Repository, one row per contract.',
       asks: [{ label: 'The contracts', kind: 'Document' }, { label: 'Anything else to pull out', kind: 'Answer', optional: true }],
       steps: [
         'Ask for the contracts, and anything else to pull out beyond the usual terms.',
@@ -163,7 +163,7 @@ const SK_SEED = (() => {
       uses: [],
       versions: [v(3, M, '09-12', 'Writes “Not stated” instead of a blank'), v(2, M, '08-29', 'Quotes the source clause'), v(1, G, '08-11', 'First version')],
       runs: runs(12, ['Supplier contracts — 2025 (34 files)', 'Customer DPAs (21 files)', 'Northwind data room — material contracts', 'Acme Corp — MSA negotiation'],
-        [M, E, G], ['Vault', 'Chat'], 41) },
+        [M, E, G], ['Repository', 'Chat'], 41) },
 
     { id: 'sk-renewal', name: 'Stop an Auto-renewal', area: 'Commercial', status: 'live', owner: M, updated: at('08-27', '16:30'),
       output: 'Draft', access: 'company',
@@ -233,7 +233,7 @@ const SK_SEED = (() => {
       asks: [{ label: 'The offer letter', kind: 'Document' }],
       steps: [
         'Ask for the offer letter.',
-        'Check notice period, probation, restrictive covenants and bonus wording against our policies in the Employment and HR policies vault.',
+        'Check notice period, probation, restrictive covenants and bonus wording against our policies in the Employment and HR policies folder in the Repository.',
         'Flag any promise that is not in our standard letter, such as guaranteed bonuses or extra leave.',
         'Redline anything outside policy and say who needs to approve it.',
       ],

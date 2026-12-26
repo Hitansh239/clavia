@@ -416,7 +416,7 @@ function obsRulePage(id) {
   const radio = (v, t, say) => h('button', { class: 'obs-radio', type: 'button', role: 'radio', onclick: (e) => { e.stopPropagation(); setSome(v); } },
     h('span', { class: 'obs-radio-o', html: OBS_SVG.tick }), h('span', { class: 'obs-prop-n' }, h('b', {}, t), h('span', {}, say)));
   const scopeBtn = h('div', { class: 'obs-radios obs-radios-l', role: 'radiogroup', 'aria-label': 'Extraction Rules' },
-    radio(false, 'All contracts', 'Every signed contract in Vault'), radio(true, 'Specific contracts', 'Only signed contracts that meet the conditions below'));
+    radio(false, 'All contracts', 'Every signed contract in the Repository'), radio(true, 'Specific contracts', 'Only signed contracts that meet the conditions below'));
   /* the conditions (3 Dec: "the filter has to be like this"): the review tables' filter card, inline. Where / And, field,
      operator, value, ×; Add condition in the footer band. No Apply: the page's Save keeps it. */
   const flts = h('div', { class: 'obs-rl' });
@@ -453,7 +453,7 @@ function obsRulePage(id) {
   const tickRow = (key, label, say) => { const b = h('button', { class: 'obs-rec-i obs-back', type: 'button', role: 'checkbox', onclick: () => { f[key] = !f[key]; b.paint(); touch(); } },
       OBS_D ? h('span', { class: 'obs-sw' }) : h('span', { class: 'obs-ck', html: OBS_SVG.tick }), h('span', { class: 'obs-prop-n' }, h('b', {}, label), h('span', {}, say)));
     b.say = () => {}; b.paint = () => b.setAttribute('aria-checked', String(!!f[key])); b.paint(); return b; };
-  const back = tickRow('backfill', 'Run on existing contracts in Vault', 'When you save, read the signed contracts already in Vault, not only new ones');
+  const back = tickRow('backfill', 'Run on existing contracts in the Repository', 'When you save, read the signed contracts already in the Repository, not only new ones');
   f.evidence = !!f.evidence;
   const proof = tickRow('evidence', 'Require evidence to complete', 'An obligation can be marked complete only with a file or note attached');
   f.skipExpired = !!f.skipExpired;
@@ -626,9 +626,9 @@ function obsTestPanel(f) {
         : [h('p', { class: 'obs-empty' }, 'No signed contract matches.')]));
     };
     paintList();
-    const inp = h('input', { placeholder: 'Search the Vault', 'aria-label': 'Search the Vault', oninput: (e) => { q = e.target.value; paintList(); },
+    const inp = h('input', { placeholder: 'Search the Repository', 'aria-label': 'Search the Repository', oninput: (e) => { q = e.target.value; paintList(); },
       onkeydown: (e) => { if (e.key === 'Enter') list.querySelector('button')?.click(); } });
-    const pop = h('div', { class: 'menu obs-vp', role: 'dialog', 'aria-label': 'Choose from Vault' }, h('label', { class: 'obs-search' }, h('span', { html: OBS_SVG.search }), inp), list);
+    const pop = h('div', { class: 'menu obs-vp', role: 'dialog', 'aria-label': 'Choose from Repository' }, h('label', { class: 'obs-search' }, h('span', { html: OBS_SVG.search }), inp), list);
     pop.addEventListener('click', (e) => e.stopPropagation());
     document.body.append(pop); openMenu = pop;
     const r = anchor.getBoundingClientRect();
@@ -639,7 +639,7 @@ function obsTestPanel(f) {
   };
   api.choose = (anchor) => { menu(anchor, [
     { label: 'Upload a Contract', ...(OBS_D ? { html: OBS_SVG.up } : { icon: 'upload' }), run: () => input.click() },
-    { label: 'Choose from Vault', icon: 'files', run: () => setTimeout(() => vault(anchor), 0) },
+    { label: 'Choose from Repository', icon: 'files', run: () => setTimeout(() => vault(anchor), 0) },
   ]);
     /* the menu starts at the button's left edge, as in the shared prototype (4 Dec) */
     if (OBS_D && openMenu) { openMenu.classList.add('obs-pmenu'); openMenu.style.left = (anchor.getBoundingClientRect().left - 9) + 'px'; } };
@@ -700,7 +700,7 @@ const OBS_T2_SYNTH = [
     return { id: 'T-' + c.id, title: `Get ${c.cp}’s yearly anti-bribery certificate`, contract: c.id, clause: '14.3', cl, quote, type: 'Compliance', by: 'them', every: 'Yearly', when: '30 days after each anniversary' };
   } },
 ];
-const OBS_T2_SRC = [['vault', 'Vault'], ['docusign', 'DocuSign'], ['sharepoint', 'SharePoint'], ['imanage', 'iManage']];
+const OBS_T2_SRC = [['vault', 'Repository'], ['docusign', 'DocuSign'], ['sharepoint', 'SharePoint'], ['imanage', 'iManage']];
 function obsTestPanel2(f) {
   const api = { onOpen: null };
   let docs = [], n = 0, timers = [], ranSig = null;
@@ -751,7 +751,7 @@ function obsTestPanel2(f) {
     onchange: (e) => { add([...e.target.files].map(fl => ({ name: fl.name, src: 'computer' }))); e.target.value = ''; } });
   const choose = () => input.click();
   const fromSource = (id) => {
-    if (id === 'vault') return mxPick({ title: 'From Vault', sub: 'Choose signed contracts', action: 'Add',
+    if (id === 'vault') return mxPick({ title: 'From Repository', sub: 'Choose signed contracts', action: 'Add',
       groups: [{ label: 'Signed contracts', items: OB_CONTRACTS.map(c => ({ id: c.file, label: c.short, sub: `${c.cp} · ${c.signed}` })) }],
       onDone: (names) => add(names.map(nm => ({ name: nm, src: 'vault' }))) });
     sourcePicker(id, (names) => add(names.map(nm => ({ name: nm, src: id }))));

@@ -45,7 +45,15 @@ if (/[?&]reset\b/.test(location.search)) {
   history.replaceState(null, '', location.pathname + location.hash);
 }
 const state = (() => {
-  try { return JSON.parse(localStorage.getItem(KEY)) || {}; }
+  try {
+    let kept = localStorage.getItem(KEY) || 'null';
+    /* 27 Dec: Vault is called Repository; the demo's own words already kept in this browser follow */
+    for (const [was, now] of [['"rtmSrc":"Vault"', '"rtmSrc":"Repository"'], ['the Customer DPAs vault', 'the Customer DPAs folder in the Repository'],
+      ['the Employment and HR policies vault', 'the Employment and HR policies folder in the Repository'], ['Searches earlier answers in Vault first', 'Searches earlier answers in the Repository first'],
+      ['Builds a review table in Vault', 'Builds a review table in the Repository'], ['It is in Vault under Customer DPAs.', 'It is in the Repository under Customer DPAs.'],
+      ['"Vault","Chat"', '"Repository","Chat"'], ['in the vault since the last sync', 'in the Repository since the last sync'], ['Untitled vault', 'Untitled folder']]) kept = kept.split(was).join(now);
+    return JSON.parse(kept) || {};
+  }
   catch { return {}; }
 })();
 const save = () => {
@@ -1174,6 +1182,7 @@ function navItem({ id, label, icon: name, tint, meta, primary }) {
 }
 
 function go(id) {
+  if (id === 'repository') id = 'vault';   /* the view keeps its older id; its address is #repository */
   /* an open artifact takes the room the view needs — and when expanded it
      takes all of it, so navigating looked like nothing happened */
   const main = document.getElementById('main');
@@ -1200,7 +1209,7 @@ function go(id) {
   const want = (state.view === 'thread' && thread?.id) ? 'chat/' + thread.id
     : (state.view === 'journey' && typeof JR !== 'undefined' && JR.cur) ? 'chat/' + JR.cur.id
     : (state.view === 'playbooks' && PB.open) ? 'playbooks/' + PB.open
-    : mxHash(state.view) || state.view;
+    : (mxHash(state.view) || state.view).replace(/^vault(?=\/|$)/, 'repository');
   if (location.hash.slice(1) !== want) location.hash = want;
 
   view.replaceChildren(render());
@@ -1960,6 +1969,7 @@ function clearArtifactHash() {
   location.hash = state.view || 'artifacts';
 }
 function openByHash(hash) {
+  hash = hash.replace(/^repository(?=\/|$)/, 'vault');   /* an old #vault address still opens the same place */
   /* a connector's own page: the link an admin is sent */
   if (/^connect\/(snowflake|bigquery)$/.test(hash)) {
     if (!state.view || state.view === 'thread') go('home');
@@ -2016,7 +2026,8 @@ function openByHash(hash) {
 }
 
 addEventListener('hashchange', () => {
-  const hash = location.hash.slice(1);
+  if (/^#vault(?=\/|$)/.test(location.hash)) history.replaceState(history.state, '', location.hash.replace('#vault', '#repository'));
+  const hash = location.hash.slice(1).replace(/^repository(?=\/|$)/, 'vault');
   if (openByHash(hash)) return;
   if (hash && hash !== state.view) go(hash);
 });

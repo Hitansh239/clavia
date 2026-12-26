@@ -16,8 +16,8 @@ const OBA_CHEV = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" str
 const OBA_UP = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4.5 14.5v4A1.5 1.5 0 0 0 6 20h12a1.5 1.5 0 0 0 1.5-1.5v-4"/></svg>';
 const OBA_PLUS = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 3.5v9M3.5 8h9"/></svg>';
 const OBA_TICK = '<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="currentColor"/><path d="m5.2 8.2 1.9 1.9 3.8-4" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-const OBA_SRC_SIGNED = [['vault', 'Vault'], ['docusign', 'DocuSign'], ['sharepoint', 'SharePoint'], ['imanage', 'iManage'], ['onedrive', 'OneDrive']];
-const OBA_SRC_DOCS = [['vault', 'Vault'], ['outlook', 'Outlook'], ['sharepoint', 'SharePoint'], ['onedrive', 'OneDrive'], ['imanage', 'iManage']];
+const OBA_SRC_SIGNED = [['vault', 'Repository'], ['docusign', 'DocuSign'], ['sharepoint', 'SharePoint'], ['imanage', 'iManage'], ['onedrive', 'OneDrive']];
+const OBA_SRC_DOCS = [['vault', 'Repository'], ['outlook', 'Outlook'], ['sharepoint', 'SharePoint'], ['onedrive', 'OneDrive'], ['imanage', 'iManage']];
 
 /* emails a commitment is often agreed in, for "Add From → Outlook" */
 if (OB_ADD2 && typeof PB_MORE_SOURCES !== 'undefined' && !PB_MORE_SOURCES.outlook) PB_MORE_SOURCES.outlook = { name: 'Outlook', where: 'Inbox · Legal', files: [
@@ -79,7 +79,7 @@ function obUpload(t, preset = []) {
   };
   const fromSource = (id) => {
     const d = obData();
-    if (id === 'vault') return mxPick({ title: 'From Vault', sub: 'Choose signed contracts', action: 'Add',
+    if (id === 'vault') return mxPick({ title: 'From Repository', sub: 'Choose signed contracts', action: 'Add',
       groups: [
         { label: 'Not read yet', items: OB_PENDING.filter(c => !d.read.includes(c.id)).map(c => ({ id: c.file, label: c.name, sub: `Signed ${c.signed}` })) },
         { label: 'Obligations tracked', items: OB_CONTRACTS.map(c => ({ id: c.file, label: c.name, sub: `Signed ${c.signed}` })) }],
@@ -216,7 +216,7 @@ function obUpload(t, preset = []) {
         fileHead(r, r.k === 'new' ? h('span', { class: 'oba-st' }, `${r.got.filter(o => pickOn.has(o.id)).length} of ${r.got.length}`) : null),
         r.k === 'new' ? h('div', { class: 'oba-rv-obs' }, ...r.got.map(obRow))
           : h('p', { class: 'oba-rv-why' }, r.k === 'have' ? `${mxPlural(r.have, 'obligation')} from this contract ${r.have === 1 ? 'is' : 'are'} already on the list.`
-            : r.scan ? 'This is a scanned image with no text layer, so it could not be read.' : r.c ? 'No obligations in this contract.' : 'This file did not match a signed contract in the Vault.')))));
+            : r.scan ? 'This is a scanned image with no text layer, so it could not be read.' : r.c ? 'No obligations in this contract.' : 'This file did not match a signed contract in the Repository.')))));
     } else {
       list.replaceChildren(...(has ? [h('div', { class: 'mx-rqf-list oba-list' }, ...rows.map(r => fileHead(r, statusOf(r)))), phase === 'pick' ? more : null].filter(Boolean) : []));
     }
@@ -285,7 +285,7 @@ function obAddManual(t, preset) {   /* preset: a contract id to start on (from a
     paintDocs();
   };
   const fromSource = (id) => {
-    if (id === 'vault') return mxPick({ title: 'From Vault', sub: 'Choose documents', action: 'Add',
+    if (id === 'vault') return mxPick({ title: 'From Repository', sub: 'Choose documents', action: 'Add',
       groups: mxData().vaults.map(vt => ({ label: vt.name, items: vt.files.map(f => ({ id: f.name, label: f.name, sub: f.size })) })),
       onDone: (names) => take(names.map(nm => ({ name: nm, src: 'vault' }))) });
     sourcePicker(id, (names) => take(names.map(nm => ({ name: nm, src: id }))));
@@ -301,7 +301,7 @@ function obAddManual(t, preset) {   /* preset: a contract id to start on (from a
     const pop = h('div', { class: 'mx-tpk mx-tpk--multi oba-cpk' },
       h('div', { class: 'mx-tpk-head' }, h('span', { class: 'mx-tpk-glass', html: PB_SVG.search }), q),
       list,
-      h('div', { class: 'mx-tpk-foot oba-cpk-foot' }, h('span', { class: 'mx-tpk-n' }, 'Not in the Vault?'),
+      h('div', { class: 'mx-tpk-foot oba-cpk-foot' }, h('span', { class: 'mx-tpk-n' }, 'Not in the Repository?'),
         h('span', { class: 'oba-cpk-acts' }, h('button', { class: 'btn', type: 'button', onclick: () => { shut(); choose(); } }, 'From Computer'), fromB)));
     const rows = () => {
       const t0 = q.value.trim().toLowerCase();
@@ -338,7 +338,7 @@ function obAddManual(t, preset) {   /* preset: a contract id to start on (from a
     if (!v.contract) {
       const tileB = h('button', { class: 'mx-rqf-tile oba-ct-tile', type: 'button', 'aria-haspopup': 'listbox', onclick: (e) => { e.stopPropagation(); openPicker(tileB); } },
         h('span', { class: 'mx-rqf-tile-ic is-up', html: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3.5H7A1.5 1.5 0 0 0 5.5 5v14A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V8z"/><path d="M14 3.5V8h4.5"/><path d="m9 14.5 2 2 4-4"/></svg>' }),
-        h('span', { class: 'mx-rqf-tile-t' }, h('b', {}, 'Choose a Signed Contract'), h('span', {}, `${OB_CONTRACTS.length} in the Vault, or upload from your computer or a connected app`)),
+        h('span', { class: 'mx-rqf-tile-t' }, h('b', {}, 'Choose a Signed Contract'), h('span', {}, `${OB_CONTRACTS.length} in the Repository, or upload from your computer or a connected app`)),
         h('span', { class: 'mx-rqf-tile-go', html: OBA_CHEV }));
       return docs.replaceChildren(tileB, ...v.files.length ? [h('div', { class: 'mx-rqf-list' }, ...v.files.map(x => docRow(x, null, () => { v.files = v.files.filter(y => y !== x); paintDocs(); })))] : [], fileIn);
     }

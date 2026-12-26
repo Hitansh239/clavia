@@ -327,7 +327,7 @@ function prjPage(p) {
         : { label: 'Reopen', icon: 'retry', run: () => { p.status = 'active'; touch(); repaint(); } },
       { rule: true },
       { label: 'Delete Project', icon: 'trash', danger: true, run: () => pbConfirm({ title: `Delete ${p.name}?`,
-        lead: 'The project and its list of chats go. The chats, artifacts, review tables and vault files stay where they are.', action: 'Delete',
+        lead: 'The project and its list of chats go. The chats, artifacts, review tables and Repository files stay where they are.', action: 'Delete',
         run: () => { const i = d.prj.indexOf(p); d.prj.splice(i, 1); save(); mxClose('projects'); go('projects');
           pbToast(`Deleted “${p.name}”`, { label: 'Undo', run: () => { d.prj.splice(i, 0, p); save(); mxOpen('projects', p.id); } }); } }) },
     ]); } });
@@ -457,7 +457,7 @@ function prjPage(p) {
     drop.addEventListener('drop', (e) => { e.preventDefault(); addFiles([...(e.dataTransfer?.files || [])]); });
     const files = h('div', { class: 'prj-files' },
       v ? h('div', { class: 'prj-vault', role: 'button', tabindex: '0', onclick: () => mxOpen('vault', v.id) },
-        mxTile('vault'), h('span', { class: 'prj-row-t' }, h('span', { class: 'prj-row-n' }, v.name), h('span', { class: 'prj-row-s' }, `Vault · ${v.files.length} files`)),
+        mxTile('vault'), h('span', { class: 'prj-row-t' }, h('span', { class: 'prj-row-n' }, v.name), h('span', { class: 'prj-row-s' }, `Repository · ${v.files.length} files`)),
         h('span', { class: 'prj-row-when' }, 'Open')) : null,
       ...p.files.map(f => fileRow(f, true)),
       ...(v ? v.files.map(f => fileRow({ ...f, kind: f.kind }, false)) : []),

@@ -276,7 +276,7 @@ function rtTableEl(t, { ro = false, live = null } = {}) {
     const pend = (t.pending || []).length;
     const sync = ro ? null : pend
       ? h('span', { class: 'rvt-sync is-out' },
-          h('span', { class: 'rvt-sync-chip', 'data-tip': 'Added to the vault since the last sync' }, `${mxPlural(pend, 'new document')}`),
+          h('span', { class: 'rvt-sync-chip', 'data-tip': 'Added to the Repository since the last sync' }, `${mxPlural(pend, 'new document')}`),
           h('button', { class: 'rvt-sync-btn', type: 'button', 'data-tip': 'Read only the new documents. Verified answers stay as they are.', onclick: () => rtDoSync(view.t) }, h('span', { html: rtSvg('sync') }), 'Sync'))
       : t.vault ? h('span', { class: 'rvt-sync', 'data-tip': 'Last synced ' + rtDate(t.synced || t.updated) }, h('span', { html: rtSvg('check', 'rvt-ic rvt-ic-ok') }), 'Up to date') : null;
     const show = h('button', { class: 'rvt-show', type: 'button', 'aria-haspopup': 'menu',
@@ -298,7 +298,7 @@ function rtTableEl(t, { ro = false, live = null } = {}) {
     el.append(pick);
     menu(anchor, [
       { label: 'Upload files', icon: 'download', run: () => pick.click() },
-      { label: 'Add from a Vault', icon: 'files', run: () => rtPickVault((v) => rtAddDocs(view.t, rtVaultDocs(v), v)) },
+      { label: 'Add from Repository', icon: 'files', run: () => rtPickVault((v) => rtAddDocs(view.t, rtVaultDocs(v), v)) },
       { rule: true },
       ...Object.entries(PB_SOURCES).slice(0, 3).map(([id, s]) => ({ label: 'From ' + s.name, html: pbBrand(id),
         run: () => sourcePicker(id, (names) => rtAddDocs(view.t, names.map(name => ({ name })))) })),
@@ -609,7 +609,7 @@ function rtAddDocs(t, list, v) {
   rtRunCells(t, fresh.flatMap(d => t.cols.map(c => [d, c])), () => pbToast(`Added ${mxPlural(fresh.length, 'document')} and answered every column for ${fresh.length === 1 ? 'it' : 'them'}`));
 }
 function rtPickVault(done) {
-  mxPick({ title: 'Choose a Vault', sub: 'Every agreement in it becomes a row.', one: true, action: 'Choose',
+  mxPick({ title: 'Choose a Folder', sub: 'Every agreement in it becomes a row.', one: true, action: 'Choose',
     groups: [{ items: mxData().vaults.map(v => ({ id: v.id, label: v.name, sub: mxPlural(v.files.length, 'file') })) }],
     onDone: ([id]) => { const v = mxVault(id); if (v) done(v); } });
 }
@@ -773,7 +773,7 @@ function rtSummary(t) {
   const v = t.vault && mxVault(t.vault);
   return `The table is open beside this chat: ${mxPlural(t.docs.length, 'document')} and ${mxPlural(t.cols.length, 'column')}. `
     + `${ok ? mxPlural(ok, 'answer') + ' verified' : 'Nothing is verified yet'}${fl ? `, ${fl} flagged` : ''}.`
-    + (pend ? `\n\n${mxPlural(pend, 'new document')} arrived in ${v ? v.name : 'the vault'} since the last sync. Sync reads only those, and keeps every verified answer as it is.` : '')
+    + (pend ? `\n\n${mxPlural(pend, 'new document')} arrived in ${v ? v.name : 'the Repository'} since the last sync. Sync reads only those, and keeps every verified answer as it is.` : '')
     + '\n\nAsk me about what the table shows, or tell me to add, change or remove a column. Each change is saved as a new version.';
 }
 function rtSuggest(t) {
@@ -865,7 +865,7 @@ function rtAskAnswer(t, q) {
     });
     return { text: `${mxPlural(hits.length, 'document')} of ${ran.length}:\n\n${rows.join('\n')}`
       + (notRun ? `\n\n${mxPlural(notRun, 'document')} ${notRun === 1 ? 'has' : 'have'} not been run yet, so ${notRun === 1 ? 'it is' : 'they are'} not counted.` : '')
-      + ((t.pending || []).length ? `\n\n${mxPlural(t.pending.length, 'new document')} in the vault ${t.pending.length === 1 ? 'is' : 'are'} not in the table yet. Sync to include ${t.pending.length === 1 ? 'it' : 'them'}.` : ''),
+      + ((t.pending || []).length ? `\n\n${mxPlural(t.pending.length, 'new document')} in the Repository ${t.pending.length === 1 ? 'is' : 'are'} not in the table yet. Sync to include ${t.pending.length === 1 ? 'it' : 'them'}.` : ''),
       step: `Read ${c.label} across ${mxPlural(ran.length, 'document')}`, col: c, docs: hits };
   }
   const c = rtColIn(t, q);
@@ -922,7 +922,7 @@ function rtTurn(a, prompt) {
     setTimeout(() => {
       openIt();
       const r = rtDoSync(t, { quiet: true });
-      if (!r) return finish({ source: 'rtable', query: 'Checked the vault', count: 'no change' }, 'The table is up to date. Nothing new has arrived since the last sync.');
+      if (!r) return finish({ source: 'rtable', query: 'Checked the Repository', count: 'no change' }, 'The table is up to date. Nothing new has arrived since the last sync.');
       setTimeout(() => {
         const n = rtBump(t, `Synced ${mxPlural(r.fresh.length, 'new document')}`);
         const kept = r.changed.filter(x => x.kept);
@@ -1056,7 +1056,7 @@ function tablesView() {
   const o = MX.tables.open;
   if (o === 'new') return mxCreatePage({ view: 'tables', back: 'Review Tables', title: 'Create New Review Table',
     placeholder: 'Add the documents, and say what you need to know from them',
-    extra: [{ label: 'From a Vault', mark: MX_VAULT_MARK, run: (add) => rtPickVault((v) => add({ kind: 'vault', label: v.name, mark: MX_VAULT_MARK, id: v.id })) },
+    extra: [{ label: 'From Repository', mark: MX_VAULT_MARK, run: (add) => rtPickVault((v) => add({ kind: 'vault', label: v.name, mark: MX_VAULT_MARK, id: v.id })) },
       { label: 'From a template', mark: '<svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + RT_IC.text + '</svg>',
         run: (add) => rtTemplatePicker((tp) => add({ kind: 'tpl', label: tp.name, mark: rtSvg('text', 'ic'), id: tp.id })) }],
     ready: (add) => { const p = RT.startPills; RT.startPills = null; (p || []).forEach(add); },
@@ -1083,7 +1083,7 @@ function rtList() {
     text: (x) => [x.name, x.owner, x.description, ...x.docs.map(f => f.name), ...x.cols.map(c => c.label)].join(' '),
     val: (x, k) => k === 'docs' ? x.docs.length : k === 'updated' ? x.updated : k === 'status' ? x.status : (x[k] || '').toLowerCase(),
     cells: (x) => [[mxTile('rtable'), h('span', { class: 'pb-row-name' }, x.name || 'Untitled review table'),
-      (x.pending || []).length ? h('span', { class: 'rvt-list-new', 'data-tip': 'New documents in the vault since the last sync' }, `${x.pending.length} new`) : null],
+      (x.pending || []).length ? h('span', { class: 'rvt-list-new', 'data-tip': 'New documents in the Repository since the last sync' }, `${x.pending.length} new`) : null],
       pbStatus(x.status), String(x.docs.length), mxPerson(x.owner), pbWhen(x.updated)],
     open: (x) => rtView(x),
     menu: (x, row) => [
@@ -1103,7 +1103,7 @@ function rtList() {
       icon: () => quillEl('static', { cls: 'pb-way-quill' }) },
     { key: 'template', name: 'Start from a template', desc: 'Use columns your team has already refined.',
       icon: () => h('span', { html: rtSvg('text', 'ico') }).firstChild },
-    { key: 'vault', name: 'Review a Vault', desc: 'Ask the same questions of every document in a vault.',
+    { key: 'vault', name: 'Review a folder', desc: 'Ask the same questions of every document in a Repository folder.',
       icon: () => h('span', { html: MX_VAULT_MARK }).firstChild },
   ], (k) => {
     if (k === 'chat') return mxOpen('tables', 'new');
@@ -1529,7 +1529,7 @@ function rulesH(){const rd=(f,v,l,d)=>`<button class="rr${RULES[f]===v?' on':''}
 function nrBtn(){const n=stats().nr;return n?`<button class="rv-nrb" data-a="rvm">${ic.nr}Review ${n} answer${n>1?'s':''}</button>`:''}
 function srcH(){const n=NEWD.length;return n?`<span class="vdiv"></span><button class="flt rv-sync due" data-a="sync" aria-label="Sync ${n} new document${n>1?'s':''}">${ic.redo}<span class="sy-l">Sync ${n} new</span></button>`:''}
 function render(){
- root.innerHTML=`<header class="pd-top rvh"><button class="rv-ib${false?' on':''}" data-a="ask" aria-label="Show chat" data-tip="Show chat"${false?' hidden':''}>${P('<path d="M5 18.5V7a2.5 2.5 0 0 1 2.5-2.5h9A2.5 2.5 0 0 1 19 7v6.5a2.5 2.5 0 0 1-2.5 2.5H9.2L5 18.5Z"/>')}</button><b class="rv-h2" spellcheck="false">${esc(RTTL)}</b><button class="rv-ib rv-ren" data-a="trename" aria-label="Rename" data-tip="Rename">${ic.edit}</button><span class="sp"></span><span class="rv-ics"><button class="rv-bx" data-a="tmenu" aria-label="Save and table options" aria-haspopup="menu" >${P('<path d="M5 4.5h11l3.5 3.5V18a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 18V6A1.5 1.5 0 0 1 6 4.5Z"/><path d="M8 4.5v4h7v-4M8 19.5v-5.5h8v5.5"/>')}<span>Save</span></button><button class="rv-bx" data-a="share" aria-label="Share or export" >${P('<circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/>')}<span>Share</span></button><div class="menu rv-tmenu" data-tmenu role="menu" hidden><button class="row" data-a="trename">${ic.edit}<span class="t">Rename</span></button><button class="row" data-a="srcv">${ic.folder}<span class="t">Open source folder</span></button><button class="row" data-a="rules">${P('<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>')}<span class="t">Table rules</span></button><div class="row has" data-a="tver">${P('<rect x="4" y="5" width="16" height="14" rx="2.5"/><path d="M9 5v14"/>')}<span class="t">Versions</span>${ic.chev}<div class="menu sub">${[[1,'12 Nov','Roger Bennett'],[2,'14 Nov','Grace Coleman'],[3,'18 Nov','Roger Bennett']].map(v=>`<button class="row${VER===v[0]?' cur':''}" data-a="tv" data-v="${v[0]}"><span class="vb">v${v[0]}</span><span class="t">${v[1]}<small>${v[0]===3?'Current · ':''}${v[2]}</small></span><span class="tick">${ic.check}</span></button>`).join('')}</div></div><hr class="sep"><button class="row" data-a="svtpl">${P('<rect x="4.5" y="4.5" width="15" height="15" rx="2.5"/><path d="M4.5 9.5h15M9.5 9.5v10"/>')}<span class="t">Save as template</span></button><button class="row" data-a="svvlt">${P('<rect x="4" y="5" width="16" height="14" rx="2.5"/><circle cx="12" cy="12" r="3"/><path d="M12 9v-.5M12 15.5V15"/>')}<span class="t">Save to Vault</span></button><hr class="sep"><button class="row dg" data-a="tdel">${P('<path d="M5 7h14M9.5 7V5h5v2M7 7l1 12h8l1-12"/>')}<span class="t">Delete</span></button></div><div class="menu rv-xm" data-xm hidden></div><div class="menu rv-shm" data-shm hidden></div></span></header>
+ root.innerHTML=`<header class="pd-top rvh"><button class="rv-ib${false?' on':''}" data-a="ask" aria-label="Show chat" data-tip="Show chat"${false?' hidden':''}>${P('<path d="M5 18.5V7a2.5 2.5 0 0 1 2.5-2.5h9A2.5 2.5 0 0 1 19 7v6.5a2.5 2.5 0 0 1-2.5 2.5H9.2L5 18.5Z"/>')}</button><b class="rv-h2" spellcheck="false">${esc(RTTL)}</b><button class="rv-ib rv-ren" data-a="trename" aria-label="Rename" data-tip="Rename">${ic.edit}</button><span class="sp"></span><span class="rv-ics"><button class="rv-bx" data-a="tmenu" aria-label="Save and table options" aria-haspopup="menu" >${P('<path d="M5 4.5h11l3.5 3.5V18a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 18V6A1.5 1.5 0 0 1 6 4.5Z"/><path d="M8 4.5v4h7v-4M8 19.5v-5.5h8v5.5"/>')}<span>Save</span></button><button class="rv-bx" data-a="share" aria-label="Share or export" >${P('<circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/>')}<span>Share</span></button><div class="menu rv-tmenu" data-tmenu role="menu" hidden><button class="row" data-a="trename">${ic.edit}<span class="t">Rename</span></button><button class="row" data-a="srcv">${ic.folder}<span class="t">Open source folder</span></button><button class="row" data-a="rules">${P('<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>')}<span class="t">Table rules</span></button><div class="row has" data-a="tver">${P('<rect x="4" y="5" width="16" height="14" rx="2.5"/><path d="M9 5v14"/>')}<span class="t">Versions</span>${ic.chev}<div class="menu sub">${[[1,'12 Nov','Roger Bennett'],[2,'14 Nov','Grace Coleman'],[3,'18 Nov','Roger Bennett']].map(v=>`<button class="row${VER===v[0]?' cur':''}" data-a="tv" data-v="${v[0]}"><span class="vb">v${v[0]}</span><span class="t">${v[1]}<small>${v[0]===3?'Current · ':''}${v[2]}</small></span><span class="tick">${ic.check}</span></button>`).join('')}</div></div><hr class="sep"><button class="row" data-a="svtpl">${P('<rect x="4.5" y="4.5" width="15" height="15" rx="2.5"/><path d="M4.5 9.5h15M9.5 9.5v10"/>')}<span class="t">Save as template</span></button><button class="row" data-a="svvlt">${P('<rect x="4" y="5" width="16" height="14" rx="2.5"/><circle cx="12" cy="12" r="3"/><path d="M12 9v-.5M12 15.5V15"/>')}<span class="t">Save to Repository</span></button><hr class="sep"><button class="row dg" data-a="tdel">${P('<path d="M5 7h14M9.5 7V5h5v2M7 7l1 12h8l1-12"/>')}<span class="t">Delete</span></button></div><div class="menu rv-xm" data-xm hidden></div><div class="menu rv-shm" data-shm hidden></div></span></header>
  <div class="rv-hd"><div class="tools rv-bar"><button class="flt rv-tb rv-fi${RLF.length?' set':''}" data-a="rlf" aria-haspopup="dialog" data-tip="Filter">${P('<path d="M4.5 5.5h15l-5.8 7v5.2l-3.4 1.8v-7Z"/>')}Filter${RLF.length?`<em>${RLF.length}</em>`:''}</button><button class="flt rv-af" data-a="afm" aria-haspopup="menu" data-tip="Add files">${ic.plus}Add files</button><button class="flt rv-tb" data-a="addcol" data-tip="Add columns">${P('<rect x="4.5" y="4.5" width="6.5" height="15" rx="1.5"/><path d="M17.5 8.5v7M14 12h7"/>')}Add columns</button><button class="flt rv-tb" data-a="asgall" aria-haspopup="menu" data-tip="Assign">${P('<circle cx="10" cy="8.5" r="3.5"/><path d="M3.5 19.5c1.2-3.2 3.6-5 6.5-5 1.4 0 2.6.4 3.7 1.1M17.5 14v6M14.5 17h6"/>')}Assign</button><span class="rv-srcw">${srcH()}</span><span class="rv-chw">${chipsH()}</span><span class="sp"></span><button class="rv-bx" data-a="vwm" aria-label="View options" aria-haspopup="menu" data-tip="View">${P('<path d="M4.5 6.5h15M4.5 11.5h12a3 3 0 0 1 0 6H13M14.5 15.5l-2 2 2 2M4.5 17.5h5"/>')}</button><button class="rv-rmb" data-a="rvm">${P('<path d="M9 4.5H7A1.5 1.5 0 0 0 5.5 6v13A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V6A1.5 1.5 0 0 0 17 4.5h-2"/><rect x="9" y="3" width="6" height="3" rx="1"/><path d="m9 13 2.2 2.2L15.5 11"/>')}Review mode${(()=>{const n=stats().nr;return n?`<em>${n}</em>`:''})()}</button><div class="menu rv-rfm" data-rfm role="menu" hidden></div></div><div class="rv-answ">${ansH()}</div>${BIZ?`<div class="rv-biz"><span>${ic.eye||''}Business view · You see ${stats().ok} of ${stats().ans} answers. The rest appear once Legal verifies them.</span><button data-a="bizoff">Exit preview</button></div>`:''}</div>
  <div class="rv-body"><div class="rv-wrap"><div class="rt${sel.size?' has-sel':''}${WRP?' wrap':''}" style="grid-template-columns:${gridCols()}">${headH()}${bodyH()}</div></div><footer class="rv-foot">${footH()}</footer></div>
  <div class="rv-sel${sel.size?' on':''}"><span>${sel.size} selected</span>${selActions()}<i></i><button data-a="clear" aria-label="Clear selection">${ic.x}</button></div>
@@ -2164,7 +2164,7 @@ function newAction(k,a,e,r){
  if(k==='cfx'){CF=null;redrawTable();return 1}
  if(k==='chide'){const cm=root.querySelector('[data-cm]');const ck=cm.dataset.col;cm.hidden=true;const i=COLS.findIndex(x=>x.k===ck);if(i<0)return 1;HIDC.push({c:COLS[i],i});COLS=COLS.filter(x=>x.k!==ck);if(CF&&CF.k===ck)CF=null;if(side&&side.endsWith(':'+ck)){side=null;paintSide()}redrawTable();return 1}
  if(k==='hshow'){HIDC.sort((x,y)=>x.i-y.i).forEach(h=>COLS.splice(Math.min(h.i,COLS.length),0,h.c));HIDC=[];redrawTable();return 1}
- if(k==='svtpl'||k==='svvlt'){closeTM();rvToast(k==='svtpl'?`Saved “${RTTL}” as a template with ${COLS.length} columns`:`Saved to Vault · ${SET==='nw'?'Northwind acquisition':'Supplier contracts'}`);return 1}
+ if(k==='svtpl'||k==='svvlt'){closeTM();rvToast(k==='svtpl'?`Saved “${RTTL}” as a template with ${COLS.length} columns`:`Saved to Repository · ${SET==='nw'?'Northwind acquisition':'Supplier contracts'}`);return 1}
  if(k==='fs'){RTM_BCL.toggle('rv-full');{const rm=root.querySelector('[data-rm]');if(rm)rm.hidden=true}if(!a.classList.contains('rv-fsb'))return 1;a.innerHTML=FSI();const on=RTM_BCL.contains('rv-full');a.dataset.tip=on?'Exit full screen':'Full screen';a.setAttribute('aria-label',a.dataset.tip);return 1}
  if(k==='dvopen'){openDV(r.id,null);return 1}
  return 0}
@@ -2550,12 +2550,12 @@ const QS={
 const pick=t=>{t=t.toLowerCase();if(/one[- ]?way|whose/.test(t))return 'ow';if(/notice|stop|deadline/.test(t))return 'nt';if(/nda|renew|90|expire|end/.test(t))return 'ren';return null};
 let st=null;
 function home(){st=null;rn.innerHTML=`<div class="qf"><button class="rq-bk qf-bk" data-q="back">${I.back}Review tables</button><h2>What do you want to find out?</h2><p class="qf-s">Ask a question about your contracts. Clavia finds the ones that matter, sets up the columns and answers.</p>
- <form class="qf-c" data-qf><textarea rows="2" placeholder="For example: which NDAs renew in the next 90 days?" aria-label="Your question"></textarea><div class="qf-cb"><span class="qf-scope">${I.search}${esc(RTN_SCOPE||'All vaults')}</span><button class="qf-go" aria-label="Ask">${I.send}</button></div></form>
+ <form class="qf-c" data-qf><textarea rows="2" placeholder="For example: which NDAs renew in the next 90 days?" aria-label="Your question"></textarea><div class="qf-cb"><span class="qf-scope">${I.search}${esc(RTN_SCOPE||'All folders')}</span><button class="qf-go" aria-label="Ask">${I.send}</button></div></form>
  <div class="qf-ch">${Object.values(QS).map(x=>`<button data-qs="${x.q}">${x.q}</button>`).join('')}</div></div>`;setTimeout(()=>{const t=rn.querySelector('textarea');t&&t.focus()},50)}
 function step(){const x=QS[st.k];const cols=BASE.concat([x.extra]).filter(c=>!st.off.has(c[0]));
  rn.innerHTML=`<div class="qf"><button class="rq-bk qf-bk" data-q="back">${I.back}Review tables</button><div class="qf-u">${esc(st.q)}</div>
  <div class="qf-s1"><span class="qi">${Q}</span><div class="qf-b">
-  <p class="qf-l ${st.n>=1?'':'shim'}">${st.n>=1?`Found ${DOCS.length} NDAs in 2 vaults`:'Searching your vaults…'}</p>
+  <p class="qf-l ${st.n>=1?'':'shim'}">${st.n>=1?`Found ${DOCS.length} NDAs in 2 folders`:'Searching the Repository…'}</p>
   ${st.n>=1?`<div class="qf-docs">${DOCS.map(d=>`<label><input type="checkbox" data-d="${d[0]}"${st.docs.has(d[0])?' checked':''}><span class="cbx2">${I.check}</span><span class="doc">${DOC}</span><span class="n"><b>${d[1]}</b><small>${d[2]} · signed ${d[4]}</small></span></label>`).join('')}</div>`:''}
   ${st.n>=2?`<p class="qf-l">I’ll add these columns to answer it</p><div class="qf-cols">${cols.map(c=>`<div class="qf-col${c===x.extra?' key':''}"><span class="ti">${I[c[2]]}</span><span class="n"><b>${c[1]}</b><small>${c[3]}</small></span>${c===x.extra?'<em>Answers your question</em>':`<button data-off="${c[0]}" aria-label="Remove ${c[1]}">${I.x}</button>`}</div>`).join('')}</div>
   <div class="qf-act"><button class="primary" data-q="build">Build table and answer</button><span>${st.docs.size} documents · ${cols.length} columns</span></div>`:''}
@@ -2568,7 +2568,7 @@ function build(){const x=QS[st.k];const cols=BASE.concat([x.extra]).filter(c=>!s
  const OVR={};if(ids.includes('d6')&&cols.some(c=>c[0]==='r90'))OVR['d6:r90']={nr:'Renews on 1 March, four days after the 90-day window. Check whether you want it included.'};if(ids.includes('d2'))OVR['d2:nt']={nr:'The notice clause says 60 days, but a later email in the file mentions 30 days.'};
  const id='q'+Date.now();
  RTN_ADD(id,{F,FOLD:{nda:'NDAs'},FORDER:['nda'],COLS:cols.map(c=>({k:c[0],l:c[1],t:c[2],q:c[3]})),V,GV:{},QUOTE:{},SUMS:{},ROWS:ids.map(f=>({id:f,kind:'file',files:[f]})),OVR,PG,SEC:{cp:'Parties',ty:'1.1',ren:'7.1',aut:'7.2',nt:'7.3',r90:'7.1',prot:'2.1',ddl:'7.3'},src:'Signed NDAs: FY26',newd:[],uid:0,asg:{d2:'Roger Bennett'},ans:{q:st.q,rows:x.rows.filter(r=>ids.includes(r)),html:x.html(ac),ready:false}});
- RTN_MADE(x.title,'Vault')}
+ RTN_MADE(x.title,'Repository')}
 rn.addEventListener('submit',e=>{e.preventDefault();const t=rn.querySelector('textarea');const q=t.value.trim();if(q)ask(q)});
 rn.addEventListener('keydown',e=>{if(e.target.tagName==='TEXTAREA'&&e.key==='Enter'&&!e.shiftKey){e.preventDefault();rn.querySelector('form').requestSubmit()}});
 rn.addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b){if(b.dataset.q==='back'){ts=null;RN_TPL=null;RTM_BACK()}if(b.dataset.q==='build')build();return}
@@ -2608,12 +2608,12 @@ function tAdd(k){if(k==='v'&&!ts.att.some(a=>a[0]==='v'))ts.att.push(['v','Suppl
 function tDocs(){const v=ts.att.some(a=>a[0]==='v'),u=ts.att.some(a=>a[0]==='u');return v?TDOCS:u?TDOCS.slice(0,4):[]}
 function tplHome(){const t=rn.querySelector('textarea');const keep=t?t.value:'';
  rn.innerHTML=`<div class="qf tq"><button class="rq-bk qf-bk" data-q="back">${I.back}Review tables</button><h2>New review table</h2><p class="qf-s">Add the documents, and say anything else you need to know from them. Each field in the template becomes a column.</p>
- <form class="qf-c tq-c" data-tqf><div class="tq-chips">${tChips()}</div><textarea rows="2" placeholder="Add the documents, and say what you need to know from them" aria-label="What you need to know"></textarea><div class="qf-cb"><span class="tq-pw"><button type="button" class="tq-plus" data-tq="plus" aria-label="Add documents">${P('<path d="M12 5v14M5 12h14"/>')}</button><div class="tq-m" hidden><button type="button" data-tq="u">${P('<path d="M12 16V5M7.5 9.5 12 5l4.5 4.5"/><path d="M5 15v2.5A1.5 1.5 0 0 0 6.5 19h11a1.5 1.5 0 0 0 1.5-1.5V15"/>')}Upload files</button><button type="button" data-tq="v">${P('<rect x="4" y="5" width="16" height="14" rx="2.5"/><circle cx="12" cy="12" r="3"/>')}Add from Vault</button></div></span><button class="qf-go" aria-label="Start">${I.send}</button></div></form></div>`;
+ <form class="qf-c tq-c" data-tqf><div class="tq-chips">${tChips()}</div><textarea rows="2" placeholder="Add the documents, and say what you need to know from them" aria-label="What you need to know"></textarea><div class="qf-cb"><span class="tq-pw"><button type="button" class="tq-plus" data-tq="plus" aria-label="Add documents">${P('<path d="M12 5v14M5 12h14"/>')}</button><div class="tq-m" hidden><button type="button" data-tq="u">${P('<path d="M12 16V5M7.5 9.5 12 5l4.5 4.5"/><path d="M5 15v2.5A1.5 1.5 0 0 0 6.5 19h11a1.5 1.5 0 0 0 1.5-1.5V15"/>')}Upload files</button><button type="button" data-tq="v">${P('<rect x="4" y="5" width="16" height="14" rx="2.5"/><circle cx="12" cy="12" r="3"/>')}Add from Repository</button></div></span><button class="qf-go" aria-label="Start">${I.send}</button></div></form></div>`;
  const ta=rn.querySelector('textarea');ta.value=keep;setTimeout(()=>ta.focus(),50)}
 function tStep(){const docs=tDocs();const cols=ts.cols.filter((c,i)=>!ts.off.has(i));const nc=cols.length+(ts.q?1:0);
  rn.innerHTML=`<div class="qf tq"><button class="rq-bk qf-bk" data-q="back">${I.back}Review tables</button><div class="qf-u tq-u">${ts.q?`<p>${esc(ts.q)}</p>`:''}<div class="tq-chips">${tChips().replace(/<button[^>]*data-tq="rm"[\s\S]*?<\/button>/g,'')}</div></div>
  <div class="qf-s1"><span class="qi">${Q}</span><div class="qf-b">
- ${!docs.length?`<p class="qf-l">Which documents should I read? The template sets the columns; the rows come from the documents you add.</p><div class="tq-ask"><button data-tq="v2">${P('<rect x="4" y="5" width="16" height="14" rx="2.5"/><circle cx="12" cy="12" r="3"/>')}Supplier contracts<small>Vault · 6 documents</small></button><button data-tq="u2">${P('<path d="M12 16V5M7.5 9.5 12 5l4.5 4.5"/><path d="M5 15v2.5A1.5 1.5 0 0 0 6.5 19h11a1.5 1.5 0 0 0 1.5-1.5V15"/>')}Upload files<small>From your computer</small></button></div>`:`
+ ${!docs.length?`<p class="qf-l">Which documents should I read? The template sets the columns; the rows come from the documents you add.</p><div class="tq-ask"><button data-tq="v2">${P('<rect x="4" y="5" width="16" height="14" rx="2.5"/><circle cx="12" cy="12" r="3"/>')}Supplier contracts<small>Repository · 6 documents</small></button><button data-tq="u2">${P('<path d="M12 16V5M7.5 9.5 12 5l4.5 4.5"/><path d="M5 15v2.5A1.5 1.5 0 0 0 6.5 19h11a1.5 1.5 0 0 0 1.5-1.5V15"/>')}Upload files<small>From your computer</small></button></div>`:`
   <p class="qf-l ${ts.n>=1?'':'shim'}">${ts.n>=1?`Read ${docs.length} documents`:`Reading ${docs.length} documents…`}</p>
   ${ts.n>=1?`<div class="qf-docs">${docs.map(d=>`<label><input type="checkbox" data-td="${d[0]}"${ts.docs.has(d[0])?' checked':''}><span class="cbx2">${I.check}</span><span class="doc">${DOC}</span><span class="n"><b>${esc(d[1])}</b><small>${d[2]} pages · signed ${d[3]}</small></span></label>`).join('')}</div>`:''}
   ${ts.n>=2?`<p class="qf-l">These columns come from ${esc(ts.names.length>1?ts.names.slice(0,-1).join(', ')+' and '+ts.names[ts.names.length-1]:ts.names[0])}${ts.q?', plus one for your question':''}</p><div class="qf-cols">${ts.q?`<div class="qf-col key"><span class="ti">${I.text}</span><span class="n"><b>${esc(tqLabel())}</b><small>${esc(ts.q)}</small></span><em>Your question</em></div>`:''}${ts.cols.map((c,i)=>ts.off.has(i)?'':`<div class="qf-col"><span class="ti">${I[tyMap(c.t)]||I.text}</span><span class="n"><b>${esc(c.l)}</b><small>${esc(c.q)}</small></span><button data-toff="${i}" aria-label="Remove ${esc(c.l)}">${I.x}</button></div>`).join('')}</div>
@@ -2627,7 +2627,7 @@ function tBuild(){const docs=tDocs().filter(d=>ts.docs.has(d[0]));if(!docs.lengt
  if(docs.some(d=>d[0]==='s4')&&cols[1])OVR['s4:'+cols[1].k]={nr:'Two clauses point different ways here. Check which one wins.'};
  const id='t'+Date.now(),title=ts.names.length===1?ts.names[0]+': supplier contracts':'Supplier contracts';
  RTN_ADD(id,{F,FOLD:{sup:'Supplier contracts'},FORDER:['sup'],COLS:cols,V,GV:{},QUOTE:{},SUMS:{},ROWS:docs.map(d=>({id:d[0],kind:'file',files:[d[0]]})),OVR,PG,SEC,src:'Supplier contracts',newd:[],uid:0,asg:{}});
- ts=null;RN_TPL=null;RTN_MADE(title,'Vault')}
+ ts=null;RN_TPL=null;RTN_MADE(title,'Repository')}
 RTN_API.tpl=(its,names)=>{ts={cols:its,names,att:[],off:new Set(),docs:new Set(),q:'',n:0};RN_TPL=1;if(location.hash==='#tables/new'&&RTN.isConnected)tplHome();else mxOpen('tables','new')};
 rn.addEventListener('click',e=>{if(!ts)return;const b=e.target.closest('[data-tq]');const m=rn.querySelector('.tq-m');
  if(!b){if(m&&!e.target.closest('.tq-pw'))m.hidden=true;const o=e.target.closest('[data-toff]');if(o){ts.off.add(+o.dataset.toff);tStep()}return}
@@ -2655,7 +2655,7 @@ const RTM_SRC = { northwind: 'Data room', 'supplier-renewals': 'Supplier folder'
 const rtmDay = (iso) => { const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); };
 const rtmShortDay = (iso) => { const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }); };
 const rtmSetId = (t) => RTM_PROTO_SET[t.id] || (t.rtmSet ? 'made:' : 'seed:') + t.id;
-const rtmSource = (t) => RTM_SRC[t.id] || t.rtmSrc || (t.vault ? (mxVault(t.vault)?.source === 'upload' || !mxVault(t.vault) ? 'Vault' : 'Vault') : 'Uploaded');
+const rtmSource = (t) => RTM_SRC[t.id] || t.rtmSrc || (t.vault ? (mxVault(t.vault)?.source === 'upload' || !mxVault(t.vault) ? 'Repository' : 'Repository') : 'Uploaded');
 /* how many documents the page shows for a table */
 const rtmDocs = (t) => t.id === 'northwind' ? 59 : t.id === 'supplier-renewals' ? 11 : t.docs.length;
 
@@ -2784,7 +2784,7 @@ function rtmList() {
   const ways = [
     { key: 'chat', name: 'Start in chat', desc: 'Add documents and say what you need. Clavia sets up the columns.', icon: () => ico('chat') },
     { key: 'template', name: 'Start from a template', desc: 'Use columns your team has already refined.', icon: () => ico('template') },
-    { key: 'vault', name: 'Review a Vault', desc: 'Ask the same questions of every document in a vault.', icon: () => ico('vault') },
+    { key: 'vault', name: 'Review a folder', desc: 'Ask the same questions of every document in a Repository folder.', icon: () => ico('vault') },
   ];
   const pickWay = (k) => {
     if (k === 'chat') { RTM.setScope(null); return mxOpen('tables', 'new'); }

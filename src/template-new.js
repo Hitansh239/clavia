@@ -82,8 +82,8 @@ function tpnRead(name, mode) {
 /* Vault's mark is the rail's own (20 Nov), in ink like the other rows */
 const TPN_VAULT_IC = '<svg class="ico tpn-vault-ic" width="16" height="16" aria-hidden="true"><use href="#i-vault"/></svg>';
 const TPN_SRC = {
-  upload: [['vault', 'Vault'], ['sharepoint', 'SharePoint'], ['onedrive', 'OneDrive'], ['drive', 'Google Drive'], ['imanage', 'iManage']],
-  signed: [['vault', 'Vault'], ['docusign', 'DocuSign'], ['sharepoint', 'SharePoint'], ['imanage', 'iManage']],
+  upload: [['vault', 'Repository'], ['sharepoint', 'SharePoint'], ['onedrive', 'OneDrive'], ['drive', 'Google Drive'], ['imanage', 'iManage']],
+  signed: [['vault', 'Repository'], ['docusign', 'DocuSign'], ['sharepoint', 'SharePoint'], ['imanage', 'iManage']],
 };
 function tpnDrop(mode, preset = []) {
   const up = mode === 'upload';
@@ -111,7 +111,7 @@ function tpnDrop(mode, preset = []) {
     paint();
   };
   const fromSource = (id) => {
-    if (id === 'vault') return mxPick({ title: 'From Vault', sub: up ? 'Choose templates' : 'Choose signed contracts', action: 'Add',
+    if (id === 'vault') return mxPick({ title: 'From Repository', sub: up ? 'Choose templates' : 'Choose signed contracts', action: 'Add',
       groups: mxData().vaults.map(v => ({ label: v.name, items: v.files.map(f => ({ id: f.name, label: f.name, sub: f.size })) })),
       onDone: (names) => add(names.map(nm => ({ name: nm, src: 'vault' }))) });
     sourcePicker(id, (names) => add(names.map(nm => ({ name: nm, src: id }))));

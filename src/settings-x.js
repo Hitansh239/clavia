@@ -58,7 +58,7 @@ const ST2_NAV = [
   { group: 'Review Tables', items: [['columns', 'Column templates', 'columns']] },
   /* off for now (23 Nov): Vault › Retention and Horizon › Sources, Delivery. Their pages stay in ST2_PAGES;
      put these two lines back to show them again.
-  { group: 'Vault', items: [['retention', 'Retention', 'archive']] },
+  { group: 'Repository', items: [['retention', 'Retention', 'archive']] },
   { group: 'Horizon', items: [['sources', 'Sources', 'source'], ['delivery', 'Delivery', 'send']] }, */
   { group: 'Integrations', items: [['connectors', 'Connectors', 'plug'], ['api', 'API keys', 'key'], ['webhooks', 'Webhooks', 'hook']] },
   { group: 'Administration', items: [['members', 'Members', 'people'], ['roles', 'Roles', 'role'], ['security', 'Security', 'lock'], ['audit', 'Audit log', 'log']] },
@@ -116,7 +116,7 @@ function st2Data() {
     notifications: [
       ['A request is assigned to you', 'Intake', 1, 1, 1], ['A requester replies to you', 'Intake', 1, 0, 1], ['A request you have is due tomorrow', 'Intake', 1, 1, 0],
       ['A review goes outside the playbook', 'Review', 1, 1, 1], ['Your approval is needed on a playbook', 'Playbooks', 1, 1, 0],
-      ['Your approval is needed on a template', 'Templates', 1, 1, 0], ['New documents reach a review table’s vault', 'Review Tables', 1, 0, 0],
+      ['Your approval is needed on a template', 'Templates', 1, 1, 0], ['New documents reach a review table’s folder', 'Review Tables', 1, 0, 0],
       ['Horizon finds an update on a topic you watch', 'Horizon', 1, 0, 1], ['Someone mentions you in a comment', 'Workspace', 1, 1, 1],
     ].map(([name, mod, app, email, teams]) => ({ id: id(), name, mod, app: !!app, email: !!email, teams: !!teams })),
     entities: [
@@ -137,7 +137,7 @@ function st2Data() {
       ['Reply to a requester when a request comes in', 'Intake', 'own'], ['Ask a requester for missing details', 'Intake', 'own'],
       ['Assign requests with the routing rules', 'Intake', 'own'], ['Mark up their paper against the playbook', 'Review', 'ask'],
       ['Draft a document from a template', 'Templates', 'ask'], ['Propose playbook changes from finished reviews', 'Playbooks', 'ask'],
-      ['Add new vault documents to review tables', 'Review Tables', 'ask'], ['Summarise regulatory updates', 'Horizon', 'own'],
+      ['Add new Repository documents to review tables', 'Review Tables', 'ask'], ['Summarise regulatory updates', 'Horizon', 'own'],
       ['Remember how the team likes things done', 'Workspace', 'off'],
     ].map(([name, mod, mode], i) => ({ id: id(), name, mod, mode, by: i % 3 ? 'Marcus Lee' : 'Roger Bennett', updated: ago(5 + i * 6) })),
     service: [
@@ -215,7 +215,7 @@ function st2Data() {
       ['Aisha Rahman', 'added Personal Data Protection Commission to Horizon', 'Horizon', ago(4, 14, 22)],
       ['Marcus Lee', 'created the Procurement portal API key', 'Integrations', ago(5, 9, 50)],
       ['Grace Coleman', 'changed the Not acceptable approval to Everyone, in order', 'Playbooks', ago(8, 12, 40)],
-      ['Roger Bennett', 'set retention for Files added in chat to 90 days', 'Vault', ago(12, 17, 3)],
+      ['Roger Bennett', 'set retention for Files added in chat to 90 days', 'Repository', ago(12, 17, 3)],
       ['Marcus Lee', 'reconnected SharePoint', 'Integrations', ago(14, 10, 18)],
     ].map(([who, what, mod, when]) => ({ id: id(), who, what, mod, when })),
   };

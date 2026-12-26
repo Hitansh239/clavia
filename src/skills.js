@@ -60,7 +60,7 @@ function skSync() {
 }
 
 /* ── the things a skill can lean on ── */
-const SK_KIND = { playbook: 'Playbook', template: 'Template', vault: 'Vault' };
+const SK_KIND = { playbook: 'Playbook', template: 'Template', vault: 'Folder' };
 function skRef(u) {
   if (u.kind === 'playbook') { const p = pbFind(u.id); return p && { name: p.name, open: () => openPlaybook(p.id) }; }
   if (u.kind === 'template') { const t = mxTemplate(u.id); return t && { name: t.name, open: () => mxOpen('templates', t.id) }; }
@@ -359,7 +359,7 @@ function skDetails(s, { edit = true, onChange = () => {}, open = null } = {}) {
           groups: [
             { label: 'Playbooks', items: pbList().filter(p => p.status !== 'archived' && !has('playbook', p.id)).map(p => ({ id: 'playbook:' + p.id, label: p.name })) },
             { label: 'Templates', items: mxData().templates.filter(t => !has('template', t.id)).map(t => ({ id: 'template:' + t.id, label: t.name })) },
-            { label: 'Vaults', items: mxData().vaults.filter(v => v.name && !has('vault', v.id)).map(v => ({ id: 'vault:' + v.id, label: v.name })) },
+            { label: 'Folders', items: mxData().vaults.filter(v => v.name && !has('vault', v.id)).map(v => ({ id: 'vault:' + v.id, label: v.name })) },
           ],
           onDone: (ids) => { for (const x of ids) { const [kind, id] = x.split(':'); s.uses.push({ kind, id }); } onChange('uses'); } });
       };
@@ -373,10 +373,10 @@ function skDetails(s, { edit = true, onChange = () => {}, open = null } = {}) {
       }).filter(Boolean);
       /* the add is a + beside the label, so it holds no line of its own */
       return h('div', { class: 'sk-d' },
-        h('span', { class: 'sk-d-l' }, 'Uses', edit && uses.length ? h('button', { class: 'pbv-icon sk-d-add', type: 'button', 'aria-label': 'Add playbook, template or vault',
-          'data-tip': 'Add Playbook, Template or Vault', html: SK_IC('<path d="M12 5.5v13M5.5 12h13"/>', 12), onclick: add }) : null),
+        h('span', { class: 'sk-d-l' }, 'Uses', edit && uses.length ? h('button', { class: 'pbv-icon sk-d-add', type: 'button', 'aria-label': 'Add playbook, template or folder',
+          'data-tip': 'Add Playbook, Template or Folder', html: SK_IC('<path d="M12 5.5v13M5.5 12h13"/>', 12), onclick: add }) : null),
         h('div', { class: 'sk-d-v' }, ...uses,
-          !uses.length ? (edit ? h('button', { class: 'sk-add is-on sk-add--d', type: 'button', onclick: add }, 'Add a playbook, template or vault') : h('span', { class: 'sk-faint' }, 'Nothing')) : null));
+          !uses.length ? (edit ? h('button', { class: 'sk-add is-on sk-add--d', type: 'button', onclick: add }, 'Add a playbook, template or folder') : h('span', { class: 'sk-faint' }, 'Nothing')) : null));
     })(),
     row('Area', pick(s.area, () => SK_AREAS.map(a => ({ label: a, tick: s.area === a, run: () => { s.area = a; onChange('area'); } })))));
   if (open) rows.push(
@@ -569,7 +569,7 @@ const SK_RESULTS = {
       + 'As the skill says, I have not drafted a notice. The next window closes on 2 October next year; I would set a reminder for August.' }),
   'sk-terms': (s, on) => ({
     text: `Built a review table from ${on}: one row per contract, with parties, term, renewal, notice period, liability cap and governing law, each value quoted from its clause.\n\n`
-      + 'Four contracts are silent on the liability cap and say “Not stated”. It is in Vault under Customer DPAs.' }),
+      + 'Four contracts are silent on the liability cap and say “Not stated”. It is in the Repository under Customer DPAs.' }),
   'sk-escalate': (s, on) => ({
     text: '**Decision needed by Friday:** do we accept a £3m super-cap for data breach on the Acme MSA?\n\n'
       + 'Acme asked for unlimited liability for data breach and a general cap of 3× annual fees. We offered 2× and a £2m super-cap. The deal is £840k a year over 36 months.\n\n'

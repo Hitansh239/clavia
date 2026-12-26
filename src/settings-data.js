@@ -26,7 +26,7 @@ const ST_HOW = {
 };
 
 /* what Clavia can do with a system, in the words of the module it shows up in */
-const ST_USES = { intake: 'Intake', review: 'Review', vault: 'Vault', playbooks: 'Playbooks', drafting: 'Drafting', research: 'Research', chat: 'Chat' };
+const ST_USES = { intake: 'Intake', review: 'Review', vault: 'Repository', playbooks: 'Playbooks', drafting: 'Drafting', research: 'Research', chat: 'Chat' };
 
 const ST_CONNECTORS = [
   /* ── where the business asks ── */
@@ -136,10 +136,10 @@ const ST_CONNECTORS = [
   /* ── where documents live ── */
   { id: 'imanage', name: 'iManage', group: 'docs', mark: 'imanage', uses: ['vault', 'playbooks', 'review'],
     tagline: 'Work on matter documents in iManage without downloading them, as each lawyer.',
-    why: [['Start from the matter', 'Pick documents straight from an iManage workspace into a review, a vault or a playbook.'],
+    why: [['Start from the matter', 'Pick documents straight from an iManage workspace into a review, the Repository or a playbook.'],
       ['Ethical walls still hold', 'Clavia acts as the lawyer who is signed in, so it only sees what they can see.'],
       ['File the result back', 'Save Clavia’s redline as a new version in the same workspace.']],
-    shows: [{ where: 'Vault', what: 'Vaults made from iManage show it as their source.', go: 'vault', pv: { kind: 'picker', mark: 'imanage', where: 'Workspaces · Commercial Contracts', files: ['MSA – Reseller Program (Final).docx', 'Reseller Agreement – Clause Bank.docx', 'Harbor Retail – Signed Distribution Agreement.pdf'] } },
+    shows: [{ where: 'Repository', what: 'Folders made from iManage show it as their source.', go: 'vault', pv: { kind: 'picker', mark: 'imanage', where: 'Workspaces · Commercial Contracts', files: ['MSA – Reseller Program (Final).docx', 'Reseller Agreement – Clause Bank.docx', 'Harbor Retail – Signed Distribution Agreement.pdf'] } },
       { where: 'Playbooks › New', what: '“iManage” in the + menu, next to SharePoint and OneDrive.', go: 'playbooks', pv: { kind: 'menu', mark: 'imanage' } },
       { where: 'Request › Documents', what: 'Save a version back to the workspace it came from.', go: 'intake/RQ-1049', pv: { kind: 'saveback', mark: 'imanage' } }],
     sees: ['What each signed-in lawyer can see in the libraries you choose'], does: ['Saves new versions where the lawyer is allowed to'],
@@ -151,10 +151,10 @@ const ST_CONNECTORS = [
 
   { id: 'netdocuments', name: 'NetDocuments', group: 'docs', mark: null, uses: ['vault', 'review'],
     tagline: 'Work on documents in your NetDocuments cabinets, as each lawyer.',
-    why: [['Pick from cabinets', 'Add documents from a NetDocuments cabinet to a review or a vault.'],
+    why: [['Pick from cabinets', 'Add documents from a NetDocuments cabinet to a review or the Repository.'],
       ['Cabinet security holds', 'Clavia acts as the signed-in lawyer, so cabinet permissions and walls apply.'],
       ['Save back as a version', 'The redline goes back as a new version of the same document.']],
-    shows: [{ where: 'Vault', what: 'Add files from NetDocuments when you make a vault.', go: 'vault', pv: { kind: 'picker', mark: null, name: 'NetDocuments', where: 'Commercial · Contracts', files: ['Supplier Agreement – Kestrel (their paper).docx', 'MSA template 2026.docx'] } }],
+    shows: [{ where: 'Repository', what: 'Add files from NetDocuments when you make a folder.', go: 'vault', pv: { kind: 'picker', mark: null, name: 'NetDocuments', where: 'Commercial · Contracts', files: ['Supplier Agreement – Kestrel (their paper).docx', 'MSA template 2026.docx'] } }],
     sees: ['What each signed-in lawyer can see, in the cabinets you choose'], does: ['Saves new versions'],
     never: ['Uses a shared account'],
     how: 'admin', who: 'A NetDocuments repository admin', time: 'About 15 minutes once NetDocuments registers the app',
@@ -163,12 +163,12 @@ const ST_CONNECTORS = [
     scopes: ['read', 'lookup', 'edit'] },
 
   { id: 'sharepoint', name: 'SharePoint', group: 'docs', mark: 'sharepoint', suite: 'm365', uses: ['vault', 'playbooks', 'review', 'chat'],
-    tagline: 'Use the legal team’s SharePoint sites as a source for reviews, vaults and playbooks.',
+    tagline: 'Use the legal team’s SharePoint sites as a source for reviews, the Repository and playbooks.',
     why: [['Your precedents, in reach', 'Pick playbooks, templates and signed contracts from the Legal site.'],
       ['Only the sites you choose', 'Clavia is granted the Legal and Deal Desk sites, not the whole tenant.'],
       ['Answers cite the file', 'When Clavia uses a document, the answer links to it.']],
     shows: [{ where: 'Playbooks › New', what: 'SharePoint in the + menu, opening at Legal · Contracts.', go: 'playbooks', pv: { kind: 'picker', mark: 'sharepoint', where: 'Legal · Contracts', files: ['Reseller Agreement – Standard Terms v3.docx', 'Commercial Contracting Playbook 2025.docx', 'Fallback Clause Library.xlsx'] } },
-      { where: 'Vault', what: 'Vaults made from SharePoint show it as their source.', go: 'vault', pv: { kind: 'menu', mark: 'sharepoint' } }],
+      { where: 'Repository', what: 'Folders made from SharePoint show it as their source.', go: 'vault', pv: { kind: 'menu', mark: 'sharepoint' } }],
     sees: ['Only the sites you choose'], does: ['Saves new versions to those sites'],
     never: ['Sees sites it hasn’t been granted'],
     how: 'signin', who: 'A Microsoft 365 admin approves once for your organisation', time: 'About 5 minutes, plus a minute per site',
@@ -234,8 +234,8 @@ const ST_CONNECTORS = [
 
   { id: 'datasite', name: 'Datasite', group: 'work', mark: null, uses: ['review', 'vault'],
     tagline: 'Pull diligence documents and Q&A from a Datasite project into a review.',
-    why: [['Diligence in one place', 'Make a vault from a Datasite project and review every contract against your checklist.'], ['Q&A alongside', 'Bring the project’s questions and answers in next to the documents.'], ['Only your projects', 'Clavia sees the projects the key’s owner is on.']],
-    shows: [{ where: 'Vault', what: 'A vault made from a Datasite project.', go: 'vault', pv: { kind: 'picker', mark: null, name: 'Datasite', where: 'Project Kestrel · 2. Commercial contracts', files: ['2.1 Customer MSA – Northwind.pdf', '2.4 Supplier agreement – Kestrel.pdf'] } }],
+    why: [['Diligence in one place', 'Make a folder from a Datasite project and review every contract against your checklist.'], ['Q&A alongside', 'Bring the project’s questions and answers in next to the documents.'], ['Only your projects', 'Clavia sees the projects the key’s owner is on.']],
+    shows: [{ where: 'Repository', what: 'A folder made from a Datasite project.', go: 'vault', pv: { kind: 'picker', mark: null, name: 'Datasite', where: 'Project Kestrel · 2. Commercial contracts', files: ['2.1 Customer MSA – Northwind.pdf', '2.4 Supplier agreement – Kestrel.pdf'] } }],
     sees: ['Projects the key’s owner is on'], does: ['Reads documents and Q&A'], never: ['Uploads to or changes the data room'],
     how: 'key', who: 'Anyone on the deal team with a Datasite login', time: 'About 5 minutes',
     steps: [['You', 'Create an API key at developer.datasite.com.'], ['You', 'Paste it here.']],
@@ -243,8 +243,8 @@ const ST_CONNECTORS = [
 
   { id: 'intralinks', name: 'Intralinks', group: 'work', mark: null, uses: ['review', 'vault'],
     tagline: 'Pull documents from an Intralinks data room into a review.',
-    why: [['Review the data room', 'Make a vault from an Intralinks workspace.'], ['Your access only', 'Clavia sees the workspaces the key’s owner is on.'], ['Read only', 'Nothing in the data room changes.']],
-    shows: [{ where: 'Vault', what: 'A vault made from an Intralinks workspace.', go: 'vault', pv: { kind: 'picker', mark: null, name: 'Intralinks', where: 'Project Birch · Legal', files: ['Shareholders’ agreement.pdf', 'IP assignment – founders.pdf'] } }],
+    why: [['Review the data room', 'Make a folder from an Intralinks workspace.'], ['Your access only', 'Clavia sees the workspaces the key’s owner is on.'], ['Read only', 'Nothing in the data room changes.']],
+    shows: [{ where: 'Repository', what: 'A folder made from an Intralinks workspace.', go: 'vault', pv: { kind: 'picker', mark: null, name: 'Intralinks', where: 'Project Birch · Legal', files: ['Shareholders’ agreement.pdf', 'IP assignment – founders.pdf'] } }],
     sees: ['Workspaces the key’s owner is on'], does: ['Reads documents'], never: ['Changes the data room'],
     how: 'key', who: 'Intralinks issues the key after a short questionnaire', time: 'A few days for the key',
     steps: [['You', 'Send Intralinks the API request questionnaire.'], ['You', 'Paste the key and secret they send.']],

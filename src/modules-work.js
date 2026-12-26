@@ -4275,7 +4275,7 @@ function projectPage(p) {
     ...p.playbooks.map(id => pbFind(id)).filter(Boolean).map(b => ({ id: 'pb:' + b.id, type: 'playbook', name: b.name, about: mxPlural(b.clauses.length, 'clause'), updated: b.updated, ref: b })),
     ...p.requests.map(id => mxRequest(id)).filter(Boolean).map(r => ({ id: 'req:' + r.id, type: 'request', name: r.title, about: MX_ST.req[r.status].label, updated: r.updated, ref: r })),
   ];
-  const TYPE = { chat: 'Chat', vault: 'Vault', playbook: 'Playbook', request: 'Contract' };
+  const TYPE = { chat: 'Chat', vault: 'Folder', playbook: 'Playbook', request: 'Contract' };
   const tile = { chat: () => h('span', { class: 'mx-tile mx-tile--chat', html: MX_ASK_IC }), vault: () => mxTile('vault'),
     playbook: () => h('span', { class: 'pb-doc-ic' }), request: () => h('span', { class: 'mx-tile mx-tile--req', html: MX_REQ_IC }) };
   const openItem = (it) => it.type === 'chat' ? projectChat(p, it.ref) : it.type === 'vault' ? mxOpen('vault', it.ref.id)
@@ -4285,7 +4285,7 @@ function projectPage(p) {
     label: 'Items', st, empty: '',
     grid: 'minmax(300px, 2.2fr) minmax(100px, 1fr) minmax(140px, 1fr) minmax(110px, 1fr) 36px',
     cols: [{ key: 'name', label: 'Name' }, { key: 'type', label: 'Type' }, { key: 'about', label: 'Detail' }, { key: 'updated', label: 'Last updated', desc: true, cls: 'pb-td-when' }],
-    tabs: () => [['chat', 'Chats'], ['vault', 'Vaults'], ['playbook', 'Playbooks'], ['request', 'Contracts']].map(([k, label]) => ({ k, label })),
+    tabs: () => [['chat', 'Chats'], ['vault', 'Folders'], ['playbook', 'Playbooks'], ['request', 'Contracts']].map(([k, label]) => ({ k, label })),
     tabOf: (it) => it.type,
     items,
     text: (it) => it.name + ' ' + TYPE[it.type] + ' ' + it.about,
@@ -4305,7 +4305,7 @@ function projectPage(p) {
         } },
     ],
   });
-  const none = h('p', { class: 'mx-proj-none' }, 'Nothing in this project yet. Ask something above, or add a vault, a playbook or a request.');
+  const none = h('p', { class: 'mx-proj-none' }, 'Nothing in this project yet. Ask something above, or add a folder, a playbook or a request.');
   const paintEmpty = () => { const n = mxProjectCount(p); none.hidden = n > 0; t.el.hidden = n === 0; };
 
   /* point the project at things that already exist */
@@ -4313,7 +4313,7 @@ function projectPage(p) {
     const src = what === 'vaults' ? d.vaults.map(v => ({ id: v.id, label: v.name, sub: mxPlural(v.files.length, 'file') }))
       : what === 'playbooks' ? pbList().map(b => ({ id: b.id, label: b.name, sub: mxPlural(b.clauses.length, 'clause') }))
       : d.requests.map(r => ({ id: r.id, label: r.title, sub: r.id }));
-    mxPick({ title: 'Add ' + ({ vaults: 'a Vault', playbooks: 'a Playbook', requests: 'a Contract' })[what], sub: p.name || 'Untitled project',
+    mxPick({ title: 'Add ' + ({ vaults: 'a Folder', playbooks: 'a Playbook', requests: 'a Contract' })[what], sub: p.name || 'Untitled project',
       groups: [{ items: src.filter(x => !p[what].includes(x.id)) }],
       onDone: (ids) => { p[what].push(...ids); p.updated = mxNow(); save(); MX.flash = ({ vaults: 'vault:', playbooks: 'pb:', requests: 'req:' })[what] + ids[0]; t.paint(); paintEmpty(); } });
   };
@@ -4325,7 +4325,7 @@ function projectPage(p) {
   queueMicrotask(() => {
     if (!box.isConnected) return;
     initComposer(box, { noModel: true, noTokens: true, attach: [
-      { label: 'Upload files', mark: PB_UPLOAD, run: () => pbToast('Add files to one of the project’s vaults.') }],
+      { label: 'Upload files', mark: PB_UPLOAD, run: () => pbToast('Add files to one of the project’s folders.') }],
       onSend: (text) => {
         const c = { id: pbUid('c'), title: titleFor(text), by: USER.name, when: mxNow(), q: text, a: null };
         p.chats.unshift(c); p.updated = mxNow(); save();
@@ -4339,7 +4339,7 @@ function projectPage(p) {
     actions: [
       h('button', { class: 'btn', type: 'button', 'aria-haspopup': 'menu', 'aria-expanded': 'false',
         onclick: (e) => { e.stopPropagation(); const b = e.currentTarget; pbWaysMenu(b, 'mx-proj-add', [
-          { key: 'vaults', name: 'Vault', icon: () => mxTileMark('vault') },
+          { key: 'vaults', name: 'Folder', icon: () => mxTileMark('vault') },
           { key: 'playbooks', name: 'Playbook', icon: () => mxTileMark('playbook') },
           { key: 'requests', name: 'Contract', icon: () => h('span', { html: MX_REQ_IC }) },
         ], link, { keyboard: e.detail === 0, small: true }); } }, icon('plus', 'ico ico-14'), 'Add'),
@@ -4367,6 +4367,6 @@ function projectChat(p, c) {
         steps: [{ source: 'project', query: 'Read ' + (p.name || 'the project'), count: names.length ? mxPlural(names.length, 'source') : 'nothing attached yet' }],
         answer: c.a || (names.length
           ? `I read this against what the project holds — ${names.join(', ')}.\n\nThere is no model behind this prototype yet, so I cannot answer a new question for real. The earlier chats in this project show what an answer looks like.`
-          : 'This project has nothing attached yet. Add a vault or a playbook to it, and I will answer from what they hold.') },
+          : 'This project has nothing attached yet. Add a folder or a playbook to it, and I will answer from what they hold.') },
     ] });
 }

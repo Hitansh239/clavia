@@ -1308,7 +1308,7 @@ function vaultView() {
 function vaultList() {
   const d = mxData();
   const t = mxTable({
-    label: 'Vaults', st: MX.vault.list, empty: 'No vaults yet.',
+    label: 'Folders', st: MX.vault.list, empty: 'No folders yet.',
     grid: 'minmax(220px, 2.2fr) minmax(112px, 1fr) minmax(64px, 1fr) minmax(140px, 1fr) minmax(112px, 1fr) 32px',
     cols: [{ key: 'name', label: 'Name' }, { key: 'source', label: 'Source' }, { key: 'files', label: 'Files', num: true },
       { key: 'owner', label: 'Owner' }, { key: 'updated', label: 'Last updated', desc: true, cls: 'pb-td-when' }],
@@ -1317,20 +1317,20 @@ function vaultList() {
     items: () => d.vaults,
     text: (v) => [v.name, v.owner, v.description, MX_SRC_NAME[v.source], ...v.files.map(f => f.name)].join(' '),
     val: (v, k) => k === 'files' ? v.files.length : k === 'source' ? MX_SRC_NAME[v.source] : k === 'updated' ? v.updated : (v[k] || '').toLowerCase(),
-    cells: (v) => [[mxTile('vault'), h('span', { class: 'pb-row-name' }, v.name || 'Untitled vault')],
+    cells: (v) => [[mxTile('vault'), h('span', { class: 'pb-row-name' }, v.name || 'Untitled folder')],
       mxSource(v), String(v.files.length), mxPerson(v.owner), pbWhen(v.updated)],
     open: (v) => mxOpen('vault', v.id),
     menu: (v, row) => [
       { label: 'Open', icon: 'files', run: () => mxOpen('vault', v.id) },
       { label: 'Ask Clavia', icon: 'ask', run: () => vaultAsk(v) },
       { rule: true },
-      { label: 'Delete', icon: 'trash', danger: true, run: () => mxRemove(d.vaults, v, row, 'vault', (back) => back && t.paint()) },
+      { label: 'Delete', icon: 'trash', danger: true, run: () => mxRemove(d.vaults, v, row, 'folder', (back) => back && t.paint()) },
     ],
   });
-  return mxListPage('Vault', mxCta('New Vault', (btn, keyboard) => newVaultMenu(btn, keyboard), true), t.el);
+  return mxListPage('Repository', mxCta('New Folder', (btn, keyboard) => newVaultMenu(btn, keyboard), true), t.el);
 }
 
-const vaultAsk = (v, f) => mxAsk([{ kind: 'file', label: f ? f.name : v.name || 'Untitled vault',
+const vaultAsk = (v, f) => mxAsk([{ kind: 'file', label: f ? f.name : v.name || 'Untitled folder',
   mark: f ? PB_UPLOAD : MX_VAULT_MARK }]);
 const MX_VAULT_MARK = '<svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" '
   + 'stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6.5" width="13" height="14" rx="2"/><path d="M8 3.5h10.5a2 2 0 0 1 2 2V17"/></svg>';
@@ -1430,14 +1430,14 @@ function vaultPage(v) {
   const paintDrop = () => { drop.hidden = v.files.length > 0; t.el.hidden = !v.files.length; };
 
   const page = mxDetailPage({
-    view: 'vault', back: 'Vault', tile: mxTile('vault'), item: v, placeholder: 'Untitled vault',
+    view: 'vault', back: 'Repository', tile: mxTile('vault'), item: v, placeholder: 'Untitled folder',
     sub: [mxSource(v), v.where ? h('span', { class: 'mx-dot' }, v.where) : null, h('span', { class: 'mx-dot' }, count)].filter(Boolean),
     actions: [
       h('button', { class: 'btn', type: 'button', 'aria-haspopup': 'menu', 'aria-expanded': 'false',
         onclick: (e) => { e.stopPropagation(); addMenu(e.currentTarget, e.detail === 0); } }, icon('plus', 'ico ico-14'), 'Add Files'),
       h('button', { class: 'btn btn--primary', type: 'button', onclick: () => vaultAsk(v) }, 'Ask Clavia'),
     ],
-  }, picker, drop, t.el, h('div', { class: 'mx-over', 'aria-hidden': 'true' }, h('span', {}, 'Drop to add to this vault')));
+  }, picker, drop, t.el, h('div', { class: 'mx-over', 'aria-hidden': 'true' }, h('span', {}, 'Drop to add to this folder')));
   paintCount(); paintDrop();
 
   /* files dragged from the desktop land in the vault, wherever they are let go */
@@ -1817,7 +1817,7 @@ function templateList() {
     const brand = (id) => () => h('span', { html: pbBrand(id, 18) }).firstChild;
     const FROM = {
       computer: { name: 'This computer', icon: svg('<rect x="3.5" y="5" width="17" height="11" rx="1.5"/><path d="M2 19h20"/>') },
-      vault: { name: 'Vault', icon: () => h('span', { html: MX_VAULT_MARK }).firstChild },
+      vault: { name: 'Repository', icon: () => h('span', { html: MX_VAULT_MARK }).firstChild },
       sharepoint: { name: 'SharePoint', icon: brand('sharepoint') },
       onedrive: { name: 'OneDrive', icon: brand('onedrive') },
       drive: { name: 'Google Drive', icon: brand('drive') },
@@ -1827,14 +1827,14 @@ function templateList() {
     const sourceMenu = (rows, accept, done) => setTimeout(() => pbWaysMenu(btn, 'mx-tpl-src',
       rows.map(([key, desc]) => ({ key, desc, ...FROM[key] })), (src) => {
       if (src === 'computer') return pickFiles(true, done, accept);
-      if (src === 'vault') return mxPick({ title: 'From Vault', sub: 'Choose one or more documents', action: 'Add',
+      if (src === 'vault') return mxPick({ title: 'From Repository', sub: 'Choose one or more documents', action: 'Add',
         groups: mxData().vaults.map(v => ({ label: v.name, items: v.files.map(f => ({ id: f.name, label: f.name, sub: f.size })) })),
         onDone: (names) => done(names.map(n => ({ name: n, src }))) });
       sourcePicker(src, (names) => done(names.map(n => ({ name: n, src }))));
     }, { keyboard }), 0);
     if (k === 'upload') return sourceMenu([
       ['computer', 'Choose Word files saved on your computer.'],
-      ['vault', 'Use documents already saved in a vault.'],
+      ['vault', 'Use documents already in the Repository.'],
       ['sharepoint', 'Choose files from your SharePoint sites.'],
       ['onedrive', 'Choose files from your OneDrive.'],
       ['drive', 'Choose files from your Google Drive.'],
@@ -1842,7 +1842,7 @@ function templateList() {
     ], '.doc,.docx', fromUpload);
     if (k === 'signed') return sourceMenu([
       ['computer', 'Choose contracts saved on your computer.'],
-      ['vault', 'Use contracts already saved in a vault.'],
+      ['vault', 'Use contracts already in the Repository.'],
       ['docusign', 'Choose completed envelopes from DocuSign.'],
       ['sharepoint', 'Choose contracts from your SharePoint sites.'],
       ['imanage', 'Choose contracts from iManage workspaces.'],
@@ -2560,7 +2560,7 @@ function templatePage(t, use = false, opt = {}) {
       else { box.classList.remove('is-miss'); void box.offsetWidth; box.classList.add('is-miss'); }
     };
     const clip = h('button', { class: 'mx-fa-clip', type: 'button', onclick: fillFrom, 'aria-label': 'Attach a document',
-      'data-tip': 'Fill from a document in your Vault', html: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m20.5 11.5-8.2 8.2a5 5 0 0 1-7.1-7.1l8.6-8.6a3.4 3.4 0 0 1 4.8 4.8l-8.6 8.6a1.7 1.7 0 0 1-2.4-2.4l7.9-7.9"/></svg>' });
+      'data-tip': 'Fill from a document in the Repository', html: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m20.5 11.5-8.2 8.2a5 5 0 0 1-7.1-7.1l8.6-8.6a3.4 3.4 0 0 1 4.8 4.8l-8.6 8.6a1.7 1.7 0 0 1-2.4-2.4l7.9-7.9"/></svg>' });
     const send = h('button', { class: 'mx-fa-send', type: 'button', onclick: go1, disabled: true, 'aria-label': 'Fill', 'data-tip': 'Fill',
       html: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>' });
     const box = h('div', { class: 'mx-fa' }, ta, h('div', { class: 'mx-fa-row' }, clip, h('span', { class: 'pb-grow' }), send));

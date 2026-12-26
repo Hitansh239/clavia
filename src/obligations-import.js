@@ -464,7 +464,7 @@ function obiPage(id) {
     else if (s === 'none' && f.k === 'twin') body = empty(OBI_IC.doc, 'Listed twice', 'This file is in the import more than once. Its obligations are under the first copy.');
     else if (s === 'left') body = empty(OBI_IC.doc, 'Left out', `None of its ${mxPlural(f.obs.length, 'obligation')} were added.`,
       h('button', { class: 'btn', type: 'button', onclick: () => { delete f.skip; f.off = []; save(); OBI.picked[id] = true; OBI.sel[id] = f.i; paint(); } }, 'Review Again'));
-    else if (s === 'none') body = empty(OBI_IC.doc, 'Not a signed contract in the Vault', 'This file didn’t match any signed contract, so it wasn’t read for obligations.');
+    else if (s === 'none') body = empty(OBI_IC.doc, 'Not a signed contract in the Repository', 'This file didn’t match any signed contract, so it wasn’t read for obligations.');
     else if (s === 'added' && !f.added.some(oid => obFind(oid))) body = empty(OBA_TICK, 'Removed from the list', `The ${mxPlural(f.added.length, 'obligation')} added from this contract ${f.added.length === 1 ? 'has' : 'have'} been removed since.`);
     else if (s === 'added') body = [h('div', { class: 'obi-all' }, h('span', { class: 'oba-st-ic is-yes', html: OBA_TICK }), `${mxPlural(f.added.length, 'obligation')} added to the list`),
       ...f.added.map(oid => obFind(oid)).filter(Boolean).map(o => obRow(f, o, true))];
