@@ -16464,7 +16464,7 @@ const noDel=fid=>NODEL.includes(fid)||Object.values(PROPS).some(p=>p.lock.includ
  addL({id:'rsrc',n:'Source',t:'one',d:'Where the document came from. Set by Clavia.',opts:['Upload','SharePoint','Google Drive','OneDrive','Dropbox','iManage'],use:['rp']});
  addL({id:'reff',n:'Effective date',t:'date',d:'When the agreement takes effect.',use:['rp']});
  addL({id:'rlc',n:'Liability cap',t:'text',d:'The most either party can be liable for.',use:['rp']});
- ['cp','np','pt','gl'].forEach(id=>{const x=S.lib.find(y=>y.id===id);if(x&&!(x.use||[]).includes('rp'))x.use=[...(x.use||[]),'rp']});
+ (S.vRI3?['cp']:['cp','np','pt','gl']).forEach(id=>{const x=S.lib.find(y=>y.id===id);if(x&&!(x.use||[]).includes('rp'))x.use=[...(x.use||[]),'rp']});
  if(!S.forms.tp)S.forms.tp=[s('Details',f('tjur'),f('tlang'),f('town'),f('tst'),f('tver'),f('tcr'),f('lupd'))];
  if(!S.forms.rp)S.forms.rp=[s('Document Fields',f('cp'),f('rst'),f('red'),f('rren'),f('rsd'),f('rlr'),f('lupd'),f('rsrc')),s('Custom Fields',f('reff'),f('np'),f('pt'),f('rlc'),f('gl'))];}
 /* 10 Dec (PM): properties pages are configured exactly like the platform's Details tab, as flat lists per section. lbl = the property's own label on that page (the field keeps its name) */
@@ -17629,7 +17629,9 @@ function riMig(){if(S.vRI===1)return;
  S.riOff=cps.items.filter(n=>{const x=L(n.f);return x&&(OFFN.includes(x.n)||OFFN.includes(n.lbl))}).map(n=>n.f);
  S.vRI=1;save();riSync()}
 function riOther(){if(S.vOth)return;const o=(S.dtOpts&&S.dtOpts.length?S.dtOpts:[...DT]).filter(v=>v!=='Other');o.push('Other');S.dtOpts=o;DT.splice(0,DT.length,...o);S.dtOs=S.dtOs||{};S.dtOs.Other=S.dtOs.Other||{i:null,c:'none'};(S.lib||[]).forEach(x=>{if(typeof x.d==='string')x.d=x.d.replace('it is left empty; there is no Other.','it is Other.')});S.vOth=1;save()}
-function riMig2(){riOther();if(S.vRI2===1)return;const rp=S.forms.rp=S.forms.rp||[];const FD=['rown','rft','rsrc','radd','lupd'];const secs=()=>rp.filter(n=>n.k==='s');const has=(x,ids)=>x.items.some(n=>n.k==='f'&&ids.includes(n.f));
+function riMig3(){if(S.vRI3===1)return;const GONE=['Document date','Summary','Effective date','Renewal type','Renewal date','Initial term','Payment terms','Notice period','Late payment interest','Liability cap','Governing law','Jurisdiction court','Jurisdiction','Jurisdiction (courts)','Termination notice period'];const rp=S.forms.rp=S.forms.rp||[];const ids=new Set();(function w(a){for(let i=a.length-1;i>=0;i--){const n=a[i];if(n.items)w(n.items);else if(n.k==='f'){const x=L(n.f);if(x&&(GONE.includes(x.n)||GONE.includes(n.lbl))){ids.add(n.f);a.splice(i,1)}}}})(rp);S.lib.forEach(x=>{if(ids.has(x.id))x.use=(x.use||[]).filter(u=>u!=='rp')});S.riOff=(S.riOff||[]).filter(id=>!ids.has(id));S.vRI3=1;save();riSync()}
+function riMig2(){riMig2a();riMig3()}
+function riMig2a(){riOther();if(S.vRI2===1)return;const rp=S.forms.rp=S.forms.rp||[];const FD=['rown','rft','rsrc','radd','lupd'];const secs=()=>rp.filter(n=>n.k==='s');const has=(x,ids)=>x.items.some(n=>n.k==='f'&&ids.includes(n.f));
  stripF(rp,'rpar');const pr=L('rpar');if(pr){pr.use=(pr.use||[]).filter(k=>k!=='rp');if(!pr.use.length&&!placesOf('rpar',Object.keys(S.forms)).length)S.lib=S.lib.filter(x=>x!==pr)}
  const got={};(function w(a){a.forEach(n=>{if(n.k==='s')w(n.items);else if(n.k==='f'&&(FD.includes(n.f)||RI_LOCK.includes(n.f))&&!got[n.f])got[n.f]=n})})(rp);
  const dt=(S.dtPos||{}).rp;const pick=a=>a.find(x=>dt&&dt.sec===x.id)||a.find(x=>has(x,['cp']))||a.find(x=>x.n==='Custom properties');
