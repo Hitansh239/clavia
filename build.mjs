@@ -223,12 +223,12 @@ if (existsSync(join(qaSrc, 'index.html'))) {
   writeFileSync(join(dist, 'index.html'), readFileSync(join(qaSrc, 'index.html'), 'utf8'));
   console.log('dist/index.html     QA copy (dist/qa)');
 }
-/* Vault (artifact 3WgRhU3d), shown under Repository in the QA copy. Kept compressed in the
+/* Repository (artifact 3WgRhU3d; its file keeps the older name, vault.html), shown at #/repository in the QA copy. Kept compressed in the
    repository (the page is 11 MB) and unpacked here. */
 const vaultGz = join(src, 'vault.html.gz');
 if (existsSync(vaultGz)) {
   writeFileSync(join(dist, 'vault.html'), gunzipSync(readFileSync(vaultGz)));
-  console.log('dist/vault.html     Vault');
+  console.log('dist/vault.html     Repository');
 }
 
 const kb = s =>(Buffer.byteLength(s) / 1024).toFixed(1) + ' KB';
