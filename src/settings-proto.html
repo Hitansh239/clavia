@@ -16895,7 +16895,7 @@ function snapUndo(label){const snap=clone(S);return ()=>say(label,()=>{S=snap;sa
 let flash=null;
 function addMenu(anchor,cid,{secs=true,align='left',after}={}){let q='';
  /* 11 Dec: properties pages — pick the section a new property goes to (default = last section) */
- const pSecs=PROPS[CURF]&&MODE==='form'&&cid==='root'&&!after?form().filter(n=>n.k==='s'):[];let secPick=pSecs.length?pSecs[pSecs.length-1].id:null;
+ const pSecs=PROPS[CURF]&&MODE==='form'&&cid==='root'&&!after?form().filter(n=>n.k==='s'&&!secFD(n)):[];let secPick=pSecs.length?pSecs[pSecs.length-1].id:null;
  const secRow=pSecs.length?`<label class="cf-addto"><span>Add to</span><select class="cf-in cf-sel cf-addsel" data-secpick="1" aria-label="Section">${pSecs.map(x=>`<option value="${x.id}"${x.id===secPick?' selected':''}>${E(x.n)}</option>`).join('')}</select></label>`:'';
  const toCid=()=>secPick||cid;const nf=nm=>secPick?openField(null,null,{cid:secPick,name:nm,secPick:1}):newField(cid,nm,after);const here=new Set(kids(cid).filter(n=>n.k==='f').map(n=>n.f));const inForm=variant==='a'?new Set():fieldsIn(form());const own=cid!=='root'&&find(cid)&&find(cid).isBr?find(cid).parent.f:null;
  const drawA=()=>{const ql=q.trim().toLowerCase();const PR=PROPS[CURF];const LK=PR?PR.lock:FLOCK;const dtOn=!S.dtRemoved&&(!PR||PR.dt);const AS=PR?PR.asset:'ik';let ord=[];(function w(items){items.forEach(n=>{if(n.k==='s')w(n.items);else if(n.k==='f')ord.push(n.f)})})(form());
@@ -16928,10 +16928,10 @@ let renameAfter=null;
 function dtMenu(anchor,cid,{align='left'}={}){const sib=()=>kids(cid).filter(n=>n.k==='c');
  menu(anchor,`<div class="cf-mh">Show fields when Document type is…</div>`+DT.map(o=>{const c=sib().find(x=>x.v.includes(o));const k=c?countF(c.items):0;return mrow(`data-o="${E(o)}"`,'',oLab('dt',o),undefined,c?`${k} field${k===1?'':'s'}`:'')}).join(''),(e)=>{const x=e.target.closest('[data-o]');if(!x)return;closeMenu();const o=x.dataset.o;
   let c=sib().find(y=>y.v.includes(o));if(!c){c=dc([o]);kids(cid).push(c);save()}flash=c.id;render();afterBranch(c)},{w:280,align})}
-function insertNode(cid,node,after){let arr=kids(cid);const ask=node.k==='f'&&MODE==='form'&&CURF==='rp';if(ask){S.riOff=(S.riOff||[]).filter(x=>x!==node.f).concat(node.f);riSync()}
+function insertNode(cid,node,after){let arr=kids(cid);const ask=node.k==='f'&&MODE==='form'&&CURF==='rp';if(ask){S.riOff=(S.riOff||[]).filter(x=>x!==node.f).concat(node.f);riSync();S.vNoVal=(S.vNoVal||[]).filter(x=>x!==node.f).concat(node.f)}
  /* 8 Dec D13: on a properties page with sections, a new property goes to the end of the last section */
- if(cid==='root'&&MODE==='form'&&PROPS[CURF]&&!after){const secs=form().filter(n=>n.k==='s');if(secs.length)arr=secs[secs.length-1].items}if(after){const r=find(after);const i=r?r.arr.indexOf(r.n):-1;if(r&&r.arr===arr&&i>=0){arr.splice(i+1,0,node)}else arr.push(node)}else arr.push(node);secOpenFor(node.id);save();flash=node.id;render();
- if(ask){const t=document.getElementById('cf-toast');if(t)t.hidden=true;riToggle(node.f,()=>say(`${L(node.f).n} added`));return}
+ if(cid==='root'&&MODE==='form'&&PROPS[CURF]&&!after){const secs=form().filter(n=>n.k==='s'&&!secFD(n));if(secs.length)arr=secs[secs.length-1].items}if(after){const r=find(after);const i=r?r.arr.indexOf(r.n):-1;if(r&&r.arr===arr&&i>=0){arr.splice(i+1,0,node)}else arr.push(node)}else arr.push(node);secOpenFor(node.id);save();flash=node.id;render();
+ if(ask&&!RI_NEVER.includes(node.f)){const t=document.getElementById('cf-toast');if(t)t.hidden=true;riToggle(node.f,()=>say(`${L(node.f).n} added`));return}
  if(node.k==='f')say(`${L(node.f).n} added`)}
 function branchMenu(anchor,fnode,{align='left',then}={}){const fd=L(fnode.f);
  if(SEL(fd.t)){const has=o=>fnode.ifs.find(b=>b.v.includes(o));
@@ -17326,7 +17326,7 @@ function paint(focusSel){const d=P.d;const hasBr=!P.isNew&&ASSETS.some(a=>{const
  if(LKS&&!LKS.e&&d.id!=='dt'){const pgs=LKS.pages||[];const ds=pgs.map(k=>[k,FLKD(k,d.id)||d.d||'']);const one=ds.length<2||ds.every(x=>x[1]===ds[0][1]);h+=one?`<div class="cf-f"><div class="cf-l">Description</div><div class="cf-in cf-ro2">${E((ds[0]||['',d.d||''])[1])}</div></div>`:`<div class="cf-f"><div class="cf-l">Description</div>${ds.map(([k,t])=>`<div class="cf-rol">${E(PROPS[k].title)}</div><div class="cf-in cf-ro2">${E(t)}</div>`).join('')}</div>`}else if(d.id==='dt'){h+=`<div class="cf-f"><div class="cf-l">Description</div><div class="cf-in cf-ro2">${E(d.d||'')}</div></div>`}
  else h+=`<div class="cf-f"><div class="cf-l">Description</div><textarea class="cf-in" data-p="d" rows="2" placeholder="What it is and where it usually appears" aria-label="Description">${E(d.d||'')}</textarea></div>`;
  
- if(P.isNew&&P.secPick){const sc=form().filter(n=>n.k==='s');if(sc.length)h+=`<div class="cf-f"><div class="cf-l">Section</div><select class="cf-in cf-sel" data-p="sec" aria-label="Section">${sc.map(x=>`<option value="${x.id}"${x.id===P.cid?' selected':''}>${E(x.n)}</option>`).join('')}</select></div>`}
+ if(P.isNew&&P.secPick){const sc=form().filter(n=>n.k==='s');if(sc.length)h+=`<div class="cf-f"><div class="cf-l">Section</div><select class="cf-in cf-sel" data-p="sec" aria-label="Section">${sc.filter(x=>!secFD(x)).map(x=>`<option value="${x.id}"${x.id===P.cid?' selected':''}>${E(x.n)}</option>`).join('')}</select></div>`}
  h+=`<div class="cf-f"><div class="cf-l">Used in</div><button class="cf-in cf-usedd" data-p="usedd" aria-haspopup="true"><span class="cf_t">${useSum(d.use)}</span>${ic('chev',14,1.8).replace('<svg','<svg class="cf_cv"')}</button></div>`;
  const b=PANEL.querySelector('.cf-spb');const y=b.scrollTop;b.innerHTML=h;b.scrollTop=y;
  PANEL.querySelector('.cf-spf').innerHTML=LKS&&!LKS.n&&!LKS.o?`<span class="sp"></span><button class="cf-btn cf_ghost" data-p="close">Close</button>`:`<span class="sp"></span><button class="cf-btn cf_ghost" data-p="close">Cancel</button><button class="cf-btn dark" data-p="save">${P.isNew?(P.cid?'Create and add':'Create field'):'Save'}</button>`;
@@ -17365,10 +17365,10 @@ function commit(){const d=P.d;if(d.id==='dt')return commitDT();const pageRow=P.r
  const prev0=L(d.id);
  /* 9 Dec Q66 + Q70: a field in use warns before its type changes or a select loses answers */
  const usedAt=!P.isNew&&prev0?placesOf(d.id,Object.keys(S.forms)):[];
- if(usedAt.length&&prev0.t!==d.t&&!P.okType){confirmBox(`Change ${nm} to ${TN[d.t]}?`,'Answers already saved stay as they are and show as plain text until someone changes them.','Change',()=>{if(P){P.okType=1;commit()}});return}
+ if(usedAt.length&&prev0.t!==d.t&&!P.okType){confirmBox(`Change type to ${TN[d.t]}?`,'Answers already saved stay as plain text until someone changes them.','Change type',()=>{if(P){P.okType=1;commit()}},1);return}
  const gone=usedAt.length&&SEL(prev0.t)&&SEL(d.t)?(prev0.opts||[]).filter(o=>!d.opts.some(x=>x.o===o&&x.v.trim())):[];
  if(gone.length&&!P.okOpts){const who=[...new Set(usedAt.map(k=>k==='tp'?'Templates':k==='rp'?'Documents':k==='op'?'Obligations':'Requests'))];const wl=who.map((w,i)=>i?w.toLowerCase():w);const whoT=wl.length<2?wl[0]:wl.slice(0,-1).join(', ')+' and '+wl[wl.length-1];
-  confirmBox(`Remove ${gone.length} answer${gone.length>1?'s':''}?`,`${whoT} that hold ${gone.map(o=>`“${o}”`).join(' or ')} lose that answer.`,'Remove',()=>{if(P){P.okOpts=1;commit()}});return}
+  confirmBox(gone.length>1?`Remove ${gone.length} answers?`:`Remove “${gone[0]}”?`,gone.length>1?`${whoT} with ${gone.slice(0,-1).map(o=>`“${o}”`).join(', ')} or “${gone[gone.length-1]}” lose that answer.`:`${whoT} with this answer lose it.`,'Remove',()=>{if(P){P.okOpts=1;commit()}});return}
  Object.keys(useLock(d.id)).forEach(k=>{if(!d.use.includes(k))d.use=ASSETS.map(a=>a[0]).filter(y=>y===k||d.use.includes(y))});
  /* 8 Dec D7: unticking Intake / Obligations on a field that is on those pages asks first, then takes it off them */
  const lost=[];if(!P.isNew&&prev0)[['ik','Intake',intakeForms()],['tp','Templates',['tp']],['rp','Vault',['rp']],['ob','Obligations',['op']]].forEach(([k,lab,keys])=>{if((prev0.use||[]).includes(k)&&!d.use.includes(k)){const pl=placesOf(d.id,keys);if(pl.length)lost.push({lab,pl})}});
@@ -17481,7 +17481,8 @@ function secSetShut(id,on){if(!S.secFold)S.secFold={};const z=secShut();on?z.add
 /* a property placed into a folded section unfolds it */
 function secOpenFor(nodeId){if(!(MODE==='form'&&PROPS[CURF]))return;const z=secShut();if(!z.size)return;const sec=form().find(n=>n.k==='s'&&n.items.some(x=>x.id===nodeId));if(sec&&z.has(sec.id))secSetShut(sec.id,false)}
 /* 12 Dec: the section row's ⋯ — Edit (rename in the row) and Delete; works whatever SEC_EDIT says */
-const secOnlyC=x=>{const s=form().filter(n=>n.k==='s');return x.n==='Custom properties'||(!s.some(n=>n.n==='Custom properties')&&x===s.find(n=>n.n!=='File details'))};
+const secOnlyC=x=>{const s=form().filter(n=>n.k==='s');return !secFD(x)};
+function secFD(x){return CURF==='rp'&&x.items.some(n=>n.k==='f'&&n.f==='rown')}
 const secHolds=x=>CURF==='rp'&&(x.id===dtSecOf()||x.items.some(n=>n.k==='f'&&PROPS.rp.lock.includes(n.f)));
 function secRowMenu(anchor,id){const sec=form().find(n=>n.k==='s'&&n.id===id);if(!sec)return;
  menu(anchor,mrow('data-k="ren"','pen','Edit')+(secHolds(sec)?'':'<div class="cf-msep"></div>'+mrow('data-k="rm"','trash','Delete',undefined,'','red')),ev=>{const b=ev.target.closest('[data-k]');if(!b||b.disabled)return;closeMenu();if(b.dataset.k==='ren')secRen(id);else secDel(id)},{w:180,align:'right'})}
@@ -17492,10 +17493,11 @@ function secRen(id){const row=st.querySelector(`.cf-gsec[data-sec="${id}"]`);con
  inp.addEventListener('input',()=>{inp.classList.remove('need');const er=row.querySelector('.cf-err');er&&er.remove()});
  inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();fin(true)}if(e.key==='Escape'){e.stopPropagation();fin(false)}});
  inp.addEventListener('blur',()=>setTimeout(()=>{if(done||document.activeElement===inp)return;const v=inp.value.trim();const bad=!v||form().some(n=>n.k==='s'&&n!==sec&&n.n.trim().toLowerCase()===v.toLowerCase());fin(!bad)},0))}
-function secDel(id){const arr=form();const secs=arr.filter(n=>n.k==='s');const sec=secs.find(n=>n.id===id);if(!sec||secHolds(sec))return;const si=secs.indexOf(sec);const fs=sec.items.filter(n=>n.k==='f');const to=si>0?secs[si-1]:secs[si+1]||null;
- const go=()=>{const u=snapUndo(`${sec.n} deleted`);const i=arr.indexOf(sec);arr.splice(i,1);if(sec.items.length){if(!to)arr.splice(i,0,...sec.items);else if(si>0)to.items.push(...sec.items);else to.items.unshift(...sec.items)}
+function secDel(id){const arr=form();const secs=arr.filter(n=>n.k==='s');const sec=secs.find(n=>n.id===id);if(!sec||secHolds(sec))return;const si=secs.indexOf(sec);const fs=sec.items.filter(n=>n.k==='f');const up=si>0&&!secFD(secs[si-1]);const to=up?secs[si-1]:secs.slice(si+1).find(x=>!secFD(x))||secs.slice(0,si).reverse().find(x=>!secFD(x))||null;
+ const go=()=>{const u=snapUndo(`${sec.n} deleted`);const i=arr.indexOf(sec);arr.splice(i,1);if(sec.items.length){if(!to)arr.splice(i,0,...sec.items);else if(up)to.items.push(...sec.items);else to.items.unshift(...sec.items)}
   if(S.secFold&&S.secFold[CURF])S.secFold[CURF]=S.secFold[CURF].filter(x=>x!==id&&!(fs.length&&to&&x===to.id));if(CURF==='rp')normLk('rp');touch();save();render();u()};
- confirmBox(`Delete ${sec.n}?`,!fs.length?'It has no fields.':!to?'Its fields stay on the page without a section.':si>0?'Its fields move to the section above.':'Its fields move to the section below.','Delete',go)}
+ if(!fs.length&&CURF==='rp'){go();return}
+ confirmBox(`Delete ${sec.n}?`,!fs.length?'It has no fields.':!to?'Its fields stay on the page without a section.':up?'Its fields move to the section above.':'Its fields move to the section below.','Delete',go)}
 /* 9 Dec: sections on properties pages — add, rename, move, remove */
 function addSec(){const node=s('New section');form().push(node);save();renameAfter=node.id;flash=node.id;render()}
 function secMenu(anchor,id){const arr=form();const secs=arr.filter(n=>n.k==='s');const sec=secs.find(n=>n.id===id);if(!sec)return;const si=secs.indexOf(sec);
@@ -17534,8 +17536,8 @@ function secWin(){closeMenu();const arr0=form();const old=arr0.filter(n=>n.k==='
    if(Object.keys(errs).length){paintW(+Object.keys(errs)[0]);return}
    const u=snapUndo('Sections saved');const arr=form();const keep=new Set(rows.map(r=>r.id));const byId=Object.fromEntries(old.map(x=>[x.id,x]));
    const fin=rows.map(r=>{if(byId[r.id]){byId[r.id].n=r.n;return byId[r.id]}return s(r.n)});const flat=arr.filter(n=>n.k!=='s');const tail=[];
-   old.forEach((x,oi)=>{if(keep.has(x.id)||!x.items.length)return;let to=null,up=true;for(let j=oi-1;j>=0;j--)if(keep.has(old[j].id)){to=byId[old[j].id];break}
-    if(!to){up=false;for(let j=oi+1;j<old.length;j++)if(keep.has(old[j].id)){to=byId[old[j].id];break}}if(!to&&fin.length){to=fin[0];up=false}
+   old.forEach((x,oi)=>{if(keep.has(x.id)||!x.items.length)return;let to=null,up=true;for(let j=oi-1;j>=0;j--)if(keep.has(old[j].id)&&!secFD(old[j])){to=byId[old[j].id];break}
+    if(!to){up=false;for(let j=oi+1;j<old.length;j++)if(keep.has(old[j].id)&&!secFD(old[j])){to=byId[old[j].id];break}}if(!to&&fin.length){to=fin[0];up=false}
     if(!to)tail.push(...x.items);else if(up)to.items.push(...x.items);else to.items.unshift(...x.items)});
    let lead=flat;if(!old.length&&fin.length){fin[0].items.unshift(...flat.filter(n=>n.k==='f'));lead=flat.filter(n=>n.k!=='f')}
    arr.splice(0,arr.length,...lead,...fin,...tail);if(CURF==='rp')normLk('rp');touch();save();close();render();u();return}});
@@ -17596,11 +17598,12 @@ function qMenu(anchor,id){const r=find(id);if(!r)return;const n=r.n;const fd=L(n
   if(k==='cond'){cwOpen({own:n});return}/* 8 Dec D9: same window as the row's + */
   if(k==='rm'){const where=PR?PR.title:(fmOf(CURF)||{n:'Request Form'}).n;const go=()=>{const u=snapUndo(`${nm} removed from ${where}`);r.arr.splice(r.i,1);/* v186 (20 Dec QA round 2): G2, off every page of its area, the area is unticked in Used in */{const A=PR?PR.asset:'ik';const keys=A==='ik'?intakeForms():Object.keys(PROPS).filter(k=>PROPS[k].asset===A);const f0=L(n.f);if(f0&&!keys.some(k=>S.forms[k]&&fieldsIn(S.forms[k]).has(n.f)))f0.use=(f0.use||[]).filter(k=>k!==A)}touch();save();render();u()};
    /* v150 (PM): removing a Repository or Template property says the values stay */
-   if(CURF==='rp'){let h=0;for(const c of n.f)h=(h*31+c.charCodeAt(0))>>>0;const N=40+h%360;confirmBox(`Remove ${nm}?`,`${N} documents have this field. Their values are kept.`,'Remove',go);return}
+   if(CURF==='rp'&&(S.vNoVal||[]).includes(n.f)){go();return}
+   if(CURF==='rp'){let h=0;for(const c of n.f)h=(h*31+c.charCodeAt(0))>>>0;const N=40+h%360;confirmBox(`Remove ${nm}?`,`${N} documents have a value for this field. Their values are kept.`,'Remove',go);return}
    if(CURF==='tp'){confirmBox(`Remove ${nm}?`,'Templates that have this field keep their values.','Remove',go);return}
    const nc=countConds(n.ifs);if(!nc){go();return}const nf=n.ifs.reduce((a,b)=>a+countF(b.items),0);confirmBox(`Remove ${fd.n}?`,`It has ${nc} condition${nc>1?'s':''} with ${nf} field${nf>1?'s':''} under ${nc>1?'them':'it'}. They are removed too.`,'Remove',go)}},{w:210,align:'right'})}
 function countConds(ifs){let k=0;ifs.forEach(b=>{if(b.draft)return;k++;directFields(b.items).forEach(n=>k+=countConds(n.ifs))});return k}
-function confirmBox(title,text,ok,onOk){cwClose();const sc=document.createElement('div');sc.className='cf-scrim cf-scrim2';const el=document.createElement('aside');el.className='cf-sp cf-modal cf-cfm';el.setAttribute('role','alertdialog');el.innerHTML=`<div class="cf-sph"><h4>${E(title)}</h4></div><div class="cf-spb"><p>${E(text)}</p></div><div class="cf-spf"><span class="sp"></span><button class="cf-btn cf_ghost" data-c="no">Cancel</button><button class="cf-btn cf-red" data-c="ok">${E(ok)}</button></div>`;const close=()=>{sc.remove();el.remove();document.removeEventListener('keydown',kd,true)};const kd=e=>{if(e.key==='Escape'){e.stopPropagation();close()}};document.addEventListener('keydown',kd,true);sc.onclick=close;el.onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;close();if(b.dataset.c==='ok')onOk()};document.body.append(sc,el);setTimeout(()=>el.querySelector('[data-c=ok]').focus(),50)}
+function confirmBox(title,text,ok,onOk,safe){cwClose();const sc=document.createElement('div');sc.className='cf-scrim cf-scrim2';const el=document.createElement('aside');el.className='cf-sp cf-modal cf-cfm';el.setAttribute('role','alertdialog');el.innerHTML=`<div class="cf-sph"><h4>${E(title)}</h4></div><div class="cf-spb"><p>${E(text)}</p></div><div class="cf-spf"><span class="sp"></span><button class="cf-btn cf_ghost" data-c="no">Cancel</button><button class="cf-btn ${safe?'dark':'cf-red'}" data-c="ok">${E(ok)}</button></div>`;const close=()=>{sc.remove();el.remove();document.removeEventListener('keydown',kd,true)};const kd=e=>{if(e.key==='Escape'){e.stopPropagation();close()}};document.addEventListener('keydown',kd,true);sc.onclick=close;el.onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;close();if(b.dataset.c==='ok')onOk()};document.body.append(sc,el);setTimeout(()=>el.querySelector('[data-c=ok]').focus(),50)}
 function startFRen(){const h=st.querySelector('.cf-fren');if(!h)return;const m=fmOf(CURF);const inp=document.createElement('input');inp.className='cf-ren cf-fren-in';inp.value=m.n;inp.setAttribute('aria-label','Form name');h.replaceWith(inp);inp.focus();inp.select();let done=false;
  const fin=ok=>{if(done)return;done=true;const v=inp.value.trim();if(ok&&v&&v!==m.n){if(S.fm.some(x=>x!==m&&x.n.toLowerCase()===v.toLowerCase())){say(`${v} already exists`)}else{m.n=v;touch();save();say('Renamed')}}render()};
  inp.addEventListener('keydown',e=>{if(e.key==='Enter')fin(true);if(e.key==='Escape'){e.stopPropagation();fin(false)}});inp.addEventListener('blur',()=>fin(true))}
@@ -17638,7 +17641,9 @@ function riMig2(){riOther();if(S.vRI2===1)return;const rp=S.forms.rp=S.forms.rp|
  d.items.unshift(...FD.map(node));c.items.unshift(...RI_LOCK.map(node));
  RI_LOCK.forEach(id=>{const x=L(id);if(x&&!(x.use||[]).includes('rp'))x.use=ASSETS.map(a=>a[0]).filter(k=>k==='rp'||(x.use||[]).includes(k))});
  S.riOff=(S.riOff||[]).filter(id=>id!=='rpar'&&!RI_LOCK.includes(id));normLk('rp');S.vRI2=1;save();riSync()}
+const RI_NEVER=['cty','crg','cno','cro'];
 function riCell(id,nm){if(RI_ALWAYS.includes(id))return `<span class="cf-ri" data-tip="This field is always extracted"><span class="cf-risw on lk" role="img" aria-label="${E(nm||'')}: this field is always extracted"></span></span>`;
+ if(RI_NEVER.includes(id))return `<span class="cf-ri" data-tip="This field is not read from documents"><span class="cf-risw lk" role="img" aria-label="${E(nm||'')}: this field is not read from documents"></span></span>`;
  const on=!(S.riOff||[]).includes(id);return `<span class="cf-ri"><button class="cf-risw${on?' on':''}" type="button" role="switch" aria-checked="${on}" aria-label="Read ${E(nm||'')} on import" data-x="ritog" data-f="${id}"></button></span>`}
 function riToggle(id,onNo){const x=L(id);if(!x)return;const nm=x.n;S.riOff=S.riOff||[];
  if(!S.riOff.includes(id)){S.riOff.push(id);save();riSync();render();say(`${nm} is no longer read on import. It stays empty until someone asks.`);return}
@@ -17649,7 +17654,7 @@ function riToggle(id,onNo){const x=L(id);if(!x)return;const nm=x.n;S.riOff=S.riO
  let v='new';const close=()=>{ov.remove();removeEventListener('keydown',kd,true)};const no=()=>{close();onNo&&onNo()};const kd=e=>{if(e.key==='Escape'){e.stopPropagation();no()}};addEventListener('keydown',kd,true);
  ov.addEventListener('click',e=>{const o=e.target.closest('.cf-rio');if(o){v=o.dataset.v;ov.querySelectorAll('.cf-rio').forEach(b=>{b.classList.toggle('on',b===o);b.setAttribute('aria-checked',b===o)});return}
   const a=e.target.closest('[data-a]');if(!a){if(e.target===ov)no();return}
-  if(a.dataset.a!=='ok'){no();return}close();S.riOff=S.riOff.filter(y=>y!==id);save();riSync();render();
+  if(a.dataset.a!=='ok'){no();return}close();S.vNoVal=(S.vNoVal||[]).filter(x=>x!==id);S.riOff=S.riOff.filter(y=>y!==id);save();riSync();render();
   say(v==='all'?`${nm} is read on import. Clavia is reading it in the 1,840 contracts already in the Vault.`:`${nm} is read on import for new contracts.`)});
  document.body.appendChild(ov);requestAnimationFrame(()=>ov.querySelector('.cf-rio.on').focus())}
 function formsClick(x,k,id,e){
@@ -17889,20 +17894,20 @@ document.addEventListener('click',e=>{const r=e.target.closest('[data-ex]');if(!
 /* drag to reorder fields: rules fold away, rows glide, the ghost settles into place */
 (function(){const st=document.getElementById('st');if(!st)return;let D=null;
  const flip=(rows,fn)=>{const before=new Map(rows.map(r=>[r,r.getBoundingClientRect().top]));fn();rows.forEach(r=>{const d=before.get(r)-r.getBoundingClientRect().top;if(d)r.animate([{transform:`translateY(${d}px)`},{transform:'none'}],{duration:160,easing:'cubic-bezier(.2,.8,.2,1)'})})};
- st.addEventListener('pointerdown',e=>{const h=e.target.closest('[data-drag]');if(!h||e.button!==0)return;e.preventDefault();const key=h.dataset.drag;
+ st.addEventListener('pointerdown',e=>{const h=e.target.closest('[data-drag]');if(!h||e.button!==0)return;e.preventDefault();window.CF_FDEND=null;const key=h.dataset.drag;
   if((window.CF_SORT||{}).k){window.CF_SORT={};CF.set('a');}
   const row=st.querySelector(`.cf-gl[data-key="${key}"]`);if(!row)return;
   const tops=[...row.parentElement.children].filter(x=>x.matches('.cf-gl[data-key]'));
   flip(tops,()=>{st.querySelectorAll('.cf-gx').forEach(x=>x.style.display='none');st.querySelectorAll('.cf-gl .cf-gchev.on').forEach(c=>c.classList.add('cf-chevoff'))});
   let rows=tops.filter(x=>(x.dataset.key!=='DT'||!st.querySelector('.cf-fp'))&&!x.classList.contains('cf-glock'));
   /* 9 Dec: on a properties page a section header is a drop target too, so a property can move into an empty section */
-  if(st.querySelector('.cf-props')){const kids=[...row.parentElement.children];const s0=kids.find(x=>x.matches('.cf-gsec'));const lead=s0&&kids.slice(0,kids.indexOf(s0)).some(x=>x.matches('.cf-gl[data-key]'));rows=kids.filter(x=>rows.includes(x)||(x.matches('.cf-gsec')&&(x!==s0||lead)))}
+  if(st.querySelector('.cf-props')){const kids=[...row.parentElement.children];const s0=kids.find(x=>x.matches('.cf-gsec'));const lead=s0&&kids.slice(0,kids.indexOf(s0)).some(x=>x.matches('.cf-gl[data-key]'));rows=kids.filter(x=>rows.includes(x)||(x.matches('.cf-gsec')&&(x!==s0||lead)));const fdL=kids.find(x=>x.matches('.cf-glock[data-key="rown"]'));if(fdL&&document.documentElement.classList.contains('cf-ri-on')){const hs=kids.filter(x=>x.matches('.cf-gsec'));let hi=-1;hs.forEach((h,i)=>{if(kids.indexOf(h)<kids.indexOf(fdL))hi=i});const nx=hs[hi+1];if(nx)rows=rows.filter(x=>x!==nx);else window.CF_FDEND=hs[hi]}}
   const r=row.getBoundingClientRect();const ghost=row.cloneNode(true);ghost.classList.add('cf-ghost');ghost.style.cssText=`position:fixed;left:${r.left}px;top:${e.clientY-r.height/2}px;width:${r.width}px;z-index:90;pointer-events:none`;(row.closest('.cf-fp')||document.body).appendChild(ghost);
   const slot=document.createElement('div');slot.className='cf-slot';slot.style.height=r.height+'px';row.after(slot);row.style.display='none';
   D={key,ghost,slot,row,dy:r.height/2,rows:rows.filter(x=>x!==row),at:null};document.body.classList.add('cf-dragging')});
  addEventListener('pointermove',e=>{if(!D)return;D.ghost.style.top=(e.clientY-D.dy)+'px';
   let tgt=null;for(const rw of D.rows){const b=rw.getBoundingClientRect();if(e.clientY<b.top+b.height/2){tgt=rw;break}}
-  if(tgt===D.at)return;D.at=tgt;flip(D.rows,()=>{tgt?tgt.before(D.slot):D.rows.length&&(()=>{let l=D.rows[D.rows.length-1];if(document.documentElement.classList.contains('cf-ri-on'))while(l.nextElementSibling&&l.nextElementSibling.matches('.cf-glock'))l=l.nextElementSibling;l.after(D.slot)})()})});
+  if(!tgt&&window.CF_FDEND&&window.CF_FDEND.isConnected)tgt=window.CF_FDEND;if(tgt===D.at)return;D.at=tgt;flip(D.rows,()=>{tgt?tgt.before(D.slot):D.rows.length&&(()=>{let l=D.rows[D.rows.length-1];if(document.documentElement.classList.contains('cf-ri-on'))while(l.nextElementSibling&&l.nextElementSibling.matches('.cf-glock'))l=l.nextElementSibling;l.after(D.slot)})()})});
  addEventListener('pointerup',()=>{if(!D)return;const d=D;D=null;
   const order=[];[...d.slot.parentElement.children].forEach(x=>{if(x===d.slot)order.push(d.key);else if(x.matches('.cf-gl[data-key]')&&x!==d.row)order.push(x.dataset.key)});
   const sr=d.slot.getBoundingClientRect();const a=d.ghost.animate([{top:d.ghost.style.top},{top:sr.top+'px'}],{duration:140,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'});
@@ -21130,4 +21135,14 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 </html>
 
-</body></html>
+<style>
+.cf-sp.cf-modal.cf-cfm{width:min(380px,calc(100vw - 32px))!important;max-width:none!important}
+.cf-modal.cf-cfm .cf-sph{padding:22px 22px 0!important;min-height:0!important;height:auto!important}
+.cf-modal.cf-cfm .cf-sph h4{margin:0;font-size:15px;line-height:22px;font-weight:500;overflow-wrap:anywhere;white-space:normal}
+.cf-modal.cf-cfm .cf-spb{padding:6px 22px 22px!important}
+.cf-modal.cf-cfm .cf-spb p{font-size:13.5px;line-height:20px;color:#191919;overflow-wrap:anywhere}
+.cf-modal.cf-cfm .cf-spf{padding:12px 22px!important}
+.cf-scrim.cf-scrim2:has(+ .cf-cfm){background:rgba(24,26,30,.28)!important;z-index:72!important}
+.cf-sp.cf-modal.cf-cfm{z-index:73!important}
+.cf-cfm .cf-btn[data-c=ok]{font-weight:500}
+</style></body></html>
