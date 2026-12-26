@@ -12834,12 +12834,10 @@ ACTS({
   actionsMenu: function (el) { openMenu(el, [{ t: 'Create obligations', act: 'obCreate', arg: 'all', icon: 'flag' }], 'actions', null, { w: 230 }); }
 });
 
-/* ---------- Save: as a template (the questions) or to Vault (the table) ---------- */
+/* ---------- Save Template: the table's questions, kept as a template ---------- */
 ACTS({
   saveMenu: function (el) {
-    var T = curT(), items = [{ t: 'Save as template', act: 'saveTpl', icon: 'tpl' }];
-    if (modeOf(T) === 'owner') items.push({ t: T.inVault ? 'Saved to Vault' : 'Save to Vault', act: 'saveVault', icon: 'vlt', disabled: !!T.inVault });
-    openMenu(el, items, 'save', null, { w: 220 });
+    ACT.saveTpl(el);   /* 26 Dec: a table is saved as a template only; it is not saved to the Vault */
   },
   saveTpl: function () { var T = curT(); S.saveTpl = { cols: T.cols.filter(function (k) { return k !== 'pb'; }), custom: T.custom, all: true }; modal('saveTpl'); },
   stSave: function () {
@@ -12849,15 +12847,14 @@ ACTS({
     /* a template only its maker can use is a draft in Templates; legal ops can make it available to everyone */
     COLSETS.push({ id: id, name: n, cols: x.cols.slice(), status: all ? 'Approved' : 'Draft', owner: S.viewer, updated: NOW.label, used: 0 });
     closeModal(); toast('Saved template “' + n + '”', function () { COLSETS = COLSETS.filter(function (s) { return s.id !== id; }); });
-  },
-  saveVault: function () { var T = curT(); T.inVault = true; S.menu = null; toast('Saved to Vault', null, { act: 'nav', arg: 'vault|Vault', label: 'Open' }); }
+  }
 });
 MODALS.saveTpl = function () {
   var x = S.saveTpl;
-  return '<h3 id="dlg-t">Save as template</h3>'
+  return '<h3 id="dlg-t">Save Template</h3>'
     + '<label class="fl" for="st-name">Name</label><input class="inp" id="st-name" autofocus placeholder="e.g. NDA renewals" data-enter="stSave" autocomplete="off">'
     + '<div class="f">' + (S.viewer === 'sofia' ? '<label class="st-all"><input type="checkbox" data-change="stAll"' + (x.all ? ' checked' : '') + '><span>Available to all</span></label>' : '') + '<span class="grow"></span>'
-    + '<button class="btn" data-act="closeModal">Cancel</button><button class="btn btn-p" data-act="stSave">Save template</button></div>';
+    + '<button class="btn" data-act="closeModal">Cancel</button><button class="btn btn-p" data-act="stSave">Save</button></div>';
 };
 CHANGE.stAll = function (el) { S.saveTpl.all = el.checked; };
 
@@ -14566,7 +14563,7 @@ var SAVE_IC = '<svg class="ico ico-14" viewBox="0 0 24 24" fill="none" stroke="c
 var V3_RT3 = renderTable;
 renderTable = function (T) {
   var h = V3_RT3(T); if (!T) return h;
-  h = h.replace(/(<button class="btn btn-sm tp-actions tp-save"[^>]*>)Save/, '$1' + SAVE_IC + 'Save');
+  h = h.replace(/(<button class="btn btn-sm tp-actions tp-save"[^>]*>)Save/, '$1' + SAVE_IC + 'Save Template');
   return h.replace(/(<button class="btn btn-sm tp-actions tp-ix" data-act="shxOpen"[^>]*>)([\s\S]*?)Share<\/button>/, function (m, a, ic) { return a + ic + 'Share' + I('chevD', 'ico-12') + '</button>'; });
 };
 
@@ -15467,22 +15464,13 @@ renderTable = function (T) {
     return '<button class="qa hd-rev" data-act="revGo" data-tip="' + esc(lbl) + '" aria-label="Review mode: ' + esc(lbl) + '">' + nrIcon() + '<span>Review mode</span></button>';
   });
 };
-/* Save: the icon only (a floppy disk), with Save as its tooltip; it still opens the Save menu */
+/* Save Template: the icon only (a floppy disk), with its name as the tooltip */
 var HD_SAVE_IC = '<svg class="ico ico-14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11l3 3v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M8 4v5h7V4"/><rect x="8" y="13" width="8" height="7" rx=".5"/></svg>';
 var HD_RT3 = renderTable;
 renderTable = function (T) {
   var h = HD_RT3(T); if (!RT4() || !T) return h;
-  return h.replace(/<button class="btn btn-sm tp-actions tp-save" data-act="saveMenu"[^>]*>[\s\S]*?<\/button>/, '<button class="ib hd-share hd-save" data-act="saveMenu" aria-haspopup="menu" aria-label="Save" data-tip="Save">' + HD_SAVE_IC + '</button>');
+  return h.replace(/<button class="btn btn-sm tp-actions tp-save" data-act="saveMenu"[^>]*>[\s\S]*?<\/button>/, '<button class="ib hd-share hd-save" data-act="saveTpl" aria-label="Save Template" data-tip="Save Template">' + HD_SAVE_IC + '</button>');
 };
-/* its menu hangs from the icon the way Share's panel does: right edges lined up, 10px below, a caret pointing at the icon */
-var HD_SAVE_MENU = ACT.saveMenu;
-ACTS({ saveMenu: function (el) {
-  if (!RT4() || !el.classList.contains('hd-save')) return HD_SAVE_MENU(el);
-  var T = curT(), items = [{ t: 'Save as template', act: 'saveTpl', icon: 'layers' }];
-  if (modeOf(T) === 'owner') items.push({ t: T.inVault ? 'Saved to Vault' : 'Save to Vault', act: 'saveVault', icon: 'vlt', disabled: !!T.inVault });
-  var b = el.getBoundingClientRect(), w = 220;
-  openMenu(el, items, 'save', null, { w: w, cls: 'hd-savem', x: Math.max(8, Math.round(b.right - w)), y: Math.round(b.bottom + 10) });
-} });
 /* the account menu opens beside the profile picture in the rail, not at the bottom of the window */
 var HD_USER = ACT.userMenu;
 ACTS({ userMenu: function (el) {
