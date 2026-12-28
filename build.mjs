@@ -1,236 +1,31 @@
 #!/usr/bin/env node
 /**
- * Inlines src/index.html + its local <link>/<script> into one self-contained file.
+ * Copies the site's pages from src/ into dist/, which Vercel serves.
  *
- *   dist/app.html       full standalone page — open locally, share as a file
- *   dist/index.html     the same file under the name a static host serves
- *   dist/artifact.html  same page minus doctype/html/head/body — for the Artifact tool,
- *                       which supplies that skeleton itself
+ *   /               src/qa/index.html      the home page: the menu, and copies of the QA pages (src/qa/p)
+ *   #/repository    src/vault.html.gz      Repository, shown in a frame; kept compressed, unpacked here
+ *   Settings        src/settings-proto.html, which frames src/settings-qa-pages.html
+ *   /review-tables  src/review-tables.html the working Review Tables page; opened by its address only
  *
  * Zero dependencies. Run: node build.mjs
  */
-import { readFileSync, writeFileSync, mkdirSync, existsSync, cpSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, cpSync, rmSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
-
-await import('./sprite.mjs');   // keep src/sprite.html in step with src/assets
 
 const root = dirname(fileURLToPath(import.meta.url));
 const src = join(root, 'src');
 const dist = join(root, 'dist');
 
-const read = f => readFileSync(join(src, f), 'utf8');
-const isLocal = href => href && !/^(https?:)?\/\//.test(href) && !href.startsWith('data:');
-
-/* ---- assets -> data: URIs ------------------------------------- */
-
-const MIME = {
-  '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg',
-  '.jpeg': 'image/jpeg', '.gif': 'image/gif', '.webp': 'image/webp',
-  '.avif': 'image/avif', '.ico': 'image/x-icon', '.gif': 'image/gif',
-  '.woff2': 'font/woff2', '.woff': 'font/woff',
-};
-
-const dataUri = ref => {
-  const clean = ref.split('?')[0].split('#')[0];
-  const file = join(src, clean);
-  if (!existsSync(file)) {
-    console.warn(`  ! missing asset: ${clean}`);
-    return null;
-  }
-  const ext = clean.slice(clean.lastIndexOf('.')).toLowerCase();
-  const mime = MIME[ext];
-  if (!mime) {
-    console.warn(`  ! unknown asset type: ${clean}`);
-    return null;
-  }
-  return `data:${mime};base64,${readFileSync(file).toString('base64')}`;
-};
-
-/**
- * Any quoted `assets/…` path becomes a data: URI — in markup attributes, in
- * CSS url(), and in JS string literals, since a path can be written in any of
- * the three. The prefix is specific enough that a quoted match is never a
- * false positive here.
- */
-const inlineAssets = text => text
-  .replace(/(["'])(assets\/[^"']+)\1/g, (m, q, ref) => {
-    const uri = dataUri(ref);
-    return uri ? `${q}${uri}${q}` : m;
-  })
-  .replace(/url\(\s*["']?(assets\/[^"')]+)["']?\s*\)/gi, (m, ref) => {
-    const uri = dataUri(ref);
-    return uri ? `url("${uri}")` : m;
-  });
-
-let html = read('index.html');
-
-// <!--include:file.html--> -> the file's contents
-html = html.replace(/<!--include:([^\s>]+?)-->/g, (m, f) => read(f).trim());
-
-// <link rel="stylesheet" href="x.css">  ->  <style>…</style>
-html = html.replace(
-  /<link\b[^>]*rel=["']stylesheet["'][^>]*>/gi,
-  tag => {
-    const href = (tag.match(/href=["']([^"']+)["']/i) || [])[1];
-    if (!isLocal(href)) return tag;
-    return `<style>\n${inlineAssets(read(href)).trim()}\n</style>`;
-  }
-);
-
-// <script src="x.js"></script>  ->  <script>…</script>
-html = html.replace(
-  /<script\b([^>]*)\bsrc=["']([^"']+)["']([^>]*)><\/script>/gi,
-  (tag, pre, src_, post) => {
-    if (!isLocal(src_)) return tag;
-    const attrs = (pre + post).replace(/\btype=["']module["']/i, '').trim();
-    return `<script${attrs ? ' ' + attrs : ''}>\n${read(src_).trim()}\n</script>`;
-  }
-);
-
-html = inlineAssets(html);
-
+rmSync(dist, { recursive: true, force: true });
 mkdirSync(dist, { recursive: true });
-writeFileSync(join(dist, 'app.html'), html);
-/* the same bytes under the name a static host looks for, so `vercel deploy`
-   can be pointed straight at dist/ with nothing else to configure */
-writeFileSync(join(dist, 'index.html'), html);
-/* Same app at its own address, with the first-run card on the home screen —
-   a link to hand to somebody who has never opened this before. */
-writeFileSync(join(dist, 'welcome.html'), html.replace('<body', '<body data-firstrun="true"'));
-/* The access-request email as its own address — it is what lands in the
-   owner's inbox, not a screen inside the app. */
-writeFileSync(join(dist, 'access-email.html'), html.replace('<body', '<body data-view="email"'));
-/* and the wall the request is made from, on an address of its own */
-writeFileSync(join(dist, 'request-access.html'), html.replace('<body', '<body data-view="access"'));
-/* and the link that leads nowhere */
-writeFileSync(join(dist, 'not-found.html'), html.replace('<body', '<body data-view="404"'));
-/* a connector's setup page at an address of its own, to send to an admin */
-writeFileSync(join(dist, 'connect-bigquery.html'),
-  html.replace('<body', '<body data-connect="bigquery"')
-      .replace(/<title>[\s\S]*?<\/title>/i, '<title>Connect BigQuery · UnifyApps</title>'));
-writeFileSync(join(dist, 'connect-snowflake.html'),
-  html.replace('<body', '<body data-connect="snowflake"')
-      .replace(/<title>[\s\S]*?<\/title>/i, '<title>Connect Snowflake · UnifyApps</title>'));
 
-// Artifact variant: strip the skeleton the publisher adds, hoist <head> contents.
-const head = (html.match(/<head[^>]*>([\s\S]*?)<\/head>/i) || [, ''])[1];
-const body = (html.match(/<body[^>]*>([\s\S]*?)<\/body>/i) || [, html])[1];
-const keep = head
-  .replace(/<meta\b[^>]*charset[^>]*>/gi, '')
-  .replace(/<meta\b[^>]*name=["']viewport["'][^>]*>/gi, '')
-  .trim();
-
-/* The app's own tab says "UnifyApps" — right inside the product, useless in
-   a gallery that already holds UnifyApps Home, Onboarding and Artifacts. The
-   published copy gets a name that identifies it there. */
-const named = keep.replace(/<title>[\s\S]*?<\/title>/i, '<title>Assistant Workspace</title>');
-
-writeFileSync(join(dist, 'artifact.html'), `${named}\n${body}`.trim() + '\n');
-
-/* ---- the desktop shell -------------------------------------------
-   The Mac window is the same app inside a chrome of its own, and it
-   iframes a copy rather than importing one. Deployed it needs two
-   things changed: the app it points at, and its own assets, which live
-   beside it rather than under src/. Both are inlined here so the shell
-   ships as one file like everything else. */
-const deskDir = join(root, '..', 'desktop');
-if (existsSync(join(deskDir, 'index.html'))) {
-  let desk = readFileSync(join(deskDir, 'index.html'), 'utf8');
-  desk = desk.replace(/const APP_SRC = '[^']*'/, "const APP_SRC = 'app.html'");
-  desk = desk.replace(/(["'])(assets\/[^"']+)\1/g, (m, q, ref) => {
-    const file = join(deskDir, ref.split('?')[0]);
-    if (!existsSync(file)) { console.warn(`  ! missing desktop asset: ${ref}`); return m; }
-    const ext = ref.slice(ref.lastIndexOf('.')).toLowerCase();
-    const mime = MIME[ext];
-    if (!mime) return m;
-    return `${q}data:${mime};base64,${readFileSync(file).toString('base64')}${q}`;
-  });
-  writeFileSync(join(dist, 'desktop.html'), desk);
-  console.log(`dist/desktop.html   ${(Buffer.byteLength(desk) / 1024).toFixed(1)} KB`);
+cpSync(join(src, 'qa'), join(dist, 'qa'), { recursive: true });
+cpSync(join(src, 'qa', 'index.html'), join(dist, 'index.html'));
+for (const page of ['settings-proto.html', 'settings-qa-pages.html', 'review-tables.html']) {
+  cpSync(join(src, page), join(dist, page));
 }
+writeFileSync(join(dist, 'vault.html'), gunzipSync(readFileSync(join(src, 'vault.html.gz'))));
 
-/* ---- the deck ------------------------------------------------------
-   Written as an Artifact, which supplies the page skeleton itself. On a
-   host of our own it needs that skeleton back, and nothing else. */
-const deckSrc = join(root, 'deck', 'ai-meetings.html');
-if (existsSync(deckSrc)) {
-  const inner = readFileSync(deckSrc, 'utf8');
-  const page = '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
-    + '<meta name="viewport" content="width=device-width,initial-scale=1">\n'
-    + '<style>html,body{margin:0;padding:0}</style>\n'
-    + inner.replace(/<div class="deck"[\s\S]*$/, '') + '</head>\n<body>\n'
-    + (inner.match(/<div class="deck"[\s\S]*$/) || [''])[0] + '\n</body>\n</html>\n';
-  writeFileSync(join(dist, 'deck.html'), page);
-  console.log(`dist/deck.html      ${(Buffer.byteLength(page) / 1024).toFixed(1)} KB`);
-}
-
-/* ---- the self-playing demo ----------------------------------------
-   Drives the real app in a frame on a fixed timeline, with the
-   narration as captions. Deployed it points at the built pages rather
-   than the dev-server ones. */
-const demoSrc = join(src, 'demo.html');
-if (existsSync(demoSrc)) {
-  const demo = readFileSync(demoSrc, 'utf8')
-    .replace("const DECK_SRC = '_deck.html'", "const DECK_SRC = 'deck.html'")
-    .replace("const APP_SRC  = 'index.html'", "const APP_SRC  = 'app.html'");
-  writeFileSync(join(dist, 'demo.html'), demo);
-  console.log(`dist/demo.html      ${(Buffer.byteLength(demo) / 1024).toFixed(1)} KB`);
-}
-
-/* ---- Review Tables ------------------------------------------------
-   The Review Tables design, shown in a frame by review-tables.js. It is
-   one self-contained page already, so it is copied as it is. */
-const rtbSrc = join(src, 'review-tables.html');
-if (existsSync(rtbSrc)) {
-  const rtb = readFileSync(rtbSrc, 'utf8');
-  writeFileSync(join(dist, 'review-tables.html'), rtb);
-  console.log(`dist/review-tables.html ${(Buffer.byteLength(rtb) / 1024).toFixed(1)} KB`);
-}
-
-/* ---- Settings ------------------------------------------------------
-   The Settings design (Clavia Fields prototype), shown in a frame by
-   settings-proto.js. One self-contained page, copied as it is. */
-const spxSrc = join(src, 'settings-proto.html');
-if (existsSync(spxSrc)) {
-  const spx = readFileSync(spxSrc, 'utf8');
-  writeFileSync(join(dist, 'settings-proto.html'), spx);
-  /* 16 Dec: QA's Memory, Connectors, Skills, Plugins, Get App pages, framed by settings-proto */
-  if (existsSync(join(src, 'settings-qa-pages.html'))) writeFileSync(join(dist, 'settings-qa-pages.html'), readFileSync(join(src, 'settings-qa-pages.html')));
-  console.log(`dist/settings-proto.html ${(Buffer.byteLength(spx) / 1024).toFixed(1)} KB`);
-}
-
-/* ---- Saved chats ----------------------------------------------------
-   The three saved chats in History (shared-chats.js) open the shared
-   Clavia prototype's journeys page in a frame. One self-contained page,
-   copied as it is. */
-const jrSrc = join(src, 'proto', 'journeys.html');
-if (existsSync(jrSrc)) {
-  mkdirSync(join(dist, 'proto'), { recursive: true });
-  const jr = readFileSync(jrSrc, 'utf8');
-  writeFileSync(join(dist, 'proto', 'journeys.html'), jr);
-  console.log(`dist/proto/journeys.html ${(Buffer.byteLength(jr) / 1024).toFixed(1)} KB`);
-}
-
-/* ---- QA copy ---------------------------------------------------------
-   Static copies of the QA platform's pages (src/qa, captured 15 Dec), linked
-   so the rail, rows and history open them. This is the home page now; the
-   earlier app stays at /app. Settings opens the Clavia Fields design. */
-const qaSrc = join(src, 'qa');
-if (existsSync(join(qaSrc, 'index.html'))) {
-  cpSync(qaSrc, join(dist, 'qa'), { recursive: true });
-  writeFileSync(join(dist, 'index.html'), readFileSync(join(qaSrc, 'index.html'), 'utf8'));
-  console.log('dist/index.html     QA copy (dist/qa)');
-}
-/* Repository (artifact 3WgRhU3d; its file keeps the older name, vault.html), shown at #/repository in the QA copy. Kept compressed in the
-   repository (the page is 11 MB) and unpacked here. */
-const vaultGz = join(src, 'vault.html.gz');
-if (existsSync(vaultGz)) {
-  writeFileSync(join(dist, 'vault.html'), gunzipSync(readFileSync(vaultGz)));
-  console.log('dist/vault.html     Repository');
-}
-
-const kb = s =>(Buffer.byteLength(s) / 1024).toFixed(1) + ' KB';
-console.log(`dist/app.html       ${kb(html)}   (also index, welcome, access-email, request-access, not-found)`);
-console.log(`dist/artifact.html  ${kb(named + body)}`);
+console.log('dist/ built: index, vault, settings-proto, settings-qa-pages, review-tables, qa/');

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Static server for src/ that refuses to be cached.
+ * Static server for dist/ that refuses to be cached. Run node build.mjs first.
  *
  * python -m http.server sends Last-Modified and nothing else, so browsers
  * apply heuristic caching and keep serving a stale app.js after an edit —
@@ -13,7 +13,7 @@ import { readFile, stat } from 'node:fs/promises';
 import { join, extname, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const root = join(fileURLToPath(new URL('.', import.meta.url)), 'src');
+const root = join(fileURLToPath(new URL('.', import.meta.url)), 'dist');
 const port = Number(process.argv[2]) || 4325;
 
 const TYPES = {
