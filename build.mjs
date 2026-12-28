@@ -2,7 +2,7 @@
 /**
  * Copies the site's pages from src/ into dist/, which Vercel serves.
  *
- *   /               src/qa/index.html      the site's page: the menu, and copies of the QA pages (src/qa/p)
+ *   /               src/qa/index.html      the site's page: the menu, and copies of the QA pages (src/qa/pages)
  *   #/, #/review-tables   src/clavia-rt.html   the artifact Clavia (RT), byte for byte: New Chat and Review Tables, in a frame
  *   #/repository    src/vault.html.gz      Repository, shown in a frame; kept compressed, unpacked here
  *   Settings        src/settings-proto.html, which frames src/settings-qa-pages.html

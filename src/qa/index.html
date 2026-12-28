@@ -31,7 +31,7 @@ function load(p){
   else if(cur==='/'&&root.firstChild){rtShow(rh);return}
   var rp=p==='/repository', src=R[p]?p:'/';
   var r=R[src];document.title=r.title||'Clavia';document.body.className=r.body||'';
-  (cache[src]?Promise.resolve(cache[src]):fetch('/qa/p/'+r.f+'.txt').then(function(x){return x.text()}).then(function(t){return cache[src]=t}))
+  (cache[src]?Promise.resolve(cache[src]):fetch('/qa/pages/'+r.f+'.txt').then(function(x){return x.text()}).then(function(t){return cache[src]=t}))
   .then(function(t){if(known(route())!==p)return;root.innerHTML=t;cur=src;window.scrollTo(0,0);
     root.querySelectorAll('.rail-scroll,main,[class*="scroll"]').forEach(function(e){e.scrollTop=0});
     foldRail();if(rh!==null)rtShow(rh);
