@@ -1,45 +1,19 @@
 # Clavia
 
-## Run it
+## What is here
 
-Nothing to install. Everything Clavia needs is in this folder.
+This repository holds the pages behind the Vercel site.
 
-**Just look at it:** open `dist/app.html` in Chrome, Safari or Edge. It is one
-self-contained file: every script, style, icon, logo and photo is inside it.
+| Address | Source | What it is |
+|---|---|---|
+| `/` | `src/qa/` | The home page: the menu, and copies of the QA pages |
+| `/#/repository` | `src/vault.html.gz` | Repository, shown in a frame |
+| Name menu, Settings | `src/settings-proto.html`, `src/settings-qa-pages.html` | Settings, shown in a frame |
+| `/review-tables` | `src/review-tables.html` | The working Review Tables page, opened by its address |
 
-**Work on it:** with Node 18 or later (no `npm install`, no packages):
+Build it with `node build.mjs` (Node 18 or later, no packages), then `node dev-server.mjs` serves `dist/`.
 
-```
-node dev-server.mjs        # serves src/ at http://localhost:4325
-node build.mjs             # rebuilds dist/ from src/ after you change anything
-```
-
-Good to know:
-
-- **Fonts** (Geist, Spectral, Cormorant Garamond) load from Google Fonts. Offline,
-  it still works, in the system fonts.
-- **Uploading a .docx** loads a small reader (mammoth) from cdnjs the first time.
-- **Your clicks are saved** in the browser (local storage, key `clavia:state`).
-  Clear the site's data to start the demo fresh.
-- Useful addresses: `#agents`, `#agents/build/done`, `#playbooks`, `#vault`,
-  `#requests`, press **X** for the agents nav.
-
-What is in the folder:
-
-| Path | What it is |
-|---|---|
-| `src/` | The app: `index.html`, the scripts, styles and `assets/` (icons, logos, photos) |
-| `dist/` | The built, single-file version (`app.html`) |
-| `build.mjs`, `sprite.mjs`, `dev-server.mjs` | Build, icon sprite and local server (Node only) |
-| `handoff/`, `Clavia brand and motion/` | The brand and logo motion files |
-| `report/` | A design review report (HTML and PDF) |
-| `BUILD.md`, `research.md`, `PLAYBOOK-RESEARCH.md` | How it was designed and built |
-| `export-reviews.py` | Optional. Regenerated `src/reviews-data.js` from the separate Jev project; not needed to run Clavia |
-
-
-The legal product. Forked on 25 Sep 2026 from `Experiments/artefacts` (the
-UnifyApps workspace), including that repo's uncommitted working tree, so it
-starts with everything the workspace already does and grows legal on top.
+The earlier Clavia app was removed on 28 December 2026. It is in this repository's history, at commit `717e52fd`. The sections below describe that app.
 
 ## What it inherits
 
