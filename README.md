@@ -6,10 +6,10 @@ This repository holds the pages behind the Vercel site.
 
 | Address | Source | What it is |
 |---|---|---|
-| `/` | `src/qa/` | The home page: the menu, and copies of the QA pages |
+| `/` | `src/qa/` | The menu, and copies of the QA pages |
+| `/#/`, `/#/review-tables` | `src/clavia-rt.html` | New Chat and Review Tables: the artifact Clavia (RT), byte for byte, shown in a frame |
 | `/#/repository` | `src/vault.html.gz` | Repository, shown in a frame |
 | Name menu, Settings | `src/settings-proto.html`, `src/settings-qa-pages.html` | Settings, shown in a frame |
-| `/review-tables` | `src/review-tables.html` | The working Review Tables page, opened by its address |
 
 Build it with `node build.mjs` (Node 18 or later, no packages), then `node dev-server.mjs` serves `dist/`.
 

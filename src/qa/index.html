@@ -8,12 +8,14 @@
 <link rel="stylesheet" href="/qa/qa.css">
 <style>.qa-spx{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:900;background:#fff}
 .qa-vault-main{padding:0!important;overflow:hidden!important;position:relative}
+/* New Chat and Review Tables: Clavia (RT) in a frame laid over the page area, kept alive so its tables stay as they were left */
+.qa-rt-frame{position:fixed;border:0;z-index:5;background:#fff;visibility:hidden}
 .qa-vault-frame{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#fff}</style>
 </head><body>
 <div id="root"></div>
 <script>
 (function(){
-var R={"/history": {"f": "history", "title": "History", "body": ""}, "/": {"f": "home", "title": "Clavia", "body": ""}, "/playbooks": {"f": "playbooks", "title": "Playbooks", "body": ""}, "/templates": {"f": "templates", "title": "Templates", "body": ""}, "/intake": {"f": "intake", "title": "Intake", "body": ""}, "/repository": {"f": "repository", "title": "Repository", "body": ""}, "/review-tables": {"f": "review-tables", "title": "Review Tables", "body": ""}, "/obligations": {"f": "obligations", "title": "Obligations", "body": ""}, "/apps": {"f": "apps", "title": "Clavia", "body": ""}, "/playbooks/eb-sdk-test-nda-3": {"f": "playbooks_eb-sdk-test-nda-3", "title": "Playbooks", "body": ""}, "/playbooks/eb-dpa-negotiation-playbook-processor": {"f": "playbooks_eb-dpa-negotiation-playbook-processor", "title": "Playbooks", "body": ""}, "/intake/RQ-3539": {"f": "intake_RQ-3539", "title": "Request", "body": ""}, "/intake/RQ-3534": {"f": "intake_RQ-3534", "title": "Request", "body": ""}, "/review-tables/e_6b206815517e4719b9b7bc9f": {"f": "review-tables_e_6b206815517e4719b9b7bc9f", "title": "Review table", "body": "rvt-on"}, "/review-tables/e_6b2031e97b53527eba9a4df1": {"f": "review-tables_e_6b2031e97b53527eba9a4df1", "title": "Review table", "body": "rvt-on"}, "/templates/tpl-ab0bb7954bb643648e0557b5": {"f": "templates_tpl-ab0bb7954bb643648e0557b5", "title": "Templates", "body": ""}, "/templates/tpl-0bab7c1747ad4970813f1982": {"f": "templates_tpl-0bab7c1747ad4970813f1982", "title": "Templates", "body": ""}, "/obligations/OB-90": {"f": "obligations_OB-90", "title": "Obligation", "body": ""}}, ROWS={"/playbooks": {"sel": ".pb-row", "to": {"0": "/playbooks/eb-sdk-test-nda-3", "3": "/playbooks/eb-dpa-negotiation-playbook-processor"}}, "/intake": {"sel": ".pb-row", "to": {"0": "/intake/RQ-3539", "1": "/intake/RQ-3534"}}, "/review-tables": {"sel": ".rt-row", "to": {"0": "/review-tables/e_6b206815517e4719b9b7bc9f", "2": "/review-tables/e_6b2031e97b53527eba9a4df1"}}, "/templates": {"sel": ".lv-card", "to": {"0": "/templates/tpl-ab0bb7954bb643648e0557b5", "1": "/templates/tpl-0bab7c1747ad4970813f1982"}}, "/obligations": {"sel": ".pb-row", "to": {"0": "/obligations/OB-90"}}}, RAIL={"New Chat": "/", "Playbooks": "/playbooks", "Templates": "/templates", "Intake": "/intake", "Repository": "/repository", "Review Tables": "/review-tables", "Obligations": "/obligations", "Apps": "/apps", "See All": "/history"}, TITLES={"[verify] MSA and NDA review": "/review-tables/e_6b206815517e4719b9b7bc9f", "Brambleworth Mutual NDAs": "/review-tables/e_6b2031e97b53527eba9a4df1"};
+var R={"/history": {"f": "history", "title": "History", "body": ""}, "/": {"f": "home", "title": "Clavia", "body": ""}, "/playbooks": {"f": "playbooks", "title": "Playbooks", "body": ""}, "/templates": {"f": "templates", "title": "Templates", "body": ""}, "/intake": {"f": "intake", "title": "Intake", "body": ""}, "/repository": {"f": "repository", "title": "Repository", "body": ""}, "/obligations": {"f": "obligations", "title": "Obligations", "body": ""}, "/apps": {"f": "apps", "title": "Clavia", "body": ""}, "/playbooks/eb-sdk-test-nda-3": {"f": "playbooks_eb-sdk-test-nda-3", "title": "Playbooks", "body": ""}, "/playbooks/eb-dpa-negotiation-playbook-processor": {"f": "playbooks_eb-dpa-negotiation-playbook-processor", "title": "Playbooks", "body": ""}, "/intake/RQ-3539": {"f": "intake_RQ-3539", "title": "Request", "body": ""}, "/intake/RQ-3534": {"f": "intake_RQ-3534", "title": "Request", "body": ""}, "/templates/tpl-ab0bb7954bb643648e0557b5": {"f": "templates_tpl-ab0bb7954bb643648e0557b5", "title": "Templates", "body": ""}, "/templates/tpl-0bab7c1747ad4970813f1982": {"f": "templates_tpl-0bab7c1747ad4970813f1982", "title": "Templates", "body": ""}, "/obligations/OB-90": {"f": "obligations_OB-90", "title": "Obligation", "body": ""}}, ROWS={"/playbooks": {"sel": ".pb-row", "to": {"0": "/playbooks/eb-sdk-test-nda-3", "3": "/playbooks/eb-dpa-negotiation-playbook-processor"}}, "/intake": {"sel": ".pb-row", "to": {"0": "/intake/RQ-3539", "1": "/intake/RQ-3534"}}, "/templates": {"sel": ".lv-card", "to": {"0": "/templates/tpl-ab0bb7954bb643648e0557b5", "1": "/templates/tpl-0bab7c1747ad4970813f1982"}}, "/obligations": {"sel": ".pb-row", "to": {"0": "/obligations/OB-90"}}}, RAIL={"New Chat": "/", "Playbooks": "/playbooks", "Templates": "/templates", "Intake": "/intake", "Repository": "/repository", "Review Tables": "/review-tables", "Obligations": "/obligations", "Apps": "/apps", "See All": "/history"}, TITLES={"Brightwell MSA — prep for Fiona’s call": "/chat", "Breach notice — what we can agree": "/chat-1", "Northwind — who can walk away": "/chat-2", "Supplier renewals before June": "/chat-3"};
 var root=document.getElementById('root'), cache={}, cur=null, spx=null;
 function route(){var h=location.hash.replace(/^#/,'');return h||'/'}
 function go(p){p=known(p);if(p===route())return;location.hash=p}
@@ -24,14 +26,78 @@ function load(p){
   if(p==='/settings'){openSettings();return}
   var k=known(p);if(k!==p){history.replaceState(history.state,'','#'+k);p=k}
   if(p===cur&&p==='/repository')return;
+  var rh=rtHash(p);
+  if(rh===null)rtHide();
+  else if(cur==='/'&&root.firstChild){rtShow(rh);return}
   var rp=p==='/repository', src=R[p]?p:'/';
   var r=R[src];document.title=r.title||'Clavia';document.body.className=r.body||'';
   (cache[src]?Promise.resolve(cache[src]):fetch('/qa/p/'+r.f+'.txt').then(function(x){return x.text()}).then(function(t){return cache[src]=t}))
   .then(function(t){if(known(route())!==p)return;root.innerHTML=t;cur=src;window.scrollTo(0,0);
     root.querySelectorAll('.rail-scroll,main,[class*="scroll"]').forEach(function(e){e.scrollTop=0});
+    foldRail();if(rh!==null)rtShow(rh);
     if(rp){var m=root.querySelector('#clavia-main-content');m.classList.add('qa-vault-main');
       var f=document.createElement('iframe');f.className='qa-vault-frame';f.title='Repository';f.src='/vault.html#vault';m.appendChild(f)}});
 }
+/* New Chat and Review Tables: /clavia-rt.html is the artifact Clavia (RT), byte for byte. Its own menu is hidden here and
+   this page's menu does its work. The address here and the address inside the frame follow each other. */
+var rtf=null, rtReady=false, rtOn=false, rtWant='', railShut=false, NAV={home:'New Chat',playbooks:'Playbooks',templates:'Templates',intake:'Intake',vault:'Repository',reviews:'Review Tables'};
+try{railShut=localStorage.getItem('clavia-site-rail')==='col'}catch(e){}
+function rtHash(p){var m;
+  if(p==='/')return '';
+  if(/^\/chat/.test(p))return p.slice(1);
+  if(p==='/review-tables'||/^\/review-tables\/e_/.test(p))return 'reviews';
+  if(m=/^\/review-tables\/(.+)/.exec(p))return 'review/'+m[1];
+  if(m=/^\/open\/(.+)/.exec(p))return m[1];
+  return null}
+function rtPath(h){
+  if(h===''||h==='home')return '/';
+  if(/^chat/.test(h))return '/'+h;
+  if(h==='reviews')return '/review-tables';
+  if(/^review\//.test(h))return '/review-tables/'+h.slice(7);
+  if(h==='playbooks'||h==='templates'||h==='intake')return '/'+h;
+  if(h==='vault')return '/repository';
+  return /^(playbook-saas$|template\/|intake\/|vault\/)/.test(h)?'/open/'+h:'/'}
+function rtMake(h){
+  rtf=document.createElement('iframe');rtf.className='qa-rt-frame';rtf.title='Clavia';rtf.src='/clavia-rt.html'+(h?'#'+h:'');
+  rtf.addEventListener('load',function(){
+    var w=rtf.contentWindow,d=w.document,st=d.createElement('style');
+    st.textContent='.rail{display:none!important}html body .rvm.rvm.rvm{left:0!important}html body .rv-sel.rv-sel.rv-sel{left:50%!important}';
+    d.head.appendChild(st);rtReady=true;
+    w.addEventListener('hashchange',rtMoved);
+    d.addEventListener('pointerdown',closeAcct,true);
+    new MutationObserver(foldRail).observe(d.querySelector('.app'),{attributes:true,attributeFilter:['class']});
+    if(rtOn)rtShow(rtWant);
+  });
+  document.body.appendChild(rtf)}
+function rtShow(h){
+  rtOn=true;rtWant=h;if(!rtf){rtMake(h);return}if(!rtReady)return;
+  var w=rtf.contentWindow;if(w.location.hash.replace(/^#/,'')!==h)w.location.replace(w.location.href.split('#')[0]+'#'+h);
+  rtf.style.visibility='visible';rtPlace();foldRail();
+  setTimeout(function(){rtMark();if(rtOn&&document.activeElement!==rtf&&!spx)w.focus()},0)}
+function rtHide(){rtOn=false;if(rtf)rtf.style.visibility='hidden'}
+function rtMoved(){
+  if(!rtOn)return;var p=rtPath(rtf.contentWindow.location.hash.replace(/^#/,''));
+  if(p===route()){rtMark();return}
+  if(rtHash(p)===null){go(p);return}
+  rtWant=rtHash(p);history.replaceState(history.state,'','#'+p);rtMark()}
+function rtMark(){
+  if(!rtOn||!rtReady||cur!=='/')return;
+  var on=rtf.contentWindow.document.querySelector('#nav .on'),l=on?NAV[on.dataset.go]:'',r=route(),t='';
+  for(var k in TITLES)if(TITLES[k]===r)t=k;
+  root.querySelectorAll('nav.rail .rail-item').forEach(function(b){b.setAttribute('aria-current',String((b.title||b.textContent.trim())===(t||l)))});
+  document.title=l==='Review Tables'?'Review Tables':'Clavia'}
+var mainWatch=null,watched=null;
+function rtPlace(){
+  var m=root.querySelector('#clavia-main-content');if(!m||!rtf||!rtOn)return;
+  var r=m.getBoundingClientRect();rtf.style.left=r.left+'px';rtf.style.top=r.top+'px';rtf.style.width=(innerWidth-r.left)+'px';rtf.style.height=(innerHeight-r.top)+'px';
+  if(watched!==m){if(mainWatch)mainWatch.disconnect();watched=m;mainWatch=new ResizeObserver(rtPlace);mainWatch.observe(m)}}
+addEventListener('resize',rtPlace);
+/* the menu folds to icons by its button, and by itself while Review mode or a document needs the width */
+function foldRail(){
+  var a=root.querySelector('.app');if(!a)return;
+  var auto=rtOn&&rtReady&&rtf.contentWindow.document.querySelector('.app').classList.contains('col'),c=railShut||auto;
+  if(c)a.setAttribute('data-rail','collapsed');else a.removeAttribute('data-rail');
+  var b=a.querySelector('.rail-head .icon-btn');if(b)b.setAttribute('aria-label',c?'Expand sidebar':'Collapse sidebar');rtPlace()}
 /* account menu (copied from QA 16 Dec): name, Settings, Log Out; opens above the name */
 var acct=null;
 var ACCT_IC={settings:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke-width="1.7"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></g></svg>',
@@ -64,6 +130,7 @@ document.addEventListener('click',function(e){
   var user=t.closest('.rail-user');if(user){e.preventDefault();acct?closeAcct():openAcct(user);return}
   var rail=t.closest('nav.rail');
   if(rail){
+    if(t.closest('.rail-head .icon-btn')){e.preventDefault();railShut=!railShut;try{localStorage.setItem('clavia-site-rail',railShut?'col':'')}catch(x){}foldRail();return}
     var brand=t.closest('a.brand');if(brand){e.preventDefault();go('/');return}
     var b=t.closest('button');if(!b)return;
     var label=(b.getAttribute('title')||b.textContent||'').trim();

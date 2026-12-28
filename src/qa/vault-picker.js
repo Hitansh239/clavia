@@ -1,4 +1,4 @@
-/* Add from Repository (26 Dec): one picker for the home chat and Review Tables. The rows, icons and filters are the Repository's own;
+/* Add from Repository (26 Dec): the picker for the chat box on a request page. The rows, icons and filters are the Repository's own;
    DATA is a copy of the Repository prototype's folders and documents. Made by build/picker/make.py. */
 (function () {
   if (window.VaultPicker) return;

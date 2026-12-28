@@ -5,6 +5,9 @@
   "outputDirectory": "dist",
   "framework": null,
   "cleanUrls": true,
+  "redirects": [
+    { "source": "/review-tables", "destination": "/#/review-tables", "permanent": false }
+  ],
   "headers": [
     {
       "source": "/(.*)",
