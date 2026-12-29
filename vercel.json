@@ -6,7 +6,8 @@
   "framework": null,
   "cleanUrls": true,
   "redirects": [
-    { "source": "/review-tables", "destination": "/#/review-tables", "permanent": false }
+    { "source": "/review-tables", "destination": "/#/review-tables", "permanent": false },
+    { "source": "/qa/p/:file", "destination": "/qa/pages/:file", "permanent": false }
   ],
   "headers": [
     {
