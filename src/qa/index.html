@@ -10,7 +10,18 @@
 .qa-vault-main{padding:0!important;overflow:hidden!important;position:relative}
 /* New Chat and Review Tables: Clavia (RT) in a frame laid over the page area, kept alive so its tables stay as they were left */
 .qa-rt-frame{position:fixed;border:0;z-index:5;background:#fff;visibility:hidden}
-.qa-vault-frame{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#fff}</style>
+.qa-vault-frame{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#fff}
+/* Repository while it loads: grey lines where the list will be, in the app's own loading style (.rvt-sk) */
+.qa-load{position:absolute;inset:0;overflow:hidden;background:#fff;z-index:2}
+.qa-load h1{position:absolute;left:44px;top:32px;margin:0;font:400 28px/36px Spectral,ui-serif,Georgia,serif;letter-spacing:-.42px;color:#191919}
+.qa-load i{position:absolute;height:8px;border-radius:5px;background:linear-gradient(90deg,#f0f0f0 0%,#f7f7f7 40%,#f0f0f0 80%) 0 0/200% 100%;animation:1.2s linear infinite rvt-skel}
+.qa-load .b{height:32px;width:71px;right:44px;top:34px;border-radius:8px}
+.qa-load-l{position:absolute;left:32px;right:44px;top:132px;bottom:0;overflow:hidden}
+.qa-load-l div{position:absolute;left:0;right:0;height:56px}
+.qa-load-l div::after{content:"";position:absolute;left:12px;right:0;bottom:0;border-bottom:.5px solid #ebebeb}
+.qa-load-l .q{height:20px;width:24px;border-radius:5px;left:12px;top:18px}
+@media (max-width:600px){.qa-load-l{top:272px}}
+@media (prefers-reduced-motion:reduce){.qa-load i{animation:none}}</style>
 </head><body>
 <div id="root"></div>
 <script>
@@ -36,7 +47,7 @@ function load(p){
     root.querySelectorAll('.rail-scroll,main,[class*="scroll"]').forEach(function(e){e.scrollTop=0});
     foldRail();if(rh!==null)rtShow(rh);
     if(rp){var m=root.querySelector('#clavia-main-content');m.classList.add('qa-vault-main');
-      var f=document.createElement('iframe');f.className='qa-vault-frame';f.title='Repository';f.src='/vault.html#vault';m.appendChild(f)}});
+      var f=document.createElement('iframe');f.className='qa-vault-frame';f.title='Repository';f.src='/vault.html#vault';m.appendChild(f);vaultLoading(m,f)}});
 }
 /* New Chat and Review Tables: /clavia-rt.html is the artifact Clavia (RT), byte for byte. Its own menu is hidden here and
    this page's menu does its work. The address here and the address inside the frame follow each other. */
@@ -98,6 +109,16 @@ function foldRail(){
   var auto=rtOn&&rtReady&&rtf.contentWindow.document.querySelector('.app').classList.contains('col'),c=railShut||auto;
   if(c)a.setAttribute('data-rail','collapsed');else a.removeAttribute('data-rail');
   var b=a.querySelector('.rail-head .icon-btn');if(b)b.setAttribute('aria-label',c?'Expand sidebar':'Collapse sidebar');rtPlace()}
+/* the lines stay until the list is drawn; if the page never draws one, they go shortly after it has loaded */
+function vaultLoading(m,f){
+  var w=[150,96,176,120,140,108,164,130],h='<h1>Repository</h1><i class="b"></i><i style="left:44px;top:100px;width:52px"></i><i style="left:124px;top:100px;width:58px"></i><i style="left:210px;top:100px;width:66px"></i><i style="left:304px;top:100px;width:60px"></i><div class="qa-load-l">';
+  h+='<div style="top:0;height:34px">'+[[12,44],[360,40],[524,50],[668,46],[824,56],[948,70]].map(function(c){return '<i style="top:13px;left:'+c[0]+'px;width:'+c[1]+'px"></i>'}).join('')+'</div>';
+  for(var r=0;r<16;r++)h+='<div style="top:'+(34+r*56)+'px"><i class="q"></i>'+[[48,w[r%8]],[360,92],[524,48],[668,78],[824,70],[948,54]].map(function(c){return '<i style="top:24px;left:'+c[0]+'px;width:'+c[1]+'px"></i>'}).join('')+'</div>';
+  var s=document.createElement('div');s.className='qa-load';s.setAttribute('role','status');s.setAttribute('aria-label','Loading Repository');s.innerHTML=h+'</div>';m.appendChild(s);
+  var done=0;f.addEventListener('load',function(){done=Date.now()});
+  var t=setInterval(function(){var d=null;try{d=f.contentDocument}catch(e){}
+    var ok=d&&[].some.call(d.querySelectorAll('.pb-row,.vt-fcard,.vt-dcard,h1'),function(e){return e.offsetWidth>0});
+    if(ok||!s.isConnected||(done&&Date.now()-done>4000)){clearInterval(t);s.remove()}},60)}
 /* account menu (copied from QA 16 Dec): name, Settings, Log Out; opens above the name */
 var acct=null;
 var ACCT_IC={settings:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke-width="1.7"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></g></svg>',
