@@ -35,8 +35,10 @@ function go(p){p=known(p);if(p===route())return;location.hash=p}
 function known(p){return /^\/(repository|vault)(\/|$)/.test(p)?'/repository':p}
 function load(p){
   if(p==='/settings'){openSettings();return}
+  /* 1 Jan 2027: #/repository/nothing-here, /nothing-here-shared and /viewer show those empty states, which need access rules the prototype has not got */
+  var vds=(/^\/repository\/(nothing-here-shared|nothing-here|viewer)$/.exec(p)||[])[1];if(vds!==undefined||/^\/repository/.test(p))window.qaVaultState=vds||'';
   var k=known(p);if(k!==p){history.replaceState(history.state,'','#'+k);p=k}
-  if(p===cur&&p==='/repository')return;
+  if(p===cur&&p==='/repository'){var vf=root.querySelector('.qa-vault-frame'),want='/vault.html'+(window.qaVaultState?'?state='+window.qaVaultState:'')+'#vault';if(vf&&vf.getAttribute('src')!==want){vf.setAttribute('src',want)}return}
   var rh=rtHash(p);
   if(rh===null)rtHide();
   else if(cur==='/'&&root.firstChild){rtShow(rh);return}
@@ -47,7 +49,7 @@ function load(p){
     root.querySelectorAll('.rail-scroll,main,[class*="scroll"]').forEach(function(e){e.scrollTop=0});
     foldRail();if(rh!==null)rtShow(rh);
     if(rp){var m=root.querySelector('#clavia-main-content');m.classList.add('qa-vault-main');
-      var f=document.createElement('iframe');f.className='qa-vault-frame';f.title='Repository';f.src='/vault.html#vault';m.appendChild(f);vaultLoading(m,f)}});
+      var f=document.createElement('iframe');f.className='qa-vault-frame';f.title='Repository';f.src='/vault.html'+(window.qaVaultState?'?state='+window.qaVaultState:'')+'#vault';m.appendChild(f);vaultLoading(m,f)}});
 }
 /* New Chat and Review Tables: /clavia-rt.html is the artifact Clavia (RT), byte for byte. Its own menu is hidden here and
    this page's menu does its work. The address here and the address inside the frame follow each other. */
