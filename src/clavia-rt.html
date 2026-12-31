@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Clavia (RT)</title>
+<title>Clavia (RT)</title><meta name="claude:search" content="A clickable prototype of Clavia, a legal AI app, showing its chat and Review Tables. A person opens a review table of contracts, reads answers per column, verifies, flags, accepts or rejects re-run answers and adds documents. Dark navy side menu, white grid with answer chips and a side card per cell. Also called review grid, contract review table.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..500&family=Spectral:ital,wght@0,400;1,400&family=Cormorant+Garamond:wght@500&display=swap">
 <style>
@@ -2818,7 +2818,7 @@ body.th-navy .fg-i.new b::after{background:#24457A}
 .rv-side.pop .nrbox{margin-top:10px!important}
 .rv-side.pop .nrbox>p{font-size:13px!important;line-height:20px!important;color:var(--ink-2)!important}
 .rv-side.pop .nrch button{padding:8px 10px}
-.rv-side.pop .altbox{margin-top:12px}
+.rv-side.pop .altbox{margin-top:12px}.altbox .arow{display:flex;align-items:center;gap:4px}.altbox .arow .alv{flex:1;min-width:0}.altbox .ib{width:24px;height:24px;flex:none;padding:0;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;border:.5px solid #dcdbd7;background:#fff;color:#191919;cursor:pointer}.altbox .ib svg{width:13px;height:13px;stroke-width:2}.altbox .ib:hover{background:#f3f3f2}.altbox .ib.ok{background:#141D33;border-color:#141D33;color:#fff}.altbox .ib.ok:hover{background:#0F1830}.altbox>.aw:last-child,.altbox>.as:last-child{margin-bottom:0}.altbox .ib[data-tip]::after{left:auto;right:0;transform:translate(0,3px)}.altbox .ib[data-tip]:hover::after{transform:translate(0,0)}#rv.ro [data-a="reup"]{display:none!important}
 .rv-side.pop .hsd{margin-top:12px!important;border-top:0!important}
 .rv-side.pop .hsd summary{height:28px;font-size:13px;pointer-events:none}
 .rv-side.pop .cmt{margin:6px 0 4px}
@@ -6776,7 +6776,7 @@ function cellH(r,c){
  const k=key(r,c);
  if((busyCols.has(c.k)&&(BUSYC.has(r.id+':'+c.k)||!BUSYC.size))||busyRows.has(r.id)||BUSYK.has(k))return `<div class="c cell gen"><span class="gtx">Generating output…</span><i class="gdot"></i></div>`;
  const x=cellVal(r,c),o=OVR[k]||{};
- if(r.kind==='file'&&F[r.id]&&F[r.id].unr)return COLS[0]===c?`<div class="c cell ucell u1" style="grid-column:span ${COLS.length}"><span>Scanned copy, so Clavia could not read the text.</span><button class="reup" data-a="reup">Upload a better copy</button></div>`:'';
+ if(r.kind==='file'&&F[r.id]&&F[r.id].unr)return COLS[0]===c?`<div class="c cell ucell u1" style="grid-column:span ${COLS.length}"><span>Clavia could not read any text in this scan.</span><button class="reup" data-a="reup">Upload a better copy</button></div>`:'';
  if(BIZ&&!o.ok)return `<div class="c cell bz"><span>In review</span></div>`;
   if(c.preview&&ROWS.indexOf(r)>=5)return `<div class="c cell pend" title="Runs when you accept the column"><span class="pdots"><i></i><i></i><i></i></span></div>`;
  if(x.skip)return `<div class="c cell" data-cell="${k}" title="Not run · ${esc(x.why)}"><div class="v skip"><p>${ic.cond}Not run</p></div></div>`;
@@ -7216,7 +7216,7 @@ function cellPanel(k){
  h+=`<p class="meta">${st}${x.ed?'<i>·</i><span>Changed</span>':''}${x.s?`<i>·</i><span>${esc(x.s)}</span>`:''}</p>`;
  if(o.editing)h+=`<form class="ced2" data-edf>${edField(c,x,false)}<div><button type="button" class="rv-btn" data-a="edcancel">Cancel</button><button class="rv-btn dark">Save</button></div></form>`;
  if(needsRv(o))h+=`<div class="nrbox"><p>${ic.nr}<span>${esc(o.nr)}</span></p>${o.alts?`<div class="nrch">${[[x.v,'Clavia’s answer']].concat(o.alts.map(a=>[a[0],a[1]])).map((a,i)=>`<button data-a="pick" data-i="${i}"><b>${esc(a[0])}</b><small>${esc(a[1])}</small></button>`).join('')}</div>`:''}<button class="lnk2" data-a="rvm1">Open in review mode</button></div>`;
- if(o.alt)h+=`<div class="altbox"><h6>Re-run found a different answer</h6><p class="alv">${esc(o.alt.v)}</p><p class="aw">${esc(o.alt.why)}</p>${o.alt.q?`<blockquote class="srcq">${o.alt.q}</blockquote>`:''}${o.alt.src?`<p class="as">${esc(o.alt.src)}</p>`:''}<div class="ab"><button class="rv-btn dark" data-a="altuse">${ic.check}Accept</button><button class="rv-btn" data-a="altkeep">${ic.x}Reject</button></div></div>`;
+ if(o.alt)h+=`<div class="altbox"><h6>Re-run found a different answer</h6><div class="arow"><p class="alv">${esc(o.alt.v)}</p><button class="ib ok" data-a="altuse" aria-label="Accept new answer" data-tip="Accept new answer">${ic.check}</button><button class="ib" data-a="altkeep" aria-label="Reject, keep current answer" data-tip="Reject, keep current answer">${ic.x}</button></div><p class="aw">${esc(o.alt.why)}</p>${o.alt.q?`<blockquote class="srcq">${o.alt.q}</blockquote>`:''}${o.alt.src?`<p class="as">${esc(o.alt.src)}</p>`:''}</div>`;
  if(c.dep||c.file)h+=`<p class="ctxl">${c.dep?`${ic.cond}Ran because ${esc(colBy(c.dep).l)} is ${esc(cellVal(r,colBy(c.dep)).v)}`:''}${c.dep&&c.file?'<br>':''}${c.file?`${ic.clip}Compared with ${esc(c.file)}`:''}</p>`;
  if(r.kind==='group'){
   h+=`<div class="blk"><h6>Across ${r.files.length} files</h6><ul class="tl">`+r.files.map((f,i)=>{const v=V[f][c.k]||['—'];const same=/^No change|^No DPA|^Per |^Follows/.test(v[0]);const last=r.files.length-1-[...r.files].reverse().findIndex(g=>{const w=V[g][c.k];return w&&!/^No change|^No DPA|^Per |^Follows/.test(w[0])});
@@ -7264,7 +7264,7 @@ function cellPop(k){
  if(o.editing)h+=`<form class="ced2 cp-ed" data-edf>${edField(c,x,true)}<div><button type="button" class="rv-btn" data-a="edcancel">Cancel</button><button class="rv-btn dark">Save</button></div></form>`;
  else h+=`<p class="cp-v${x.mut?' mut':''}${String(x.v).length>40?' long':''}">${pillC(c,x.v)?`${pillH(c,x.v)}`:esc(x.v)}</p>`;
 
- if(o.alt)h+=`<div class="altbox"><h6>Re-run found a different answer</h6><p class="alv">${esc(o.alt.v)}</p><p class="aw">${esc(o.alt.why)}</p><div class="ab"><button class="rv-btn dark" data-a="altuse">${ic.check}Accept</button><button class="rv-btn" data-a="altkeep">${ic.x}Reject</button></div></div>`;
+ if(o.alt)h+=`<div class="altbox"><h6>Re-run found a different answer</h6><div class="arow"><p class="alv">${esc(o.alt.v)}</p><button class="ib ok" data-a="altuse" aria-label="Accept new answer" data-tip="Accept new answer">${ic.check}</button><button class="ib" data-a="altkeep" aria-label="Reject, keep current answer" data-tip="Reject, keep current answer">${ic.x}</button></div><p class="aw">${esc(o.alt.why)}</p></div>`;
  const src=srcFor(r,c);
  if(src.length&&r.kind==='file'){const s0=src[0],m0=s0[1].match(/p\. (\d+), §(.+)/);
   h+=`<div class="cp-l"><span>Reasoning</span></div><p class="cp-r rsn">${reasonTxt(r,c,x,o).replace(/<button class="sn"[^>]*>\d+<\/button>/g,'')}<span class="sn" tabindex="0" data-a="opendoc" role="button" aria-label="Open the source">1<span class="snp sn2"><span class="snh"><span class="snf"><svg viewBox="0 0 24 28" aria-hidden="true"><path d="M4 1h11l6 6v18a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2Z" fill="#d2503c"/><path d="M15 1v4.5A1.5 1.5 0 0 0 16.5 7H21" fill="#f19a8a"/><path d="M6 18.5c1.6-3.6 3.2-5.6 4.4-5.6 1.6 0 .6 4.4 2 4.4 1 0 1.6-2 2.6-2 .8 0 1.2.8 2 .8" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/></svg></span><span class="snt"><b>${esc(F[r.id].n)}</b><small>Page ${m0?m0[1]:''} · clause ${m0?esc(m0[2]):''}</small></span><span class="sno" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 5.5H18.5V10.5M18.5 5.5 11 13M16.5 13.5v4a1.5 1.5 0 0 1-1.5 1.5H6.5A1.5 1.5 0 0 1 5 17.5V9a1.5 1.5 0 0 1 1.5-1.5h4"/></svg></span></span><span class="snq"><em>${m0?esc(m0[2]):''}</em>${s0[2]}</span></span></span></p>`}
